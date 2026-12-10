@@ -2,46 +2,37 @@
 
 namespace Tests\Plugin;
 
-use Http\Client\Common\Plugin;
-use Http\Client\Promise\HttpFulfilledPromise;
-use Nyholm\Psr7\Request;
-use Nyholm\Psr7\Response;
-use Nyholm\Psr7\Uri;
 use PHPUnit\Framework\TestCase;
-use Psr\Http\Message\RequestInterface;
 use ShipStream\Ups\Plugin\AddBaseUrlPlugin;
+use Symfony\Component\HttpClient\MockHttpClient;
+use Symfony\Component\HttpClient\Response\MockResponse;
 
 /** @covers \ShipStream\Ups\Plugin\AddBaseUrlPlugin */
 final class AddBaseUrlPluginTest extends TestCase
 {
     /**
-     * @var callable $first
+     * @dataProvider urls
      */
-    private $first;
-
-    private Plugin $plugin;
-
-    protected function setUp(): void
+    public function testItResolvesRequestUrlsAgainstTheBaseUrl(string $url, string $expected)
     {
-        $this->first = function () {};
-        $this->plugin = new AddBaseUrlPlugin(new Uri('https://example.com/api'));
+        $requested = null;
+        $mock = new MockHttpClient(function (string $method, string $url) use (&$requested) {
+            $requested = $url;
+            return new MockResponse();
+        });
+
+        (new AddBaseUrlPlugin('https://example.com:8443/api'))($mock)->request('GET', $url);
+
+        self::assertSame($expected, $requested);
     }
 
-    public function testItSetsBaseUrl()
+    public static function urls(): array
     {
-        $request = new Request('GET', '/foo');
-        $this->plugin->handleRequest($request, function (RequestInterface $request) {
-            self::assertEquals('https://example.com/api/foo', $request->getUri()->__toString());
-            return new HttpFulfilledPromise(new Response());
-        }, $this->first);
-    }
-
-    public function testItSkipsSettingPathForOauthRequests()
-    {
-        $request = new Request('GET', '/security/v1/oauth/token');
-        $this->plugin->handleRequest($request, function (RequestInterface $request) {
-            self::assertEquals('https://example.com/security/v1/oauth/token', $request->getUri()->__toString());
-            return new HttpFulfilledPromise(new Response());
-        }, $this->first);
+        return [
+            'api path' => ['/foo/v1/bar?a=1&b=2', 'https://example.com:8443/api/foo/v1/bar?a=1&b=2'],
+            'path already under the base path' => ['/api/foo', 'https://example.com:8443/api/foo'],
+            'path that only starts like the base path' => ['/apiary', 'https://example.com:8443/api/apiary'],
+            'oauth path skips the base path' => ['/security/v1/oauth/token', 'https://example.com:8443/security/v1/oauth/token'],
+        ];
     }
 }

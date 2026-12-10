@@ -8,7 +8,7 @@ A PHP SDK for the UPS REST API, brought to you by [ShipStream](https://shipstrea
 composer require shipstream/ups-rest-php-sdk
 ```
 
-**Note:** The latest version supports PHP 8.2 or above. For PHP 7.4 support, please append the `^1.0` version constraint to the above command.
+**Note:** The latest version supports PHP 8.3 or above. For PHP 8.1 and 8.2, use the `^2.0` version constraint, and for PHP 7.4 use `^1.0`. See [Upgrading from 2.x](#upgrading-from-2x) when moving to 3.0.
 
 ## Basic Usage
 
@@ -97,11 +97,12 @@ the access token from the cache and refresh it if it has already expired, otherw
 
 #### Preventing race conditions when refreshing expired tokens
 
-When multiple PHP processes attempt to call an endpoint while the access token is expired, a race condition may occur resulting in one process refreshing the token successfully, while the other processes will fail with `Invalid Refresh Token` or a similar error. To help prevent this, locking can be enabled by passing a third argument to Client factory that can be any class implementing the [`AccessTokenLock`](./src/Authentication/AccessTokenLock.php) interface. A built-in implementation called [`FileAccessTokenLock`](./src/Authentication/FileAccessTokenLock.php) is provided for convenience, it takes a writable file path and uses it for locking. Example:
+When multiple PHP processes attempt to call an endpoint while the access token is expired, a race condition may occur resulting in one process refreshing the token successfully, while the other processes will fail with `Invalid Refresh Token` or a similar error. To help prevent this, locking can be enabled by passing a fourth argument to Client factory that can be any class implementing the [`AccessTokenLock`](./src/Authentication/AccessTokenLock.php) interface. A built-in implementation called [`FileAccessTokenLock`](./src/Authentication/FileAccessTokenLock.php) is provided for convenience, it takes a writable file path and uses it for locking. Example:
 
 ```php
 $client = \ShipStream\Ups\ClientFactory::create(
     $config,
+    null,
     null,
     new \ShipStream\Ups\Authentication\FileAccessTokenLock('/tmp/ups-sdk-token.lock')
 );
@@ -144,21 +145,52 @@ $client = \ShipStream\Ups\ClientFactory::create($config, new RedisAccessTokenCac
 
 ## Using a custom HTTP Client
 
-If you wish to customize how HTTP requests are made, perhaps for logging or to add additional headers, the Client factory supports 
-a third parameter that can be any HTTP Client that implements the [PSR-18](https://www.php-fig.org/psr/psr-18/) standard. E.g.:
+By default the SDK sends requests with [Symfony HttpClient](https://symfony.com/doc/current/http_client.html), configured not to follow redirects.
+If you wish to customize how HTTP requests are made, perhaps for logging or to add additional headers, the Client factory supports
+a third parameter that can be a Symfony `HttpClientInterface` or any HTTP Client that implements the [PSR-18](https://www.php-fig.org/psr/psr-18/) standard. E.g.:
 
 ```php
-$client = \ShipStream\Ups\ClientFactory::create($config, null, new \GuzzleHttp\Client());
+$client = \ShipStream\Ups\ClientFactory::create($config, null, \Symfony\Component\HttpClient\HttpClient::create(['timeout' => 30, 'max_redirects' => 0]));
+// or
+$client = \ShipStream\Ups\ClientFactory::create($config, null, new \GuzzleHttp\Client(['http_errors' => false, 'allow_redirects' => false]));
 ```
 
-Note that the HTTP Client **must not** throw exceptions for 4xx and 5xx responses, as those should be handled by the SDK.
+The HTTP Client **must not** throw exceptions for 4xx and 5xx responses, as those should be handled by the SDK, and should not follow
+redirects, as the `authorizeClient` endpoint returns the UPS login URL in a redirect response.
+
+A PSR-18 client needs a [PSR-17](https://www.php-fig.org/psr/psr-17/) factory implementation installed, such as `guzzlehttp/psr7` or `nyholm/psr7`.
+Its requests are sent synchronously, and its exceptions, such as a connection failure, are thrown unchanged by the client method.
+
+## Raw responses
+
+To read the HTTP response of an endpoint yourself instead of the model the SDK builds from it, pass the endpoint to `executeRawEndpoint()`:
+
+```php
+$response = $client->executeRawEndpoint(new \ShipStream\Ups\Api\Endpoint\VoidShipment('v1', $shipmentIdentificationNumber));
+$status = $response->getStatusCode();
+$body = $response->getContent(false); // false: return the body of 4xx and 5xx responses instead of throwing
+```
+
+The response is a Symfony `ResponseInterface`. With a PSR-18 client it is a `ShipStream\Ups\Http\Psr18Response`, whose `getPsrResponse()` returns the PSR-7 response.
+
+## Upgrading from 2.x
+
+Version 3.0 generates the API classes with Jane 8, which sends requests through Symfony HttpClient instead of HTTPlug.
+
+- PHP 8.3 or above is required.
+- The `$fetch` argument of the client methods and the `Client::FETCH_OBJECT` and `Client::FETCH_RESPONSE` constants are gone. Use `executeRawEndpoint()` for the raw response, see [Raw responses](#raw-responses).
+- The `getResponse()` method of the API exceptions returns a Symfony `ResponseInterface` instead of a PSR-7 response. Read the body with `getContent(false)`.
+- A response with an undocumented status code throws `ShipStream\Ups\Api\Exception\BadResponseException`, which extends the `UnexpectedStatusCodeException` thrown before, so existing `catch` blocks still apply.
+- `Client::create()` and `ClientFactory::create()` accept a Symfony `HttpClientInterface` as well as a PSR-18 client, and `php-http/curl-client` is no longer installed. Client plugins are HTTP client decorators: callables that take and return a Symfony `HttpClientInterface`, instead of HTTPlug plugins. `AddBaseUrlPlugin` takes the base URL as a string.
+- Models keep their getters, setters and `isInitialized()`, and also expose their values as public typed properties. A property with a default value in the API definition counts as initialized.
+- Models no longer extend `\ArrayObject`. They still support array access, `foreach` and `count()` over their properties and the additional properties UPS returns.
 
 ## Development
 
-The classes under the `ShipStream\Ups\Api` namespace are all generated using [janephp](https://jane.readthedocs.io/en/latest/index.html). 
+The classes under the `ShipStream\Ups\Api` namespace are all generated using [janephp](https://jane.readthedocs.io/en/latest/index.html).
+Run `composer install`, then the `generate.sh` script to regenerate them. It needs Docker and PHP 8.3 or above, and works on amd64 and arm64.
 
-**ARM/Docker Setups:**\
-Run the `generate.sh` script to regenerate the classes when needed.
-
-**AMD64 (WSL/Linux) Setups:**\
-Run the `generate-amd64.sh` script to regenerate the classes when needed.
+The script merges the definitions in [`openapi/`](./openapi) into `openapi.yaml`, generates the classes with Jane, then adds the model getters and
+setters with [`tools/generate-model-accessors.php`](./tools/generate-model-accessors.php). Fix a UPS definition by editing its file in `openapi/`
+and regenerating, never by editing the generated classes, so the fix survives the next generation. Responses that don't match their definition,
+such as a single object where the definition has a list, are handled by the normalizers under [`src/Normalizer`](./src/Normalizer).

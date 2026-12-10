@@ -2,10 +2,10 @@
 
 namespace ShipStream\Ups\Endpoint;
 
-use Psr\Http\Message\ResponseInterface;
 use ShipStream\Ups\Api\Endpoint\AuthorizeClient as BaseEndpoint;
 use ShipStream\Ups\Model\AuthorizeClientResponse;
 use Symfony\Component\Serializer\SerializerInterface;
+use Symfony\Contracts\HttpClient\ResponseInterface;
 
 class AuthorizeClient extends BaseEndpoint
 {
@@ -16,9 +16,9 @@ class AuthorizeClient extends BaseEndpoint
     protected function transformResponseBody(ResponseInterface $response, SerializerInterface $serializer, ?string $contentType = null)
     {
         if ($response->getStatusCode() === 302) {
-            $headers = $response->getHeaders();
+            $headers = $response->getHeaders(false);
             $responseModel = new AuthorizeClientResponse();
-            $responseModel->setLocation($headers['Location'][0] ?? '');
+            $responseModel->setLocation($headers['location'][0] ?? '');
             $responseModel->setAppName($headers['appname'][0] ?? '');
             $responseModel->setDisplayName($headers['displayname'][0] ?? '');
             return $responseModel;
