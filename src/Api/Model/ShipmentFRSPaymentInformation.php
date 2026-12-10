@@ -2,34 +2,37 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class ShipmentFRSPaymentInformation extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class ShipmentFRSPaymentInformation implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Container to hold the Ground Freight Pricing payment type information.  It is required if the request has Ground Freight Pricing shipment indicator.
      *
      * @var FRSPaymentInformationType
      */
-    protected $type;
+    public FRSPaymentInformationType $type;
     /**
      * The UPS account number.  If the Ground Freight Pricing indicator and FreightShipmentInformation/DensityEligibleIndicator is present in the request, this account number must be validated to check if it is Ground Freight Pricing Density Based Rating enabled.
      *
      * @var string
      */
-    protected $accountNumber;
+    public string $accountNumber;
     /**
      * Container to hold the information for the FreightCollect and PrepaidThirdParty Address.  Note: The Address is required only when the billing option is Freight collect or ThirdParty.
      *
      * @var FRSPaymentInformationAddress
      */
-    protected $address;
+    public FRSPaymentInformationAddress $address;
+    public function definedProperties(): array
+    {
+        return ['type' => 'Type', 'accountNumber' => 'AccountNumber', 'address' => 'Address'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Container to hold the Ground Freight Pricing payment type information.  It is required if the request has Ground Freight Pricing shipment indicator.
      *
@@ -48,7 +51,6 @@ class ShipmentFRSPaymentInformation extends \ArrayObject
      */
     public function setType(FRSPaymentInformationType $type): self
     {
-        $this->initialized['type'] = true;
         $this->type = $type;
         return $this;
     }
@@ -70,7 +72,6 @@ class ShipmentFRSPaymentInformation extends \ArrayObject
      */
     public function setAccountNumber(string $accountNumber): self
     {
-        $this->initialized['accountNumber'] = true;
         $this->accountNumber = $accountNumber;
         return $this;
     }
@@ -92,7 +93,6 @@ class ShipmentFRSPaymentInformation extends \ArrayObject
      */
     public function setAddress(FRSPaymentInformationAddress $address): self
     {
-        $this->initialized['address'] = true;
         $this->address = $address;
         return $this;
     }

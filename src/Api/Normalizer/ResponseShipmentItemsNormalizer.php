@@ -27,61 +27,61 @@ class ResponseShipmentItemsNormalizer implements DenormalizerInterface, Normaliz
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\ResponseShipmentItems();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\ResponseShipmentItems();
         if (\array_key_exists('commodityDuty', $data) && \is_int($data['commodityDuty'])) {
-            $data['commodityDuty'] = (double) $data['commodityDuty'];
+            $data['commodityDuty'] = (float) $data['commodityDuty'];
         }
         if (\array_key_exists('totalCommodityTaxAndFee', $data) && \is_int($data['totalCommodityTaxAndFee'])) {
-            $data['totalCommodityTaxAndFee'] = (double) $data['totalCommodityTaxAndFee'];
+            $data['totalCommodityTaxAndFee'] = (float) $data['totalCommodityTaxAndFee'];
         }
         if (\array_key_exists('commodityVAT', $data) && \is_int($data['commodityVAT'])) {
-            $data['commodityVAT'] = (double) $data['commodityVAT'];
+            $data['commodityVAT'] = (float) $data['commodityVAT'];
         }
         if (\array_key_exists('totalCommodityDutyAndTax', $data) && \is_int($data['totalCommodityDutyAndTax'])) {
-            $data['totalCommodityDutyAndTax'] = (double) $data['totalCommodityDutyAndTax'];
+            $data['totalCommodityDutyAndTax'] = (float) $data['totalCommodityDutyAndTax'];
         }
         if (\array_key_exists('isCalculable', $data) && \is_int($data['isCalculable'])) {
             $data['isCalculable'] = (bool) $data['isCalculable'];
         }
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('commodityID', $data)) {
-            $object->setCommodityID($data['commodityID']);
+            $object->commodityID = $data['commodityID'];
             unset($data['commodityID']);
         }
         if (\array_key_exists('hsCode', $data)) {
-            $object->setHsCode($data['hsCode']);
+            $object->hsCode = $data['hsCode'];
             unset($data['hsCode']);
         }
         if (\array_key_exists('commodityDuty', $data)) {
-            $object->setCommodityDuty($data['commodityDuty']);
+            $object->commodityDuty = $data['commodityDuty'];
             unset($data['commodityDuty']);
         }
         if (\array_key_exists('totalCommodityTaxAndFee', $data)) {
-            $object->setTotalCommodityTaxAndFee($data['totalCommodityTaxAndFee']);
+            $object->totalCommodityTaxAndFee = $data['totalCommodityTaxAndFee'];
             unset($data['totalCommodityTaxAndFee']);
         }
         if (\array_key_exists('commodityVAT', $data)) {
-            $object->setCommodityVAT($data['commodityVAT']);
+            $object->commodityVAT = $data['commodityVAT'];
             unset($data['commodityVAT']);
         }
         if (\array_key_exists('totalCommodityDutyAndTax', $data)) {
-            $object->setTotalCommodityDutyAndTax($data['totalCommodityDutyAndTax']);
+            $object->totalCommodityDutyAndTax = $data['totalCommodityDutyAndTax'];
             unset($data['totalCommodityDutyAndTax']);
         }
         if (\array_key_exists('commodityCurrencyCode', $data)) {
-            $object->setCommodityCurrencyCode($data['commodityCurrencyCode']);
+            $object->commodityCurrencyCode = $data['commodityCurrencyCode'];
             unset($data['commodityCurrencyCode']);
         }
         if (\array_key_exists('isCalculable', $data)) {
-            $object->setIsCalculable($data['isCalculable']);
+            $object->isCalculable = $data['isCalculable'];
             unset($data['isCalculable']);
         }
         foreach ($data as $key => $value) {
@@ -94,17 +94,17 @@ class ResponseShipmentItemsNormalizer implements DenormalizerInterface, Normaliz
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['commodityID'] = $data->getCommodityID();
-        $dataArray['hsCode'] = $data->getHsCode();
-        $dataArray['commodityDuty'] = $data->getCommodityDuty();
-        if ($data->isInitialized('totalCommodityTaxAndFee') && null !== $data->getTotalCommodityTaxAndFee()) {
-            $dataArray['totalCommodityTaxAndFee'] = $data->getTotalCommodityTaxAndFee();
+        $dataArray['commodityID'] = $data->commodityID;
+        $dataArray['hsCode'] = $data->hsCode;
+        $dataArray['commodityDuty'] = $data->commodityDuty;
+        if (array_key_exists('totalCommodityTaxAndFee', get_object_vars($data)) && null !== ($data->totalCommodityTaxAndFee ?? null)) {
+            $dataArray['totalCommodityTaxAndFee'] = $data->totalCommodityTaxAndFee;
         }
-        $dataArray['commodityVAT'] = $data->getCommodityVAT();
-        $dataArray['totalCommodityDutyAndTax'] = $data->getTotalCommodityDutyAndTax();
-        $dataArray['commodityCurrencyCode'] = $data->getCommodityCurrencyCode();
-        $dataArray['isCalculable'] = $data->getIsCalculable();
-        foreach ($data as $key => $value) {
+        $dataArray['commodityVAT'] = $data->commodityVAT;
+        $dataArray['totalCommodityDutyAndTax'] = $data->totalCommodityDutyAndTax;
+        $dataArray['commodityCurrencyCode'] = $data->commodityCurrencyCode;
+        $dataArray['isCalculable'] = $data->isCalculable;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

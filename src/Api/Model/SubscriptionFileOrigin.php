@@ -2,16 +2,11 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class SubscriptionFileOrigin extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class SubscriptionFileOrigin implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Package-level reference number.
      * 
@@ -20,7 +15,7 @@ class SubscriptionFileOrigin extends \ArrayObject
      *
      * @var list<OriginPackageReferenceNumber>
      */
-    protected $packageReferenceNumber;
+    public array $packageReferenceNumber;
     /**
      * Container tag for shipment reference number.
      * 
@@ -29,60 +24,67 @@ class SubscriptionFileOrigin extends \ArrayObject
      *
      * @var list<OriginShipmentReferenceNumber>
      */
-    protected $shipmentReferenceNumber;
+    public array $shipmentReferenceNumber;
     /**
      * Shipper's six digit alphanumeric account number.
      *
      * @var string
      */
-    protected $shipperNumber;
+    public string $shipperNumber;
     /**
      * Package's 1Z tracking number.
      *
      * @var string
      */
-    protected $trackingNumber;
+    public string $trackingNumber;
     /**
      * Date that the package is picked up at the origin. Date format is YYYYMMDD.
      *
      * @var string
      */
-    protected $date;
+    public string $date;
     /**
      * Time that the package is picked up at the origin. Time format is HHMMSS.
      *
      * @var string
      */
-    protected $time;
+    public string $time;
     /**
      * Geographic location where an activity occurred during a movement of a package or shipment. (ActivityLocation in Origin is identical to the one in Manifest. But three of all elements in Origin/ActivityLocation/AddressArtifactFormat are populated in this release. Refer to Manifest for remaining unpopulated elements.)
      *
      * @var OriginActivityLocation
      */
-    protected $activityLocation;
+    public OriginActivityLocation $activityLocation;
     /**
      * The information provided within this container identifies the shipper number and billing option the user specified to view during the subscription process.
      *
      * @var OriginBillToAccount
      */
-    protected $billToAccount;
+    public OriginBillToAccount $billToAccount;
     /**
      * Scheduled delivery date for destination address. Date format is YYYYMMDD.
      *
      * @var string
      */
-    protected $scheduledDeliveryDate;
+    public string $scheduledDeliveryDate;
     /**
      * Scheduled delivery time for destination address. Time format is HHMMSS.
      *
      * @var string
      */
-    protected $scheduledDeliveryTime;
+    public string $scheduledDeliveryTime;
+    public function definedProperties(): array
+    {
+        return ['packageReferenceNumber' => 'PackageReferenceNumber', 'shipmentReferenceNumber' => 'ShipmentReferenceNumber', 'shipperNumber' => 'ShipperNumber', 'trackingNumber' => 'TrackingNumber', 'date' => 'Date', 'time' => 'Time', 'activityLocation' => 'ActivityLocation', 'billToAccount' => 'BillToAccount', 'scheduledDeliveryDate' => 'ScheduledDeliveryDate', 'scheduledDeliveryTime' => 'ScheduledDeliveryTime'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Package-level reference number.
-     * 
+     *
      * **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
-     * 
      *
      * @return list<OriginPackageReferenceNumber>
      */
@@ -92,7 +94,8 @@ class SubscriptionFileOrigin extends \ArrayObject
     }
     /**
      * Package-level reference number.
-     **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
+     *
+     * **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
      *
      * @param list<OriginPackageReferenceNumber> $packageReferenceNumber
      *
@@ -100,15 +103,13 @@ class SubscriptionFileOrigin extends \ArrayObject
      */
     public function setPackageReferenceNumber(array $packageReferenceNumber): self
     {
-        $this->initialized['packageReferenceNumber'] = true;
         $this->packageReferenceNumber = $packageReferenceNumber;
         return $this;
     }
     /**
      * Container tag for shipment reference number.
-     * 
+     *
      * **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
-     * 
      *
      * @return list<OriginShipmentReferenceNumber>
      */
@@ -118,7 +119,8 @@ class SubscriptionFileOrigin extends \ArrayObject
     }
     /**
      * Container tag for shipment reference number.
-     **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
+     *
+     * **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
      *
      * @param list<OriginShipmentReferenceNumber> $shipmentReferenceNumber
      *
@@ -126,7 +128,6 @@ class SubscriptionFileOrigin extends \ArrayObject
      */
     public function setShipmentReferenceNumber(array $shipmentReferenceNumber): self
     {
-        $this->initialized['shipmentReferenceNumber'] = true;
         $this->shipmentReferenceNumber = $shipmentReferenceNumber;
         return $this;
     }
@@ -148,7 +149,6 @@ class SubscriptionFileOrigin extends \ArrayObject
      */
     public function setShipperNumber(string $shipperNumber): self
     {
-        $this->initialized['shipperNumber'] = true;
         $this->shipperNumber = $shipperNumber;
         return $this;
     }
@@ -170,7 +170,6 @@ class SubscriptionFileOrigin extends \ArrayObject
      */
     public function setTrackingNumber(string $trackingNumber): self
     {
-        $this->initialized['trackingNumber'] = true;
         $this->trackingNumber = $trackingNumber;
         return $this;
     }
@@ -192,7 +191,6 @@ class SubscriptionFileOrigin extends \ArrayObject
      */
     public function setDate(string $date): self
     {
-        $this->initialized['date'] = true;
         $this->date = $date;
         return $this;
     }
@@ -214,7 +212,6 @@ class SubscriptionFileOrigin extends \ArrayObject
      */
     public function setTime(string $time): self
     {
-        $this->initialized['time'] = true;
         $this->time = $time;
         return $this;
     }
@@ -236,7 +233,6 @@ class SubscriptionFileOrigin extends \ArrayObject
      */
     public function setActivityLocation(OriginActivityLocation $activityLocation): self
     {
-        $this->initialized['activityLocation'] = true;
         $this->activityLocation = $activityLocation;
         return $this;
     }
@@ -258,7 +254,6 @@ class SubscriptionFileOrigin extends \ArrayObject
      */
     public function setBillToAccount(OriginBillToAccount $billToAccount): self
     {
-        $this->initialized['billToAccount'] = true;
         $this->billToAccount = $billToAccount;
         return $this;
     }
@@ -280,7 +275,6 @@ class SubscriptionFileOrigin extends \ArrayObject
      */
     public function setScheduledDeliveryDate(string $scheduledDeliveryDate): self
     {
-        $this->initialized['scheduledDeliveryDate'] = true;
         $this->scheduledDeliveryDate = $scheduledDeliveryDate;
         return $this;
     }
@@ -302,7 +296,6 @@ class SubscriptionFileOrigin extends \ArrayObject
      */
     public function setScheduledDeliveryTime(string $scheduledDeliveryTime): self
     {
-        $this->initialized['scheduledDeliveryTime'] = true;
         $this->scheduledDeliveryTime = $scheduledDeliveryTime;
         return $this;
     }

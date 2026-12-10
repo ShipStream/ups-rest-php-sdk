@@ -2,40 +2,43 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class ManifestUAPAddress extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class ManifestUAPAddress implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * The name of person or company to whom package was shipped.
      *
      * @var string
      */
-    protected $companyName;
+    public string $companyName;
     /**
      * The "Attention To" field for the person/company to whom package is shipped.
      *
      * @var string
      */
-    protected $attentionName;
+    public string $attentionName;
     /**
      * Information that specifies a physical location.
      *
      * @var UAPAddressAddress
      */
-    protected $address;
+    public UAPAddressAddress $address;
     /**
      * UPS Access Point's Phone Number. US Phone numbers must be 10 digits. No formatting is allowed. Required if origin and destination countries or territories are different.
      *
      * @var string
      */
-    protected $phoneNumber;
+    public string $phoneNumber;
+    public function definedProperties(): array
+    {
+        return ['companyName' => 'CompanyName', 'attentionName' => 'AttentionName', 'address' => 'Address', 'phoneNumber' => 'PhoneNumber'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * The name of person or company to whom package was shipped.
      *
@@ -54,7 +57,6 @@ class ManifestUAPAddress extends \ArrayObject
      */
     public function setCompanyName(string $companyName): self
     {
-        $this->initialized['companyName'] = true;
         $this->companyName = $companyName;
         return $this;
     }
@@ -76,7 +78,6 @@ class ManifestUAPAddress extends \ArrayObject
      */
     public function setAttentionName(string $attentionName): self
     {
-        $this->initialized['attentionName'] = true;
         $this->attentionName = $attentionName;
         return $this;
     }
@@ -98,7 +99,6 @@ class ManifestUAPAddress extends \ArrayObject
      */
     public function setAddress(UAPAddressAddress $address): self
     {
-        $this->initialized['address'] = true;
         $this->address = $address;
         return $this;
     }
@@ -120,7 +120,6 @@ class ManifestUAPAddress extends \ArrayObject
      */
     public function setPhoneNumber(string $phoneNumber): self
     {
-        $this->initialized['phoneNumber'] = true;
         $this->phoneNumber = $phoneNumber;
         return $this;
     }

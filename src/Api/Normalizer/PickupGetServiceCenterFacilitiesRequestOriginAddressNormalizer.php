@@ -27,38 +27,38 @@ class PickupGetServiceCenterFacilitiesRequestOriginAddressNormalizer implements 
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\PickupGetServiceCenterFacilitiesRequestOriginAddress();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\PickupGetServiceCenterFacilitiesRequestOriginAddress();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('StreetAddress', $data)) {
-            $object->setStreetAddress($data['StreetAddress']);
+            $object->streetAddress = $data['StreetAddress'];
             unset($data['StreetAddress']);
         }
         if (\array_key_exists('City', $data)) {
-            $object->setCity($data['City']);
+            $object->city = $data['City'];
             unset($data['City']);
         }
         if (\array_key_exists('StateProvince', $data)) {
-            $object->setStateProvince($data['StateProvince']);
+            $object->stateProvince = $data['StateProvince'];
             unset($data['StateProvince']);
         }
         if (\array_key_exists('PostalCode', $data)) {
-            $object->setPostalCode($data['PostalCode']);
+            $object->postalCode = $data['PostalCode'];
             unset($data['PostalCode']);
         }
         if (\array_key_exists('CountryCode', $data)) {
-            $object->setCountryCode($data['CountryCode']);
+            $object->countryCode = $data['CountryCode'];
             unset($data['CountryCode']);
         }
         if (\array_key_exists('OriginSearchCriteria', $data)) {
-            $object->setOriginSearchCriteria($this->denormalizer->denormalize($data['OriginSearchCriteria'], \ShipStream\Ups\Api\Model\OriginAddressOriginSearchCriteria::class, 'json', $context));
+            $object->originSearchCriteria = $this->denormalizer->denormalize($data['OriginSearchCriteria'], \ShipStream\Ups\Api\Model\OriginAddressOriginSearchCriteria::class, 'json', $context);
             unset($data['OriginSearchCriteria']);
         }
         foreach ($data as $key => $value) {
@@ -71,23 +71,24 @@ class PickupGetServiceCenterFacilitiesRequestOriginAddressNormalizer implements 
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('streetAddress') && null !== $data->getStreetAddress()) {
-            $dataArray['StreetAddress'] = $data->getStreetAddress();
+        if (array_key_exists('streetAddress', get_object_vars($data)) && null !== ($data->streetAddress ?? null)) {
+            $dataArray['StreetAddress'] = $data->streetAddress;
         }
-        if ($data->isInitialized('city') && null !== $data->getCity()) {
-            $dataArray['City'] = $data->getCity();
+        if (array_key_exists('city', get_object_vars($data)) && null !== ($data->city ?? null)) {
+            $dataArray['City'] = $data->city;
         }
-        if ($data->isInitialized('stateProvince') && null !== $data->getStateProvince()) {
-            $dataArray['StateProvince'] = $data->getStateProvince();
+        if (array_key_exists('stateProvince', get_object_vars($data)) && null !== ($data->stateProvince ?? null)) {
+            $dataArray['StateProvince'] = $data->stateProvince;
         }
-        if ($data->isInitialized('postalCode') && null !== $data->getPostalCode()) {
-            $dataArray['PostalCode'] = $data->getPostalCode();
+        if (array_key_exists('postalCode', get_object_vars($data)) && null !== ($data->postalCode ?? null)) {
+            $dataArray['PostalCode'] = $data->postalCode;
         }
-        $dataArray['CountryCode'] = $data->getCountryCode();
-        if ($data->isInitialized('originSearchCriteria') && null !== $data->getOriginSearchCriteria()) {
-            $dataArray['OriginSearchCriteria'] = $this->normalizer->normalize($data->getOriginSearchCriteria(), 'json', $context);
+        $dataArray['CountryCode'] = $data->countryCode;
+        if (array_key_exists('originSearchCriteria', get_object_vars($data)) && null !== ($data->originSearchCriteria ?? null)) {
+            $normalized = $this->normalizer->normalize($data->originSearchCriteria, 'json', $context);
+            $dataArray['OriginSearchCriteria'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

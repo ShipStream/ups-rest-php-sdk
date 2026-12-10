@@ -27,38 +27,38 @@ class RatedShipmentTimeInTransitNormalizer implements DenormalizerInterface, Nor
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\RatedShipmentTimeInTransit();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\RatedShipmentTimeInTransit();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('PickupDate', $data)) {
-            $object->setPickupDate($data['PickupDate']);
+            $object->pickupDate = $data['PickupDate'];
             unset($data['PickupDate']);
         }
         if (\array_key_exists('DocumentsOnlyIndicator', $data)) {
-            $object->setDocumentsOnlyIndicator($data['DocumentsOnlyIndicator']);
+            $object->documentsOnlyIndicator = $data['DocumentsOnlyIndicator'];
             unset($data['DocumentsOnlyIndicator']);
         }
         if (\array_key_exists('PackageBillType', $data)) {
-            $object->setPackageBillType($data['PackageBillType']);
+            $object->packageBillType = $data['PackageBillType'];
             unset($data['PackageBillType']);
         }
         if (\array_key_exists('ServiceSummary', $data)) {
-            $object->setServiceSummary($this->denormalizer->denormalize($data['ServiceSummary'], \ShipStream\Ups\Api\Model\TimeInTransitServiceSummary::class, 'json', $context));
+            $object->serviceSummary = $this->denormalizer->denormalize($data['ServiceSummary'], \ShipStream\Ups\Api\Model\TimeInTransitServiceSummary::class, 'json', $context);
             unset($data['ServiceSummary']);
         }
         if (\array_key_exists('AutoDutyCode', $data)) {
-            $object->setAutoDutyCode($data['AutoDutyCode']);
+            $object->autoDutyCode = $data['AutoDutyCode'];
             unset($data['AutoDutyCode']);
         }
         if (\array_key_exists('Disclaimer', $data)) {
-            $object->setDisclaimer($data['Disclaimer']);
+            $object->disclaimer = $data['Disclaimer'];
             unset($data['Disclaimer']);
         }
         foreach ($data as $key => $value) {
@@ -71,21 +71,22 @@ class RatedShipmentTimeInTransitNormalizer implements DenormalizerInterface, Nor
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['PickupDate'] = $data->getPickupDate();
-        if ($data->isInitialized('documentsOnlyIndicator') && null !== $data->getDocumentsOnlyIndicator()) {
-            $dataArray['DocumentsOnlyIndicator'] = $data->getDocumentsOnlyIndicator();
+        $dataArray['PickupDate'] = $data->pickupDate;
+        if (array_key_exists('documentsOnlyIndicator', get_object_vars($data)) && null !== ($data->documentsOnlyIndicator ?? null)) {
+            $dataArray['DocumentsOnlyIndicator'] = $data->documentsOnlyIndicator;
         }
-        if ($data->isInitialized('packageBillType') && null !== $data->getPackageBillType()) {
-            $dataArray['PackageBillType'] = $data->getPackageBillType();
+        if (array_key_exists('packageBillType', get_object_vars($data)) && null !== ($data->packageBillType ?? null)) {
+            $dataArray['PackageBillType'] = $data->packageBillType;
         }
-        $dataArray['ServiceSummary'] = $this->normalizer->normalize($data->getServiceSummary(), 'json', $context);
-        if ($data->isInitialized('autoDutyCode') && null !== $data->getAutoDutyCode()) {
-            $dataArray['AutoDutyCode'] = $data->getAutoDutyCode();
+        $normalized = $data->serviceSummary === null ? null : $this->normalizer->normalize($data->serviceSummary, 'json', $context);
+        $dataArray['ServiceSummary'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
+        if (array_key_exists('autoDutyCode', get_object_vars($data)) && null !== ($data->autoDutyCode ?? null)) {
+            $dataArray['AutoDutyCode'] = $data->autoDutyCode;
         }
-        if ($data->isInitialized('disclaimer') && null !== $data->getDisclaimer()) {
-            $dataArray['Disclaimer'] = $data->getDisclaimer();
+        if (array_key_exists('disclaimer', get_object_vars($data)) && null !== ($data->disclaimer ?? null)) {
+            $dataArray['Disclaimer'] = $data->disclaimer;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

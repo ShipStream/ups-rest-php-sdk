@@ -2,16 +2,11 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class RateResponseRatedShipment extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class RateResponseRatedShipment implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Disclaimer is used to provide more information to the shipper regarding the processed shipment. It is used to notify the shipper about possible taxes and duties that might have been added or might apply to the shipment. Refer to the Appendix for various disclaimers. This field may be returned only if TaxInformationIndicator is present in the request.
      * 
@@ -20,13 +15,13 @@ class RateResponseRatedShipment extends \ArrayObject
      *
      * @var list<RatedShipmentDisclaimer>
      */
-    protected $disclaimer;
+    public array $disclaimer;
     /**
      * Service Container.
      *
      * @var RatedShipmentService
      */
-    protected $service;
+    public RatedShipmentService $service;
     /**
      * Rate Type with which Shipment is rated. Possible RateChart values for different regions will be:
      * 
@@ -49,7 +44,7 @@ class RateResponseRatedShipment extends \ArrayObject
      *
      * @var string
      */
-    protected $rateChart;
+    public string $rateChart;
     /**
      * Rated Shipment Alert container. There can be zero to many RatedShipmentAlert containers with code and description.
      * 
@@ -58,37 +53,37 @@ class RateResponseRatedShipment extends \ArrayObject
      *
      * @var list<RatedShipmentRatedShipmentAlert>
      */
-    protected $ratedShipmentAlert;
+    public array $ratedShipmentAlert;
     /**
      * Indicates whether the billable weight calculation method is utilized at the package or shipment level.  This information will be returned only if RatingMethodRequestedIndicator is present in the request.  Possible values:01 = Shipment Billable Weight02 = Package Billable Weight
      *
      * @var string
      */
-    protected $billableWeightCalculationMethod;
+    public string $billableWeightCalculationMethod;
     /**
      * Indicates whether the Shipment was rated at the shipment-level or the package-level. This information will be returned only if RatingMethodRequestedIndicator is present in the request.  Possible values:01 = Shipment level02 = Package level
      *
      * @var string
      */
-    protected $ratingMethod;
+    public string $ratingMethod;
     /**
      * Billing Weight Container.
      *
      * @var RatedShipmentBillingWeight
      */
-    protected $billingWeight;
+    public RatedShipmentBillingWeight $billingWeight;
     /**
      * Transportation Charges Container.
      *
      * @var RatedShipmentTransportationCharges
      */
-    protected $transportationCharges;
+    public RatedShipmentTransportationCharges $transportationCharges;
     /**
      * Base Service Charge Container.  These charges would be returned only when subversion is greater than or equal to 1701
      *
      * @var RatedShipmentBaseServiceCharge
      */
-    protected $baseServiceCharge;
+    public RatedShipmentBaseServiceCharge $baseServiceCharge;
     /**
      * Itemized Charges are returned only when the subversion element is present and greater than or equal to '1601'. These charges would be returned only when subversion is greater than or equal to 1601.
      * 
@@ -97,19 +92,19 @@ class RateResponseRatedShipment extends \ArrayObject
      *
      * @var list<RatedShipmentItemizedCharges>
      */
-    protected $itemizedCharges;
+    public array $itemizedCharges;
     /**
      * FRSShipmentData container.  Only returned when the FRSShipmentIIndicator is used. UPS Ground Freight Pricing Only.
      *
      * @var RatedShipmentFRSShipmentData
      */
-    protected $fRSShipmentData;
+    public RatedShipmentFRSShipmentData $fRSShipmentData;
     /**
      * Service Options Charges Container.
      *
      * @var RatedShipmentServiceOptionsCharges
      */
-    protected $serviceOptionsCharges;
+    public RatedShipmentServiceOptionsCharges $serviceOptionsCharges;
     /**
      * TaxCharges container are returned only when TaxInformationIndicator is present in request and when Negotiated Rates are not applicable. TaxCharges container contains Tax information for a given shipment.
      * 
@@ -118,25 +113,25 @@ class RateResponseRatedShipment extends \ArrayObject
      *
      * @var list<RatedShipmentTaxCharges>
      */
-    protected $taxCharges;
+    public array $taxCharges;
     /**
      * Total Charges Container.
      *
      * @var RatedShipmentTotalCharges
      */
-    protected $totalCharges;
+    public RatedShipmentTotalCharges $totalCharges;
     /**
      * TotalChargesWithTaxes container would be returned only if TaxInformationIndicator is present in request and when Negotiated Rates are not applicable. TotalChargesWithTaxes contains total charges including total taxes applied to a shipment.
      *
      * @var RatedShipmentTotalChargesWithTaxes
      */
-    protected $totalChargesWithTaxes;
+    public RatedShipmentTotalChargesWithTaxes $totalChargesWithTaxes;
     /**
      * Negotiated Rate Charges Container.  For tiered rates and promotional discounts, if a particular shipment based on zone, origin, destination or even shipment size doesn't qualify for the existing discount then no negotiated rates container will be returned. Published rates will be the applicable rate.
      *
      * @var RatedShipmentNegotiatedRateCharges|null
      */
-    protected $negotiatedRateCharges;
+    public ?RatedShipmentNegotiatedRateCharges $negotiatedRateCharges;
     /**
      * Rated Package Container.
      * 
@@ -145,30 +140,37 @@ class RateResponseRatedShipment extends \ArrayObject
      *
      * @var list<RatedShipmentRatedPackage>
      */
-    protected $ratedPackage;
+    public array $ratedPackage;
     /**
      * Container for returned Time in Transit information.  Will only be returned if request option was either "ratetimeintransit" or "shoptimeintransit" and DeliveryTimeInformation container was present in request.
      *
      * @var RatedShipmentTimeInTransit|null
      */
-    protected $timeInTransit;
+    public ?RatedShipmentTimeInTransit $timeInTransit;
     /**
      * The rated shipments scheduled delivery date, ScheduledDeliveryDate returned only when Subversion of 2205 was sent in the request and the customer has the specific contract.
      *
      * @var string
      */
-    protected $scheduledDeliveryDate;
+    public string $scheduledDeliveryDate;
     /**
      * Informational only
      *
      * @var string
      */
-    protected $roarRatedIndicator;
+    public string $roarRatedIndicator;
+    public function definedProperties(): array
+    {
+        return ['disclaimer' => 'Disclaimer', 'service' => 'Service', 'rateChart' => 'RateChart', 'ratedShipmentAlert' => 'RatedShipmentAlert', 'billableWeightCalculationMethod' => 'BillableWeightCalculationMethod', 'ratingMethod' => 'RatingMethod', 'billingWeight' => 'BillingWeight', 'transportationCharges' => 'TransportationCharges', 'baseServiceCharge' => 'BaseServiceCharge', 'itemizedCharges' => 'ItemizedCharges', 'fRSShipmentData' => 'FRSShipmentData', 'serviceOptionsCharges' => 'ServiceOptionsCharges', 'taxCharges' => 'TaxCharges', 'totalCharges' => 'TotalCharges', 'totalChargesWithTaxes' => 'TotalChargesWithTaxes', 'negotiatedRateCharges' => 'NegotiatedRateCharges', 'ratedPackage' => 'RatedPackage', 'timeInTransit' => 'TimeInTransit', 'scheduledDeliveryDate' => 'ScheduledDeliveryDate', 'roarRatedIndicator' => 'RoarRatedIndicator'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Disclaimer is used to provide more information to the shipper regarding the processed shipment. It is used to notify the shipper about possible taxes and duties that might have been added or might apply to the shipment. Refer to the Appendix for various disclaimers. This field may be returned only if TaxInformationIndicator is present in the request.
-     * 
+     *
      * **NOTE:** For versions >= v2403, this element will always be returned as an array. For requests using versions < v2403, this element will be returned as an array if there is more than one object and a single object if there is only 1.
-     * 
      *
      * @return list<RatedShipmentDisclaimer>
      */
@@ -178,7 +180,8 @@ class RateResponseRatedShipment extends \ArrayObject
     }
     /**
      * Disclaimer is used to provide more information to the shipper regarding the processed shipment. It is used to notify the shipper about possible taxes and duties that might have been added or might apply to the shipment. Refer to the Appendix for various disclaimers. This field may be returned only if TaxInformationIndicator is present in the request.
-     **NOTE:** For versions >= v2403, this element will always be returned as an array. For requests using versions < v2403, this element will be returned as an array if there is more than one object and a single object if there is only 1.
+     *
+     * **NOTE:** For versions >= v2403, this element will always be returned as an array. For requests using versions < v2403, this element will be returned as an array if there is more than one object and a single object if there is only 1.
      *
      * @param list<RatedShipmentDisclaimer> $disclaimer
      *
@@ -186,7 +189,6 @@ class RateResponseRatedShipment extends \ArrayObject
      */
     public function setDisclaimer(array $disclaimer): self
     {
-        $this->initialized['disclaimer'] = true;
         $this->disclaimer = $disclaimer;
         return $this;
     }
@@ -208,29 +210,27 @@ class RateResponseRatedShipment extends \ArrayObject
      */
     public function setService(RatedShipmentService $service): self
     {
-        $this->initialized['service'] = true;
         $this->service = $service;
         return $this;
     }
     /**
      * Rate Type with which Shipment is rated. Possible RateChart values for different regions will be:
-     * 
+     *
      * US 48 origin:
      * - 1 – Daily Rates
      * - 3 – Standard List Rates
      * - 4 – Retail Rates.
-     * 
+     *
      * Alaska/Hawaii origin:
      * - 1 – Daily Rates
      * - 3 – Standard List Rates
      * - 4 – Retail Rates.
-     * 
+     *
      * All Other origins:
      * - 1 – Rates
      * - 5 - Regional Rates
      * - 6 - General List Rates.
      * - 3 and 4 do not apply
-     * 
      *
      * @return string
      */
@@ -239,40 +239,37 @@ class RateResponseRatedShipment extends \ArrayObject
         return $this->rateChart;
     }
     /**
-    * Rate Type with which Shipment is rated. Possible RateChart values for different regions will be:
-    
-    US 48 origin:
-    - 1 – Daily Rates
-    - 3 – Standard List Rates
-    - 4 – Retail Rates.
-    
-    Alaska/Hawaii origin:
-    - 1 – Daily Rates
-    - 3 – Standard List Rates
-    - 4 – Retail Rates.
-    
-    All Other origins:
-    - 1 – Rates
-    - 5 - Regional Rates
-    - 6 - General List Rates.
-    - 3 and 4 do not apply
-    
-    *
-    * @param string $rateChart
-    *
-    * @return self
-    */
+     * Rate Type with which Shipment is rated. Possible RateChart values for different regions will be:
+     *
+     * US 48 origin:
+     * - 1 – Daily Rates
+     * - 3 – Standard List Rates
+     * - 4 – Retail Rates.
+     *
+     * Alaska/Hawaii origin:
+     * - 1 – Daily Rates
+     * - 3 – Standard List Rates
+     * - 4 – Retail Rates.
+     *
+     * All Other origins:
+     * - 1 – Rates
+     * - 5 - Regional Rates
+     * - 6 - General List Rates.
+     * - 3 and 4 do not apply
+     *
+     * @param string $rateChart
+     *
+     * @return self
+     */
     public function setRateChart(string $rateChart): self
     {
-        $this->initialized['rateChart'] = true;
         $this->rateChart = $rateChart;
         return $this;
     }
     /**
      * Rated Shipment Alert container. There can be zero to many RatedShipmentAlert containers with code and description.
-     * 
+     *
      * **NOTE:** For versions >= v2403, this element will always be returned as an array. For requests using versions < v2403, this element will be returned as an array if there is more than one object and a single object if there is only 1.
-     * 
      *
      * @return list<RatedShipmentRatedShipmentAlert>
      */
@@ -282,7 +279,8 @@ class RateResponseRatedShipment extends \ArrayObject
     }
     /**
      * Rated Shipment Alert container. There can be zero to many RatedShipmentAlert containers with code and description.
-     **NOTE:** For versions >= v2403, this element will always be returned as an array. For requests using versions < v2403, this element will be returned as an array if there is more than one object and a single object if there is only 1.
+     *
+     * **NOTE:** For versions >= v2403, this element will always be returned as an array. For requests using versions < v2403, this element will be returned as an array if there is more than one object and a single object if there is only 1.
      *
      * @param list<RatedShipmentRatedShipmentAlert> $ratedShipmentAlert
      *
@@ -290,7 +288,6 @@ class RateResponseRatedShipment extends \ArrayObject
      */
     public function setRatedShipmentAlert(array $ratedShipmentAlert): self
     {
-        $this->initialized['ratedShipmentAlert'] = true;
         $this->ratedShipmentAlert = $ratedShipmentAlert;
         return $this;
     }
@@ -312,7 +309,6 @@ class RateResponseRatedShipment extends \ArrayObject
      */
     public function setBillableWeightCalculationMethod(string $billableWeightCalculationMethod): self
     {
-        $this->initialized['billableWeightCalculationMethod'] = true;
         $this->billableWeightCalculationMethod = $billableWeightCalculationMethod;
         return $this;
     }
@@ -334,7 +330,6 @@ class RateResponseRatedShipment extends \ArrayObject
      */
     public function setRatingMethod(string $ratingMethod): self
     {
-        $this->initialized['ratingMethod'] = true;
         $this->ratingMethod = $ratingMethod;
         return $this;
     }
@@ -356,7 +351,6 @@ class RateResponseRatedShipment extends \ArrayObject
      */
     public function setBillingWeight(RatedShipmentBillingWeight $billingWeight): self
     {
-        $this->initialized['billingWeight'] = true;
         $this->billingWeight = $billingWeight;
         return $this;
     }
@@ -378,7 +372,6 @@ class RateResponseRatedShipment extends \ArrayObject
      */
     public function setTransportationCharges(RatedShipmentTransportationCharges $transportationCharges): self
     {
-        $this->initialized['transportationCharges'] = true;
         $this->transportationCharges = $transportationCharges;
         return $this;
     }
@@ -400,15 +393,13 @@ class RateResponseRatedShipment extends \ArrayObject
      */
     public function setBaseServiceCharge(RatedShipmentBaseServiceCharge $baseServiceCharge): self
     {
-        $this->initialized['baseServiceCharge'] = true;
         $this->baseServiceCharge = $baseServiceCharge;
         return $this;
     }
     /**
      * Itemized Charges are returned only when the subversion element is present and greater than or equal to '1601'. These charges would be returned only when subversion is greater than or equal to 1601.
-     * 
+     *
      * **NOTE:** For versions >= v2403, this element will always be returned as an array. For requests using versions < v2403, this element will be returned as an array if there is more than one object and a single object if there is only 1.
-     * 
      *
      * @return list<RatedShipmentItemizedCharges>
      */
@@ -418,7 +409,8 @@ class RateResponseRatedShipment extends \ArrayObject
     }
     /**
      * Itemized Charges are returned only when the subversion element is present and greater than or equal to '1601'. These charges would be returned only when subversion is greater than or equal to 1601.
-     **NOTE:** For versions >= v2403, this element will always be returned as an array. For requests using versions < v2403, this element will be returned as an array if there is more than one object and a single object if there is only 1.
+     *
+     * **NOTE:** For versions >= v2403, this element will always be returned as an array. For requests using versions < v2403, this element will be returned as an array if there is more than one object and a single object if there is only 1.
      *
      * @param list<RatedShipmentItemizedCharges> $itemizedCharges
      *
@@ -426,7 +418,6 @@ class RateResponseRatedShipment extends \ArrayObject
      */
     public function setItemizedCharges(array $itemizedCharges): self
     {
-        $this->initialized['itemizedCharges'] = true;
         $this->itemizedCharges = $itemizedCharges;
         return $this;
     }
@@ -448,7 +439,6 @@ class RateResponseRatedShipment extends \ArrayObject
      */
     public function setFRSShipmentData(RatedShipmentFRSShipmentData $fRSShipmentData): self
     {
-        $this->initialized['fRSShipmentData'] = true;
         $this->fRSShipmentData = $fRSShipmentData;
         return $this;
     }
@@ -470,15 +460,13 @@ class RateResponseRatedShipment extends \ArrayObject
      */
     public function setServiceOptionsCharges(RatedShipmentServiceOptionsCharges $serviceOptionsCharges): self
     {
-        $this->initialized['serviceOptionsCharges'] = true;
         $this->serviceOptionsCharges = $serviceOptionsCharges;
         return $this;
     }
     /**
      * TaxCharges container are returned only when TaxInformationIndicator is present in request and when Negotiated Rates are not applicable. TaxCharges container contains Tax information for a given shipment.
-     * 
+     *
      * **NOTE:** For versions >= v2403, this element will always be returned as an array. For requests using versions < v2403, this element will be returned as an array if there is more than one object and a single object if there is only 1.
-     * 
      *
      * @return list<RatedShipmentTaxCharges>
      */
@@ -488,7 +476,8 @@ class RateResponseRatedShipment extends \ArrayObject
     }
     /**
      * TaxCharges container are returned only when TaxInformationIndicator is present in request and when Negotiated Rates are not applicable. TaxCharges container contains Tax information for a given shipment.
-     **NOTE:** For versions >= v2403, this element will always be returned as an array. For requests using versions < v2403, this element will be returned as an array if there is more than one object and a single object if there is only 1.
+     *
+     * **NOTE:** For versions >= v2403, this element will always be returned as an array. For requests using versions < v2403, this element will be returned as an array if there is more than one object and a single object if there is only 1.
      *
      * @param list<RatedShipmentTaxCharges> $taxCharges
      *
@@ -496,7 +485,6 @@ class RateResponseRatedShipment extends \ArrayObject
      */
     public function setTaxCharges(array $taxCharges): self
     {
-        $this->initialized['taxCharges'] = true;
         $this->taxCharges = $taxCharges;
         return $this;
     }
@@ -518,7 +506,6 @@ class RateResponseRatedShipment extends \ArrayObject
      */
     public function setTotalCharges(RatedShipmentTotalCharges $totalCharges): self
     {
-        $this->initialized['totalCharges'] = true;
         $this->totalCharges = $totalCharges;
         return $this;
     }
@@ -540,7 +527,6 @@ class RateResponseRatedShipment extends \ArrayObject
      */
     public function setTotalChargesWithTaxes(RatedShipmentTotalChargesWithTaxes $totalChargesWithTaxes): self
     {
-        $this->initialized['totalChargesWithTaxes'] = true;
         $this->totalChargesWithTaxes = $totalChargesWithTaxes;
         return $this;
     }
@@ -551,7 +537,7 @@ class RateResponseRatedShipment extends \ArrayObject
      */
     public function getNegotiatedRateCharges(): ?RatedShipmentNegotiatedRateCharges
     {
-        return $this->negotiatedRateCharges;
+        return $this->negotiatedRateCharges ?? null;
     }
     /**
      * Negotiated Rate Charges Container.  For tiered rates and promotional discounts, if a particular shipment based on zone, origin, destination or even shipment size doesn't qualify for the existing discount then no negotiated rates container will be returned. Published rates will be the applicable rate.
@@ -562,15 +548,13 @@ class RateResponseRatedShipment extends \ArrayObject
      */
     public function setNegotiatedRateCharges(?RatedShipmentNegotiatedRateCharges $negotiatedRateCharges): self
     {
-        $this->initialized['negotiatedRateCharges'] = true;
         $this->negotiatedRateCharges = $negotiatedRateCharges;
         return $this;
     }
     /**
      * Rated Package Container.
-     * 
+     *
      * **NOTE:** For versions >= v2403, this element will always be returned as an array. For requests using versions < v2403, this element will be returned as an array if there is more than one object and a single object if there is only 1.
-     * 
      *
      * @return list<RatedShipmentRatedPackage>
      */
@@ -580,7 +564,8 @@ class RateResponseRatedShipment extends \ArrayObject
     }
     /**
      * Rated Package Container.
-     **NOTE:** For versions >= v2403, this element will always be returned as an array. For requests using versions < v2403, this element will be returned as an array if there is more than one object and a single object if there is only 1.
+     *
+     * **NOTE:** For versions >= v2403, this element will always be returned as an array. For requests using versions < v2403, this element will be returned as an array if there is more than one object and a single object if there is only 1.
      *
      * @param list<RatedShipmentRatedPackage> $ratedPackage
      *
@@ -588,7 +573,6 @@ class RateResponseRatedShipment extends \ArrayObject
      */
     public function setRatedPackage(array $ratedPackage): self
     {
-        $this->initialized['ratedPackage'] = true;
         $this->ratedPackage = $ratedPackage;
         return $this;
     }
@@ -599,7 +583,7 @@ class RateResponseRatedShipment extends \ArrayObject
      */
     public function getTimeInTransit(): ?RatedShipmentTimeInTransit
     {
-        return $this->timeInTransit;
+        return $this->timeInTransit ?? null;
     }
     /**
      * Container for returned Time in Transit information.  Will only be returned if request option was either "ratetimeintransit" or "shoptimeintransit" and DeliveryTimeInformation container was present in request.
@@ -610,7 +594,6 @@ class RateResponseRatedShipment extends \ArrayObject
      */
     public function setTimeInTransit(?RatedShipmentTimeInTransit $timeInTransit): self
     {
-        $this->initialized['timeInTransit'] = true;
         $this->timeInTransit = $timeInTransit;
         return $this;
     }
@@ -632,7 +615,6 @@ class RateResponseRatedShipment extends \ArrayObject
      */
     public function setScheduledDeliveryDate(string $scheduledDeliveryDate): self
     {
-        $this->initialized['scheduledDeliveryDate'] = true;
         $this->scheduledDeliveryDate = $scheduledDeliveryDate;
         return $this;
     }
@@ -654,7 +636,6 @@ class RateResponseRatedShipment extends \ArrayObject
      */
     public function setRoarRatedIndicator(string $roarRatedIndicator): self
     {
-        $this->initialized['roarRatedIndicator'] = true;
         $this->roarRatedIndicator = $roarRatedIndicator;
         return $this;
     }

@@ -27,22 +27,22 @@ class DropOffFacilitiesLocalizedInstructionNormalizer implements DenormalizerInt
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\DropOffFacilitiesLocalizedInstruction();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\DropOffFacilitiesLocalizedInstruction();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('Locale', $data)) {
-            $object->setLocale($data['Locale']);
+            $object->locale = $data['Locale'];
             unset($data['Locale']);
         }
         if (\array_key_exists('Last50ftInstruction', $data)) {
-            $object->setLast50ftInstruction($data['Last50ftInstruction']);
+            $object->last50ftInstruction = $data['Last50ftInstruction'];
             unset($data['Last50ftInstruction']);
         }
         foreach ($data as $key => $value) {
@@ -55,13 +55,13 @@ class DropOffFacilitiesLocalizedInstructionNormalizer implements DenormalizerInt
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('locale') && null !== $data->getLocale()) {
-            $dataArray['Locale'] = $data->getLocale();
+        if (array_key_exists('locale', get_object_vars($data)) && null !== ($data->locale ?? null)) {
+            $dataArray['Locale'] = $data->locale;
         }
-        if ($data->isInitialized('last50ftInstruction') && null !== $data->getLast50ftInstruction()) {
-            $dataArray['Last50ftInstruction'] = $data->getLast50ftInstruction();
+        if (array_key_exists('last50ftInstruction', get_object_vars($data)) && null !== ($data->last50ftInstruction ?? null)) {
+            $dataArray['Last50ftInstruction'] = $data->last50ftInstruction;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

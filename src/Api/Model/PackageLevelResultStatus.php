@@ -2,28 +2,31 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class PackageLevelResultStatus extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class PackageLevelResultStatus implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * The Package Level void status code.  A numeric value that describes the status code. 1 = Voided or Already Voided;  0 = Not Voided
      *
      * @var string
      */
-    protected $code;
+    public string $code;
     /**
      * A text description of the status code.
      *
      * @var string
      */
-    protected $description;
+    public string $description;
+    public function definedProperties(): array
+    {
+        return ['code' => 'Code', 'description' => 'Description'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * The Package Level void status code.  A numeric value that describes the status code. 1 = Voided or Already Voided;  0 = Not Voided
      *
@@ -42,7 +45,6 @@ class PackageLevelResultStatus extends \ArrayObject
      */
     public function setCode(string $code): self
     {
-        $this->initialized['code'] = true;
         $this->code = $code;
         return $this;
     }
@@ -64,7 +66,6 @@ class PackageLevelResultStatus extends \ArrayObject
      */
     public function setDescription(string $description): self
     {
-        $this->initialized['description'] = true;
         $this->description = $description;
         return $this;
     }

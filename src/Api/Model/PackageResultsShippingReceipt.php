@@ -2,22 +2,17 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class PackageResultsShippingReceipt extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class PackageResultsShippingReceipt implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Container for a Image Format.
      *
      * @var ShippingReceiptImageFormat
      */
-    protected $imageFormat;
+    public ShippingReceiptImageFormat $imageFormat;
     /**
      * Base 64 encoded receipt in HTML format.
      * 
@@ -25,7 +20,15 @@ class PackageResultsShippingReceipt extends \ArrayObject
      *
      * @var string
      */
-    protected $graphicImage;
+    public string $graphicImage;
+    public function definedProperties(): array
+    {
+        return ['imageFormat' => 'ImageFormat', 'graphicImage' => 'GraphicImage'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Container for a Image Format.
      *
@@ -44,13 +47,12 @@ class PackageResultsShippingReceipt extends \ArrayObject
      */
     public function setImageFormat(ShippingReceiptImageFormat $imageFormat): self
     {
-        $this->initialized['imageFormat'] = true;
         $this->imageFormat = $imageFormat;
         return $this;
     }
     /**
      * Base 64 encoded receipt in HTML format.
-     * 
+     *
      * The receipt image is only returned for the first 5 packages.
      *
      * @return string
@@ -60,17 +62,16 @@ class PackageResultsShippingReceipt extends \ArrayObject
         return $this->graphicImage;
     }
     /**
-    * Base 64 encoded receipt in HTML format.
-    
-    The receipt image is only returned for the first 5 packages.
-    *
-    * @param string $graphicImage
-    *
-    * @return self
-    */
+     * Base 64 encoded receipt in HTML format.
+     *
+     * The receipt image is only returned for the first 5 packages.
+     *
+     * @param string $graphicImage
+     *
+     * @return self
+     */
     public function setGraphicImage(string $graphicImage): self
     {
-        $this->initialized['graphicImage'] = true;
         $this->graphicImage = $graphicImage;
         return $this;
     }

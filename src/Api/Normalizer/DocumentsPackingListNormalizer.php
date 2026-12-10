@@ -27,22 +27,22 @@ class DocumentsPackingListNormalizer implements DenormalizerInterface, Normalize
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\DocumentsPackingList();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\DocumentsPackingList();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('ShipFrom', $data)) {
-            $object->setShipFrom($this->denormalizer->denormalize($data['ShipFrom'], \ShipStream\Ups\Api\Model\PackingListShipFrom::class, 'json', $context));
+            $object->shipFrom = $this->denormalizer->denormalize($data['ShipFrom'], \ShipStream\Ups\Api\Model\PackingListShipFrom::class, 'json', $context);
             unset($data['ShipFrom']);
         }
         if (\array_key_exists('ShipTo', $data)) {
-            $object->setShipTo($this->denormalizer->denormalize($data['ShipTo'], \ShipStream\Ups\Api\Model\PackingListShipTo::class, 'json', $context));
+            $object->shipTo = $this->denormalizer->denormalize($data['ShipTo'], \ShipStream\Ups\Api\Model\PackingListShipTo::class, 'json', $context);
             unset($data['ShipTo']);
         }
         if (\array_key_exists('Reference', $data)) {
@@ -50,11 +50,11 @@ class DocumentsPackingListNormalizer implements DenormalizerInterface, Normalize
             foreach ($data['Reference'] as $value) {
                 $values[] = $this->denormalizer->denormalize($value, \ShipStream\Ups\Api\Model\PackingListReference::class, 'json', $context);
             }
-            $object->setReference($values);
+            $object->reference = $values;
             unset($data['Reference']);
         }
         if (\array_key_exists('HandlingUnit', $data)) {
-            $object->setHandlingUnit($this->denormalizer->denormalize($data['HandlingUnit'], \ShipStream\Ups\Api\Model\PackingListHandlingUnit::class, 'json', $context));
+            $object->handlingUnit = $this->denormalizer->denormalize($data['HandlingUnit'], \ShipStream\Ups\Api\Model\PackingListHandlingUnit::class, 'json', $context);
             unset($data['HandlingUnit']);
         }
         foreach ($data as $key => $value_1) {
@@ -67,23 +67,27 @@ class DocumentsPackingListNormalizer implements DenormalizerInterface, Normalize
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('shipFrom') && null !== $data->getShipFrom()) {
-            $dataArray['ShipFrom'] = $this->normalizer->normalize($data->getShipFrom(), 'json', $context);
+        if (array_key_exists('shipFrom', get_object_vars($data)) && null !== ($data->shipFrom ?? null)) {
+            $normalized = $this->normalizer->normalize($data->shipFrom, 'json', $context);
+            $dataArray['ShipFrom'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
         }
-        if ($data->isInitialized('shipTo') && null !== $data->getShipTo()) {
-            $dataArray['ShipTo'] = $this->normalizer->normalize($data->getShipTo(), 'json', $context);
+        if (array_key_exists('shipTo', get_object_vars($data)) && null !== ($data->shipTo ?? null)) {
+            $normalized_1 = $this->normalizer->normalize($data->shipTo, 'json', $context);
+            $dataArray['ShipTo'] = \is_iterable($normalized_1) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
-        if ($data->isInitialized('reference') && null !== $data->getReference()) {
+        if (array_key_exists('reference', get_object_vars($data)) && null !== ($data->reference ?? null)) {
             $values = [];
-            foreach ($data->getReference() as $value) {
-                $values[] = $this->normalizer->normalize($value, 'json', $context);
+            foreach ($data->reference as $value) {
+                $normalized_2 = $value === null ? null : $this->normalizer->normalize($value, 'json', $context);
+                $values[] = \is_iterable($normalized_2) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_2) : $normalized_2;
             }
             $dataArray['Reference'] = $values;
         }
-        if ($data->isInitialized('handlingUnit') && null !== $data->getHandlingUnit()) {
-            $dataArray['HandlingUnit'] = $this->normalizer->normalize($data->getHandlingUnit(), 'json', $context);
+        if (array_key_exists('handlingUnit', get_object_vars($data)) && null !== ($data->handlingUnit ?? null)) {
+            $normalized_3 = $this->normalizer->normalize($data->handlingUnit, 'json', $context);
+            $dataArray['HandlingUnit'] = \is_iterable($normalized_3) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_3) : $normalized_3;
         }
-        foreach ($data as $key => $value_1) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value_1;
             }

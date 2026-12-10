@@ -2,28 +2,31 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class DDTCInformationUnitOfMeasurement extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class DDTCInformationUnitOfMeasurement implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Required for EEI form. Unit of measurement code. The two or three (3) alpha unit of measurement for the article being shipped. For example: BAG/BG - bags  Applies to EEI form only.  It is required for EEIFilingOption code 1A and 3.
      *
      * @var string
      */
-    protected $code;
+    public string $code;
     /**
      * Description for Unit of Measurement.  Applies to EEI form only.
      *
      * @var string
      */
-    protected $description;
+    public string $description;
+    public function definedProperties(): array
+    {
+        return ['code' => 'Code', 'description' => 'Description'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Required for EEI form. Unit of measurement code. The two or three (3) alpha unit of measurement for the article being shipped. For example: BAG/BG - bags  Applies to EEI form only.  It is required for EEIFilingOption code 1A and 3.
      *
@@ -42,7 +45,6 @@ class DDTCInformationUnitOfMeasurement extends \ArrayObject
      */
     public function setCode(string $code): self
     {
-        $this->initialized['code'] = true;
         $this->code = $code;
         return $this;
     }
@@ -64,7 +66,6 @@ class DDTCInformationUnitOfMeasurement extends \ArrayObject
      */
     public function setDescription(string $description): self
     {
-        $this->initialized['description'] = true;
         $this->description = $description;
         return $this;
     }

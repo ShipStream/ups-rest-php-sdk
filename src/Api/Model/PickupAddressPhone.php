@@ -2,28 +2,31 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class PickupAddressPhone extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class PickupAddressPhone implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Phone number
      *
      * @var string
      */
-    protected $number;
+    public string $number;
     /**
      * Phone extension
      *
      * @var string
      */
-    protected $extension;
+    public string $extension;
+    public function definedProperties(): array
+    {
+        return ['number' => 'Number', 'extension' => 'Extension'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Phone number
      *
@@ -42,7 +45,6 @@ class PickupAddressPhone extends \ArrayObject
      */
     public function setNumber(string $number): self
     {
-        $this->initialized['number'] = true;
         $this->number = $number;
         return $this;
     }
@@ -64,7 +66,6 @@ class PickupAddressPhone extends \ArrayObject
      */
     public function setExtension(string $extension): self
     {
-        $this->initialized['extension'] = true;
         $this->extension = $extension;
         return $this;
     }

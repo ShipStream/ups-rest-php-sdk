@@ -2,22 +2,17 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class ShipmentShipTo extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class ShipmentShipTo implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Consignee's company name.  All other accounts must be either a daily pickup account or an occasional account.
      *
      * @var string
      */
-    protected $name;
+    public string $name;
     /**
      * Contact name at the consignee's location.  Required for: UPS Next Day Air® Early service, and when ShipTo country or territory is different than ShipFrom country or territory.
      * 
@@ -26,49 +21,57 @@ class ShipmentShipTo extends \ArrayObject
      *
      * @var string
      */
-    protected $attentionName;
+    public string $attentionName;
     /**
      * Not applicable for ShipTo
      *
      * @var string
      */
-    protected $companyDisplayableName;
+    public string $companyDisplayableName;
     /**
      * Consignee's tax identification number.
      *
      * @var string
      */
-    protected $taxIdentificationNumber;
+    public string $taxIdentificationNumber;
     /**
      * Phone Container.
      *
      * @var ShipToPhone
      */
-    protected $phone;
+    public ShipToPhone $phone;
     /**
      * Consignee's fax number.  If ShipTo country or territory is US 10 digits allowed, otherwise 1-15 digits allowed.
      *
      * @var string
      */
-    protected $faxNumber;
+    public string $faxNumber;
     /**
      * Consignee's email address.
      *
      * @var string
      */
-    protected $eMailAddress;
+    public string $eMailAddress;
     /**
      * Address Container.
      *
      * @var ShipToAddress
      */
-    protected $address;
+    public ShipToAddress $address;
     /**
      * Location ID is a unique identifier referring to a specific shipping/receiving location.  Location ID must be alphanumeric characters. All letters must be capitalized.
      *
      * @var string
      */
-    protected $locationID;
+    public string $locationID;
+    public function definedProperties(): array
+    {
+        return ['name' => 'Name', 'attentionName' => 'AttentionName', 'companyDisplayableName' => 'CompanyDisplayableName', 'taxIdentificationNumber' => 'TaxIdentificationNumber', 'phone' => 'Phone', 'faxNumber' => 'FaxNumber', 'eMailAddress' => 'EMailAddress', 'address' => 'Address', 'locationID' => 'LocationID'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Consignee's company name.  All other accounts must be either a daily pickup account or an occasional account.
      *
@@ -87,15 +90,13 @@ class ShipmentShipTo extends \ArrayObject
      */
     public function setName(string $name): self
     {
-        $this->initialized['name'] = true;
         $this->name = $name;
         return $this;
     }
     /**
      * Contact name at the consignee's location.  Required for: UPS Next Day Air® Early service, and when ShipTo country or territory is different than ShipFrom country or territory.
-     * 
+     *
      * Required if Invoice International form is requested.
-     * 
      *
      * @return string
      */
@@ -104,18 +105,16 @@ class ShipmentShipTo extends \ArrayObject
         return $this->attentionName;
     }
     /**
-    * Contact name at the consignee's location.  Required for: UPS Next Day Air® Early service, and when ShipTo country or territory is different than ShipFrom country or territory.
-    
-    Required if Invoice International form is requested.
-    
-    *
-    * @param string $attentionName
-    *
-    * @return self
-    */
+     * Contact name at the consignee's location.  Required for: UPS Next Day Air® Early service, and when ShipTo country or territory is different than ShipFrom country or territory.
+     *
+     * Required if Invoice International form is requested.
+     *
+     * @param string $attentionName
+     *
+     * @return self
+     */
     public function setAttentionName(string $attentionName): self
     {
-        $this->initialized['attentionName'] = true;
         $this->attentionName = $attentionName;
         return $this;
     }
@@ -137,7 +136,6 @@ class ShipmentShipTo extends \ArrayObject
      */
     public function setCompanyDisplayableName(string $companyDisplayableName): self
     {
-        $this->initialized['companyDisplayableName'] = true;
         $this->companyDisplayableName = $companyDisplayableName;
         return $this;
     }
@@ -159,7 +157,6 @@ class ShipmentShipTo extends \ArrayObject
      */
     public function setTaxIdentificationNumber(string $taxIdentificationNumber): self
     {
-        $this->initialized['taxIdentificationNumber'] = true;
         $this->taxIdentificationNumber = $taxIdentificationNumber;
         return $this;
     }
@@ -181,7 +178,6 @@ class ShipmentShipTo extends \ArrayObject
      */
     public function setPhone(ShipToPhone $phone): self
     {
-        $this->initialized['phone'] = true;
         $this->phone = $phone;
         return $this;
     }
@@ -203,7 +199,6 @@ class ShipmentShipTo extends \ArrayObject
      */
     public function setFaxNumber(string $faxNumber): self
     {
-        $this->initialized['faxNumber'] = true;
         $this->faxNumber = $faxNumber;
         return $this;
     }
@@ -225,7 +220,6 @@ class ShipmentShipTo extends \ArrayObject
      */
     public function setEMailAddress(string $eMailAddress): self
     {
-        $this->initialized['eMailAddress'] = true;
         $this->eMailAddress = $eMailAddress;
         return $this;
     }
@@ -247,7 +241,6 @@ class ShipmentShipTo extends \ArrayObject
      */
     public function setAddress(ShipToAddress $address): self
     {
-        $this->initialized['address'] = true;
         $this->address = $address;
         return $this;
     }
@@ -269,7 +262,6 @@ class ShipmentShipTo extends \ArrayObject
      */
     public function setLocationID(string $locationID): self
     {
-        $this->initialized['locationID'] = true;
         $this->locationID = $locationID;
         return $this;
     }

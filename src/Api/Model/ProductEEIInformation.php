@@ -2,34 +2,37 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class ProductEEIInformation extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class ProductEEIInformation implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Required for EEI form id it is a SDL product. Valid values: LC, LV, SS,MS, GS, DP, HR, UG, IC, SC, DD, HH, SR, TE,TL, IS, CR, GP, RJ, TP, IP, IR, DB, CH, RS, OS  Applies to EEI form only. Required if EEIFilingOption code 3 specified for EEI form.
      *
      * @var string
      */
-    protected $exportInformation;
+    public string $exportInformation;
     /**
      * Licence information for SDL commodity.  Applies to EEI form only.
      *
      * @var EEIInformationLicense
      */
-    protected $license;
+    public EEIInformationLicense $license;
     /**
      * Department of State/ Directorate of Defense Trade Control Information. This element is a container for additional information that is applicable to SDL products. It will only be evaluated if the provided license code is an SDL code.  Applies to EEI Form only.
      *
      * @var EEIInformationDDTCInformation
      */
-    protected $dDTCInformation;
+    public EEIInformationDDTCInformation $dDTCInformation;
+    public function definedProperties(): array
+    {
+        return ['exportInformation' => 'ExportInformation', 'license' => 'License', 'dDTCInformation' => 'DDTCInformation'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Required for EEI form id it is a SDL product. Valid values: LC, LV, SS,MS, GS, DP, HR, UG, IC, SC, DD, HH, SR, TE,TL, IS, CR, GP, RJ, TP, IP, IR, DB, CH, RS, OS  Applies to EEI form only. Required if EEIFilingOption code 3 specified for EEI form.
      *
@@ -48,7 +51,6 @@ class ProductEEIInformation extends \ArrayObject
      */
     public function setExportInformation(string $exportInformation): self
     {
-        $this->initialized['exportInformation'] = true;
         $this->exportInformation = $exportInformation;
         return $this;
     }
@@ -70,7 +72,6 @@ class ProductEEIInformation extends \ArrayObject
      */
     public function setLicense(EEIInformationLicense $license): self
     {
-        $this->initialized['license'] = true;
         $this->license = $license;
         return $this;
     }
@@ -92,7 +93,6 @@ class ProductEEIInformation extends \ArrayObject
      */
     public function setDDTCInformation(EEIInformationDDTCInformation $dDTCInformation): self
     {
-        $this->initialized['dDTCInformation'] = true;
         $this->dDTCInformation = $dDTCInformation;
         return $this;
     }

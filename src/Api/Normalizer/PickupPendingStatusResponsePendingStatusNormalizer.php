@@ -27,50 +27,50 @@ class PickupPendingStatusResponsePendingStatusNormalizer implements Denormalizer
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\PickupPendingStatusResponsePendingStatus();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\PickupPendingStatusResponsePendingStatus();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('PickupType', $data)) {
-            $object->setPickupType($data['PickupType']);
+            $object->pickupType = $data['PickupType'];
             unset($data['PickupType']);
         }
         if (\array_key_exists('ServiceDate', $data)) {
-            $object->setServiceDate($data['ServiceDate']);
+            $object->serviceDate = $data['ServiceDate'];
             unset($data['ServiceDate']);
         }
         if (\array_key_exists('PRN', $data)) {
-            $object->setPRN($data['PRN']);
+            $object->pRN = $data['PRN'];
             unset($data['PRN']);
         }
         if (\array_key_exists('GWNStatusCode', $data)) {
-            $object->setGWNStatusCode($data['GWNStatusCode']);
+            $object->gWNStatusCode = $data['GWNStatusCode'];
             unset($data['GWNStatusCode']);
         }
         if (\array_key_exists('OnCallStatusCode', $data)) {
-            $object->setOnCallStatusCode($data['OnCallStatusCode']);
+            $object->onCallStatusCode = $data['OnCallStatusCode'];
             unset($data['OnCallStatusCode']);
         }
         if (\array_key_exists('PickupStatusMessage', $data)) {
-            $object->setPickupStatusMessage($data['PickupStatusMessage']);
+            $object->pickupStatusMessage = $data['PickupStatusMessage'];
             unset($data['PickupStatusMessage']);
         }
         if (\array_key_exists('BillingCode', $data)) {
-            $object->setBillingCode($data['BillingCode']);
+            $object->billingCode = $data['BillingCode'];
             unset($data['BillingCode']);
         }
         if (\array_key_exists('ContactName', $data)) {
-            $object->setContactName($data['ContactName']);
+            $object->contactName = $data['ContactName'];
             unset($data['ContactName']);
         }
         if (\array_key_exists('ReferenceNumber', $data)) {
-            $object->setReferenceNumber($data['ReferenceNumber']);
+            $object->referenceNumber = $data['ReferenceNumber'];
             unset($data['ReferenceNumber']);
         }
         foreach ($data as $key => $value) {
@@ -83,26 +83,26 @@ class PickupPendingStatusResponsePendingStatusNormalizer implements Denormalizer
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['PickupType'] = $data->getPickupType();
-        $dataArray['ServiceDate'] = $data->getServiceDate();
-        $dataArray['PRN'] = $data->getPRN();
-        if ($data->isInitialized('gWNStatusCode') && null !== $data->getGWNStatusCode()) {
-            $dataArray['GWNStatusCode'] = $data->getGWNStatusCode();
+        $dataArray['PickupType'] = $data->pickupType;
+        $dataArray['ServiceDate'] = $data->serviceDate;
+        $dataArray['PRN'] = $data->pRN;
+        if (array_key_exists('gWNStatusCode', get_object_vars($data)) && null !== ($data->gWNStatusCode ?? null)) {
+            $dataArray['GWNStatusCode'] = $data->gWNStatusCode;
         }
-        if ($data->isInitialized('onCallStatusCode') && null !== $data->getOnCallStatusCode()) {
-            $dataArray['OnCallStatusCode'] = $data->getOnCallStatusCode();
+        if (array_key_exists('onCallStatusCode', get_object_vars($data)) && null !== ($data->onCallStatusCode ?? null)) {
+            $dataArray['OnCallStatusCode'] = $data->onCallStatusCode;
         }
-        $dataArray['PickupStatusMessage'] = $data->getPickupStatusMessage();
-        if ($data->isInitialized('billingCode') && null !== $data->getBillingCode()) {
-            $dataArray['BillingCode'] = $data->getBillingCode();
+        $dataArray['PickupStatusMessage'] = $data->pickupStatusMessage;
+        if (array_key_exists('billingCode', get_object_vars($data)) && null !== ($data->billingCode ?? null)) {
+            $dataArray['BillingCode'] = $data->billingCode;
         }
-        if ($data->isInitialized('contactName') && null !== $data->getContactName()) {
-            $dataArray['ContactName'] = $data->getContactName();
+        if (array_key_exists('contactName', get_object_vars($data)) && null !== ($data->contactName ?? null)) {
+            $dataArray['ContactName'] = $data->contactName;
         }
-        if ($data->isInitialized('referenceNumber') && null !== $data->getReferenceNumber()) {
-            $dataArray['ReferenceNumber'] = $data->getReferenceNumber();
+        if (array_key_exists('referenceNumber', get_object_vars($data)) && null !== ($data->referenceNumber ?? null)) {
+            $dataArray['ReferenceNumber'] = $data->referenceNumber;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

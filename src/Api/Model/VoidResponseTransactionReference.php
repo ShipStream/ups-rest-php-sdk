@@ -2,22 +2,25 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class VoidResponseTransactionReference extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class VoidResponseTransactionReference implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * The CustomerContext Information which will be echoed during response.
      *
      * @var string
      */
-    protected $customerContext;
+    public string $customerContext;
+    public function definedProperties(): array
+    {
+        return ['customerContext' => 'CustomerContext'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * The CustomerContext Information which will be echoed during response.
      *
@@ -36,7 +39,6 @@ class VoidResponseTransactionReference extends \ArrayObject
      */
     public function setCustomerContext(string $customerContext): self
     {
-        $this->initialized['customerContext'] = true;
         $this->customerContext = $customerContext;
         return $this;
     }

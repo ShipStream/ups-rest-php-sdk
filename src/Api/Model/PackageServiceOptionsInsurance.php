@@ -2,34 +2,37 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class PackageServiceOptionsInsurance extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class PackageServiceOptionsInsurance implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Container to hold Basic Flexible Parcel Indicator information.  Valid for UPS World Wide Express Freight shipments.
      *
      * @var InsuranceBasicFlexibleParcelIndicator
      */
-    protected $basicFlexibleParcelIndicator;
+    public InsuranceBasicFlexibleParcelIndicator $basicFlexibleParcelIndicator;
     /**
      * Container for Extended Flexible Parcel Indicator  Valid for UPS World Wide Express Freight shipments.
      *
      * @var InsuranceExtendedFlexibleParcelIndicator
      */
-    protected $extendedFlexibleParcelIndicator;
+    public InsuranceExtendedFlexibleParcelIndicator $extendedFlexibleParcelIndicator;
     /**
      * Container to hold Time In Transit Flexible Parcel Indicator information.  Valid for UPS World Wide Express Freight shipments.
      *
      * @var InsuranceTimeInTransitFlexibleParcelIndicator
      */
-    protected $timeInTransitFlexibleParcelIndicator;
+    public InsuranceTimeInTransitFlexibleParcelIndicator $timeInTransitFlexibleParcelIndicator;
+    public function definedProperties(): array
+    {
+        return ['basicFlexibleParcelIndicator' => 'BasicFlexibleParcelIndicator', 'extendedFlexibleParcelIndicator' => 'ExtendedFlexibleParcelIndicator', 'timeInTransitFlexibleParcelIndicator' => 'TimeInTransitFlexibleParcelIndicator'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Container to hold Basic Flexible Parcel Indicator information.  Valid for UPS World Wide Express Freight shipments.
      *
@@ -48,7 +51,6 @@ class PackageServiceOptionsInsurance extends \ArrayObject
      */
     public function setBasicFlexibleParcelIndicator(InsuranceBasicFlexibleParcelIndicator $basicFlexibleParcelIndicator): self
     {
-        $this->initialized['basicFlexibleParcelIndicator'] = true;
         $this->basicFlexibleParcelIndicator = $basicFlexibleParcelIndicator;
         return $this;
     }
@@ -70,7 +72,6 @@ class PackageServiceOptionsInsurance extends \ArrayObject
      */
     public function setExtendedFlexibleParcelIndicator(InsuranceExtendedFlexibleParcelIndicator $extendedFlexibleParcelIndicator): self
     {
-        $this->initialized['extendedFlexibleParcelIndicator'] = true;
         $this->extendedFlexibleParcelIndicator = $extendedFlexibleParcelIndicator;
         return $this;
     }
@@ -92,7 +93,6 @@ class PackageServiceOptionsInsurance extends \ArrayObject
      */
     public function setTimeInTransitFlexibleParcelIndicator(InsuranceTimeInTransitFlexibleParcelIndicator $timeInTransitFlexibleParcelIndicator): self
     {
-        $this->initialized['timeInTransitFlexibleParcelIndicator'] = true;
         $this->timeInTransitFlexibleParcelIndicator = $timeInTransitFlexibleParcelIndicator;
         return $this;
     }

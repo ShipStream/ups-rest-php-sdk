@@ -2,46 +2,49 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class PickupCreationRequestFreightOptions extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class PickupCreationRequestFreightOptions implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Supports various optional indicators
      *
      * @var FreightOptionsShipmentServiceOptions
      */
-    protected $shipmentServiceOptions;
+    public FreightOptionsShipmentServiceOptions $shipmentServiceOptions;
     /**
      * Origin SLIC. This will be obtained from submitting a pickup service center request. See PickupGetFacilitiesServiceCenterRequest.
      *
      * @var string
      */
-    protected $originServiceCenterCode;
+    public string $originServiceCenterCode;
     /**
      * Country or territory of Service Center SLIC chosen to drop off.
      *
      * @var string
      */
-    protected $originServiceCountryCode;
+    public string $originServiceCountryCode;
     /**
      * Destination Address Container.
      *
      * @var FreightOptionsDestinationAddress
      */
-    protected $destinationAddress;
+    public FreightOptionsDestinationAddress $destinationAddress;
     /**
      * Refers to the ShipmentDetail Container under Freight Options
      *
      * @var FreightOptionsShipmentDetail
      */
-    protected $shipmentDetail;
+    public FreightOptionsShipmentDetail $shipmentDetail;
+    public function definedProperties(): array
+    {
+        return ['shipmentServiceOptions' => 'ShipmentServiceOptions', 'originServiceCenterCode' => 'OriginServiceCenterCode', 'originServiceCountryCode' => 'OriginServiceCountryCode', 'destinationAddress' => 'DestinationAddress', 'shipmentDetail' => 'ShipmentDetail'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Supports various optional indicators
      *
@@ -60,7 +63,6 @@ class PickupCreationRequestFreightOptions extends \ArrayObject
      */
     public function setShipmentServiceOptions(FreightOptionsShipmentServiceOptions $shipmentServiceOptions): self
     {
-        $this->initialized['shipmentServiceOptions'] = true;
         $this->shipmentServiceOptions = $shipmentServiceOptions;
         return $this;
     }
@@ -82,7 +84,6 @@ class PickupCreationRequestFreightOptions extends \ArrayObject
      */
     public function setOriginServiceCenterCode(string $originServiceCenterCode): self
     {
-        $this->initialized['originServiceCenterCode'] = true;
         $this->originServiceCenterCode = $originServiceCenterCode;
         return $this;
     }
@@ -104,7 +105,6 @@ class PickupCreationRequestFreightOptions extends \ArrayObject
      */
     public function setOriginServiceCountryCode(string $originServiceCountryCode): self
     {
-        $this->initialized['originServiceCountryCode'] = true;
         $this->originServiceCountryCode = $originServiceCountryCode;
         return $this;
     }
@@ -126,7 +126,6 @@ class PickupCreationRequestFreightOptions extends \ArrayObject
      */
     public function setDestinationAddress(FreightOptionsDestinationAddress $destinationAddress): self
     {
-        $this->initialized['destinationAddress'] = true;
         $this->destinationAddress = $destinationAddress;
         return $this;
     }
@@ -148,7 +147,6 @@ class PickupCreationRequestFreightOptions extends \ArrayObject
      */
     public function setShipmentDetail(FreightOptionsShipmentDetail $shipmentDetail): self
     {
-        $this->initialized['shipmentDetail'] = true;
         $this->shipmentDetail = $shipmentDetail;
         return $this;
     }

@@ -2,28 +2,31 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class RateRequestPickupType extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class RateRequestPickupType implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Pickup Type Code.  Valid values: 01 - Daily Pickup (Default - used when an invalid pickup type code is provided)03 - Customer Counter06 - One Time Pickup19 - Letter Center20 - Air Service CenterLength is not validated. When negotiated rates are requested, 07 (onCallAir) will be ignored.Refer to the Rate Types Table in the Appendix for rate type based on Pickup Type and Customer Classification Code.
      *
      * @var string
      */
-    protected $code;
+    public string $code;
     /**
      * Pickup Type Description.  Ignored if provided in the Request.
      *
      * @var string
      */
-    protected $description;
+    public string $description;
+    public function definedProperties(): array
+    {
+        return ['code' => 'Code', 'description' => 'Description'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Pickup Type Code.  Valid values: 01 - Daily Pickup (Default - used when an invalid pickup type code is provided)03 - Customer Counter06 - One Time Pickup19 - Letter Center20 - Air Service CenterLength is not validated. When negotiated rates are requested, 07 (onCallAir) will be ignored.Refer to the Rate Types Table in the Appendix for rate type based on Pickup Type and Customer Classification Code.
      *
@@ -42,7 +45,6 @@ class RateRequestPickupType extends \ArrayObject
      */
     public function setCode(string $code): self
     {
-        $this->initialized['code'] = true;
         $this->code = $code;
         return $this;
     }
@@ -64,7 +66,6 @@ class RateRequestPickupType extends \ArrayObject
      */
     public function setDescription(string $description): self
     {
-        $this->initialized['description'] = true;
         $this->description = $description;
         return $this;
     }

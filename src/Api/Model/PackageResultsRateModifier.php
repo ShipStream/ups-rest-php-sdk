@@ -2,34 +2,37 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class PackageResultsRateModifier extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class PackageResultsRateModifier implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Rate Modifier Type. Example: "ORM". Applies only if SubVersion is 2205 or greater.
      *
      * @var string
      */
-    protected $modifierType;
+    public string $modifierType;
     /**
      * Rate Modifier Description. Example: "Origin Modifier". Applies only if SubVersion is 2205 or greater.
      *
      * @var string
      */
-    protected $modifierDesc;
+    public string $modifierDesc;
     /**
      * Amount. Example: "-1.00","0.25". It contains positive or negative values. Applies only if SubVersion is 2205 or greater.
      *
      * @var string
      */
-    protected $amount;
+    public string $amount;
+    public function definedProperties(): array
+    {
+        return ['modifierType' => 'ModifierType', 'modifierDesc' => 'ModifierDesc', 'amount' => 'Amount'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Rate Modifier Type. Example: "ORM". Applies only if SubVersion is 2205 or greater.
      *
@@ -48,7 +51,6 @@ class PackageResultsRateModifier extends \ArrayObject
      */
     public function setModifierType(string $modifierType): self
     {
-        $this->initialized['modifierType'] = true;
         $this->modifierType = $modifierType;
         return $this;
     }
@@ -70,7 +72,6 @@ class PackageResultsRateModifier extends \ArrayObject
      */
     public function setModifierDesc(string $modifierDesc): self
     {
-        $this->initialized['modifierDesc'] = true;
         $this->modifierDesc = $modifierDesc;
         return $this;
     }
@@ -92,7 +93,6 @@ class PackageResultsRateModifier extends \ArrayObject
      */
     public function setAmount(string $amount): self
     {
-        $this->initialized['amount'] = true;
         $this->amount = $amount;
         return $this;
     }

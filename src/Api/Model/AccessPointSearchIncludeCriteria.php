@@ -2,34 +2,37 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class AccessPointSearchIncludeCriteria extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class AccessPointSearchIncludeCriteria implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * This contains the list of Merchant Account numbers to be used for finding private network access points.
      *
      * @var IncludeCriteriaMerchantAccountNumberList
      */
-    protected $merchantAccountNumberList;
+    public IncludeCriteriaMerchantAccountNumberList $merchantAccountNumberList;
     /**
      * Container to hold one or more search criteria for UPS Access Points that allow DCR, Shipping and ClickAndCollect access. Only applicable when the UPS access point candidate list is obtained in search by address or geocode search.
      *
      * @var IncludeCriteriaSearchFilter
      */
-    protected $searchFilter;
+    public IncludeCriteriaSearchFilter $searchFilter;
     /**
      * Container to hold end point service offering List for UPS Access point. Applicable only when a UPS Access Point candidate list is obtained in search by address or geocode search.
      *
      * @var IncludeCriteriaServiceOfferingList
      */
-    protected $serviceOfferingList;
+    public IncludeCriteriaServiceOfferingList $serviceOfferingList;
+    public function definedProperties(): array
+    {
+        return ['merchantAccountNumberList' => 'MerchantAccountNumberList', 'searchFilter' => 'SearchFilter', 'serviceOfferingList' => 'ServiceOfferingList'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * This contains the list of Merchant Account numbers to be used for finding private network access points.
      *
@@ -48,7 +51,6 @@ class AccessPointSearchIncludeCriteria extends \ArrayObject
      */
     public function setMerchantAccountNumberList(IncludeCriteriaMerchantAccountNumberList $merchantAccountNumberList): self
     {
-        $this->initialized['merchantAccountNumberList'] = true;
         $this->merchantAccountNumberList = $merchantAccountNumberList;
         return $this;
     }
@@ -70,7 +72,6 @@ class AccessPointSearchIncludeCriteria extends \ArrayObject
      */
     public function setSearchFilter(IncludeCriteriaSearchFilter $searchFilter): self
     {
-        $this->initialized['searchFilter'] = true;
         $this->searchFilter = $searchFilter;
         return $this;
     }
@@ -92,7 +93,6 @@ class AccessPointSearchIncludeCriteria extends \ArrayObject
      */
     public function setServiceOfferingList(IncludeCriteriaServiceOfferingList $serviceOfferingList): self
     {
-        $this->initialized['serviceOfferingList'] = true;
         $this->serviceOfferingList = $serviceOfferingList;
         return $this;
     }

@@ -2,22 +2,17 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class PickupRateRequestRequest extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class PickupRateRequestRequest implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Not used by pick up
      *
      * @var string
      */
-    protected $requestOption;
+    public string $requestOption;
     /**
      * When UPS introduces new elements in the response that are not associated with new request elements, Subversion is used. This ensures backward compatibility.
      * 
@@ -30,13 +25,21 @@ class PickupRateRequestRequest extends \ArrayObject
      *
      * @var string
      */
-    protected $subVersion;
+    public string $subVersion;
     /**
      * TransactionReference identifies transactions between client and server.
      *
      * @var RequestTransactionReference
      */
-    protected $transactionReference;
+    public RequestTransactionReference $transactionReference;
+    public function definedProperties(): array
+    {
+        return ['requestOption' => 'RequestOption', 'subVersion' => 'SubVersion', 'transactionReference' => 'TransactionReference'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Not used by pick up
      *
@@ -55,17 +58,16 @@ class PickupRateRequestRequest extends \ArrayObject
      */
     public function setRequestOption(string $requestOption): self
     {
-        $this->initialized['requestOption'] = true;
         $this->requestOption = $requestOption;
         return $this;
     }
     /**
      * When UPS introduces new elements in the response that are not associated with new request elements, Subversion is used. This ensures backward compatibility.
-     * 
+     *
      * To get such elements you need to have the right Subversion. The value of the subversion is explained in the Response element Description. Supported values: 1607, 1707,2007
-     * 
+     *
      * Example: Itemized Charges are returned only when the Subversion element is present and greater than or equal to '1601'.
-     * 
+     *
      * Format: YYMM = Year and month of the release.
      * Example: 1601 = 2016 January
      *
@@ -76,22 +78,21 @@ class PickupRateRequestRequest extends \ArrayObject
         return $this->subVersion;
     }
     /**
-    * When UPS introduces new elements in the response that are not associated with new request elements, Subversion is used. This ensures backward compatibility.
-    
-    To get such elements you need to have the right Subversion. The value of the subversion is explained in the Response element Description. Supported values: 1607, 1707,2007
-    
-    Example: Itemized Charges are returned only when the Subversion element is present and greater than or equal to '1601'. 
-    
-    Format: YYMM = Year and month of the release.
-    Example: 1601 = 2016 January
-    *
-    * @param string $subVersion
-    *
-    * @return self
-    */
+     * When UPS introduces new elements in the response that are not associated with new request elements, Subversion is used. This ensures backward compatibility.
+     *
+     * To get such elements you need to have the right Subversion. The value of the subversion is explained in the Response element Description. Supported values: 1607, 1707,2007
+     *
+     * Example: Itemized Charges are returned only when the Subversion element is present and greater than or equal to '1601'.
+     *
+     * Format: YYMM = Year and month of the release.
+     * Example: 1601 = 2016 January
+     *
+     * @param string $subVersion
+     *
+     * @return self
+     */
     public function setSubVersion(string $subVersion): self
     {
-        $this->initialized['subVersion'] = true;
         $this->subVersion = $subVersion;
         return $this;
     }
@@ -113,7 +114,6 @@ class PickupRateRequestRequest extends \ArrayObject
      */
     public function setTransactionReference(RequestTransactionReference $transactionReference): self
     {
-        $this->initialized['transactionReference'] = true;
         $this->transactionReference = $transactionReference;
         return $this;
     }

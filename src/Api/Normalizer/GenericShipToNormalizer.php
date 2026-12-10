@@ -27,26 +27,26 @@ class GenericShipToNormalizer implements DenormalizerInterface, NormalizerInterf
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\GenericShipTo();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\GenericShipTo();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('LocationID', $data)) {
-            $object->setLocationID($data['LocationID']);
+            $object->locationID = $data['LocationID'];
             unset($data['LocationID']);
         }
         if (\array_key_exists('ReceivingAddressName', $data)) {
-            $object->setReceivingAddressName($data['ReceivingAddressName']);
+            $object->receivingAddressName = $data['ReceivingAddressName'];
             unset($data['ReceivingAddressName']);
         }
         if (\array_key_exists('Bookmark', $data)) {
-            $object->setBookmark($data['Bookmark']);
+            $object->bookmark = $data['Bookmark'];
             unset($data['Bookmark']);
         }
         foreach ($data as $key => $value) {
@@ -59,16 +59,16 @@ class GenericShipToNormalizer implements DenormalizerInterface, NormalizerInterf
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('locationID') && null !== $data->getLocationID()) {
-            $dataArray['LocationID'] = $data->getLocationID();
+        if (array_key_exists('locationID', get_object_vars($data)) && null !== ($data->locationID ?? null)) {
+            $dataArray['LocationID'] = $data->locationID;
         }
-        if ($data->isInitialized('receivingAddressName') && null !== $data->getReceivingAddressName()) {
-            $dataArray['ReceivingAddressName'] = $data->getReceivingAddressName();
+        if (array_key_exists('receivingAddressName', get_object_vars($data)) && null !== ($data->receivingAddressName ?? null)) {
+            $dataArray['ReceivingAddressName'] = $data->receivingAddressName;
         }
-        if ($data->isInitialized('bookmark') && null !== $data->getBookmark()) {
-            $dataArray['Bookmark'] = $data->getBookmark();
+        if (array_key_exists('bookmark', get_object_vars($data)) && null !== ($data->bookmark ?? null)) {
+            $dataArray['Bookmark'] = $data->bookmark;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

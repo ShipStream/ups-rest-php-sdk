@@ -27,18 +27,18 @@ class ShipmentRequestReceiptSpecificationNormalizer implements DenormalizerInter
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\ShipmentRequestReceiptSpecification();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\ShipmentRequestReceiptSpecification();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('ImageFormat', $data)) {
-            $object->setImageFormat($this->denormalizer->denormalize($data['ImageFormat'], \ShipStream\Ups\Api\Model\ReceiptSpecificationImageFormat::class, 'json', $context));
+            $object->imageFormat = $this->denormalizer->denormalize($data['ImageFormat'], \ShipStream\Ups\Api\Model\ReceiptSpecificationImageFormat::class, 'json', $context);
             unset($data['ImageFormat']);
         }
         foreach ($data as $key => $value) {
@@ -51,8 +51,9 @@ class ShipmentRequestReceiptSpecificationNormalizer implements DenormalizerInter
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['ImageFormat'] = $this->normalizer->normalize($data->getImageFormat(), 'json', $context);
-        foreach ($data as $key => $value) {
+        $normalized = $data->imageFormat === null ? null : $this->normalizer->normalize($data->imageFormat, 'json', $context);
+        $dataArray['ImageFormat'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

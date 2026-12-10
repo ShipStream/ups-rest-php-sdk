@@ -27,42 +27,42 @@ class FacilityTimeDayOfWeekNormalizer implements DenormalizerInterface, Normaliz
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\FacilityTimeDayOfWeek();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\FacilityTimeDayOfWeek();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('Day', $data)) {
-            $object->setDay($data['Day']);
+            $object->day = $data['Day'];
             unset($data['Day']);
         }
         if (\array_key_exists('EarliestDropOfforPickup', $data)) {
-            $object->setEarliestDropOfforPickup($data['EarliestDropOfforPickup']);
+            $object->earliestDropOfforPickup = $data['EarliestDropOfforPickup'];
             unset($data['EarliestDropOfforPickup']);
         }
         if (\array_key_exists('LatestDropOfforPickup', $data)) {
-            $object->setLatestDropOfforPickup($data['LatestDropOfforPickup']);
+            $object->latestDropOfforPickup = $data['LatestDropOfforPickup'];
             unset($data['LatestDropOfforPickup']);
         }
         if (\array_key_exists('OpenHours', $data)) {
-            $object->setOpenHours($data['OpenHours']);
+            $object->openHours = $data['OpenHours'];
             unset($data['OpenHours']);
         }
         if (\array_key_exists('CloseHours', $data)) {
-            $object->setCloseHours($data['CloseHours']);
+            $object->closeHours = $data['CloseHours'];
             unset($data['CloseHours']);
         }
         if (\array_key_exists('PrepTime', $data)) {
-            $object->setPrepTime($data['PrepTime']);
+            $object->prepTime = $data['PrepTime'];
             unset($data['PrepTime']);
         }
         if (\array_key_exists('LastDrop', $data)) {
-            $object->setLastDrop($data['LastDrop']);
+            $object->lastDrop = $data['LastDrop'];
             unset($data['LastDrop']);
         }
         foreach ($data as $key => $value) {
@@ -75,22 +75,22 @@ class FacilityTimeDayOfWeekNormalizer implements DenormalizerInterface, Normaliz
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['Day'] = $data->getDay();
-        if ($data->isInitialized('earliestDropOfforPickup') && null !== $data->getEarliestDropOfforPickup()) {
-            $dataArray['EarliestDropOfforPickup'] = $data->getEarliestDropOfforPickup();
+        $dataArray['Day'] = $data->day;
+        if (array_key_exists('earliestDropOfforPickup', get_object_vars($data)) && null !== ($data->earliestDropOfforPickup ?? null)) {
+            $dataArray['EarliestDropOfforPickup'] = $data->earliestDropOfforPickup;
         }
-        if ($data->isInitialized('latestDropOfforPickup') && null !== $data->getLatestDropOfforPickup()) {
-            $dataArray['LatestDropOfforPickup'] = $data->getLatestDropOfforPickup();
+        if (array_key_exists('latestDropOfforPickup', get_object_vars($data)) && null !== ($data->latestDropOfforPickup ?? null)) {
+            $dataArray['LatestDropOfforPickup'] = $data->latestDropOfforPickup;
         }
-        $dataArray['OpenHours'] = $data->getOpenHours();
-        $dataArray['CloseHours'] = $data->getCloseHours();
-        if ($data->isInitialized('prepTime') && null !== $data->getPrepTime()) {
-            $dataArray['PrepTime'] = $data->getPrepTime();
+        $dataArray['OpenHours'] = $data->openHours;
+        $dataArray['CloseHours'] = $data->closeHours;
+        if (array_key_exists('prepTime', get_object_vars($data)) && null !== ($data->prepTime ?? null)) {
+            $dataArray['PrepTime'] = $data->prepTime;
         }
-        if ($data->isInitialized('lastDrop') && null !== $data->getLastDrop()) {
-            $dataArray['LastDrop'] = $data->getLastDrop();
+        if (array_key_exists('lastDrop', get_object_vars($data)) && null !== ($data->lastDrop ?? null)) {
+            $dataArray['LastDrop'] = $data->lastDrop;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

@@ -27,22 +27,22 @@ class PackageServiceOptionsCODNormalizer implements DenormalizerInterface, Norma
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\PackageServiceOptionsCOD();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\PackageServiceOptionsCOD();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('CODFundsCode', $data)) {
-            $object->setCODFundsCode($data['CODFundsCode']);
+            $object->cODFundsCode = $data['CODFundsCode'];
             unset($data['CODFundsCode']);
         }
         if (\array_key_exists('CODAmount', $data)) {
-            $object->setCODAmount($this->denormalizer->denormalize($data['CODAmount'], \ShipStream\Ups\Api\Model\PackageServiceOptionsCODCODAmount::class, 'json', $context));
+            $object->cODAmount = $this->denormalizer->denormalize($data['CODAmount'], \ShipStream\Ups\Api\Model\PackageServiceOptionsCODCODAmount::class, 'json', $context);
             unset($data['CODAmount']);
         }
         foreach ($data as $key => $value) {
@@ -55,9 +55,10 @@ class PackageServiceOptionsCODNormalizer implements DenormalizerInterface, Norma
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['CODFundsCode'] = $data->getCODFundsCode();
-        $dataArray['CODAmount'] = $this->normalizer->normalize($data->getCODAmount(), 'json', $context);
-        foreach ($data as $key => $value) {
+        $dataArray['CODFundsCode'] = $data->cODFundsCode;
+        $normalized = $data->cODAmount === null ? null : $this->normalizer->normalize($data->cODAmount, 'json', $context);
+        $dataArray['CODAmount'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

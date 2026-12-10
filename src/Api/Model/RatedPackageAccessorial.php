@@ -2,28 +2,31 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class RatedPackageAccessorial extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class RatedPackageAccessorial implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Code for Accessorial Indicator.
      *
      * @var string
      */
-    protected $code;
+    public string $code;
     /**
      * Description for Accessorial Indicator.
      *
      * @var string
      */
-    protected $description;
+    public string $description;
+    public function definedProperties(): array
+    {
+        return ['code' => 'Code', 'description' => 'Description'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Code for Accessorial Indicator.
      *
@@ -42,7 +45,6 @@ class RatedPackageAccessorial extends \ArrayObject
      */
     public function setCode(string $code): self
     {
-        $this->initialized['code'] = true;
         $this->code = $code;
         return $this;
     }
@@ -64,7 +66,6 @@ class RatedPackageAccessorial extends \ArrayObject
      */
     public function setDescription(string $description): self
     {
-        $this->initialized['description'] = true;
         $this->description = $description;
         return $this;
     }

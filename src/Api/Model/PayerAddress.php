@@ -2,52 +2,55 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class PayerAddress extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class PayerAddress implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Payer's street address.
      *
      * @var list<string>
      */
-    protected $addressLine;
+    public array $addressLine;
     /**
      * Payer's city.
      *
      * @var string
      */
-    protected $city;
+    public string $city;
     /**
      * Payer's state or province code.
      *
      * @var string
      */
-    protected $stateProvinceCode;
+    public string $stateProvinceCode;
     /**
      * Payer's town code.
      *
      * @var string
      */
-    protected $town;
+    public string $town;
     /**
      * Payer's postal code.
      *
      * @var string
      */
-    protected $postalCode;
+    public string $postalCode;
     /**
      * Payer's country or territory code..
      *
      * @var string
      */
-    protected $countryCode;
+    public string $countryCode;
+    public function definedProperties(): array
+    {
+        return ['addressLine' => 'AddressLine', 'city' => 'City', 'stateProvinceCode' => 'StateProvinceCode', 'town' => 'Town', 'postalCode' => 'PostalCode', 'countryCode' => 'CountryCode'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Payer's street address.
      *
@@ -66,7 +69,6 @@ class PayerAddress extends \ArrayObject
      */
     public function setAddressLine(array $addressLine): self
     {
-        $this->initialized['addressLine'] = true;
         $this->addressLine = $addressLine;
         return $this;
     }
@@ -88,7 +90,6 @@ class PayerAddress extends \ArrayObject
      */
     public function setCity(string $city): self
     {
-        $this->initialized['city'] = true;
         $this->city = $city;
         return $this;
     }
@@ -110,7 +111,6 @@ class PayerAddress extends \ArrayObject
      */
     public function setStateProvinceCode(string $stateProvinceCode): self
     {
-        $this->initialized['stateProvinceCode'] = true;
         $this->stateProvinceCode = $stateProvinceCode;
         return $this;
     }
@@ -132,7 +132,6 @@ class PayerAddress extends \ArrayObject
      */
     public function setTown(string $town): self
     {
-        $this->initialized['town'] = true;
         $this->town = $town;
         return $this;
     }
@@ -154,7 +153,6 @@ class PayerAddress extends \ArrayObject
      */
     public function setPostalCode(string $postalCode): self
     {
-        $this->initialized['postalCode'] = true;
         $this->postalCode = $postalCode;
         return $this;
     }
@@ -176,7 +174,6 @@ class PayerAddress extends \ArrayObject
      */
     public function setCountryCode(string $countryCode): self
     {
-        $this->initialized['countryCode'] = true;
         $this->countryCode = $countryCode;
         return $this;
     }

@@ -27,18 +27,18 @@ class ShipmentResultsTimeInTransitNormalizer implements DenormalizerInterface, N
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\ShipmentResultsTimeInTransit();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\ShipmentResultsTimeInTransit();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('DaysInTransit', $data)) {
-            $object->setDaysInTransit($data['DaysInTransit']);
+            $object->daysInTransit = $data['DaysInTransit'];
             unset($data['DaysInTransit']);
         }
         foreach ($data as $key => $value) {
@@ -51,10 +51,10 @@ class ShipmentResultsTimeInTransitNormalizer implements DenormalizerInterface, N
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('daysInTransit') && null !== $data->getDaysInTransit()) {
-            $dataArray['DaysInTransit'] = $data->getDaysInTransit();
+        if (array_key_exists('daysInTransit', get_object_vars($data)) && null !== ($data->daysInTransit ?? null)) {
+            $dataArray['DaysInTransit'] = $data->daysInTransit;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

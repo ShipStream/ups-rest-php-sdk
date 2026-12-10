@@ -27,26 +27,26 @@ class PackageUPSPremierNormalizer implements DenormalizerInterface, NormalizerIn
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\PackageUPSPremier();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\PackageUPSPremier();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('Category', $data)) {
-            $object->setCategory($data['Category']);
+            $object->category = $data['Category'];
             unset($data['Category']);
         }
         if (\array_key_exists('SensorID', $data)) {
-            $object->setSensorID($data['SensorID']);
+            $object->sensorID = $data['SensorID'];
             unset($data['SensorID']);
         }
         if (\array_key_exists('HandlingInstructions', $data)) {
-            $object->setHandlingInstructions($this->denormalizer->denormalize($data['HandlingInstructions'], \ShipStream\Ups\Api\Model\UPSPremierHandlingInstructions::class, 'json', $context));
+            $object->handlingInstructions = $this->denormalizer->denormalize($data['HandlingInstructions'], \ShipStream\Ups\Api\Model\UPSPremierHandlingInstructions::class, 'json', $context);
             unset($data['HandlingInstructions']);
         }
         foreach ($data as $key => $value) {
@@ -59,10 +59,11 @@ class PackageUPSPremierNormalizer implements DenormalizerInterface, NormalizerIn
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['Category'] = $data->getCategory();
-        $dataArray['SensorID'] = $data->getSensorID();
-        $dataArray['HandlingInstructions'] = $this->normalizer->normalize($data->getHandlingInstructions(), 'json', $context);
-        foreach ($data as $key => $value) {
+        $dataArray['Category'] = $data->category;
+        $dataArray['SensorID'] = $data->sensorID;
+        $normalized = $data->handlingInstructions === null ? null : $this->normalizer->normalize($data->handlingInstructions, 'json', $context);
+        $dataArray['HandlingInstructions'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

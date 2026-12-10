@@ -2,32 +2,35 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class ProductScheduleB extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class ProductScheduleB implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * A unique 10-digit commodity classification code for the item being exported. (To classify a commodity access the following Web page: http://www.census.gov/foreign-trade/schedules/b/#search).  Applies to EEI forms only. Has to be 10 characters.
      *
      * @var string
      */
-    protected $number;
+    public string $number;
     /**
      * The count of how many Schedule B units of the current good are in the shipment (EEI only). For example, if the Schedule B unit of measure is dozens and eight dozen, is being shipped, indicate 8 in this field.  Applies to EEI forms only. Conditionally required for EEI forms if ScheduleB UnitOfMeasurement is not X. Should be Numeric. Valid characters are 0 -9.
      *
      * @var list<string>
      */
-    protected $quantity;
+    public array $quantity;
     /**
      * @var list<ScheduleBUnitOfMeasurement>
      */
-    protected $unitOfMeasurement;
+    public array $unitOfMeasurement;
+    public function definedProperties(): array
+    {
+        return ['number' => 'Number', 'quantity' => 'Quantity', 'unitOfMeasurement' => 'UnitOfMeasurement'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * A unique 10-digit commodity classification code for the item being exported. (To classify a commodity access the following Web page: http://www.census.gov/foreign-trade/schedules/b/#search).  Applies to EEI forms only. Has to be 10 characters.
      *
@@ -46,7 +49,6 @@ class ProductScheduleB extends \ArrayObject
      */
     public function setNumber(string $number): self
     {
-        $this->initialized['number'] = true;
         $this->number = $number;
         return $this;
     }
@@ -68,7 +70,6 @@ class ProductScheduleB extends \ArrayObject
      */
     public function setQuantity(array $quantity): self
     {
-        $this->initialized['quantity'] = true;
         $this->quantity = $quantity;
         return $this;
     }
@@ -86,7 +87,6 @@ class ProductScheduleB extends \ArrayObject
      */
     public function setUnitOfMeasurement(array $unitOfMeasurement): self
     {
-        $this->initialized['unitOfMeasurement'] = true;
         $this->unitOfMeasurement = $unitOfMeasurement;
         return $this;
     }

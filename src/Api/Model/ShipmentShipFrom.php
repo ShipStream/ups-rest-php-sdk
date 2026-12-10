@@ -2,73 +2,76 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class ShipmentShipFrom extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class ShipmentShipFrom implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * The ship from location's name or company name.
      * 35 characters are accepted, but for return Shipment only 30 characters will be printed on the label.  Required if ShipFrom tag is in the XML.
      *
      * @var string
      */
-    protected $name;
+    public string $name;
     /**
      * The ship from Attention name.
      * 35 characters are accepted, but for return Shipment only 30 characters will be printed on the label.  Required if ShipFrom tag is in the XML and Invoice or CO International forms is requested. If not present, will default to the Shipper Attention Name.
      *
      * @var string
      */
-    protected $attentionName;
+    public string $attentionName;
     /**
      * Not applicable for ShipFrom.
      *
      * @var string
      */
-    protected $companyDisplayableName;
+    public string $companyDisplayableName;
     /**
      * Company's Tax Identification Number at the pick up location.  Conditionally required if EEI form (International forms) is requested.
      * Applies to EEI Form only.
      *
      * @var string
      */
-    protected $taxIdentificationNumber;
+    public string $taxIdentificationNumber;
     /**
      * Tax Identification Container.  Applies to EEI form only.
      *
      * @var ShipFromTaxIDType
      */
-    protected $taxIDType;
+    public ShipFromTaxIDType $taxIDType;
     /**
      * Phone Container
      *
      * @var ShipFromPhone
      */
-    protected $phone;
+    public ShipFromPhone $phone;
     /**
      * The Ship from fax number.  If Ship from country or territory is US 10 digits allowed, otherwise 1-15 digits allowed.
      *
      * @var string
      */
-    protected $faxNumber;
+    public string $faxNumber;
     /**
      * Address Container.
      *
      * @var ShipFromAddress
      */
-    protected $address;
+    public ShipFromAddress $address;
     /**
      * Vendor Information Container
      *
      * @var ShipFromVendorInfo
      */
-    protected $vendorInfo;
+    public ShipFromVendorInfo $vendorInfo;
+    public function definedProperties(): array
+    {
+        return ['name' => 'Name', 'attentionName' => 'AttentionName', 'companyDisplayableName' => 'CompanyDisplayableName', 'taxIdentificationNumber' => 'TaxIdentificationNumber', 'taxIDType' => 'TaxIDType', 'phone' => 'Phone', 'faxNumber' => 'FaxNumber', 'address' => 'Address', 'vendorInfo' => 'VendorInfo'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * The ship from location's name or company name.
      * 35 characters are accepted, but for return Shipment only 30 characters will be printed on the label.  Required if ShipFrom tag is in the XML.
@@ -80,16 +83,15 @@ class ShipmentShipFrom extends \ArrayObject
         return $this->name;
     }
     /**
-    * The ship from location's name or company name. 
-    35 characters are accepted, but for return Shipment only 30 characters will be printed on the label.  Required if ShipFrom tag is in the XML.
-    *
-    * @param string $name
-    *
-    * @return self
-    */
+     * The ship from location's name or company name.
+     * 35 characters are accepted, but for return Shipment only 30 characters will be printed on the label.  Required if ShipFrom tag is in the XML.
+     *
+     * @param string $name
+     *
+     * @return self
+     */
     public function setName(string $name): self
     {
-        $this->initialized['name'] = true;
         $this->name = $name;
         return $this;
     }
@@ -104,16 +106,15 @@ class ShipmentShipFrom extends \ArrayObject
         return $this->attentionName;
     }
     /**
-    * The ship from Attention name. 
-    35 characters are accepted, but for return Shipment only 30 characters will be printed on the label.  Required if ShipFrom tag is in the XML and Invoice or CO International forms is requested. If not present, will default to the Shipper Attention Name.
-    *
-    * @param string $attentionName
-    *
-    * @return self
-    */
+     * The ship from Attention name.
+     * 35 characters are accepted, but for return Shipment only 30 characters will be printed on the label.  Required if ShipFrom tag is in the XML and Invoice or CO International forms is requested. If not present, will default to the Shipper Attention Name.
+     *
+     * @param string $attentionName
+     *
+     * @return self
+     */
     public function setAttentionName(string $attentionName): self
     {
-        $this->initialized['attentionName'] = true;
         $this->attentionName = $attentionName;
         return $this;
     }
@@ -135,7 +136,6 @@ class ShipmentShipFrom extends \ArrayObject
      */
     public function setCompanyDisplayableName(string $companyDisplayableName): self
     {
-        $this->initialized['companyDisplayableName'] = true;
         $this->companyDisplayableName = $companyDisplayableName;
         return $this;
     }
@@ -150,16 +150,15 @@ class ShipmentShipFrom extends \ArrayObject
         return $this->taxIdentificationNumber;
     }
     /**
-    * Company's Tax Identification Number at the pick up location.  Conditionally required if EEI form (International forms) is requested. 
-    Applies to EEI Form only.
-    *
-    * @param string $taxIdentificationNumber
-    *
-    * @return self
-    */
+     * Company's Tax Identification Number at the pick up location.  Conditionally required if EEI form (International forms) is requested.
+     * Applies to EEI Form only.
+     *
+     * @param string $taxIdentificationNumber
+     *
+     * @return self
+     */
     public function setTaxIdentificationNumber(string $taxIdentificationNumber): self
     {
-        $this->initialized['taxIdentificationNumber'] = true;
         $this->taxIdentificationNumber = $taxIdentificationNumber;
         return $this;
     }
@@ -181,7 +180,6 @@ class ShipmentShipFrom extends \ArrayObject
      */
     public function setTaxIDType(ShipFromTaxIDType $taxIDType): self
     {
-        $this->initialized['taxIDType'] = true;
         $this->taxIDType = $taxIDType;
         return $this;
     }
@@ -203,7 +201,6 @@ class ShipmentShipFrom extends \ArrayObject
      */
     public function setPhone(ShipFromPhone $phone): self
     {
-        $this->initialized['phone'] = true;
         $this->phone = $phone;
         return $this;
     }
@@ -225,7 +222,6 @@ class ShipmentShipFrom extends \ArrayObject
      */
     public function setFaxNumber(string $faxNumber): self
     {
-        $this->initialized['faxNumber'] = true;
         $this->faxNumber = $faxNumber;
         return $this;
     }
@@ -247,7 +243,6 @@ class ShipmentShipFrom extends \ArrayObject
      */
     public function setAddress(ShipFromAddress $address): self
     {
-        $this->initialized['address'] = true;
         $this->address = $address;
         return $this;
     }
@@ -269,7 +264,6 @@ class ShipmentShipFrom extends \ArrayObject
      */
     public function setVendorInfo(ShipFromVendorInfo $vendorInfo): self
     {
-        $this->initialized['vendorInfo'] = true;
         $this->vendorInfo = $vendorInfo;
         return $this;
     }

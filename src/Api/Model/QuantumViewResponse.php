@@ -2,34 +2,37 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class QuantumViewResponse extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class QuantumViewResponse implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Contains Errors information tags along with the success/fail status of the QuantumView request.
      *
      * @var QuantumViewResponseResponse
      */
-    protected $response;
+    public QuantumViewResponseResponse $response;
     /**
      * The event that a user receives echoing Subscriber ID and information for subscription event, which is a subset of Tracking information specific to either packages coming or packages going, after subscription request is made, if the user requests for XML format.
      *
      * @var QuantumViewResponseQuantumViewEvents
      */
-    protected $quantumViewEvents;
+    public QuantumViewResponseQuantumViewEvents $quantumViewEvents;
     /**
      * Bookmarks the file for next retrieval, It is a base64Encoded String. It contains the combination of SubscriberID + SubscriptionName + File Name if the request is for all data. It contains SubscriberID if the request is for unread data. When a response comes back with a bookmark it indicates that there is more data. To fetch the remaining data, the requester should come back with the bookmark added to the original request.
      *
      * @var string
      */
-    protected $bookmark;
+    public string $bookmark;
+    public function definedProperties(): array
+    {
+        return ['response' => 'Response', 'quantumViewEvents' => 'QuantumViewEvents', 'bookmark' => 'Bookmark'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Contains Errors information tags along with the success/fail status of the QuantumView request.
      *
@@ -48,7 +51,6 @@ class QuantumViewResponse extends \ArrayObject
      */
     public function setResponse(QuantumViewResponseResponse $response): self
     {
-        $this->initialized['response'] = true;
         $this->response = $response;
         return $this;
     }
@@ -70,7 +72,6 @@ class QuantumViewResponse extends \ArrayObject
      */
     public function setQuantumViewEvents(QuantumViewResponseQuantumViewEvents $quantumViewEvents): self
     {
-        $this->initialized['quantumViewEvents'] = true;
         $this->quantumViewEvents = $quantumViewEvents;
         return $this;
     }
@@ -92,7 +93,6 @@ class QuantumViewResponse extends \ArrayObject
      */
     public function setBookmark(string $bookmark): self
     {
-        $this->initialized['bookmark'] = true;
         $this->bookmark = $bookmark;
         return $this;
     }

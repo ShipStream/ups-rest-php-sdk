@@ -27,38 +27,38 @@ class LabelRecoveryResponseLabelResultsNormalizer implements DenormalizerInterfa
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\LabelRecoveryResponseLabelResults();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\LabelRecoveryResponseLabelResults();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('TrackingNumber', $data)) {
-            $object->setTrackingNumber($data['TrackingNumber']);
+            $object->trackingNumber = $data['TrackingNumber'];
             unset($data['TrackingNumber']);
         }
         if (\array_key_exists('LabelImage', $data)) {
-            $object->setLabelImage($this->denormalizer->denormalize($data['LabelImage'], \ShipStream\Ups\Api\Model\LabelResultsLabelImage::class, 'json', $context));
+            $object->labelImage = $this->denormalizer->denormalize($data['LabelImage'], \ShipStream\Ups\Api\Model\LabelResultsLabelImage::class, 'json', $context);
             unset($data['LabelImage']);
         }
         if (\array_key_exists('MailInnovationsTrackingNumber', $data)) {
-            $object->setMailInnovationsTrackingNumber($data['MailInnovationsTrackingNumber']);
+            $object->mailInnovationsTrackingNumber = $data['MailInnovationsTrackingNumber'];
             unset($data['MailInnovationsTrackingNumber']);
         }
         if (\array_key_exists('MailInnovationsLabelImage', $data)) {
-            $object->setMailInnovationsLabelImage($this->denormalizer->denormalize($data['MailInnovationsLabelImage'], \ShipStream\Ups\Api\Model\LabelResultsMailInnovationsLabelImage::class, 'json', $context));
+            $object->mailInnovationsLabelImage = $this->denormalizer->denormalize($data['MailInnovationsLabelImage'], \ShipStream\Ups\Api\Model\LabelResultsMailInnovationsLabelImage::class, 'json', $context);
             unset($data['MailInnovationsLabelImage']);
         }
         if (\array_key_exists('Receipt', $data)) {
-            $object->setReceipt($this->denormalizer->denormalize($data['Receipt'], \ShipStream\Ups\Api\Model\LabelResultsReceipt::class, 'json', $context));
+            $object->receipt = $this->denormalizer->denormalize($data['Receipt'], \ShipStream\Ups\Api\Model\LabelResultsReceipt::class, 'json', $context);
             unset($data['Receipt']);
         }
         if (\array_key_exists('Form', $data)) {
-            $object->setForm($this->denormalizer->denormalize($data['Form'], \ShipStream\Ups\Api\Model\LabelResultsForm::class, 'json', $context));
+            $object->form = $this->denormalizer->denormalize($data['Form'], \ShipStream\Ups\Api\Model\LabelResultsForm::class, 'json', $context);
             unset($data['Form']);
         }
         foreach ($data as $key => $value) {
@@ -71,25 +71,29 @@ class LabelRecoveryResponseLabelResultsNormalizer implements DenormalizerInterfa
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('trackingNumber') && null !== $data->getTrackingNumber()) {
-            $dataArray['TrackingNumber'] = $data->getTrackingNumber();
+        if (array_key_exists('trackingNumber', get_object_vars($data)) && null !== ($data->trackingNumber ?? null)) {
+            $dataArray['TrackingNumber'] = $data->trackingNumber;
         }
-        if ($data->isInitialized('labelImage') && null !== $data->getLabelImage()) {
-            $dataArray['LabelImage'] = $this->normalizer->normalize($data->getLabelImage(), 'json', $context);
+        if (array_key_exists('labelImage', get_object_vars($data)) && null !== ($data->labelImage ?? null)) {
+            $normalized = $this->normalizer->normalize($data->labelImage, 'json', $context);
+            $dataArray['LabelImage'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
         }
-        if ($data->isInitialized('mailInnovationsTrackingNumber') && null !== $data->getMailInnovationsTrackingNumber()) {
-            $dataArray['MailInnovationsTrackingNumber'] = $data->getMailInnovationsTrackingNumber();
+        if (array_key_exists('mailInnovationsTrackingNumber', get_object_vars($data)) && null !== ($data->mailInnovationsTrackingNumber ?? null)) {
+            $dataArray['MailInnovationsTrackingNumber'] = $data->mailInnovationsTrackingNumber;
         }
-        if ($data->isInitialized('mailInnovationsLabelImage') && null !== $data->getMailInnovationsLabelImage()) {
-            $dataArray['MailInnovationsLabelImage'] = $this->normalizer->normalize($data->getMailInnovationsLabelImage(), 'json', $context);
+        if (array_key_exists('mailInnovationsLabelImage', get_object_vars($data)) && null !== ($data->mailInnovationsLabelImage ?? null)) {
+            $normalized_1 = $this->normalizer->normalize($data->mailInnovationsLabelImage, 'json', $context);
+            $dataArray['MailInnovationsLabelImage'] = \is_iterable($normalized_1) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
-        if ($data->isInitialized('receipt') && null !== $data->getReceipt()) {
-            $dataArray['Receipt'] = $this->normalizer->normalize($data->getReceipt(), 'json', $context);
+        if (array_key_exists('receipt', get_object_vars($data)) && null !== ($data->receipt ?? null)) {
+            $normalized_2 = $this->normalizer->normalize($data->receipt, 'json', $context);
+            $dataArray['Receipt'] = \is_iterable($normalized_2) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_2) : $normalized_2;
         }
-        if ($data->isInitialized('form') && null !== $data->getForm()) {
-            $dataArray['Form'] = $this->normalizer->normalize($data->getForm(), 'json', $context);
+        if (array_key_exists('form', get_object_vars($data)) && null !== ($data->form ?? null)) {
+            $normalized_3 = $this->normalizer->normalize($data->form, 'json', $context);
+            $dataArray['Form'] = \is_iterable($normalized_3) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_3) : $normalized_3;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

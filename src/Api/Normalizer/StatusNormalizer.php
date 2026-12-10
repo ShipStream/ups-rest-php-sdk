@@ -27,40 +27,42 @@ class StatusNormalizer implements DenormalizerInterface, NormalizerInterface, De
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\Status();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\Status();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('code', $data) && $data['code'] !== null) {
-            $object->setCode($data['code']);
+            $object->code = $data['code'];
             unset($data['code']);
         }
-        elseif (\array_key_exists('code', $data) && $data['code'] === null) {
-            $object->setCode(null);
+        elseif (\array_key_exists('code', $data)) {
+            $object->code = null;
+            unset($data['code']);
         }
         if (\array_key_exists('description', $data) && $data['description'] !== null) {
-            $object->setDescription($data['description']);
+            $object->description = $data['description'];
             unset($data['description']);
         }
-        elseif (\array_key_exists('description', $data) && $data['description'] === null) {
-            $object->setDescription(null);
+        elseif (\array_key_exists('description', $data)) {
+            $object->description = null;
+            unset($data['description']);
         }
         if (\array_key_exists('simplifiedTextDescription', $data)) {
-            $object->setSimplifiedTextDescription($data['simplifiedTextDescription']);
+            $object->simplifiedTextDescription = $data['simplifiedTextDescription'];
             unset($data['simplifiedTextDescription']);
         }
         if (\array_key_exists('statusCode', $data)) {
-            $object->setStatusCode($data['statusCode']);
+            $object->statusCode = $data['statusCode'];
             unset($data['statusCode']);
         }
         if (\array_key_exists('type', $data)) {
-            $object->setType($data['type']);
+            $object->type = $data['type'];
             unset($data['type']);
         }
         foreach ($data as $key => $value) {
@@ -73,22 +75,22 @@ class StatusNormalizer implements DenormalizerInterface, NormalizerInterface, De
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('code')) {
-            $dataArray['code'] = $data->getCode();
+        if (array_key_exists('code', get_object_vars($data)) && null !== ($data->code ?? null)) {
+            $dataArray['code'] = $data->code;
         }
-        if ($data->isInitialized('description')) {
-            $dataArray['description'] = $data->getDescription();
+        if (array_key_exists('description', get_object_vars($data)) && null !== ($data->description ?? null)) {
+            $dataArray['description'] = $data->description;
         }
-        if ($data->isInitialized('simplifiedTextDescription') && null !== $data->getSimplifiedTextDescription()) {
-            $dataArray['simplifiedTextDescription'] = $data->getSimplifiedTextDescription();
+        if (array_key_exists('simplifiedTextDescription', get_object_vars($data)) && null !== ($data->simplifiedTextDescription ?? null)) {
+            $dataArray['simplifiedTextDescription'] = $data->simplifiedTextDescription;
         }
-        if ($data->isInitialized('statusCode') && null !== $data->getStatusCode()) {
-            $dataArray['statusCode'] = $data->getStatusCode();
+        if (array_key_exists('statusCode', get_object_vars($data)) && null !== ($data->statusCode ?? null)) {
+            $dataArray['statusCode'] = $data->statusCode;
         }
-        if ($data->isInitialized('type') && null !== $data->getType()) {
-            $dataArray['type'] = $data->getType();
+        if (array_key_exists('type', get_object_vars($data)) && null !== ($data->type ?? null)) {
+            $dataArray['type'] = $data->type;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

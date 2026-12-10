@@ -2,28 +2,31 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class CommodityAdjustedWeight extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class CommodityAdjustedWeight implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Adjusted weight value for the commodity.
      *
      * @var string
      */
-    protected $value;
+    public string $value;
     /**
      * Unit of Measurement container for the Adjusted weight.
      *
      * @var AdjustedWeightUnitOfMeasurement
      */
-    protected $unitOfMeasurement;
+    public AdjustedWeightUnitOfMeasurement $unitOfMeasurement;
+    public function definedProperties(): array
+    {
+        return ['value' => 'Value', 'unitOfMeasurement' => 'UnitOfMeasurement'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Adjusted weight value for the commodity.
      *
@@ -42,7 +45,6 @@ class CommodityAdjustedWeight extends \ArrayObject
      */
     public function setValue(string $value): self
     {
-        $this->initialized['value'] = true;
         $this->value = $value;
         return $this;
     }
@@ -64,7 +66,6 @@ class CommodityAdjustedWeight extends \ArrayObject
      */
     public function setUnitOfMeasurement(AdjustedWeightUnitOfMeasurement $unitOfMeasurement): self
     {
-        $this->initialized['unitOfMeasurement'] = true;
         $this->unitOfMeasurement = $unitOfMeasurement;
         return $this;
     }

@@ -27,26 +27,26 @@ class FreightOptionsShipmentServiceOptionsNormalizer implements DenormalizerInte
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\FreightOptionsShipmentServiceOptions();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\FreightOptionsShipmentServiceOptions();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('OriginLiftGateIndicator', $data)) {
-            $object->setOriginLiftGateIndicator($data['OriginLiftGateIndicator']);
+            $object->originLiftGateIndicator = $data['OriginLiftGateIndicator'];
             unset($data['OriginLiftGateIndicator']);
         }
         if (\array_key_exists('DropoffAtUPSFacilityIndicator', $data)) {
-            $object->setDropoffAtUPSFacilityIndicator($data['DropoffAtUPSFacilityIndicator']);
+            $object->dropoffAtUPSFacilityIndicator = $data['DropoffAtUPSFacilityIndicator'];
             unset($data['DropoffAtUPSFacilityIndicator']);
         }
         if (\array_key_exists('HoldForPickupIndicator', $data)) {
-            $object->setHoldForPickupIndicator($data['HoldForPickupIndicator']);
+            $object->holdForPickupIndicator = $data['HoldForPickupIndicator'];
             unset($data['HoldForPickupIndicator']);
         }
         foreach ($data as $key => $value) {
@@ -59,16 +59,16 @@ class FreightOptionsShipmentServiceOptionsNormalizer implements DenormalizerInte
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('originLiftGateIndicator') && null !== $data->getOriginLiftGateIndicator()) {
-            $dataArray['OriginLiftGateIndicator'] = $data->getOriginLiftGateIndicator();
+        if (array_key_exists('originLiftGateIndicator', get_object_vars($data)) && null !== ($data->originLiftGateIndicator ?? null)) {
+            $dataArray['OriginLiftGateIndicator'] = $data->originLiftGateIndicator;
         }
-        if ($data->isInitialized('dropoffAtUPSFacilityIndicator') && null !== $data->getDropoffAtUPSFacilityIndicator()) {
-            $dataArray['DropoffAtUPSFacilityIndicator'] = $data->getDropoffAtUPSFacilityIndicator();
+        if (array_key_exists('dropoffAtUPSFacilityIndicator', get_object_vars($data)) && null !== ($data->dropoffAtUPSFacilityIndicator ?? null)) {
+            $dataArray['DropoffAtUPSFacilityIndicator'] = $data->dropoffAtUPSFacilityIndicator;
         }
-        if ($data->isInitialized('holdForPickupIndicator') && null !== $data->getHoldForPickupIndicator()) {
-            $dataArray['HoldForPickupIndicator'] = $data->getHoldForPickupIndicator();
+        if (array_key_exists('holdForPickupIndicator', get_object_vars($data)) && null !== ($data->holdForPickupIndicator ?? null)) {
+            $dataArray['HoldForPickupIndicator'] = $data->holdForPickupIndicator;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

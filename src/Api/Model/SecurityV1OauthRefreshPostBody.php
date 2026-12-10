@@ -2,28 +2,31 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class SecurityV1OauthRefreshPostBody extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class SecurityV1OauthRefreshPostBody implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Valid values: refresh_token
      *
      * @var string
      */
-    protected $grantType = 'refresh_token';
+    public string $grantType = 'refresh_token';
     /**
      * Refresh token from GenerateToken operation
      *
      * @var string
      */
-    protected $refreshToken;
+    public string $refreshToken;
+    public function definedProperties(): array
+    {
+        return ['grantType' => 'grant_type', 'refreshToken' => 'refresh_token'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Valid values: refresh_token
      *
@@ -42,7 +45,6 @@ class SecurityV1OauthRefreshPostBody extends \ArrayObject
      */
     public function setGrantType(string $grantType): self
     {
-        $this->initialized['grantType'] = true;
         $this->grantType = $grantType;
         return $this;
     }
@@ -64,7 +66,6 @@ class SecurityV1OauthRefreshPostBody extends \ArrayObject
      */
     public function setRefreshToken(string $refreshToken): self
     {
-        $this->initialized['refreshToken'] = true;
         $this->refreshToken = $refreshToken;
         return $this;
     }

@@ -2,22 +2,25 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class DeliveryCOD extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class DeliveryCOD implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * COD Amount container.
      *
      * @var CODCODAmount
      */
-    protected $cODAmount;
+    public CODCODAmount $cODAmount;
+    public function definedProperties(): array
+    {
+        return ['cODAmount' => 'CODAmount'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * COD Amount container.
      *
@@ -36,7 +39,6 @@ class DeliveryCOD extends \ArrayObject
      */
     public function setCODAmount(CODCODAmount $cODAmount): self
     {
-        $this->initialized['cODAmount'] = true;
         $this->cODAmount = $cODAmount;
         return $this;
     }

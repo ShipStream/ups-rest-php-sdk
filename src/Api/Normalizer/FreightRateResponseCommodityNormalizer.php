@@ -27,30 +27,30 @@ class FreightRateResponseCommodityNormalizer implements DenormalizerInterface, N
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\FreightRateResponseCommodity();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\FreightRateResponseCommodity();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('CommodityID', $data)) {
-            $object->setCommodityID($data['CommodityID']);
+            $object->commodityID = $data['CommodityID'];
             unset($data['CommodityID']);
         }
         if (\array_key_exists('Description', $data)) {
-            $object->setDescription($data['Description']);
+            $object->description = $data['Description'];
             unset($data['Description']);
         }
         if (\array_key_exists('Weight', $data)) {
-            $object->setWeight($this->denormalizer->denormalize($data['Weight'], \ShipStream\Ups\Api\Model\CommodityWeight::class, 'json', $context));
+            $object->weight = $this->denormalizer->denormalize($data['Weight'], \ShipStream\Ups\Api\Model\CommodityWeight::class, 'json', $context);
             unset($data['Weight']);
         }
         if (\array_key_exists('AdjustedWeight', $data)) {
-            $object->setAdjustedWeight($this->denormalizer->denormalize($data['AdjustedWeight'], \ShipStream\Ups\Api\Model\CommodityAdjustedWeight::class, 'json', $context));
+            $object->adjustedWeight = $this->denormalizer->denormalize($data['AdjustedWeight'], \ShipStream\Ups\Api\Model\CommodityAdjustedWeight::class, 'json', $context);
             unset($data['AdjustedWeight']);
         }
         foreach ($data as $key => $value) {
@@ -63,15 +63,17 @@ class FreightRateResponseCommodityNormalizer implements DenormalizerInterface, N
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('commodityID') && null !== $data->getCommodityID()) {
-            $dataArray['CommodityID'] = $data->getCommodityID();
+        if (array_key_exists('commodityID', get_object_vars($data)) && null !== ($data->commodityID ?? null)) {
+            $dataArray['CommodityID'] = $data->commodityID;
         }
-        $dataArray['Description'] = $data->getDescription();
-        $dataArray['Weight'] = $this->normalizer->normalize($data->getWeight(), 'json', $context);
-        if ($data->isInitialized('adjustedWeight') && null !== $data->getAdjustedWeight()) {
-            $dataArray['AdjustedWeight'] = $this->normalizer->normalize($data->getAdjustedWeight(), 'json', $context);
+        $dataArray['Description'] = $data->description;
+        $normalized = $data->weight === null ? null : $this->normalizer->normalize($data->weight, 'json', $context);
+        $dataArray['Weight'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
+        if (array_key_exists('adjustedWeight', get_object_vars($data)) && null !== ($data->adjustedWeight ?? null)) {
+            $normalized_1 = $this->normalizer->normalize($data->adjustedWeight, 'json', $context);
+            $dataArray['AdjustedWeight'] = \is_iterable($normalized_1) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

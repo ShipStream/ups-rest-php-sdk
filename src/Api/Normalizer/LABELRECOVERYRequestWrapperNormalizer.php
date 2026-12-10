@@ -27,18 +27,18 @@ class LABELRECOVERYRequestWrapperNormalizer implements DenormalizerInterface, No
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\LABELRECOVERYRequestWrapper();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\LABELRECOVERYRequestWrapper();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('LabelRecoveryRequest', $data)) {
-            $object->setLabelRecoveryRequest($this->denormalizer->denormalize($data['LabelRecoveryRequest'], \ShipStream\Ups\Api\Model\LabelRecoveryRequest::class, 'json', $context));
+            $object->labelRecoveryRequest = $this->denormalizer->denormalize($data['LabelRecoveryRequest'], \ShipStream\Ups\Api\Model\LabelRecoveryRequest::class, 'json', $context);
             unset($data['LabelRecoveryRequest']);
         }
         foreach ($data as $key => $value) {
@@ -51,8 +51,9 @@ class LABELRECOVERYRequestWrapperNormalizer implements DenormalizerInterface, No
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['LabelRecoveryRequest'] = $this->normalizer->normalize($data->getLabelRecoveryRequest(), 'json', $context);
-        foreach ($data as $key => $value) {
+        $normalized = $data->labelRecoveryRequest === null ? null : $this->normalizer->normalize($data->labelRecoveryRequest, 'json', $context);
+        $dataArray['LabelRecoveryRequest'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

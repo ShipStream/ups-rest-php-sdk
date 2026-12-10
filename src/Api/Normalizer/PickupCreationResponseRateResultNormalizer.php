@@ -27,26 +27,26 @@ class PickupCreationResponseRateResultNormalizer implements DenormalizerInterfac
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\PickupCreationResponseRateResult();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\PickupCreationResponseRateResult();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('Disclaimer', $data)) {
-            $object->setDisclaimer($this->denormalizer->denormalize($data['Disclaimer'], \ShipStream\Ups\Api\Model\RateResultDisclaimer::class, 'json', $context));
+            $object->disclaimer = $this->denormalizer->denormalize($data['Disclaimer'], \ShipStream\Ups\Api\Model\RateResultDisclaimer::class, 'json', $context);
             unset($data['Disclaimer']);
         }
         if (\array_key_exists('RateType', $data)) {
-            $object->setRateType($data['RateType']);
+            $object->rateType = $data['RateType'];
             unset($data['RateType']);
         }
         if (\array_key_exists('CurrencyCode', $data)) {
-            $object->setCurrencyCode($data['CurrencyCode']);
+            $object->currencyCode = $data['CurrencyCode'];
             unset($data['CurrencyCode']);
         }
         if (\array_key_exists('ChargeDetail', $data)) {
@@ -54,7 +54,7 @@ class PickupCreationResponseRateResultNormalizer implements DenormalizerInterfac
             foreach ($data['ChargeDetail'] as $value) {
                 $values[] = $this->denormalizer->denormalize($value, \ShipStream\Ups\Api\Model\RateResultChargeDetail::class, 'json', $context);
             }
-            $object->setChargeDetail($values);
+            $object->chargeDetail = $values;
             unset($data['ChargeDetail']);
         }
         if (\array_key_exists('TaxCharges', $data)) {
@@ -62,27 +62,27 @@ class PickupCreationResponseRateResultNormalizer implements DenormalizerInterfac
             foreach ($data['TaxCharges'] as $value_1) {
                 $values_1[] = $this->denormalizer->denormalize($value_1, \ShipStream\Ups\Api\Model\RateResultTaxCharges::class, 'json', $context);
             }
-            $object->setTaxCharges($values_1);
+            $object->taxCharges = $values_1;
             unset($data['TaxCharges']);
         }
         if (\array_key_exists('TotalTax', $data)) {
-            $object->setTotalTax($data['TotalTax']);
+            $object->totalTax = $data['TotalTax'];
             unset($data['TotalTax']);
         }
         if (\array_key_exists('GrandTotalOfAllCharge', $data)) {
-            $object->setGrandTotalOfAllCharge($data['GrandTotalOfAllCharge']);
+            $object->grandTotalOfAllCharge = $data['GrandTotalOfAllCharge'];
             unset($data['GrandTotalOfAllCharge']);
         }
         if (\array_key_exists('GrandTotalOfAllIncentedCharge', $data)) {
-            $object->setGrandTotalOfAllIncentedCharge($data['GrandTotalOfAllIncentedCharge']);
+            $object->grandTotalOfAllIncentedCharge = $data['GrandTotalOfAllIncentedCharge'];
             unset($data['GrandTotalOfAllIncentedCharge']);
         }
         if (\array_key_exists('PreTaxTotalCharge', $data)) {
-            $object->setPreTaxTotalCharge($data['PreTaxTotalCharge']);
+            $object->preTaxTotalCharge = $data['PreTaxTotalCharge'];
             unset($data['PreTaxTotalCharge']);
         }
         if (\array_key_exists('PreTaxTotalIncentedCharge', $data)) {
-            $object->setPreTaxTotalIncentedCharge($data['PreTaxTotalIncentedCharge']);
+            $object->preTaxTotalIncentedCharge = $data['PreTaxTotalIncentedCharge'];
             unset($data['PreTaxTotalIncentedCharge']);
         }
         foreach ($data as $key => $value_2) {
@@ -95,43 +95,46 @@ class PickupCreationResponseRateResultNormalizer implements DenormalizerInterfac
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('disclaimer') && null !== $data->getDisclaimer()) {
-            $dataArray['Disclaimer'] = $this->normalizer->normalize($data->getDisclaimer(), 'json', $context);
+        if (array_key_exists('disclaimer', get_object_vars($data)) && null !== ($data->disclaimer ?? null)) {
+            $normalized = $this->normalizer->normalize($data->disclaimer, 'json', $context);
+            $dataArray['Disclaimer'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
         }
-        if ($data->isInitialized('rateType') && null !== $data->getRateType()) {
-            $dataArray['RateType'] = $data->getRateType();
+        if (array_key_exists('rateType', get_object_vars($data)) && null !== ($data->rateType ?? null)) {
+            $dataArray['RateType'] = $data->rateType;
         }
-        if ($data->isInitialized('currencyCode') && null !== $data->getCurrencyCode()) {
-            $dataArray['CurrencyCode'] = $data->getCurrencyCode();
+        if (array_key_exists('currencyCode', get_object_vars($data)) && null !== ($data->currencyCode ?? null)) {
+            $dataArray['CurrencyCode'] = $data->currencyCode;
         }
-        if ($data->isInitialized('chargeDetail') && null !== $data->getChargeDetail()) {
+        if (array_key_exists('chargeDetail', get_object_vars($data)) && null !== ($data->chargeDetail ?? null)) {
             $values = [];
-            foreach ($data->getChargeDetail() as $value) {
-                $values[] = $this->normalizer->normalize($value, 'json', $context);
+            foreach ($data->chargeDetail as $value) {
+                $normalized_1 = $value === null ? null : $this->normalizer->normalize($value, 'json', $context);
+                $values[] = \is_iterable($normalized_1) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
             }
             $dataArray['ChargeDetail'] = $values;
         }
-        if ($data->isInitialized('taxCharges') && null !== $data->getTaxCharges()) {
+        if (array_key_exists('taxCharges', get_object_vars($data)) && null !== ($data->taxCharges ?? null)) {
             $values_1 = [];
-            foreach ($data->getTaxCharges() as $value_1) {
-                $values_1[] = $this->normalizer->normalize($value_1, 'json', $context);
+            foreach ($data->taxCharges as $value_1) {
+                $normalized_2 = $value_1 === null ? null : $this->normalizer->normalize($value_1, 'json', $context);
+                $values_1[] = \is_iterable($normalized_2) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_2) : $normalized_2;
             }
             $dataArray['TaxCharges'] = $values_1;
         }
-        if ($data->isInitialized('totalTax') && null !== $data->getTotalTax()) {
-            $dataArray['TotalTax'] = $data->getTotalTax();
+        if (array_key_exists('totalTax', get_object_vars($data)) && null !== ($data->totalTax ?? null)) {
+            $dataArray['TotalTax'] = $data->totalTax;
         }
-        $dataArray['GrandTotalOfAllCharge'] = $data->getGrandTotalOfAllCharge();
-        if ($data->isInitialized('grandTotalOfAllIncentedCharge') && null !== $data->getGrandTotalOfAllIncentedCharge()) {
-            $dataArray['GrandTotalOfAllIncentedCharge'] = $data->getGrandTotalOfAllIncentedCharge();
+        $dataArray['GrandTotalOfAllCharge'] = $data->grandTotalOfAllCharge;
+        if (array_key_exists('grandTotalOfAllIncentedCharge', get_object_vars($data)) && null !== ($data->grandTotalOfAllIncentedCharge ?? null)) {
+            $dataArray['GrandTotalOfAllIncentedCharge'] = $data->grandTotalOfAllIncentedCharge;
         }
-        if ($data->isInitialized('preTaxTotalCharge') && null !== $data->getPreTaxTotalCharge()) {
-            $dataArray['PreTaxTotalCharge'] = $data->getPreTaxTotalCharge();
+        if (array_key_exists('preTaxTotalCharge', get_object_vars($data)) && null !== ($data->preTaxTotalCharge ?? null)) {
+            $dataArray['PreTaxTotalCharge'] = $data->preTaxTotalCharge;
         }
-        if ($data->isInitialized('preTaxTotalIncentedCharge') && null !== $data->getPreTaxTotalIncentedCharge()) {
-            $dataArray['PreTaxTotalIncentedCharge'] = $data->getPreTaxTotalIncentedCharge();
+        if (array_key_exists('preTaxTotalIncentedCharge', get_object_vars($data)) && null !== ($data->preTaxTotalIncentedCharge ?? null)) {
+            $dataArray['PreTaxTotalIncentedCharge'] = $data->preTaxTotalIncentedCharge;
         }
-        foreach ($data as $key => $value_2) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_2) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value_2;
             }

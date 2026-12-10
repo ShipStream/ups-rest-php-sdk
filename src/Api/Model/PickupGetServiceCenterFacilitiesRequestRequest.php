@@ -2,22 +2,25 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class PickupGetServiceCenterFacilitiesRequestRequest extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class PickupGetServiceCenterFacilitiesRequestRequest implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * TransactionReference identifies transactions between client and server.
      *
      * @var RequestTransactionReference
      */
-    protected $transactionReference;
+    public RequestTransactionReference $transactionReference;
+    public function definedProperties(): array
+    {
+        return ['transactionReference' => 'TransactionReference'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * TransactionReference identifies transactions between client and server.
      *
@@ -36,7 +39,6 @@ class PickupGetServiceCenterFacilitiesRequestRequest extends \ArrayObject
      */
     public function setTransactionReference(RequestTransactionReference $transactionReference): self
     {
-        $this->initialized['transactionReference'] = true;
         $this->transactionReference = $transactionReference;
         return $this;
     }

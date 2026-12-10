@@ -2,34 +2,37 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class DocumentsImage extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class DocumentsImage implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Image Type Container.
      *
      * @var ImageType
      */
-    protected $type;
+    public ImageType $type;
     /**
      * Base 64 encoded graphic image.
      *
      * @var string
      */
-    protected $graphicImage;
+    public string $graphicImage;
     /**
      * ImageFormat Container.
      *
      * @var ImageFormat
      */
-    protected $format;
+    public ImageFormat $format;
+    public function definedProperties(): array
+    {
+        return ['type' => 'Type', 'graphicImage' => 'GraphicImage', 'format' => 'Format'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Image Type Container.
      *
@@ -48,7 +51,6 @@ class DocumentsImage extends \ArrayObject
      */
     public function setType(ImageType $type): self
     {
-        $this->initialized['type'] = true;
         $this->type = $type;
         return $this;
     }
@@ -70,7 +72,6 @@ class DocumentsImage extends \ArrayObject
      */
     public function setGraphicImage(string $graphicImage): self
     {
-        $this->initialized['graphicImage'] = true;
         $this->graphicImage = $graphicImage;
         return $this;
     }
@@ -92,7 +93,6 @@ class DocumentsImage extends \ArrayObject
      */
     public function setFormat(ImageFormat $format): self
     {
-        $this->initialized['format'] = true;
         $this->format = $format;
         return $this;
     }

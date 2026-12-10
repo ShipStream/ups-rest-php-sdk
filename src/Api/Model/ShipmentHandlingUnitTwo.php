@@ -2,28 +2,31 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class ShipmentHandlingUnitTwo extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class ShipmentHandlingUnitTwo implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Quantity of the handling unit.
      *
      * @var string
      */
-    protected $quantity;
+    public string $quantity;
     /**
      * HandlingUnit Type Container.
      *
      * @var HandlingUnitTwoType
      */
-    protected $type;
+    public HandlingUnitTwoType $type;
+    public function definedProperties(): array
+    {
+        return ['quantity' => 'Quantity', 'type' => 'Type'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Quantity of the handling unit.
      *
@@ -42,7 +45,6 @@ class ShipmentHandlingUnitTwo extends \ArrayObject
      */
     public function setQuantity(string $quantity): self
     {
-        $this->initialized['quantity'] = true;
         $this->quantity = $quantity;
         return $this;
     }
@@ -64,7 +66,6 @@ class ShipmentHandlingUnitTwo extends \ArrayObject
      */
     public function setType(HandlingUnitTwoType $type): self
     {
-        $this->initialized['type'] = true;
         $this->type = $type;
         return $this;
     }

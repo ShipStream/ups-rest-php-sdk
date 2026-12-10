@@ -2,40 +2,43 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class PackageDimensions extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class PackageDimensions implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * UnitOfMeasurement Container.
      *
      * @var DimensionsUnitOfMeasurement
      */
-    protected $unitOfMeasurement;
+    public DimensionsUnitOfMeasurement $unitOfMeasurement;
     /**
      * Package length. Length must be the longest dimension of the container.  Valid values are 0 to 108 IN and 0 to 270 CM.
      *
      * @var string
      */
-    protected $length;
+    public string $length;
     /**
      * Package width.
      *
      * @var string
      */
-    protected $width;
+    public string $width;
     /**
      * Package height.
      *
      * @var string
      */
-    protected $height;
+    public string $height;
+    public function definedProperties(): array
+    {
+        return ['unitOfMeasurement' => 'UnitOfMeasurement', 'length' => 'Length', 'width' => 'Width', 'height' => 'Height'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * UnitOfMeasurement Container.
      *
@@ -54,7 +57,6 @@ class PackageDimensions extends \ArrayObject
      */
     public function setUnitOfMeasurement(DimensionsUnitOfMeasurement $unitOfMeasurement): self
     {
-        $this->initialized['unitOfMeasurement'] = true;
         $this->unitOfMeasurement = $unitOfMeasurement;
         return $this;
     }
@@ -76,7 +78,6 @@ class PackageDimensions extends \ArrayObject
      */
     public function setLength(string $length): self
     {
-        $this->initialized['length'] = true;
         $this->length = $length;
         return $this;
     }
@@ -98,7 +99,6 @@ class PackageDimensions extends \ArrayObject
      */
     public function setWidth(string $width): self
     {
-        $this->initialized['width'] = true;
         $this->width = $width;
         return $this;
     }
@@ -120,7 +120,6 @@ class PackageDimensions extends \ArrayObject
      */
     public function setHeight(string $height): self
     {
-        $this->initialized['height'] = true;
         $this->height = $height;
         return $this;
     }

@@ -27,22 +27,22 @@ class PreAlertNotificationLocaleNormalizer implements DenormalizerInterface, Nor
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\PreAlertNotificationLocale();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\PreAlertNotificationLocale();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('Language', $data)) {
-            $object->setLanguage($data['Language']);
+            $object->language = $data['Language'];
             unset($data['Language']);
         }
         if (\array_key_exists('Dialect', $data)) {
-            $object->setDialect($data['Dialect']);
+            $object->dialect = $data['Dialect'];
             unset($data['Dialect']);
         }
         foreach ($data as $key => $value) {
@@ -55,9 +55,9 @@ class PreAlertNotificationLocaleNormalizer implements DenormalizerInterface, Nor
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['Language'] = $data->getLanguage();
-        $dataArray['Dialect'] = $data->getDialect();
-        foreach ($data as $key => $value) {
+        $dataArray['Language'] = $data->language;
+        $dataArray['Dialect'] = $data->dialect;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

@@ -27,26 +27,26 @@ class PackageServiceOptionsDryIceNormalizer implements DenormalizerInterface, No
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\PackageServiceOptionsDryIce();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\PackageServiceOptionsDryIce();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('RegulationSet', $data)) {
-            $object->setRegulationSet($data['RegulationSet']);
+            $object->regulationSet = $data['RegulationSet'];
             unset($data['RegulationSet']);
         }
         if (\array_key_exists('DryIceWeight', $data)) {
-            $object->setDryIceWeight($this->denormalizer->denormalize($data['DryIceWeight'], \ShipStream\Ups\Api\Model\DryIceDryIceWeight::class, 'json', $context));
+            $object->dryIceWeight = $this->denormalizer->denormalize($data['DryIceWeight'], \ShipStream\Ups\Api\Model\DryIceDryIceWeight::class, 'json', $context);
             unset($data['DryIceWeight']);
         }
         if (\array_key_exists('MedicalUseIndicator', $data)) {
-            $object->setMedicalUseIndicator($data['MedicalUseIndicator']);
+            $object->medicalUseIndicator = $data['MedicalUseIndicator'];
             unset($data['MedicalUseIndicator']);
         }
         foreach ($data as $key => $value) {
@@ -59,12 +59,13 @@ class PackageServiceOptionsDryIceNormalizer implements DenormalizerInterface, No
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['RegulationSet'] = $data->getRegulationSet();
-        $dataArray['DryIceWeight'] = $this->normalizer->normalize($data->getDryIceWeight(), 'json', $context);
-        if ($data->isInitialized('medicalUseIndicator') && null !== $data->getMedicalUseIndicator()) {
-            $dataArray['MedicalUseIndicator'] = $data->getMedicalUseIndicator();
+        $dataArray['RegulationSet'] = $data->regulationSet;
+        $normalized = $data->dryIceWeight === null ? null : $this->normalizer->normalize($data->dryIceWeight, 'json', $context);
+        $dataArray['DryIceWeight'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
+        if (array_key_exists('medicalUseIndicator', get_object_vars($data)) && null !== ($data->medicalUseIndicator ?? null)) {
+            $dataArray['MedicalUseIndicator'] = $data->medicalUseIndicator;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

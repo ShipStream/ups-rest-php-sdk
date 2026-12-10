@@ -27,22 +27,22 @@ class TransportationPickUpSchedulePickUpNormalizer implements DenormalizerInterf
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\TransportationPickUpSchedulePickUp();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\TransportationPickUpSchedulePickUp();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('DayOfWeek', $data)) {
-            $object->setDayOfWeek($data['DayOfWeek']);
+            $object->dayOfWeek = $data['DayOfWeek'];
             unset($data['DayOfWeek']);
         }
         if (\array_key_exists('PickUpDetails', $data)) {
-            $object->setPickUpDetails($this->denormalizer->denormalize($data['PickUpDetails'], \ShipStream\Ups\Api\Model\PickUpPickUpDetails::class, 'json', $context));
+            $object->pickUpDetails = $this->denormalizer->denormalize($data['PickUpDetails'], \ShipStream\Ups\Api\Model\PickUpPickUpDetails::class, 'json', $context);
             unset($data['PickUpDetails']);
         }
         foreach ($data as $key => $value) {
@@ -55,9 +55,10 @@ class TransportationPickUpSchedulePickUpNormalizer implements DenormalizerInterf
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['DayOfWeek'] = $data->getDayOfWeek();
-        $dataArray['PickUpDetails'] = $this->normalizer->normalize($data->getPickUpDetails(), 'json', $context);
-        foreach ($data as $key => $value) {
+        $dataArray['DayOfWeek'] = $data->dayOfWeek;
+        $normalized = $data->pickUpDetails === null ? null : $this->normalizer->normalize($data->pickUpDetails, 'json', $context);
+        $dataArray['PickUpDetails'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

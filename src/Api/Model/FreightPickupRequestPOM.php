@@ -2,36 +2,39 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class FreightPickupRequestPOM extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class FreightPickupRequestPOM implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Identifies the kind of number used to identify the Pickup Notifications for LTL shipment.
      * Must provide a POMNumber if the POMNumberType field is populated.
      *
      * @var string
      */
-    protected $pOMNumber;
+    public string $pOMNumber;
     /**
      * Identifies the type used to identify the Pickup Notifications for LTL shipments.  Must provide if POMNumber is populated.
      * For valid values, see POMNumberType Values in the Appendix.  The values must match a type defined, case sensitive.
      *
      * @var string
      */
-    protected $pOMNumberType;
+    public string $pOMNumberType;
     /**
      * Container for pre-pickup notifications events
      *
      * @var POMPickupNotifications
      */
-    protected $pickupNotifications;
+    public POMPickupNotifications $pickupNotifications;
+    public function definedProperties(): array
+    {
+        return ['pOMNumber' => 'POMNumber', 'pOMNumberType' => 'POMNumberType', 'pickupNotifications' => 'PickupNotifications'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Identifies the kind of number used to identify the Pickup Notifications for LTL shipment.
      * Must provide a POMNumber if the POMNumberType field is populated.
@@ -43,16 +46,15 @@ class FreightPickupRequestPOM extends \ArrayObject
         return $this->pOMNumber;
     }
     /**
-    * Identifies the kind of number used to identify the Pickup Notifications for LTL shipment.
-    Must provide a POMNumber if the POMNumberType field is populated.
-    *
-    * @param string $pOMNumber
-    *
-    * @return self
-    */
+     * Identifies the kind of number used to identify the Pickup Notifications for LTL shipment.
+     * Must provide a POMNumber if the POMNumberType field is populated.
+     *
+     * @param string $pOMNumber
+     *
+     * @return self
+     */
     public function setPOMNumber(string $pOMNumber): self
     {
-        $this->initialized['pOMNumber'] = true;
         $this->pOMNumber = $pOMNumber;
         return $this;
     }
@@ -67,16 +69,15 @@ class FreightPickupRequestPOM extends \ArrayObject
         return $this->pOMNumberType;
     }
     /**
-    * Identifies the type used to identify the Pickup Notifications for LTL shipments.  Must provide if POMNumber is populated.
-    For valid values, see POMNumberType Values in the Appendix.  The values must match a type defined, case sensitive.
-    *
-    * @param string $pOMNumberType
-    *
-    * @return self
-    */
+     * Identifies the type used to identify the Pickup Notifications for LTL shipments.  Must provide if POMNumber is populated.
+     * For valid values, see POMNumberType Values in the Appendix.  The values must match a type defined, case sensitive.
+     *
+     * @param string $pOMNumberType
+     *
+     * @return self
+     */
     public function setPOMNumberType(string $pOMNumberType): self
     {
-        $this->initialized['pOMNumberType'] = true;
         $this->pOMNumberType = $pOMNumberType;
         return $this;
     }
@@ -98,7 +99,6 @@ class FreightPickupRequestPOM extends \ArrayObject
      */
     public function setPickupNotifications(POMPickupNotifications $pickupNotifications): self
     {
-        $this->initialized['pickupNotifications'] = true;
         $this->pickupNotifications = $pickupNotifications;
         return $this;
     }

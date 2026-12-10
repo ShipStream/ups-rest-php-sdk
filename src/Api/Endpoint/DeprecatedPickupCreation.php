@@ -14,10 +14,10 @@ class DeprecatedPickupCreation extends \ShipStream\Ups\Api\Runtime\Client\BaseEn
     - v1607
     - v1707
     * @param \ShipStream\Ups\Api\Model\PICKUPCreationRequestWrapper $requestBody
-    * @param array $headerParameters {
-    *     @var string $transId An identifier unique to the request. Length 32
-    *     @var string $transactionSrc An identifier of the client/source application that is making the request.Length 512
-    * }
+    * @param array{
+    *    "transId"?: string, //An identifier unique to the request. Length 32
+    *    "transactionSrc"?: string, //An identifier of the client/source application that is making the request.Length 512
+    * } $headerParameters
     */
     public function __construct(string $deprecatedVersion, \ShipStream\Ups\Api\Model\PICKUPCreationRequestWrapper $requestBody, array $headerParameters = [])
     {
@@ -32,12 +32,12 @@ class DeprecatedPickupCreation extends \ShipStream\Ups\Api\Runtime\Client\BaseEn
     }
     public function getUri(): string
     {
-        return str_replace(['{deprecatedVersion}'], [$this->deprecatedVersion], '/pickupcreation/{deprecatedVersion}/pickup');
+        return str_replace(['{deprecatedVersion}'], [rawurlencode($this->deprecatedVersion)], '/pickupcreation/{deprecatedVersion}/pickup');
     }
-    public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer, $streamFactory = null): array
+    public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
         if ($this->body instanceof \ShipStream\Ups\Api\Model\PICKUPCreationRequestWrapper) {
-            return [['Content-Type' => ['application/json']], $serializer->serialize($this->body, 'json')];
+            return [['Content-Type' => ['application/json']], \ShipStream\Ups\Api\Runtime\Client\JsonPayload::encode($serializer, $this->body)];
         }
         return [[], null];
     }
@@ -62,33 +62,41 @@ class DeprecatedPickupCreation extends \ShipStream\Ups\Api\Runtime\Client\BaseEn
      * @throws \ShipStream\Ups\Api\Exception\DeprecatedPickupCreationUnauthorizedException
      * @throws \ShipStream\Ups\Api\Exception\DeprecatedPickupCreationForbiddenException
      * @throws \ShipStream\Ups\Api\Exception\DeprecatedPickupCreationTooManyRequestsException
-     * @throws \ShipStream\Ups\Api\Exception\UnexpectedStatusCodeException
+     * @throws \ShipStream\Ups\Api\Exception\BadResponseException
      *
      * @return \ShipStream\Ups\Api\Model\PICKUPCreationResponseWrapper
      */
-    protected function transformResponseBody(\Psr\Http\Message\ResponseInterface $response, \Symfony\Component\Serializer\SerializerInterface $serializer, ?string $contentType = null)
+    protected function transformResponseBody(\Symfony\Contracts\HttpClient\ResponseInterface $response, \Symfony\Component\Serializer\SerializerInterface $serializer, ?string $contentType = null)
     {
         $status = $response->getStatusCode();
-        $body = (string) $response->getBody();
-        if (is_null($contentType) === false && (200 === $status && mb_strpos(strtolower($contentType), 'application/json') !== false)) {
+        $body = $response->getContent(false);
+        if ($contentType !== null && (200 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
             return $serializer->deserialize($body, 'ShipStream\Ups\Api\Model\PICKUPCreationResponseWrapper', 'json');
         }
-        if (is_null($contentType) === false && (400 === $status && mb_strpos(strtolower($contentType), 'application/json') !== false)) {
+        if ($contentType !== null && (400 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
             throw new \ShipStream\Ups\Api\Exception\DeprecatedPickupCreationBadRequestException($serializer->deserialize($body, 'ShipStream\Ups\Api\Model\ErrorResponse', 'json'), $response);
         }
-        if (is_null($contentType) === false && (401 === $status && mb_strpos(strtolower($contentType), 'application/json') !== false)) {
+        if ($contentType !== null && (401 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
             throw new \ShipStream\Ups\Api\Exception\DeprecatedPickupCreationUnauthorizedException($serializer->deserialize($body, 'ShipStream\Ups\Api\Model\ErrorResponse', 'json'), $response);
         }
-        if (is_null($contentType) === false && (403 === $status && mb_strpos(strtolower($contentType), 'application/json') !== false)) {
+        if ($contentType !== null && (403 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
             throw new \ShipStream\Ups\Api\Exception\DeprecatedPickupCreationForbiddenException($serializer->deserialize($body, 'ShipStream\Ups\Api\Model\ErrorResponse', 'json'), $response);
         }
-        if (is_null($contentType) === false && (429 === $status && mb_strpos(strtolower($contentType), 'application/json') !== false)) {
+        if ($contentType !== null && (429 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
             throw new \ShipStream\Ups\Api\Exception\DeprecatedPickupCreationTooManyRequestsException($serializer->deserialize($body, 'ShipStream\Ups\Api\Model\ErrorResponse', 'json'), $response);
         }
-        throw new \ShipStream\Ups\Api\Exception\UnexpectedStatusCodeException($status, $body);
+        throw new \ShipStream\Ups\Api\Exception\BadResponseException($status, $body, $response);
     }
     public function getAuthenticationScopes(): array
     {
         return ['oauth2'];
+    }
+    public function getFetchMode(): string
+    {
+        return \Jane\Component\OpenApiRuntime\Client\FetchMode::Eager->value;
+    }
+    public function getTargetClass(): ?string
+    {
+        return null;
     }
 }

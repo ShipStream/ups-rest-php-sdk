@@ -2,46 +2,49 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class AvailableLocationAttributesOptionCode extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class AvailableLocationAttributesOptionCode implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * The valid list of codes and description for Retail Locations or Additional Services or Pro-gram Types that are currently available in the database. This can be obtained by a separate type of request (Request Option 8, 16, 24, 32, 40, 48 and 56).
      *
      * @var string
      */
-    protected $code;
+    public string $code;
     /**
      * Description is only applicable for Program types and Additional Services. It is not provided with Location detail. It is only provided when the request is for All available additional ser-vices or all available Program types. Text will be displayed in the locale requested.
      *
      * @var string
      */
-    protected $description;
+    public string $description;
     /**
      * Name will indicate the name of Location/Retail Location or Additional Services or Program Types depending on the option code. Text will be displayed in the locale requested.
      *
      * @var string
      */
-    protected $name;
+    public string $name;
     /**
      * N/A
      *
      * @var string
      */
-    protected $category;
+    public string $category;
     /**
      * Container to hold information regarding pickup details for each day of the week.
      *
      * @var AvailableLocationAttributesOptionCodeTransportationPickUpSchedule
      */
-    protected $transportationPickUpSchedule;
+    public AvailableLocationAttributesOptionCodeTransportationPickUpSchedule $transportationPickUpSchedule;
+    public function definedProperties(): array
+    {
+        return ['code' => 'Code', 'description' => 'Description', 'name' => 'Name', 'category' => 'Category', 'transportationPickUpSchedule' => 'TransportationPickUpSchedule'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * The valid list of codes and description for Retail Locations or Additional Services or Pro-gram Types that are currently available in the database. This can be obtained by a separate type of request (Request Option 8, 16, 24, 32, 40, 48 and 56).
      *
@@ -60,7 +63,6 @@ class AvailableLocationAttributesOptionCode extends \ArrayObject
      */
     public function setCode(string $code): self
     {
-        $this->initialized['code'] = true;
         $this->code = $code;
         return $this;
     }
@@ -82,7 +84,6 @@ class AvailableLocationAttributesOptionCode extends \ArrayObject
      */
     public function setDescription(string $description): self
     {
-        $this->initialized['description'] = true;
         $this->description = $description;
         return $this;
     }
@@ -104,7 +105,6 @@ class AvailableLocationAttributesOptionCode extends \ArrayObject
      */
     public function setName(string $name): self
     {
-        $this->initialized['name'] = true;
         $this->name = $name;
         return $this;
     }
@@ -126,7 +126,6 @@ class AvailableLocationAttributesOptionCode extends \ArrayObject
      */
     public function setCategory(string $category): self
     {
-        $this->initialized['category'] = true;
         $this->category = $category;
         return $this;
     }
@@ -148,7 +147,6 @@ class AvailableLocationAttributesOptionCode extends \ArrayObject
      */
     public function setTransportationPickUpSchedule(AvailableLocationAttributesOptionCodeTransportationPickUpSchedule $transportationPickUpSchedule): self
     {
-        $this->initialized['transportationPickUpSchedule'] = true;
         $this->transportationPickUpSchedule = $transportationPickUpSchedule;
         return $this;
     }

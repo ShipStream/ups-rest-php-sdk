@@ -2,16 +2,11 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class ShipmentDGSignatoryInfo extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class ShipmentDGSignatoryInfo implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Name of the person signing the declaration.
      * 
@@ -19,26 +14,26 @@ class ShipmentDGSignatoryInfo extends \ArrayObject
      *
      * @var string
      */
-    protected $name;
+    public string $name;
     /**
      * Title of the person signing the declaration.
      * Note: The title of the person or department he/she is employed with, are both acceptable.
      *
      * @var string
      */
-    protected $title;
+    public string $title;
     /**
      * The city of the Signatory.
      *
      * @var string
      */
-    protected $place;
+    public string $place;
     /**
      * Date of signing the declaration form.  Valid format is YYYYMMDD.
      *
      * @var string
      */
-    protected $date;
+    public string $date;
     /**
      * Valid values:
      * 01 = Shipment level
@@ -47,16 +42,24 @@ class ShipmentDGSignatoryInfo extends \ArrayObject
      *
      * @var string
      */
-    protected $shipperDeclaration;
+    public string $shipperDeclaration;
     /**
      * Dangerous Goods Paper Upload Only Indicator. DG Paper will not be returned in response if UploadOnlyIndicator present.
      *
      * @var string
      */
-    protected $uploadOnlyIndicator;
+    public string $uploadOnlyIndicator;
+    public function definedProperties(): array
+    {
+        return ['name' => 'Name', 'title' => 'Title', 'place' => 'Place', 'date' => 'Date', 'shipperDeclaration' => 'ShipperDeclaration', 'uploadOnlyIndicator' => 'UploadOnlyIndicator'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Name of the person signing the declaration.
-     * 
+     *
      * Note: The name of person or department he/she is employed with, are both acceptable.
      *
      * @return string
@@ -66,17 +69,16 @@ class ShipmentDGSignatoryInfo extends \ArrayObject
         return $this->name;
     }
     /**
-    * Name of the person signing the declaration. 
-    
-    Note: The name of person or department he/she is employed with, are both acceptable.
-    *
-    * @param string $name
-    *
-    * @return self
-    */
+     * Name of the person signing the declaration.
+     *
+     * Note: The name of person or department he/she is employed with, are both acceptable.
+     *
+     * @param string $name
+     *
+     * @return self
+     */
     public function setName(string $name): self
     {
-        $this->initialized['name'] = true;
         $this->name = $name;
         return $this;
     }
@@ -91,16 +93,15 @@ class ShipmentDGSignatoryInfo extends \ArrayObject
         return $this->title;
     }
     /**
-    * Title of the person signing the declaration.
-    Note: The title of the person or department he/she is employed with, are both acceptable.
-    *
-    * @param string $title
-    *
-    * @return self
-    */
+     * Title of the person signing the declaration.
+     * Note: The title of the person or department he/she is employed with, are both acceptable.
+     *
+     * @param string $title
+     *
+     * @return self
+     */
     public function setTitle(string $title): self
     {
-        $this->initialized['title'] = true;
         $this->title = $title;
         return $this;
     }
@@ -122,7 +123,6 @@ class ShipmentDGSignatoryInfo extends \ArrayObject
      */
     public function setPlace(string $place): self
     {
-        $this->initialized['place'] = true;
         $this->place = $place;
         return $this;
     }
@@ -144,7 +144,6 @@ class ShipmentDGSignatoryInfo extends \ArrayObject
      */
     public function setDate(string $date): self
     {
-        $this->initialized['date'] = true;
         $this->date = $date;
         return $this;
     }
@@ -161,18 +160,17 @@ class ShipmentDGSignatoryInfo extends \ArrayObject
         return $this->shipperDeclaration;
     }
     /**
-    * Valid values:
-    01 = Shipment level
-    02 = Package level                                           
-     Valid only for the Shipper Declaration paper. If missing or invalid DGPaperImage will be returned at package level.
-    *
-    * @param string $shipperDeclaration
-    *
-    * @return self
-    */
+     * Valid values:
+     * 01 = Shipment level
+     * 02 = Package level
+     *   Valid only for the Shipper Declaration paper. If missing or invalid DGPaperImage will be returned at package level.
+     *
+     * @param string $shipperDeclaration
+     *
+     * @return self
+     */
     public function setShipperDeclaration(string $shipperDeclaration): self
     {
-        $this->initialized['shipperDeclaration'] = true;
         $this->shipperDeclaration = $shipperDeclaration;
         return $this;
     }
@@ -194,7 +192,6 @@ class ShipmentDGSignatoryInfo extends \ArrayObject
      */
     public function setUploadOnlyIndicator(string $uploadOnlyIndicator): self
     {
-        $this->initialized['uploadOnlyIndicator'] = true;
         $this->uploadOnlyIndicator = $uploadOnlyIndicator;
         return $this;
     }

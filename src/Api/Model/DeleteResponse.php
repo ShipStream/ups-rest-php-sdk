@@ -2,22 +2,25 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class DeleteResponse extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class DeleteResponse implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Response container.
      *
      * @var DeleteResponseResponse
      */
-    protected $response;
+    public DeleteResponseResponse $response;
+    public function definedProperties(): array
+    {
+        return ['response' => 'Response'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Response container.
      *
@@ -36,7 +39,6 @@ class DeleteResponse extends \ArrayObject
      */
     public function setResponse(DeleteResponseResponse $response): self
     {
-        $this->initialized['response'] = true;
         $this->response = $response;
         return $this;
     }

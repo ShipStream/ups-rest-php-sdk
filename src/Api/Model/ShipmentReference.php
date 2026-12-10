@@ -2,42 +2,45 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class ShipmentReference extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class ShipmentReference implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Reference Number Container.
      *
      * @var ReferenceNumber
      */
-    protected $number;
+    public ReferenceNumber $number;
     /**
      * The presence of the tag BarCodeIndicator indicates that the reference at index 1 is bar-coded.
      *
      * @var string
      */
-    protected $barCodeIndicator;
+    public string $barCodeIndicator;
     /**
      * Number of cartons attached to this reference.
      * Strongly recommended for ground services.
      *
      * @var string
      */
-    protected $numberOfCartons;
+    public string $numberOfCartons;
     /**
      * Reference Weight Container.
      * Strongly recommended for ground services.Ignored for air services.
      *
      * @var ReferenceWeight
      */
-    protected $weight;
+    public ReferenceWeight $weight;
+    public function definedProperties(): array
+    {
+        return ['number' => 'Number', 'barCodeIndicator' => 'BarCodeIndicator', 'numberOfCartons' => 'NumberOfCartons', 'weight' => 'Weight'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Reference Number Container.
      *
@@ -56,7 +59,6 @@ class ShipmentReference extends \ArrayObject
      */
     public function setNumber(ReferenceNumber $number): self
     {
-        $this->initialized['number'] = true;
         $this->number = $number;
         return $this;
     }
@@ -78,7 +80,6 @@ class ShipmentReference extends \ArrayObject
      */
     public function setBarCodeIndicator(string $barCodeIndicator): self
     {
-        $this->initialized['barCodeIndicator'] = true;
         $this->barCodeIndicator = $barCodeIndicator;
         return $this;
     }
@@ -93,16 +94,15 @@ class ShipmentReference extends \ArrayObject
         return $this->numberOfCartons;
     }
     /**
-    * Number of cartons attached to this reference.
-    Strongly recommended for ground services.
-    *
-    * @param string $numberOfCartons
-    *
-    * @return self
-    */
+     * Number of cartons attached to this reference.
+     * Strongly recommended for ground services.
+     *
+     * @param string $numberOfCartons
+     *
+     * @return self
+     */
     public function setNumberOfCartons(string $numberOfCartons): self
     {
-        $this->initialized['numberOfCartons'] = true;
         $this->numberOfCartons = $numberOfCartons;
         return $this;
     }
@@ -117,16 +117,15 @@ class ShipmentReference extends \ArrayObject
         return $this->weight;
     }
     /**
-    * Reference Weight Container.
-    Strongly recommended for ground services.Ignored for air services.
-    *
-    * @param ReferenceWeight $weight
-    *
-    * @return self
-    */
+     * Reference Weight Container.
+     * Strongly recommended for ground services.Ignored for air services.
+     *
+     * @param ReferenceWeight $weight
+     *
+     * @return self
+     */
     public function setWeight(ReferenceWeight $weight): self
     {
-        $this->initialized['weight'] = true;
         $this->weight = $weight;
         return $this;
     }

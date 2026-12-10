@@ -2,16 +2,11 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class ImagePrintFormat extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class ImagePrintFormat implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Print Format of the image contained in Documents Image.
      * Valid values:
@@ -20,13 +15,21 @@ class ImagePrintFormat extends \ArrayObject
      *
      * @var string
      */
-    protected $code;
+    public string $code;
     /**
      * Description of the print format of the image contained in Documents Image.
      *
      * @var string
      */
-    protected $description;
+    public string $description;
+    public function definedProperties(): array
+    {
+        return ['code' => 'Code', 'description' => 'Description'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Print Format of the image contained in Documents Image.
      * Valid values:
@@ -40,18 +43,17 @@ class ImagePrintFormat extends \ArrayObject
         return $this->code;
     }
     /**
-    * Print Format of the image contained in Documents Image.
-    Valid values:  
-    01 � Laser
-    02 - Thermal
-    *
-    * @param string $code
-    *
-    * @return self
-    */
+     * Print Format of the image contained in Documents Image.
+     * Valid values:
+     * 01 � Laser
+     * 02 - Thermal
+     *
+     * @param string $code
+     *
+     * @return self
+     */
     public function setCode(string $code): self
     {
-        $this->initialized['code'] = true;
         $this->code = $code;
         return $this;
     }
@@ -73,7 +75,6 @@ class ImagePrintFormat extends \ArrayObject
      */
     public function setDescription(string $description): self
     {
-        $this->initialized['description'] = true;
         $this->description = $description;
         return $this;
     }

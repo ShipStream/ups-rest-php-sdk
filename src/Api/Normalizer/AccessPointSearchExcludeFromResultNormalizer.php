@@ -27,34 +27,34 @@ class AccessPointSearchExcludeFromResultNormalizer implements DenormalizerInterf
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\AccessPointSearchExcludeFromResult();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
-        }
-        $object = new \ShipStream\Ups\Api\Model\AccessPointSearchExcludeFromResult();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
         }
         if (\array_key_exists('BusinessClassificationCode', $data)) {
             $values = [];
             foreach ($data['BusinessClassificationCode'] as $value) {
                 $values[] = $value;
             }
-            $object->setBusinessClassificationCode($values);
+            $object->businessClassificationCode = $values;
             unset($data['BusinessClassificationCode']);
         }
         if (\array_key_exists('BusinessName', $data)) {
-            $object->setBusinessName($data['BusinessName']);
+            $object->businessName = $data['BusinessName'];
             unset($data['BusinessName']);
         }
         if (\array_key_exists('Radius', $data)) {
-            $object->setRadius($data['Radius']);
+            $object->radius = $data['Radius'];
             unset($data['Radius']);
         }
         if (\array_key_exists('PostalCodeList', $data)) {
-            $object->setPostalCodeList($this->denormalizer->denormalize($data['PostalCodeList'], \ShipStream\Ups\Api\Model\ExcludeFromResultPostalCodeList::class, 'json', $context));
+            $object->postalCodeList = $this->denormalizer->denormalize($data['PostalCodeList'], \ShipStream\Ups\Api\Model\ExcludeFromResultPostalCodeList::class, 'json', $context);
             unset($data['PostalCodeList']);
         }
         foreach ($data as $key => $value_1) {
@@ -67,23 +67,24 @@ class AccessPointSearchExcludeFromResultNormalizer implements DenormalizerInterf
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('businessClassificationCode') && null !== $data->getBusinessClassificationCode()) {
+        if (array_key_exists('businessClassificationCode', get_object_vars($data)) && null !== ($data->businessClassificationCode ?? null)) {
             $values = [];
-            foreach ($data->getBusinessClassificationCode() as $value) {
+            foreach ($data->businessClassificationCode as $value) {
                 $values[] = $value;
             }
             $dataArray['BusinessClassificationCode'] = $values;
         }
-        if ($data->isInitialized('businessName') && null !== $data->getBusinessName()) {
-            $dataArray['BusinessName'] = $data->getBusinessName();
+        if (array_key_exists('businessName', get_object_vars($data)) && null !== ($data->businessName ?? null)) {
+            $dataArray['BusinessName'] = $data->businessName;
         }
-        if ($data->isInitialized('radius') && null !== $data->getRadius()) {
-            $dataArray['Radius'] = $data->getRadius();
+        if (array_key_exists('radius', get_object_vars($data)) && null !== ($data->radius ?? null)) {
+            $dataArray['Radius'] = $data->radius;
         }
-        if ($data->isInitialized('postalCodeList') && null !== $data->getPostalCodeList()) {
-            $dataArray['PostalCodeList'] = $this->normalizer->normalize($data->getPostalCodeList(), 'json', $context);
+        if (array_key_exists('postalCodeList', get_object_vars($data)) && null !== ($data->postalCodeList ?? null)) {
+            $normalized = $this->normalizer->normalize($data->postalCodeList, 'json', $context);
+            $dataArray['PostalCodeList'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
         }
-        foreach ($data as $key => $value_1) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value_1;
             }

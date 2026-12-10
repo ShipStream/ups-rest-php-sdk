@@ -25,12 +25,12 @@ class FreightShip extends \ShipStream\Ups\Api\Runtime\Client\BaseEndpoint implem
     Ground,
     Air . Length 15
     * @param \ShipStream\Ups\Api\Model\FREIGHTSHIPRequestWrapper $requestBody
-    * @param array $headerParameters {
-    *     @var string $transId An identifier unique to the request. Length 32
-    *     @var string $transactionSrc An identifier of the client/source application that is making the request.Length 512
-    * }
+    * @param array{
+    *    "transId": string, //An identifier unique to the request. Length 32
+    *    "transactionSrc"?: string, //An identifier of the client/source application that is making the request.Length 512
+    * } $headerParameters
     */
-    public function __construct(string $version, string $reqoption, \ShipStream\Ups\Api\Model\FREIGHTSHIPRequestWrapper $requestBody, array $headerParameters = [])
+    public function __construct(string $version, string $reqoption, \ShipStream\Ups\Api\Model\FREIGHTSHIPRequestWrapper $requestBody, array $headerParameters)
     {
         $this->version = $version;
         $this->reqoption = $reqoption;
@@ -44,12 +44,12 @@ class FreightShip extends \ShipStream\Ups\Api\Runtime\Client\BaseEndpoint implem
     }
     public function getUri(): string
     {
-        return str_replace(['{version}', '{reqoption}'], [$this->version, $this->reqoption], '/freight/{version}/shipments/{reqoption}');
+        return str_replace(['{version}', '{reqoption}'], [rawurlencode($this->version), rawurlencode($this->reqoption)], '/freight/{version}/shipments/{reqoption}');
     }
-    public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer, $streamFactory = null): array
+    public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
         if ($this->body instanceof \ShipStream\Ups\Api\Model\FREIGHTSHIPRequestWrapper) {
-            return [['Content-Type' => ['application/json']], $serializer->serialize($this->body, 'json')];
+            return [['Content-Type' => ['application/json']], \ShipStream\Ups\Api\Runtime\Client\JsonPayload::encode($serializer, $this->body)];
         }
         return [[], null];
     }
@@ -71,24 +71,32 @@ class FreightShip extends \ShipStream\Ups\Api\Runtime\Client\BaseEndpoint implem
      * {@inheritdoc}
      *
      * @throws \ShipStream\Ups\Api\Exception\FreightShipUnauthorizedException
-     * @throws \ShipStream\Ups\Api\Exception\UnexpectedStatusCodeException
+     * @throws \ShipStream\Ups\Api\Exception\BadResponseException
      *
      * @return \ShipStream\Ups\Api\Model\FREIGHTSHIPResponseWrapper
      */
-    protected function transformResponseBody(\Psr\Http\Message\ResponseInterface $response, \Symfony\Component\Serializer\SerializerInterface $serializer, ?string $contentType = null)
+    protected function transformResponseBody(\Symfony\Contracts\HttpClient\ResponseInterface $response, \Symfony\Component\Serializer\SerializerInterface $serializer, ?string $contentType = null)
     {
         $status = $response->getStatusCode();
-        $body = (string) $response->getBody();
-        if (is_null($contentType) === false && (200 === $status && mb_strpos(strtolower($contentType), 'application/json') !== false)) {
+        $body = $response->getContent(false);
+        if ($contentType !== null && (200 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
             return $serializer->deserialize($body, 'ShipStream\Ups\Api\Model\FREIGHTSHIPResponseWrapper', 'json');
         }
         if (401 === $status) {
             throw new \ShipStream\Ups\Api\Exception\FreightShipUnauthorizedException($response);
         }
-        throw new \ShipStream\Ups\Api\Exception\UnexpectedStatusCodeException($status, $body);
+        throw new \ShipStream\Ups\Api\Exception\BadResponseException($status, $body, $response);
     }
     public function getAuthenticationScopes(): array
     {
         return ['oauth2'];
+    }
+    public function getFetchMode(): string
+    {
+        return \Jane\Component\OpenApiRuntime\Client\FetchMode::Eager->value;
+    }
+    public function getTargetClass(): ?string
+    {
+        return null;
     }
 }

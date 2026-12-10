@@ -2,16 +2,11 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class CODTurnInPageImageImageFormat extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class CODTurnInPageImageImageFormat implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Format code of the generated COD Turn In Page.
      * 
@@ -23,21 +18,28 @@ class CODTurnInPageImageImageFormat extends \ArrayObject
      *
      * @var string
      */
-    protected $code;
+    public string $code;
     /**
      * Description of the form image format code.
      *
      * @var string
      */
-    protected $description;
+    public string $description;
+    public function definedProperties(): array
+    {
+        return ['code' => 'Code', 'description' => 'Description'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Format code of the generated COD Turn In Page.
-     * 
+     *
      * Valid values:
      * - HTML = HTML format.
-     * 
+     *
      * Only HTML format is supported for COD Turn In Page.
-     * 
      *
      * @return string
      */
@@ -46,21 +48,19 @@ class CODTurnInPageImageImageFormat extends \ArrayObject
         return $this->code;
     }
     /**
-    * Format code of the generated COD Turn In Page.
-    
-    Valid values:
-    - HTML = HTML format.
-    
-    Only HTML format is supported for COD Turn In Page.
-    
-    *
-    * @param string $code
-    *
-    * @return self
-    */
+     * Format code of the generated COD Turn In Page.
+     *
+     * Valid values:
+     * - HTML = HTML format.
+     *
+     * Only HTML format is supported for COD Turn In Page.
+     *
+     * @param string $code
+     *
+     * @return self
+     */
     public function setCode(string $code): self
     {
-        $this->initialized['code'] = true;
         $this->code = $code;
         return $this;
     }
@@ -82,7 +82,6 @@ class CODTurnInPageImageImageFormat extends \ArrayObject
      */
     public function setDescription(string $description): self
     {
-        $this->initialized['description'] = true;
         $this->description = $description;
         return $this;
     }

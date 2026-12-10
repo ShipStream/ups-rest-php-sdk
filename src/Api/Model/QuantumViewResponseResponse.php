@@ -2,35 +2,30 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class QuantumViewResponseResponse extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class QuantumViewResponseResponse implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Transaction Reference Container.
      *
      * @var ResponseTransactionReference
      */
-    protected $transactionReference;
+    public ResponseTransactionReference $transactionReference;
     /**
      * Identifies the success or failure of the interchange.
      * 1 = Success, 0 = Failure
      *
      * @var string
      */
-    protected $responseStatusCode;
+    public string $responseStatusCode;
     /**
      * 'Success' or 'Failure'
      *
      * @var string
      */
-    protected $responseStatusDescription;
+    public string $responseStatusDescription;
     /**
      * If an error is encountered during the interchange, the Response contains an error. If the error is present, then the ErrorSeverity and ErrorCodes are required.
      * 
@@ -39,7 +34,15 @@ class QuantumViewResponseResponse extends \ArrayObject
      *
      * @var list<ResponseError>
      */
-    protected $error;
+    public array $error;
+    public function definedProperties(): array
+    {
+        return ['transactionReference' => 'TransactionReference', 'responseStatusCode' => 'ResponseStatusCode', 'responseStatusDescription' => 'ResponseStatusDescription', 'error' => 'Error'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Transaction Reference Container.
      *
@@ -58,7 +61,6 @@ class QuantumViewResponseResponse extends \ArrayObject
      */
     public function setTransactionReference(ResponseTransactionReference $transactionReference): self
     {
-        $this->initialized['transactionReference'] = true;
         $this->transactionReference = $transactionReference;
         return $this;
     }
@@ -73,16 +75,15 @@ class QuantumViewResponseResponse extends \ArrayObject
         return $this->responseStatusCode;
     }
     /**
-    * Identifies the success or failure of the interchange. 
-    1 = Success, 0 = Failure
-    *
-    * @param string $responseStatusCode
-    *
-    * @return self
-    */
+     * Identifies the success or failure of the interchange.
+     * 1 = Success, 0 = Failure
+     *
+     * @param string $responseStatusCode
+     *
+     * @return self
+     */
     public function setResponseStatusCode(string $responseStatusCode): self
     {
-        $this->initialized['responseStatusCode'] = true;
         $this->responseStatusCode = $responseStatusCode;
         return $this;
     }
@@ -104,15 +105,13 @@ class QuantumViewResponseResponse extends \ArrayObject
      */
     public function setResponseStatusDescription(string $responseStatusDescription): self
     {
-        $this->initialized['responseStatusDescription'] = true;
         $this->responseStatusDescription = $responseStatusDescription;
         return $this;
     }
     /**
      * If an error is encountered during the interchange, the Response contains an error. If the error is present, then the ErrorSeverity and ErrorCodes are required.
-     * 
+     *
      * **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
-     * 
      *
      * @return list<ResponseError>
      */
@@ -122,7 +121,8 @@ class QuantumViewResponseResponse extends \ArrayObject
     }
     /**
      * If an error is encountered during the interchange, the Response contains an error. If the error is present, then the ErrorSeverity and ErrorCodes are required.
-     **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
+     *
+     * **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
      *
      * @param list<ResponseError> $error
      *
@@ -130,7 +130,6 @@ class QuantumViewResponseResponse extends \ArrayObject
      */
     public function setError(array $error): self
     {
-        $this->initialized['error'] = true;
         $this->error = $error;
         return $this;
     }

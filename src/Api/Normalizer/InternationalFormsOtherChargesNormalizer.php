@@ -27,22 +27,22 @@ class InternationalFormsOtherChargesNormalizer implements DenormalizerInterface,
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\InternationalFormsOtherCharges();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\InternationalFormsOtherCharges();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('MonetaryValue', $data)) {
-            $object->setMonetaryValue($data['MonetaryValue']);
+            $object->monetaryValue = $data['MonetaryValue'];
             unset($data['MonetaryValue']);
         }
         if (\array_key_exists('Description', $data)) {
-            $object->setDescription($data['Description']);
+            $object->description = $data['Description'];
             unset($data['Description']);
         }
         foreach ($data as $key => $value) {
@@ -55,9 +55,9 @@ class InternationalFormsOtherChargesNormalizer implements DenormalizerInterface,
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['MonetaryValue'] = $data->getMonetaryValue();
-        $dataArray['Description'] = $data->getDescription();
-        foreach ($data as $key => $value) {
+        $dataArray['MonetaryValue'] = $data->monetaryValue;
+        $dataArray['Description'] = $data->description;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

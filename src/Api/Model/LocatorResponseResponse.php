@@ -2,22 +2,17 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class LocatorResponseResponse extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class LocatorResponseResponse implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Transaction Reference Container.
      *
      * @var ResponseTransactionReference
      */
-    protected $transactionReference;
+    public ResponseTransactionReference $transactionReference;
     /**
      * Identifies the success or failure of the interchange.
      * 1-Success
@@ -25,17 +20,25 @@ class LocatorResponseResponse extends \ArrayObject
      *
      * @var string
      */
-    protected $responseStatusCode;
+    public string $responseStatusCode;
     /**
      * Describes the Response Status Code.
      *
      * @var string
      */
-    protected $responseStatusDescription;
+    public string $responseStatusDescription;
     /**
      * @var ResponseError
      */
-    protected $error;
+    public ResponseError $error;
+    public function definedProperties(): array
+    {
+        return ['transactionReference' => 'TransactionReference', 'responseStatusCode' => 'ResponseStatusCode', 'responseStatusDescription' => 'ResponseStatusDescription', 'error' => 'Error'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Transaction Reference Container.
      *
@@ -54,7 +57,6 @@ class LocatorResponseResponse extends \ArrayObject
      */
     public function setTransactionReference(ResponseTransactionReference $transactionReference): self
     {
-        $this->initialized['transactionReference'] = true;
         $this->transactionReference = $transactionReference;
         return $this;
     }
@@ -70,17 +72,16 @@ class LocatorResponseResponse extends \ArrayObject
         return $this->responseStatusCode;
     }
     /**
-    * Identifies the success or failure of the interchange. 
-    1-Success
-    0-Failure
-    *
-    * @param string $responseStatusCode
-    *
-    * @return self
-    */
+     * Identifies the success or failure of the interchange.
+     * 1-Success
+     * 0-Failure
+     *
+     * @param string $responseStatusCode
+     *
+     * @return self
+     */
     public function setResponseStatusCode(string $responseStatusCode): self
     {
-        $this->initialized['responseStatusCode'] = true;
         $this->responseStatusCode = $responseStatusCode;
         return $this;
     }
@@ -102,7 +103,6 @@ class LocatorResponseResponse extends \ArrayObject
      */
     public function setResponseStatusDescription(string $responseStatusDescription): self
     {
-        $this->initialized['responseStatusDescription'] = true;
         $this->responseStatusDescription = $responseStatusDescription;
         return $this;
     }
@@ -120,7 +120,6 @@ class LocatorResponseResponse extends \ArrayObject
      */
     public function setError(ResponseError $error): self
     {
-        $this->initialized['error'] = true;
         $this->error = $error;
         return $this;
     }

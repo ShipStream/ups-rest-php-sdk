@@ -2,22 +2,25 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class InternationalFormsFreightCharges extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class InternationalFormsFreightCharges implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Cost to transport the shipment.  Applies to Invoice and Partial Invoice forms only. Required for Invoice forms and optional for Partial Invoice. Valid characters are 0-9 and '.'  (Decimal point). Limit to 2 digit after the decimal. The maximum length of the field is 15 including '.' and can hold up to 2 decimal places.
      *
      * @var string
      */
-    protected $monetaryValue;
+    public string $monetaryValue;
+    public function definedProperties(): array
+    {
+        return ['monetaryValue' => 'MonetaryValue'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Cost to transport the shipment.  Applies to Invoice and Partial Invoice forms only. Required for Invoice forms and optional for Partial Invoice. Valid characters are 0-9 and '.'  (Decimal point). Limit to 2 digit after the decimal. The maximum length of the field is 15 including '.' and can hold up to 2 decimal places.
      *
@@ -36,7 +39,6 @@ class InternationalFormsFreightCharges extends \ArrayObject
      */
     public function setMonetaryValue(string $monetaryValue): self
     {
-        $this->initialized['monetaryValue'] = true;
         $this->monetaryValue = $monetaryValue;
         return $this;
     }

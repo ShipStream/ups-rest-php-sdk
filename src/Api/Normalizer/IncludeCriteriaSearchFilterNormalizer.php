@@ -27,30 +27,30 @@ class IncludeCriteriaSearchFilterNormalizer implements DenormalizerInterface, No
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\IncludeCriteriaSearchFilter();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\IncludeCriteriaSearchFilter();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('DCRIndicator', $data)) {
-            $object->setDCRIndicator($data['DCRIndicator']);
+            $object->dCRIndicator = $data['DCRIndicator'];
             unset($data['DCRIndicator']);
         }
         if (\array_key_exists('ShippingAvailabilityIndicator', $data)) {
-            $object->setShippingAvailabilityIndicator($data['ShippingAvailabilityIndicator']);
+            $object->shippingAvailabilityIndicator = $data['ShippingAvailabilityIndicator'];
             unset($data['ShippingAvailabilityIndicator']);
         }
         if (\array_key_exists('ShipperPreparationDelay', $data)) {
-            $object->setShipperPreparationDelay($data['ShipperPreparationDelay']);
+            $object->shipperPreparationDelay = $data['ShipperPreparationDelay'];
             unset($data['ShipperPreparationDelay']);
         }
         if (\array_key_exists('ClickAndCollectSortWithDistance', $data)) {
-            $object->setClickAndCollectSortWithDistance($data['ClickAndCollectSortWithDistance']);
+            $object->clickAndCollectSortWithDistance = $data['ClickAndCollectSortWithDistance'];
             unset($data['ClickAndCollectSortWithDistance']);
         }
         foreach ($data as $key => $value) {
@@ -63,19 +63,19 @@ class IncludeCriteriaSearchFilterNormalizer implements DenormalizerInterface, No
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('dCRIndicator') && null !== $data->getDCRIndicator()) {
-            $dataArray['DCRIndicator'] = $data->getDCRIndicator();
+        if (array_key_exists('dCRIndicator', get_object_vars($data)) && null !== ($data->dCRIndicator ?? null)) {
+            $dataArray['DCRIndicator'] = $data->dCRIndicator;
         }
-        if ($data->isInitialized('shippingAvailabilityIndicator') && null !== $data->getShippingAvailabilityIndicator()) {
-            $dataArray['ShippingAvailabilityIndicator'] = $data->getShippingAvailabilityIndicator();
+        if (array_key_exists('shippingAvailabilityIndicator', get_object_vars($data)) && null !== ($data->shippingAvailabilityIndicator ?? null)) {
+            $dataArray['ShippingAvailabilityIndicator'] = $data->shippingAvailabilityIndicator;
         }
-        if ($data->isInitialized('shipperPreparationDelay') && null !== $data->getShipperPreparationDelay()) {
-            $dataArray['ShipperPreparationDelay'] = $data->getShipperPreparationDelay();
+        if (array_key_exists('shipperPreparationDelay', get_object_vars($data)) && null !== ($data->shipperPreparationDelay ?? null)) {
+            $dataArray['ShipperPreparationDelay'] = $data->shipperPreparationDelay;
         }
-        if ($data->isInitialized('clickAndCollectSortWithDistance') && null !== $data->getClickAndCollectSortWithDistance()) {
-            $dataArray['ClickAndCollectSortWithDistance'] = $data->getClickAndCollectSortWithDistance();
+        if (array_key_exists('clickAndCollectSortWithDistance', get_object_vars($data)) && null !== ($data->clickAndCollectSortWithDistance ?? null)) {
+            $dataArray['ClickAndCollectSortWithDistance'] = $data->clickAndCollectSortWithDistance;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

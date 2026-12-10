@@ -2,32 +2,35 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class UploadRequest extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class UploadRequest implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Contains Paperless Document API upload request criteria components.
      *
      * @var UploadRequestRequest
      */
-    protected $request;
+    public UploadRequestRequest $request;
     /**
      * The Shipper's UPS Account Number.  Your UPS Account Number must have 'Upload Forms Created Offline' enabled to use this webservice.
      *
      * @var string
      */
-    protected $shipperNumber;
+    public string $shipperNumber;
     /**
      * @var list<UploadRequestUserCreatedForm>
      */
-    protected $userCreatedForm;
+    public array $userCreatedForm;
+    public function definedProperties(): array
+    {
+        return ['request' => 'Request', 'shipperNumber' => 'ShipperNumber', 'userCreatedForm' => 'UserCreatedForm'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Contains Paperless Document API upload request criteria components.
      *
@@ -46,7 +49,6 @@ class UploadRequest extends \ArrayObject
      */
     public function setRequest(UploadRequestRequest $request): self
     {
-        $this->initialized['request'] = true;
         $this->request = $request;
         return $this;
     }
@@ -68,7 +70,6 @@ class UploadRequest extends \ArrayObject
      */
     public function setShipperNumber(string $shipperNumber): self
     {
-        $this->initialized['shipperNumber'] = true;
         $this->shipperNumber = $shipperNumber;
         return $this;
     }
@@ -86,7 +87,6 @@ class UploadRequest extends \ArrayObject
      */
     public function setUserCreatedForm(array $userCreatedForm): self
     {
-        $this->initialized['userCreatedForm'] = true;
         $this->userCreatedForm = $userCreatedForm;
         return $this;
     }

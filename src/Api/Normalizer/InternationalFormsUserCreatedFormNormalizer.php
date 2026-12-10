@@ -27,22 +27,22 @@ class InternationalFormsUserCreatedFormNormalizer implements DenormalizerInterfa
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\InternationalFormsUserCreatedForm();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
-        }
-        $object = new \ShipStream\Ups\Api\Model\InternationalFormsUserCreatedForm();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
         }
         if (\array_key_exists('DocumentID', $data)) {
             $values = [];
             foreach ($data['DocumentID'] as $value) {
                 $values[] = $value;
             }
-            $object->setDocumentID($values);
+            $object->documentID = $values;
             unset($data['DocumentID']);
         }
         foreach ($data as $key => $value_1) {
@@ -55,12 +55,15 @@ class InternationalFormsUserCreatedFormNormalizer implements DenormalizerInterfa
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $values = [];
-        foreach ($data->getDocumentID() as $value) {
-            $values[] = $value;
+        $values = null;
+        if (null !== $data->documentID) {
+            $values = [];
+            foreach ($data->documentID as $value) {
+                $values[] = $value;
+            }
         }
         $dataArray['DocumentID'] = $values;
-        foreach ($data as $key => $value_1) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value_1;
             }

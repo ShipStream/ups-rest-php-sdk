@@ -2,22 +2,25 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class LabelRecoveryResponseHighValueReport extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class LabelRecoveryResponseHighValueReport implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Container tag for the High Value Report image.
      *
      * @var HighValueReportImage
      */
-    protected $image;
+    public HighValueReportImage $image;
+    public function definedProperties(): array
+    {
+        return ['image' => 'Image'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Container tag for the High Value Report image.
      *
@@ -36,7 +39,6 @@ class LabelRecoveryResponseHighValueReport extends \ArrayObject
      */
     public function setImage(HighValueReportImage $image): self
     {
-        $this->initialized['image'] = true;
         $this->image = $image;
         return $this;
     }

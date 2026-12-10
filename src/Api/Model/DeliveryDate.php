@@ -2,24 +2,27 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class DeliveryDate extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class DeliveryDate implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
-     * @var array
+     * @var string
      */
-    protected $initialized = [];
-    public function isInitialized($property): bool
+    public string $date;
+    /**
+     * @var string
+     */
+    public string $type;
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
+        return ['date' => 'date', 'type' => 'type'];
     }
-    /**
-     * @var string
-     */
-    protected $date;
-    /**
-     * @var string
-     */
-    protected $type;
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * @return string
      */
@@ -34,7 +37,6 @@ class DeliveryDate extends \ArrayObject
      */
     public function setDate(string $date): self
     {
-        $this->initialized['date'] = true;
         $this->date = $date;
         return $this;
     }
@@ -52,7 +54,6 @@ class DeliveryDate extends \ArrayObject
      */
     public function setType(string $type): self
     {
-        $this->initialized['type'] = true;
         $this->type = $type;
         return $this;
     }

@@ -2,46 +2,49 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class NotificationEMail extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class NotificationEMail implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Email address where the notification is sent.  Up to five email addresses are allowed for each type of Quantum View TM shipment notification. Up to two email address for return notification.
      *
      * @var list<string>
      */
-    protected $eMailAddress;
+    public array $eMailAddress;
     /**
      * The address where an undeliverable eMail message is sent if the eMail with the notification is undeliverable.  There can be only one UndeliverableEMailAddress for each shipment with Quantum View Shipment Notifications.
      *
      * @var string
      */
-    protected $undeliverableEMailAddress;
+    public string $undeliverableEMailAddress;
     /**
      * The e-mail address specifies the Reply To E-mail address. The "From" field of the message header contains pkginfo@ups.com.  Valid for Return Notification only.
      *
      * @var string
      */
-    protected $fromEMailAddress;
+    public string $fromEMailAddress;
     /**
      * The name the email will appear to be from. Defaults to the Shipper Name.  The FromName must occur only once for each shipment with Quantum View Shipment Notifications.
      *
      * @var string
      */
-    protected $fromName;
+    public string $fromName;
     /**
      * User defined text that will be included in the eMail.  The Memo must occur only once for each shipment with Quantum View Shipment Notifications.
      *
      * @var string
      */
-    protected $memo;
+    public string $memo;
+    public function definedProperties(): array
+    {
+        return ['eMailAddress' => 'EMailAddress', 'undeliverableEMailAddress' => 'UndeliverableEMailAddress', 'fromEMailAddress' => 'FromEMailAddress', 'fromName' => 'FromName', 'memo' => 'Memo'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Email address where the notification is sent.  Up to five email addresses are allowed for each type of Quantum View TM shipment notification. Up to two email address for return notification.
      *
@@ -60,7 +63,6 @@ class NotificationEMail extends \ArrayObject
      */
     public function setEMailAddress(array $eMailAddress): self
     {
-        $this->initialized['eMailAddress'] = true;
         $this->eMailAddress = $eMailAddress;
         return $this;
     }
@@ -82,7 +84,6 @@ class NotificationEMail extends \ArrayObject
      */
     public function setUndeliverableEMailAddress(string $undeliverableEMailAddress): self
     {
-        $this->initialized['undeliverableEMailAddress'] = true;
         $this->undeliverableEMailAddress = $undeliverableEMailAddress;
         return $this;
     }
@@ -104,7 +105,6 @@ class NotificationEMail extends \ArrayObject
      */
     public function setFromEMailAddress(string $fromEMailAddress): self
     {
-        $this->initialized['fromEMailAddress'] = true;
         $this->fromEMailAddress = $fromEMailAddress;
         return $this;
     }
@@ -126,7 +126,6 @@ class NotificationEMail extends \ArrayObject
      */
     public function setFromName(string $fromName): self
     {
-        $this->initialized['fromName'] = true;
         $this->fromName = $fromName;
         return $this;
     }
@@ -148,7 +147,6 @@ class NotificationEMail extends \ArrayObject
      */
     public function setMemo(string $memo): self
     {
-        $this->initialized['memo'] = true;
         $this->memo = $memo;
         return $this;
     }

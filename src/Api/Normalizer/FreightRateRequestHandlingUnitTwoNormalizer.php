@@ -27,22 +27,22 @@ class FreightRateRequestHandlingUnitTwoNormalizer implements DenormalizerInterfa
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\FreightRateRequestHandlingUnitTwo();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\FreightRateRequestHandlingUnitTwo();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('Quantity', $data)) {
-            $object->setQuantity($data['Quantity']);
+            $object->quantity = $data['Quantity'];
             unset($data['Quantity']);
         }
         if (\array_key_exists('Type', $data)) {
-            $object->setType($this->denormalizer->denormalize($data['Type'], \ShipStream\Ups\Api\Model\HandlingUnitTwoType::class, 'json', $context));
+            $object->type = $this->denormalizer->denormalize($data['Type'], \ShipStream\Ups\Api\Model\HandlingUnitTwoType::class, 'json', $context);
             unset($data['Type']);
         }
         foreach ($data as $key => $value) {
@@ -55,9 +55,10 @@ class FreightRateRequestHandlingUnitTwoNormalizer implements DenormalizerInterfa
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['Quantity'] = $data->getQuantity();
-        $dataArray['Type'] = $this->normalizer->normalize($data->getType(), 'json', $context);
-        foreach ($data as $key => $value) {
+        $dataArray['Quantity'] = $data->quantity;
+        $normalized = $data->type === null ? null : $this->normalizer->normalize($data->type, 'json', $context);
+        $dataArray['Type'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

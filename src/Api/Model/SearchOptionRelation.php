@@ -2,16 +2,11 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class SearchOptionRelation extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class SearchOptionRelation implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Applicable for Additional Services and Program Types.
      * 
@@ -23,15 +18,22 @@ class SearchOptionRelation extends \ArrayObject
      *
      * @var string
      */
-    protected $code;
+    public string $code;
+    public function definedProperties(): array
+    {
+        return ['code' => 'Code'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Applicable for Additional Services and Program Types.
-     * 
+     *
      * Valid values:
-     * 
+     *
      * - 01 - And (Default)
      * - 02 - Or
-     * 
      *
      * @return string
      */
@@ -40,21 +42,19 @@ class SearchOptionRelation extends \ArrayObject
         return $this->code;
     }
     /**
-    * Applicable for Additional Services and Program Types.
-    
-    Valid values:
-    
-    - 01 - And (Default)
-    - 02 - Or
-    
-    *
-    * @param string $code
-    *
-    * @return self
-    */
+     * Applicable for Additional Services and Program Types.
+     *
+     * Valid values:
+     *
+     * - 01 - And (Default)
+     * - 02 - Or
+     *
+     * @param string $code
+     *
+     * @return self
+     */
     public function setCode(string $code): self
     {
-        $this->initialized['code'] = true;
         $this->code = $code;
         return $this;
     }

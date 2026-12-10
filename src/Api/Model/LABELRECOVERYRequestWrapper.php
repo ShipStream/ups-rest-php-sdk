@@ -2,22 +2,25 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class LABELRECOVERYRequestWrapper extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class LABELRECOVERYRequestWrapper implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Request for obtaining the Label for the return shipment.
      *
      * @var LabelRecoveryRequest
      */
-    protected $labelRecoveryRequest;
+    public LabelRecoveryRequest $labelRecoveryRequest;
+    public function definedProperties(): array
+    {
+        return ['labelRecoveryRequest' => 'LabelRecoveryRequest'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Request for obtaining the Label for the return shipment.
      *
@@ -36,7 +39,6 @@ class LABELRECOVERYRequestWrapper extends \ArrayObject
      */
     public function setLabelRecoveryRequest(LabelRecoveryRequest $labelRecoveryRequest): self
     {
-        $this->initialized['labelRecoveryRequest'] = true;
         $this->labelRecoveryRequest = $labelRecoveryRequest;
         return $this;
     }

@@ -2,28 +2,31 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class InternationalFormsBlanketPeriod extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class InternationalFormsBlanketPeriod implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Begin date of the blanket period. It is the date upon which the Certificate becomes applicable to the good covered by the blanket Certificate (it may be prior to the date of signing this Certificate).  Applies to NAFTA CO form only. Required for NAFTA CO. Format is yyyyMMdd. This is not valid for a paperless shipment.
      *
      * @var string
      */
-    protected $beginDate;
+    public string $beginDate;
     /**
      * End Date of the blanket period. It is the date upon which the blanket period expires.  Applies to NAFTA CO form only. Required for NAFTA CO. Format is yyyyMMdd.  This is not valid for a paperless shipment.
      *
      * @var string
      */
-    protected $endDate;
+    public string $endDate;
+    public function definedProperties(): array
+    {
+        return ['beginDate' => 'BeginDate', 'endDate' => 'EndDate'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Begin date of the blanket period. It is the date upon which the Certificate becomes applicable to the good covered by the blanket Certificate (it may be prior to the date of signing this Certificate).  Applies to NAFTA CO form only. Required for NAFTA CO. Format is yyyyMMdd. This is not valid for a paperless shipment.
      *
@@ -42,7 +45,6 @@ class InternationalFormsBlanketPeriod extends \ArrayObject
      */
     public function setBeginDate(string $beginDate): self
     {
-        $this->initialized['beginDate'] = true;
         $this->beginDate = $beginDate;
         return $this;
     }
@@ -64,7 +66,6 @@ class InternationalFormsBlanketPeriod extends \ArrayObject
      */
     public function setEndDate(string $endDate): self
     {
-        $this->initialized['endDate'] = true;
         $this->endDate = $endDate;
         return $this;
     }

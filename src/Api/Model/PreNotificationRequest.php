@@ -2,28 +2,31 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class PreNotificationRequest extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class PreNotificationRequest implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Request Container
      *
      * @var PreNotificationRequestRequest
      */
-    protected $request;
+    public PreNotificationRequestRequest $request;
     /**
      * Shipment Container
      *
      * @var PreNotificationRequestShipment
      */
-    protected $shipment;
+    public PreNotificationRequestShipment $shipment;
+    public function definedProperties(): array
+    {
+        return ['request' => 'Request', 'shipment' => 'Shipment'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Request Container
      *
@@ -42,7 +45,6 @@ class PreNotificationRequest extends \ArrayObject
      */
     public function setRequest(PreNotificationRequestRequest $request): self
     {
-        $this->initialized['request'] = true;
         $this->request = $request;
         return $this;
     }
@@ -64,7 +66,6 @@ class PreNotificationRequest extends \ArrayObject
      */
     public function setShipment(PreNotificationRequestShipment $shipment): self
     {
-        $this->initialized['shipment'] = true;
         $this->shipment = $shipment;
         return $this;
     }

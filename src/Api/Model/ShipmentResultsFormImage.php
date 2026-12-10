@@ -2,28 +2,31 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class ShipmentResultsFormImage extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class ShipmentResultsFormImage implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Container tag for the International forms image format information.
      *
      * @var ShipmentResultsImageImageFormat
      */
-    protected $imageFormat;
+    public ShipmentResultsImageImageFormat $imageFormat;
     /**
      * Base 64 encoded International forms image.
      *
      * @var string
      */
-    protected $graphicImage;
+    public string $graphicImage;
+    public function definedProperties(): array
+    {
+        return ['imageFormat' => 'ImageFormat', 'graphicImage' => 'GraphicImage'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Container tag for the International forms image format information.
      *
@@ -42,7 +45,6 @@ class ShipmentResultsFormImage extends \ArrayObject
      */
     public function setImageFormat(ShipmentResultsImageImageFormat $imageFormat): self
     {
-        $this->initialized['imageFormat'] = true;
         $this->imageFormat = $imageFormat;
         return $this;
     }
@@ -64,7 +66,6 @@ class ShipmentResultsFormImage extends \ArrayObject
      */
     public function setGraphicImage(string $graphicImage): self
     {
-        $this->initialized['graphicImage'] = true;
         $this->graphicImage = $graphicImage;
         return $this;
     }

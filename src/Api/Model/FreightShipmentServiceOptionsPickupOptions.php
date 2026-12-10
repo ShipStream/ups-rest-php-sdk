@@ -2,52 +2,55 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class FreightShipmentServiceOptionsPickupOptions extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class FreightShipmentServiceOptionsPickupOptions implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * The presence of the tag HolidayPickupIndicator indicates that the shipment requires a holiday pickup.
      *
      * @var string
      */
-    protected $holidayPickupIndicator;
+    public string $holidayPickupIndicator;
     /**
      * The presence of the tag InsidePickupIndicator indicates that the shipment requires an inside pickup.
      *
      * @var string
      */
-    protected $insidePickupIndicator;
+    public string $insidePickupIndicator;
     /**
      * The presence of the tag ResidentialPickupIndicator indicates that the shipment requires a residential pickup.
      *
      * @var string
      */
-    protected $residentialPickupIndicator;
+    public string $residentialPickupIndicator;
     /**
      * The presence of the tag WeekendPickupIndicator indicates that the shipment requires a weekend pickup.
      *
      * @var string
      */
-    protected $weekendPickupIndicator;
+    public string $weekendPickupIndicator;
     /**
      * The presence of the tag LiftGateRequiredIndicator indicates that the shipment requires a lift gate.
      *
      * @var string
      */
-    protected $liftGateRequiredIndicator;
+    public string $liftGateRequiredIndicator;
     /**
      * The presence of the tag LimitedAccessPickupIndicator indicates that there is limited access for pickups.
      *
      * @var string
      */
-    protected $limitedAccessPickupIndicator;
+    public string $limitedAccessPickupIndicator;
+    public function definedProperties(): array
+    {
+        return ['holidayPickupIndicator' => 'HolidayPickupIndicator', 'insidePickupIndicator' => 'InsidePickupIndicator', 'residentialPickupIndicator' => 'ResidentialPickupIndicator', 'weekendPickupIndicator' => 'WeekendPickupIndicator', 'liftGateRequiredIndicator' => 'LiftGateRequiredIndicator', 'limitedAccessPickupIndicator' => 'LimitedAccessPickupIndicator'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * The presence of the tag HolidayPickupIndicator indicates that the shipment requires a holiday pickup.
      *
@@ -66,7 +69,6 @@ class FreightShipmentServiceOptionsPickupOptions extends \ArrayObject
      */
     public function setHolidayPickupIndicator(string $holidayPickupIndicator): self
     {
-        $this->initialized['holidayPickupIndicator'] = true;
         $this->holidayPickupIndicator = $holidayPickupIndicator;
         return $this;
     }
@@ -88,7 +90,6 @@ class FreightShipmentServiceOptionsPickupOptions extends \ArrayObject
      */
     public function setInsidePickupIndicator(string $insidePickupIndicator): self
     {
-        $this->initialized['insidePickupIndicator'] = true;
         $this->insidePickupIndicator = $insidePickupIndicator;
         return $this;
     }
@@ -110,7 +111,6 @@ class FreightShipmentServiceOptionsPickupOptions extends \ArrayObject
      */
     public function setResidentialPickupIndicator(string $residentialPickupIndicator): self
     {
-        $this->initialized['residentialPickupIndicator'] = true;
         $this->residentialPickupIndicator = $residentialPickupIndicator;
         return $this;
     }
@@ -132,7 +132,6 @@ class FreightShipmentServiceOptionsPickupOptions extends \ArrayObject
      */
     public function setWeekendPickupIndicator(string $weekendPickupIndicator): self
     {
-        $this->initialized['weekendPickupIndicator'] = true;
         $this->weekendPickupIndicator = $weekendPickupIndicator;
         return $this;
     }
@@ -154,7 +153,6 @@ class FreightShipmentServiceOptionsPickupOptions extends \ArrayObject
      */
     public function setLiftGateRequiredIndicator(string $liftGateRequiredIndicator): self
     {
-        $this->initialized['liftGateRequiredIndicator'] = true;
         $this->liftGateRequiredIndicator = $liftGateRequiredIndicator;
         return $this;
     }
@@ -176,7 +174,6 @@ class FreightShipmentServiceOptionsPickupOptions extends \ArrayObject
      */
     public function setLimitedAccessPickupIndicator(string $limitedAccessPickupIndicator): self
     {
-        $this->initialized['limitedAccessPickupIndicator'] = true;
         $this->limitedAccessPickupIndicator = $limitedAccessPickupIndicator;
         return $this;
     }

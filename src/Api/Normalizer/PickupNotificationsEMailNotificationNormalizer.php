@@ -27,18 +27,18 @@ class PickupNotificationsEMailNotificationNormalizer implements DenormalizerInte
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\PickupNotificationsEMailNotification();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\PickupNotificationsEMailNotification();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('EMailAddress', $data)) {
-            $object->setEMailAddress($data['EMailAddress']);
+            $object->eMailAddress = $data['EMailAddress'];
             unset($data['EMailAddress']);
         }
         if (\array_key_exists('EventType', $data)) {
@@ -46,7 +46,7 @@ class PickupNotificationsEMailNotificationNormalizer implements DenormalizerInte
             foreach ($data['EventType'] as $value) {
                 $values[] = $value;
             }
-            $object->setEventType($values);
+            $object->eventType = $values;
             unset($data['EventType']);
         }
         foreach ($data as $key => $value_1) {
@@ -59,17 +59,17 @@ class PickupNotificationsEMailNotificationNormalizer implements DenormalizerInte
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('eMailAddress') && null !== $data->getEMailAddress()) {
-            $dataArray['EMailAddress'] = $data->getEMailAddress();
+        if (array_key_exists('eMailAddress', get_object_vars($data)) && null !== ($data->eMailAddress ?? null)) {
+            $dataArray['EMailAddress'] = $data->eMailAddress;
         }
-        if ($data->isInitialized('eventType') && null !== $data->getEventType()) {
+        if (array_key_exists('eventType', get_object_vars($data)) && null !== ($data->eventType ?? null)) {
             $values = [];
-            foreach ($data->getEventType() as $value) {
+            foreach ($data->eventType as $value) {
                 $values[] = $value;
             }
             $dataArray['EventType'] = $values;
         }
-        foreach ($data as $key => $value_1) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value_1;
             }

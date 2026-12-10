@@ -27,34 +27,34 @@ class FreightPickupRequestShipmentDetailNormalizer implements DenormalizerInterf
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\FreightPickupRequestShipmentDetail();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\FreightPickupRequestShipmentDetail();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('HazmatIndicator', $data)) {
-            $object->setHazmatIndicator($data['HazmatIndicator']);
+            $object->hazmatIndicator = $data['HazmatIndicator'];
             unset($data['HazmatIndicator']);
         }
         if (\array_key_exists('PackagingType', $data)) {
-            $object->setPackagingType($this->denormalizer->denormalize($data['PackagingType'], \ShipStream\Ups\Api\Model\ShipmentDetailPackagingType::class, 'json', $context));
+            $object->packagingType = $this->denormalizer->denormalize($data['PackagingType'], \ShipStream\Ups\Api\Model\ShipmentDetailPackagingType::class, 'json', $context);
             unset($data['PackagingType']);
         }
         if (\array_key_exists('NumberOfPieces', $data)) {
-            $object->setNumberOfPieces($data['NumberOfPieces']);
+            $object->numberOfPieces = $data['NumberOfPieces'];
             unset($data['NumberOfPieces']);
         }
         if (\array_key_exists('DescriptionOfCommodity', $data)) {
-            $object->setDescriptionOfCommodity($data['DescriptionOfCommodity']);
+            $object->descriptionOfCommodity = $data['DescriptionOfCommodity'];
             unset($data['DescriptionOfCommodity']);
         }
         if (\array_key_exists('Weight', $data)) {
-            $object->setWeight($this->denormalizer->denormalize($data['Weight'], \ShipStream\Ups\Api\Model\ShipmentDetailWeight::class, 'json', $context));
+            $object->weight = $this->denormalizer->denormalize($data['Weight'], \ShipStream\Ups\Api\Model\ShipmentDetailWeight::class, 'json', $context);
             unset($data['Weight']);
         }
         foreach ($data as $key => $value) {
@@ -67,14 +67,16 @@ class FreightPickupRequestShipmentDetailNormalizer implements DenormalizerInterf
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('hazmatIndicator') && null !== $data->getHazmatIndicator()) {
-            $dataArray['HazmatIndicator'] = $data->getHazmatIndicator();
+        if (array_key_exists('hazmatIndicator', get_object_vars($data)) && null !== ($data->hazmatIndicator ?? null)) {
+            $dataArray['HazmatIndicator'] = $data->hazmatIndicator;
         }
-        $dataArray['PackagingType'] = $this->normalizer->normalize($data->getPackagingType(), 'json', $context);
-        $dataArray['NumberOfPieces'] = $data->getNumberOfPieces();
-        $dataArray['DescriptionOfCommodity'] = $data->getDescriptionOfCommodity();
-        $dataArray['Weight'] = $this->normalizer->normalize($data->getWeight(), 'json', $context);
-        foreach ($data as $key => $value) {
+        $normalized = $data->packagingType === null ? null : $this->normalizer->normalize($data->packagingType, 'json', $context);
+        $dataArray['PackagingType'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
+        $dataArray['NumberOfPieces'] = $data->numberOfPieces;
+        $dataArray['DescriptionOfCommodity'] = $data->descriptionOfCommodity;
+        $normalized_1 = $data->weight === null ? null : $this->normalizer->normalize($data->weight, 'json', $context);
+        $dataArray['Weight'] = \is_iterable($normalized_1) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

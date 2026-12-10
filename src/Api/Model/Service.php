@@ -2,34 +2,37 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class Service extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class Service implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * The service name code.
      *
      * @var string
      */
-    protected $code;
+    public string $code;
     /**
      * The service name description. Note that this field will be translated based on the locale provided in the request.
      *
      * @var string
      */
-    protected $description;
+    public string $description;
     /**
      * levelCode
      *
      * @var string
      */
-    protected $levelCode;
+    public string $levelCode;
+    public function definedProperties(): array
+    {
+        return ['code' => 'code', 'description' => 'description', 'levelCode' => 'levelCode'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * The service name code.
      *
@@ -48,7 +51,6 @@ class Service extends \ArrayObject
      */
     public function setCode(string $code): self
     {
-        $this->initialized['code'] = true;
         $this->code = $code;
         return $this;
     }
@@ -70,7 +72,6 @@ class Service extends \ArrayObject
      */
     public function setDescription(string $description): self
     {
-        $this->initialized['description'] = true;
         $this->description = $description;
         return $this;
     }
@@ -92,7 +93,6 @@ class Service extends \ArrayObject
      */
     public function setLevelCode(string $levelCode): self
     {
-        $this->initialized['levelCode'] = true;
         $this->levelCode = $levelCode;
         return $this;
     }

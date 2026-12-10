@@ -2,16 +2,11 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class LabelRecoveryRequestTranslate extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class LabelRecoveryRequestTranslate implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * The Language code. The language codes are three letter language codes. Supported languages are:
      * - eng - English
@@ -29,7 +24,7 @@ class LabelRecoveryRequestTranslate extends \ArrayObject
      *
      * @var string
      */
-    protected $languageCode;
+    public string $languageCode;
     /**
      * Valid dialect codes are:
      * - CA - Canada
@@ -40,7 +35,7 @@ class LabelRecoveryRequestTranslate extends \ArrayObject
      *
      * @var string
      */
-    protected $dialectCode;
+    public string $dialectCode;
     /**
      * Used to specify what will be translated.
      * Valid code:
@@ -48,7 +43,15 @@ class LabelRecoveryRequestTranslate extends \ArrayObject
      *
      * @var string
      */
-    protected $code;
+    public string $code;
+    public function definedProperties(): array
+    {
+        return ['languageCode' => 'LanguageCode', 'dialectCode' => 'DialectCode', 'code' => 'Code'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * The Language code. The language codes are three letter language codes. Supported languages are:
      * - eng - English
@@ -62,7 +65,6 @@ class LabelRecoveryRequestTranslate extends \ArrayObject
      * - fin - Finnish
      * - swe – Swedish
      * - nor – Norwegian
-     * 
      *
      * @return string
      */
@@ -71,27 +73,25 @@ class LabelRecoveryRequestTranslate extends \ArrayObject
         return $this->languageCode;
     }
     /**
-    * The Language code. The language codes are three letter language codes. Supported languages are:
-    - eng - English
-    - spa - Spanish
-    - ita - Italian
-    - fra - French
-    - deu - German
-    - por -Portuguese
-    - nld – Dutch
-    - dan - Danish
-    - fin - Finnish
-    - swe – Swedish
-    - nor – Norwegian
-    
-    *
-    * @param string $languageCode
-    *
-    * @return self
-    */
+     * The Language code. The language codes are three letter language codes. Supported languages are:
+     * - eng - English
+     * - spa - Spanish
+     * - ita - Italian
+     * - fra - French
+     * - deu - German
+     * - por -Portuguese
+     * - nld – Dutch
+     * - dan - Danish
+     * - fin - Finnish
+     * - swe – Swedish
+     * - nor – Norwegian
+     *
+     * @param string $languageCode
+     *
+     * @return self
+     */
     public function setLanguageCode(string $languageCode): self
     {
-        $this->initialized['languageCode'] = true;
         $this->languageCode = $languageCode;
         return $this;
     }
@@ -101,7 +101,6 @@ class LabelRecoveryRequestTranslate extends \ArrayObject
      * - GB - Great Britain
      * - US - United States
      * - 97 – Not Applicable
-     * 
      *
      * @return string
      */
@@ -110,20 +109,18 @@ class LabelRecoveryRequestTranslate extends \ArrayObject
         return $this->dialectCode;
     }
     /**
-    * Valid dialect codes are:
-    - CA - Canada
-    - GB - Great Britain
-    - US - United States
-    - 97 – Not Applicable
-    
-    *
-    * @param string $dialectCode
-    *
-    * @return self
-    */
+     * Valid dialect codes are:
+     * - CA - Canada
+     * - GB - Great Britain
+     * - US - United States
+     * - 97 – Not Applicable
+     *
+     * @param string $dialectCode
+     *
+     * @return self
+     */
     public function setDialectCode(string $dialectCode): self
     {
-        $this->initialized['dialectCode'] = true;
         $this->dialectCode = $dialectCode;
         return $this;
     }
@@ -139,17 +136,16 @@ class LabelRecoveryRequestTranslate extends \ArrayObject
         return $this->code;
     }
     /**
-    * Used to specify what will be translated. 
-    Valid code: 
-    01 = label direction instructions and receipt
-    *
-    * @param string $code
-    *
-    * @return self
-    */
+     * Used to specify what will be translated.
+     * Valid code:
+     * 01 = label direction instructions and receipt
+     *
+     * @param string $code
+     *
+     * @return self
+     */
     public function setCode(string $code): self
     {
-        $this->initialized['code'] = true;
         $this->code = $code;
         return $this;
     }

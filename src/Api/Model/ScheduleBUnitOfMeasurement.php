@@ -2,16 +2,11 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class ScheduleBUnitOfMeasurement extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class ScheduleBUnitOfMeasurement implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * The unit of measure indicated on the Export License. Enter an X if there is no unit of measure in the Schedule B Unit field.  Applies to EEI forms only. Required for the EEI form.
      * 
@@ -20,18 +15,25 @@ class ScheduleBUnitOfMeasurement extends \ArrayObject
      *
      * @var string
      */
-    protected $code;
+    public string $code;
     /**
      * Description of the Unit of Measure.
      *
      * @var string
      */
-    protected $description;
+    public string $description;
+    public function definedProperties(): array
+    {
+        return ['code' => 'Code', 'description' => 'Description'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * The unit of measure indicated on the Export License. Enter an X if there is no unit of measure in the Schedule B Unit field.  Applies to EEI forms only. Required for the EEI form.
-     * 
+     *
      * Refer to ScheduleB Unit of Measure Codes in the Appendix for valid values.
-     * 
      *
      * @return string
      */
@@ -40,18 +42,16 @@ class ScheduleBUnitOfMeasurement extends \ArrayObject
         return $this->code;
     }
     /**
-    * The unit of measure indicated on the Export License. Enter an X if there is no unit of measure in the Schedule B Unit field.  Applies to EEI forms only. Required for the EEI form.
-    
-    Refer to ScheduleB Unit of Measure Codes in the Appendix for valid values.
-    
-    *
-    * @param string $code
-    *
-    * @return self
-    */
+     * The unit of measure indicated on the Export License. Enter an X if there is no unit of measure in the Schedule B Unit field.  Applies to EEI forms only. Required for the EEI form.
+     *
+     * Refer to ScheduleB Unit of Measure Codes in the Appendix for valid values.
+     *
+     * @param string $code
+     *
+     * @return self
+     */
     public function setCode(string $code): self
     {
-        $this->initialized['code'] = true;
         $this->code = $code;
         return $this;
     }
@@ -73,7 +73,6 @@ class ScheduleBUnitOfMeasurement extends \ArrayObject
      */
     public function setDescription(string $description): self
     {
-        $this->initialized['description'] = true;
         $this->description = $description;
         return $this;
     }

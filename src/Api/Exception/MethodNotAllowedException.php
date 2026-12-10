@@ -2,7 +2,7 @@
 
 namespace ShipStream\Ups\Api\Exception;
 
-class MethodNotAllowedException extends \RuntimeException implements ClientException
+abstract class MethodNotAllowedException extends \RuntimeException implements ClientException, WithResponseInterface
 {
     public function __construct(string $message)
     {

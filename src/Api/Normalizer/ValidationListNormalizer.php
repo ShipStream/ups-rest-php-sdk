@@ -27,28 +27,28 @@ class ValidationListNormalizer implements DenormalizerInterface, NormalizerInter
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\ValidationList();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\ValidationList();
         if (\array_key_exists('destinationAmbiguous', $data) && \is_int($data['destinationAmbiguous'])) {
             $data['destinationAmbiguous'] = (bool) $data['destinationAmbiguous'];
         }
         if (\array_key_exists('originAmbiguous', $data) && \is_int($data['originAmbiguous'])) {
             $data['originAmbiguous'] = (bool) $data['originAmbiguous'];
         }
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('invalidFieldList', $data)) {
             $values = [];
             foreach ($data['invalidFieldList'] as $value) {
                 $values[] = $value;
             }
-            $object->setInvalidFieldList($values);
+            $object->invalidFieldList = $values;
             unset($data['invalidFieldList']);
         }
         if (\array_key_exists('invalidFieldListCodes', $data)) {
@@ -56,15 +56,15 @@ class ValidationListNormalizer implements DenormalizerInterface, NormalizerInter
             foreach ($data['invalidFieldListCodes'] as $value_1) {
                 $values_1[] = $value_1;
             }
-            $object->setInvalidFieldListCodes($values_1);
+            $object->invalidFieldListCodes = $values_1;
             unset($data['invalidFieldListCodes']);
         }
         if (\array_key_exists('destinationAmbiguous', $data)) {
-            $object->setDestinationAmbiguous($data['destinationAmbiguous']);
+            $object->destinationAmbiguous = $data['destinationAmbiguous'];
             unset($data['destinationAmbiguous']);
         }
         if (\array_key_exists('originAmbiguous', $data)) {
-            $object->setOriginAmbiguous($data['originAmbiguous']);
+            $object->originAmbiguous = $data['originAmbiguous'];
             unset($data['originAmbiguous']);
         }
         foreach ($data as $key => $value_2) {
@@ -77,27 +77,27 @@ class ValidationListNormalizer implements DenormalizerInterface, NormalizerInter
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('invalidFieldList') && null !== $data->getInvalidFieldList()) {
+        if (array_key_exists('invalidFieldList', get_object_vars($data)) && null !== ($data->invalidFieldList ?? null)) {
             $values = [];
-            foreach ($data->getInvalidFieldList() as $value) {
+            foreach ($data->invalidFieldList as $value) {
                 $values[] = $value;
             }
             $dataArray['invalidFieldList'] = $values;
         }
-        if ($data->isInitialized('invalidFieldListCodes') && null !== $data->getInvalidFieldListCodes()) {
+        if (array_key_exists('invalidFieldListCodes', get_object_vars($data)) && null !== ($data->invalidFieldListCodes ?? null)) {
             $values_1 = [];
-            foreach ($data->getInvalidFieldListCodes() as $value_1) {
+            foreach ($data->invalidFieldListCodes as $value_1) {
                 $values_1[] = $value_1;
             }
             $dataArray['invalidFieldListCodes'] = $values_1;
         }
-        if ($data->isInitialized('destinationAmbiguous') && null !== $data->getDestinationAmbiguous()) {
-            $dataArray['destinationAmbiguous'] = $data->getDestinationAmbiguous();
+        if (array_key_exists('destinationAmbiguous', get_object_vars($data)) && null !== ($data->destinationAmbiguous ?? null)) {
+            $dataArray['destinationAmbiguous'] = $data->destinationAmbiguous;
         }
-        if ($data->isInitialized('originAmbiguous') && null !== $data->getOriginAmbiguous()) {
-            $dataArray['originAmbiguous'] = $data->getOriginAmbiguous();
+        if (array_key_exists('originAmbiguous', get_object_vars($data)) && null !== ($data->originAmbiguous ?? null)) {
+            $dataArray['originAmbiguous'] = $data->originAmbiguous;
         }
-        foreach ($data as $key => $value_2) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_2) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value_2;
             }

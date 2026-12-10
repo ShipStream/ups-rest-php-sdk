@@ -2,34 +2,37 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class PackageServiceOptionsDeclaredValue extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class PackageServiceOptionsDeclaredValue implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Container for Declared Value Type.
      *
      * @var DeclaredValueType
      */
-    protected $type;
+    public DeclaredValueType $type;
     /**
      * Declared value amount currency type. Defaults to the non-Euro currency used in the shippers country or territory.  Code must represent a currency that is a valid for Shipper country or territory.
      *
      * @var string
      */
-    protected $currencyCode;
+    public string $currencyCode;
     /**
      * Declared value amount.
      *
      * @var string
      */
-    protected $monetaryValue;
+    public string $monetaryValue;
+    public function definedProperties(): array
+    {
+        return ['type' => 'Type', 'currencyCode' => 'CurrencyCode', 'monetaryValue' => 'MonetaryValue'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Container for Declared Value Type.
      *
@@ -48,7 +51,6 @@ class PackageServiceOptionsDeclaredValue extends \ArrayObject
      */
     public function setType(DeclaredValueType $type): self
     {
-        $this->initialized['type'] = true;
         $this->type = $type;
         return $this;
     }
@@ -70,7 +72,6 @@ class PackageServiceOptionsDeclaredValue extends \ArrayObject
      */
     public function setCurrencyCode(string $currencyCode): self
     {
-        $this->initialized['currencyCode'] = true;
         $this->currencyCode = $currencyCode;
         return $this;
     }
@@ -92,7 +93,6 @@ class PackageServiceOptionsDeclaredValue extends \ArrayObject
      */
     public function setMonetaryValue(string $monetaryValue): self
     {
-        $this->initialized['monetaryValue'] = true;
         $this->monetaryValue = $monetaryValue;
         return $this;
     }

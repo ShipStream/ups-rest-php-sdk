@@ -27,18 +27,18 @@ class QuantumViewRequestNormalizer implements DenormalizerInterface, NormalizerI
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\QuantumViewRequest();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\QuantumViewRequest();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('Request', $data)) {
-            $object->setRequest($this->denormalizer->denormalize($data['Request'], \ShipStream\Ups\Api\Model\QuantumViewRequestRequest::class, 'json', $context));
+            $object->request = $this->denormalizer->denormalize($data['Request'], \ShipStream\Ups\Api\Model\QuantumViewRequestRequest::class, 'json', $context);
             unset($data['Request']);
         }
         if (\array_key_exists('SubscriptionRequest', $data)) {
@@ -46,11 +46,11 @@ class QuantumViewRequestNormalizer implements DenormalizerInterface, NormalizerI
             foreach ($data['SubscriptionRequest'] as $value) {
                 $values[] = $this->denormalizer->denormalize($value, \ShipStream\Ups\Api\Model\QuantumViewRequestSubscriptionRequest::class, 'json', $context);
             }
-            $object->setSubscriptionRequest($values);
+            $object->subscriptionRequest = $values;
             unset($data['SubscriptionRequest']);
         }
         if (\array_key_exists('Bookmark', $data)) {
-            $object->setBookmark($data['Bookmark']);
+            $object->bookmark = $data['Bookmark'];
             unset($data['Bookmark']);
         }
         foreach ($data as $key => $value_1) {
@@ -63,18 +63,20 @@ class QuantumViewRequestNormalizer implements DenormalizerInterface, NormalizerI
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['Request'] = $this->normalizer->normalize($data->getRequest(), 'json', $context);
-        if ($data->isInitialized('subscriptionRequest') && null !== $data->getSubscriptionRequest()) {
+        $normalized = $data->request === null ? null : $this->normalizer->normalize($data->request, 'json', $context);
+        $dataArray['Request'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
+        if (array_key_exists('subscriptionRequest', get_object_vars($data)) && null !== ($data->subscriptionRequest ?? null)) {
             $values = [];
-            foreach ($data->getSubscriptionRequest() as $value) {
-                $values[] = $this->normalizer->normalize($value, 'json', $context);
+            foreach ($data->subscriptionRequest as $value) {
+                $normalized_1 = $value === null ? null : $this->normalizer->normalize($value, 'json', $context);
+                $values[] = \is_iterable($normalized_1) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
             }
             $dataArray['SubscriptionRequest'] = $values;
         }
-        if ($data->isInitialized('bookmark') && null !== $data->getBookmark()) {
-            $dataArray['Bookmark'] = $data->getBookmark();
+        if (array_key_exists('bookmark', get_object_vars($data)) && null !== ($data->bookmark ?? null)) {
+            $dataArray['Bookmark'] = $data->bookmark;
         }
-        foreach ($data as $key => $value_1) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value_1;
             }

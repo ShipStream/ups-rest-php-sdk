@@ -2,51 +2,54 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class PickupGetServiceCenterFacilitiesRequest extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class PickupGetServiceCenterFacilitiesRequest implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Container for the Request.
      *
      * @var PickupGetServiceCenterFacilitiesRequestRequest
      */
-    protected $request;
+    public PickupGetServiceCenterFacilitiesRequestRequest $request;
     /**
      * @var list<PickupGetServiceCenterFacilitiesRequestPickupPiece>
      */
-    protected $pickupPiece;
+    public array $pickupPiece;
     /**
      * Indicates the address of the shipper to allow for the nearest Drop off facility Search.  Conditionally required for drop off location search.
      *
      * @var PickupGetServiceCenterFacilitiesRequestOriginAddress
      */
-    protected $originAddress;
+    public PickupGetServiceCenterFacilitiesRequestOriginAddress $originAddress;
     /**
      * DestinationAddress container.  Conditionally required for pickup location search.
      *
      * @var PickupGetServiceCenterFacilitiesRequestDestinationAddress
      */
-    protected $destinationAddress;
+    public PickupGetServiceCenterFacilitiesRequestDestinationAddress $destinationAddress;
     /**
      * Origin Country or Territory Locale.  Locale should be Origin Country. Example: en_US.
      * The Last 50 instruction will be send based on this locale. Locale is required if PoximityIndicator is present for Drop Off facilities.
      *
      * @var string
      */
-    protected $locale;
+    public string $locale;
     /**
      * Proximity Indicator. Indicates the user requested the proximity search for UPS Worldwide Express Freight and UPS Worldwide Express Freight Midday locations for the origin address and/or the airport code, and the sort code for destination address.
      *
      * @var string
      */
-    protected $proximitySearchIndicator;
+    public string $proximitySearchIndicator;
+    public function definedProperties(): array
+    {
+        return ['request' => 'Request', 'pickupPiece' => 'PickupPiece', 'originAddress' => 'OriginAddress', 'destinationAddress' => 'DestinationAddress', 'locale' => 'Locale', 'proximitySearchIndicator' => 'ProximitySearchIndicator'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Container for the Request.
      *
@@ -65,7 +68,6 @@ class PickupGetServiceCenterFacilitiesRequest extends \ArrayObject
      */
     public function setRequest(PickupGetServiceCenterFacilitiesRequestRequest $request): self
     {
-        $this->initialized['request'] = true;
         $this->request = $request;
         return $this;
     }
@@ -83,7 +85,6 @@ class PickupGetServiceCenterFacilitiesRequest extends \ArrayObject
      */
     public function setPickupPiece(array $pickupPiece): self
     {
-        $this->initialized['pickupPiece'] = true;
         $this->pickupPiece = $pickupPiece;
         return $this;
     }
@@ -105,7 +106,6 @@ class PickupGetServiceCenterFacilitiesRequest extends \ArrayObject
      */
     public function setOriginAddress(PickupGetServiceCenterFacilitiesRequestOriginAddress $originAddress): self
     {
-        $this->initialized['originAddress'] = true;
         $this->originAddress = $originAddress;
         return $this;
     }
@@ -127,7 +127,6 @@ class PickupGetServiceCenterFacilitiesRequest extends \ArrayObject
      */
     public function setDestinationAddress(PickupGetServiceCenterFacilitiesRequestDestinationAddress $destinationAddress): self
     {
-        $this->initialized['destinationAddress'] = true;
         $this->destinationAddress = $destinationAddress;
         return $this;
     }
@@ -142,16 +141,15 @@ class PickupGetServiceCenterFacilitiesRequest extends \ArrayObject
         return $this->locale;
     }
     /**
-    * Origin Country or Territory Locale.  Locale should be Origin Country. Example: en_US. 
-    The Last 50 instruction will be send based on this locale. Locale is required if PoximityIndicator is present for Drop Off facilities.
-    *
-    * @param string $locale
-    *
-    * @return self
-    */
+     * Origin Country or Territory Locale.  Locale should be Origin Country. Example: en_US.
+     * The Last 50 instruction will be send based on this locale. Locale is required if PoximityIndicator is present for Drop Off facilities.
+     *
+     * @param string $locale
+     *
+     * @return self
+     */
     public function setLocale(string $locale): self
     {
-        $this->initialized['locale'] = true;
         $this->locale = $locale;
         return $this;
     }
@@ -173,7 +171,6 @@ class PickupGetServiceCenterFacilitiesRequest extends \ArrayObject
      */
     public function setProximitySearchIndicator(string $proximitySearchIndicator): self
     {
-        $this->initialized['proximitySearchIndicator'] = true;
         $this->proximitySearchIndicator = $proximitySearchIndicator;
         return $this;
     }

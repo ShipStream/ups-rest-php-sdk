@@ -2,28 +2,31 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class DropLocationGeocode extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class DropLocationGeocode implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * The latitude of the location address or the center point of the area code.
      *
      * @var string
      */
-    protected $latitude;
+    public string $latitude;
     /**
      * The longitude of the location address or the center point of the area code.
      *
      * @var string
      */
-    protected $longitude;
+    public string $longitude;
+    public function definedProperties(): array
+    {
+        return ['latitude' => 'Latitude', 'longitude' => 'Longitude'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * The latitude of the location address or the center point of the area code.
      *
@@ -42,7 +45,6 @@ class DropLocationGeocode extends \ArrayObject
      */
     public function setLatitude(string $latitude): self
     {
-        $this->initialized['latitude'] = true;
         $this->latitude = $latitude;
         return $this;
     }
@@ -64,7 +66,6 @@ class DropLocationGeocode extends \ArrayObject
      */
     public function setLongitude(string $longitude): self
     {
-        $this->initialized['longitude'] = true;
         $this->longitude = $longitude;
         return $this;
     }

@@ -2,22 +2,25 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class InternationalFormsUserCreatedForm extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class InternationalFormsUserCreatedForm implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * DocumentID represents a document uploaded to Forms History.
      *
      * @var list<string>
      */
-    protected $documentID;
+    public array $documentID;
+    public function definedProperties(): array
+    {
+        return ['documentID' => 'DocumentID'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * DocumentID represents a document uploaded to Forms History.
      *
@@ -36,7 +39,6 @@ class InternationalFormsUserCreatedForm extends \ArrayObject
      */
     public function setDocumentID(array $documentID): self
     {
-        $this->initialized['documentID'] = true;
         $this->documentID = $documentID;
         return $this;
     }

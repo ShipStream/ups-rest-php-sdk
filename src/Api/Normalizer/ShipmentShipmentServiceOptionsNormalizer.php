@@ -27,38 +27,38 @@ class ShipmentShipmentServiceOptionsNormalizer implements DenormalizerInterface,
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\ShipmentShipmentServiceOptions();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\ShipmentShipmentServiceOptions();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('SaturdayDeliveryIndicator', $data)) {
-            $object->setSaturdayDeliveryIndicator($data['SaturdayDeliveryIndicator']);
+            $object->saturdayDeliveryIndicator = $data['SaturdayDeliveryIndicator'];
             unset($data['SaturdayDeliveryIndicator']);
         }
         if (\array_key_exists('SaturdayPickupIndicator', $data)) {
-            $object->setSaturdayPickupIndicator($data['SaturdayPickupIndicator']);
+            $object->saturdayPickupIndicator = $data['SaturdayPickupIndicator'];
             unset($data['SaturdayPickupIndicator']);
         }
         if (\array_key_exists('COD', $data)) {
-            $object->setCOD($this->denormalizer->denormalize($data['COD'], \ShipStream\Ups\Api\Model\ShipmentServiceOptionsCOD::class, 'json', $context));
+            $object->cOD = $this->denormalizer->denormalize($data['COD'], \ShipStream\Ups\Api\Model\ShipmentServiceOptionsCOD::class, 'json', $context);
             unset($data['COD']);
         }
         if (\array_key_exists('AccessPointCOD', $data)) {
-            $object->setAccessPointCOD($this->denormalizer->denormalize($data['AccessPointCOD'], \ShipStream\Ups\Api\Model\ShipmentServiceOptionsAccessPointCOD::class, 'json', $context));
+            $object->accessPointCOD = $this->denormalizer->denormalize($data['AccessPointCOD'], \ShipStream\Ups\Api\Model\ShipmentServiceOptionsAccessPointCOD::class, 'json', $context);
             unset($data['AccessPointCOD']);
         }
         if (\array_key_exists('DeliverToAddresseeOnlyIndicator', $data)) {
-            $object->setDeliverToAddresseeOnlyIndicator($data['DeliverToAddresseeOnlyIndicator']);
+            $object->deliverToAddresseeOnlyIndicator = $data['DeliverToAddresseeOnlyIndicator'];
             unset($data['DeliverToAddresseeOnlyIndicator']);
         }
         if (\array_key_exists('DirectDeliveryOnlyIndicator', $data)) {
-            $object->setDirectDeliveryOnlyIndicator($data['DirectDeliveryOnlyIndicator']);
+            $object->directDeliveryOnlyIndicator = $data['DirectDeliveryOnlyIndicator'];
             unset($data['DirectDeliveryOnlyIndicator']);
         }
         if (\array_key_exists('Notification', $data)) {
@@ -66,39 +66,39 @@ class ShipmentShipmentServiceOptionsNormalizer implements DenormalizerInterface,
             foreach ($data['Notification'] as $value) {
                 $values[] = $this->denormalizer->denormalize($value, \ShipStream\Ups\Api\Model\ShipmentServiceOptionsNotification::class, 'json', $context);
             }
-            $object->setNotification($values);
+            $object->notification = $values;
             unset($data['Notification']);
         }
         if (\array_key_exists('LabelDelivery', $data)) {
-            $object->setLabelDelivery($this->denormalizer->denormalize($data['LabelDelivery'], \ShipStream\Ups\Api\Model\ShipmentServiceOptionsLabelDelivery::class, 'json', $context));
+            $object->labelDelivery = $this->denormalizer->denormalize($data['LabelDelivery'], \ShipStream\Ups\Api\Model\ShipmentServiceOptionsLabelDelivery::class, 'json', $context);
             unset($data['LabelDelivery']);
         }
         if (\array_key_exists('InternationalForms', $data)) {
-            $object->setInternationalForms($this->denormalizer->denormalize($data['InternationalForms'], \ShipStream\Ups\Api\Model\ShipmentServiceOptionsInternationalForms::class, 'json', $context));
+            $object->internationalForms = $this->denormalizer->denormalize($data['InternationalForms'], \ShipStream\Ups\Api\Model\ShipmentServiceOptionsInternationalForms::class, 'json', $context);
             unset($data['InternationalForms']);
         }
         if (\array_key_exists('DeliveryConfirmation', $data)) {
-            $object->setDeliveryConfirmation($this->denormalizer->denormalize($data['DeliveryConfirmation'], \ShipStream\Ups\Api\Model\ShipmentServiceOptionsDeliveryConfirmation::class, 'json', $context));
+            $object->deliveryConfirmation = $this->denormalizer->denormalize($data['DeliveryConfirmation'], \ShipStream\Ups\Api\Model\ShipmentServiceOptionsDeliveryConfirmation::class, 'json', $context);
             unset($data['DeliveryConfirmation']);
         }
         if (\array_key_exists('ReturnOfDocumentIndicator', $data)) {
-            $object->setReturnOfDocumentIndicator($data['ReturnOfDocumentIndicator']);
+            $object->returnOfDocumentIndicator = $data['ReturnOfDocumentIndicator'];
             unset($data['ReturnOfDocumentIndicator']);
         }
         if (\array_key_exists('ImportControlIndicator', $data)) {
-            $object->setImportControlIndicator($data['ImportControlIndicator']);
+            $object->importControlIndicator = $data['ImportControlIndicator'];
             unset($data['ImportControlIndicator']);
         }
         if (\array_key_exists('LabelMethod', $data)) {
-            $object->setLabelMethod($this->denormalizer->denormalize($data['LabelMethod'], \ShipStream\Ups\Api\Model\ShipmentServiceOptionsLabelMethod::class, 'json', $context));
+            $object->labelMethod = $this->denormalizer->denormalize($data['LabelMethod'], \ShipStream\Ups\Api\Model\ShipmentServiceOptionsLabelMethod::class, 'json', $context);
             unset($data['LabelMethod']);
         }
         if (\array_key_exists('CommercialInvoiceRemovalIndicator', $data)) {
-            $object->setCommercialInvoiceRemovalIndicator($data['CommercialInvoiceRemovalIndicator']);
+            $object->commercialInvoiceRemovalIndicator = $data['CommercialInvoiceRemovalIndicator'];
             unset($data['CommercialInvoiceRemovalIndicator']);
         }
         if (\array_key_exists('UPScarbonneutralIndicator', $data)) {
-            $object->setUPScarbonneutralIndicator($data['UPScarbonneutralIndicator']);
+            $object->uPScarbonneutralIndicator = $data['UPScarbonneutralIndicator'];
             unset($data['UPScarbonneutralIndicator']);
         }
         if (\array_key_exists('PreAlertNotification', $data)) {
@@ -106,47 +106,47 @@ class ShipmentShipmentServiceOptionsNormalizer implements DenormalizerInterface,
             foreach ($data['PreAlertNotification'] as $value_1) {
                 $values_1[] = $this->denormalizer->denormalize($value_1, \ShipStream\Ups\Api\Model\ShipmentServiceOptionsPreAlertNotification::class, 'json', $context);
             }
-            $object->setPreAlertNotification($values_1);
+            $object->preAlertNotification = $values_1;
             unset($data['PreAlertNotification']);
         }
         if (\array_key_exists('ExchangeForwardIndicator', $data)) {
-            $object->setExchangeForwardIndicator($data['ExchangeForwardIndicator']);
+            $object->exchangeForwardIndicator = $data['ExchangeForwardIndicator'];
             unset($data['ExchangeForwardIndicator']);
         }
         if (\array_key_exists('HoldForPickupIndicator', $data)) {
-            $object->setHoldForPickupIndicator($data['HoldForPickupIndicator']);
+            $object->holdForPickupIndicator = $data['HoldForPickupIndicator'];
             unset($data['HoldForPickupIndicator']);
         }
         if (\array_key_exists('DropoffAtUPSFacilityIndicator', $data)) {
-            $object->setDropoffAtUPSFacilityIndicator($data['DropoffAtUPSFacilityIndicator']);
+            $object->dropoffAtUPSFacilityIndicator = $data['DropoffAtUPSFacilityIndicator'];
             unset($data['DropoffAtUPSFacilityIndicator']);
         }
         if (\array_key_exists('LiftGateForPickUpIndicator', $data)) {
-            $object->setLiftGateForPickUpIndicator($data['LiftGateForPickUpIndicator']);
+            $object->liftGateForPickUpIndicator = $data['LiftGateForPickUpIndicator'];
             unset($data['LiftGateForPickUpIndicator']);
         }
         if (\array_key_exists('LiftGateForDeliveryIndicator', $data)) {
-            $object->setLiftGateForDeliveryIndicator($data['LiftGateForDeliveryIndicator']);
+            $object->liftGateForDeliveryIndicator = $data['LiftGateForDeliveryIndicator'];
             unset($data['LiftGateForDeliveryIndicator']);
         }
         if (\array_key_exists('SDLShipmentIndicator', $data)) {
-            $object->setSDLShipmentIndicator($data['SDLShipmentIndicator']);
+            $object->sDLShipmentIndicator = $data['SDLShipmentIndicator'];
             unset($data['SDLShipmentIndicator']);
         }
         if (\array_key_exists('EPRAReleaseCode', $data)) {
-            $object->setEPRAReleaseCode($data['EPRAReleaseCode']);
+            $object->ePRAReleaseCode = $data['EPRAReleaseCode'];
             unset($data['EPRAReleaseCode']);
         }
         if (\array_key_exists('RestrictedArticles', $data)) {
-            $object->setRestrictedArticles($this->denormalizer->denormalize($data['RestrictedArticles'], \ShipStream\Ups\Api\Model\ShipmentServiceOptionsRestrictedArticles::class, 'json', $context));
+            $object->restrictedArticles = $this->denormalizer->denormalize($data['RestrictedArticles'], \ShipStream\Ups\Api\Model\ShipmentServiceOptionsRestrictedArticles::class, 'json', $context);
             unset($data['RestrictedArticles']);
         }
         if (\array_key_exists('InsideDelivery', $data)) {
-            $object->setInsideDelivery($data['InsideDelivery']);
+            $object->insideDelivery = $data['InsideDelivery'];
             unset($data['InsideDelivery']);
         }
         if (\array_key_exists('ItemDisposal', $data)) {
-            $object->setItemDisposal($data['ItemDisposal']);
+            $object->itemDisposal = $data['ItemDisposal'];
             unset($data['ItemDisposal']);
         }
         foreach ($data as $key => $value_2) {
@@ -159,93 +159,102 @@ class ShipmentShipmentServiceOptionsNormalizer implements DenormalizerInterface,
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('saturdayDeliveryIndicator') && null !== $data->getSaturdayDeliveryIndicator()) {
-            $dataArray['SaturdayDeliveryIndicator'] = $data->getSaturdayDeliveryIndicator();
+        if (array_key_exists('saturdayDeliveryIndicator', get_object_vars($data)) && null !== ($data->saturdayDeliveryIndicator ?? null)) {
+            $dataArray['SaturdayDeliveryIndicator'] = $data->saturdayDeliveryIndicator;
         }
-        if ($data->isInitialized('saturdayPickupIndicator') && null !== $data->getSaturdayPickupIndicator()) {
-            $dataArray['SaturdayPickupIndicator'] = $data->getSaturdayPickupIndicator();
+        if (array_key_exists('saturdayPickupIndicator', get_object_vars($data)) && null !== ($data->saturdayPickupIndicator ?? null)) {
+            $dataArray['SaturdayPickupIndicator'] = $data->saturdayPickupIndicator;
         }
-        if ($data->isInitialized('cOD') && null !== $data->getCOD()) {
-            $dataArray['COD'] = $this->normalizer->normalize($data->getCOD(), 'json', $context);
+        if (array_key_exists('cOD', get_object_vars($data)) && null !== ($data->cOD ?? null)) {
+            $normalized = $this->normalizer->normalize($data->cOD, 'json', $context);
+            $dataArray['COD'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
         }
-        if ($data->isInitialized('accessPointCOD') && null !== $data->getAccessPointCOD()) {
-            $dataArray['AccessPointCOD'] = $this->normalizer->normalize($data->getAccessPointCOD(), 'json', $context);
+        if (array_key_exists('accessPointCOD', get_object_vars($data)) && null !== ($data->accessPointCOD ?? null)) {
+            $normalized_1 = $this->normalizer->normalize($data->accessPointCOD, 'json', $context);
+            $dataArray['AccessPointCOD'] = \is_iterable($normalized_1) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
-        if ($data->isInitialized('deliverToAddresseeOnlyIndicator') && null !== $data->getDeliverToAddresseeOnlyIndicator()) {
-            $dataArray['DeliverToAddresseeOnlyIndicator'] = $data->getDeliverToAddresseeOnlyIndicator();
+        if (array_key_exists('deliverToAddresseeOnlyIndicator', get_object_vars($data)) && null !== ($data->deliverToAddresseeOnlyIndicator ?? null)) {
+            $dataArray['DeliverToAddresseeOnlyIndicator'] = $data->deliverToAddresseeOnlyIndicator;
         }
-        if ($data->isInitialized('directDeliveryOnlyIndicator') && null !== $data->getDirectDeliveryOnlyIndicator()) {
-            $dataArray['DirectDeliveryOnlyIndicator'] = $data->getDirectDeliveryOnlyIndicator();
+        if (array_key_exists('directDeliveryOnlyIndicator', get_object_vars($data)) && null !== ($data->directDeliveryOnlyIndicator ?? null)) {
+            $dataArray['DirectDeliveryOnlyIndicator'] = $data->directDeliveryOnlyIndicator;
         }
-        if ($data->isInitialized('notification') && null !== $data->getNotification()) {
+        if (array_key_exists('notification', get_object_vars($data)) && null !== ($data->notification ?? null)) {
             $values = [];
-            foreach ($data->getNotification() as $value) {
-                $values[] = $this->normalizer->normalize($value, 'json', $context);
+            foreach ($data->notification as $value) {
+                $normalized_2 = $value === null ? null : $this->normalizer->normalize($value, 'json', $context);
+                $values[] = \is_iterable($normalized_2) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_2) : $normalized_2;
             }
             $dataArray['Notification'] = $values;
         }
-        if ($data->isInitialized('labelDelivery') && null !== $data->getLabelDelivery()) {
-            $dataArray['LabelDelivery'] = $this->normalizer->normalize($data->getLabelDelivery(), 'json', $context);
+        if (array_key_exists('labelDelivery', get_object_vars($data)) && null !== ($data->labelDelivery ?? null)) {
+            $normalized_3 = $this->normalizer->normalize($data->labelDelivery, 'json', $context);
+            $dataArray['LabelDelivery'] = \is_iterable($normalized_3) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_3) : $normalized_3;
         }
-        if ($data->isInitialized('internationalForms') && null !== $data->getInternationalForms()) {
-            $dataArray['InternationalForms'] = $this->normalizer->normalize($data->getInternationalForms(), 'json', $context);
+        if (array_key_exists('internationalForms', get_object_vars($data)) && null !== ($data->internationalForms ?? null)) {
+            $normalized_4 = $this->normalizer->normalize($data->internationalForms, 'json', $context);
+            $dataArray['InternationalForms'] = \is_iterable($normalized_4) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_4) : $normalized_4;
         }
-        if ($data->isInitialized('deliveryConfirmation') && null !== $data->getDeliveryConfirmation()) {
-            $dataArray['DeliveryConfirmation'] = $this->normalizer->normalize($data->getDeliveryConfirmation(), 'json', $context);
+        if (array_key_exists('deliveryConfirmation', get_object_vars($data)) && null !== ($data->deliveryConfirmation ?? null)) {
+            $normalized_5 = $this->normalizer->normalize($data->deliveryConfirmation, 'json', $context);
+            $dataArray['DeliveryConfirmation'] = \is_iterable($normalized_5) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_5) : $normalized_5;
         }
-        if ($data->isInitialized('returnOfDocumentIndicator') && null !== $data->getReturnOfDocumentIndicator()) {
-            $dataArray['ReturnOfDocumentIndicator'] = $data->getReturnOfDocumentIndicator();
+        if (array_key_exists('returnOfDocumentIndicator', get_object_vars($data)) && null !== ($data->returnOfDocumentIndicator ?? null)) {
+            $dataArray['ReturnOfDocumentIndicator'] = $data->returnOfDocumentIndicator;
         }
-        if ($data->isInitialized('importControlIndicator') && null !== $data->getImportControlIndicator()) {
-            $dataArray['ImportControlIndicator'] = $data->getImportControlIndicator();
+        if (array_key_exists('importControlIndicator', get_object_vars($data)) && null !== ($data->importControlIndicator ?? null)) {
+            $dataArray['ImportControlIndicator'] = $data->importControlIndicator;
         }
-        if ($data->isInitialized('labelMethod') && null !== $data->getLabelMethod()) {
-            $dataArray['LabelMethod'] = $this->normalizer->normalize($data->getLabelMethod(), 'json', $context);
+        if (array_key_exists('labelMethod', get_object_vars($data)) && null !== ($data->labelMethod ?? null)) {
+            $normalized_6 = $this->normalizer->normalize($data->labelMethod, 'json', $context);
+            $dataArray['LabelMethod'] = \is_iterable($normalized_6) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_6) : $normalized_6;
         }
-        if ($data->isInitialized('commercialInvoiceRemovalIndicator') && null !== $data->getCommercialInvoiceRemovalIndicator()) {
-            $dataArray['CommercialInvoiceRemovalIndicator'] = $data->getCommercialInvoiceRemovalIndicator();
+        if (array_key_exists('commercialInvoiceRemovalIndicator', get_object_vars($data)) && null !== ($data->commercialInvoiceRemovalIndicator ?? null)) {
+            $dataArray['CommercialInvoiceRemovalIndicator'] = $data->commercialInvoiceRemovalIndicator;
         }
-        if ($data->isInitialized('uPScarbonneutralIndicator') && null !== $data->getUPScarbonneutralIndicator()) {
-            $dataArray['UPScarbonneutralIndicator'] = $data->getUPScarbonneutralIndicator();
+        if (array_key_exists('uPScarbonneutralIndicator', get_object_vars($data)) && null !== ($data->uPScarbonneutralIndicator ?? null)) {
+            $dataArray['UPScarbonneutralIndicator'] = $data->uPScarbonneutralIndicator;
         }
-        if ($data->isInitialized('preAlertNotification') && null !== $data->getPreAlertNotification()) {
+        if (array_key_exists('preAlertNotification', get_object_vars($data)) && null !== ($data->preAlertNotification ?? null)) {
             $values_1 = [];
-            foreach ($data->getPreAlertNotification() as $value_1) {
-                $values_1[] = $this->normalizer->normalize($value_1, 'json', $context);
+            foreach ($data->preAlertNotification as $value_1) {
+                $normalized_7 = $value_1 === null ? null : $this->normalizer->normalize($value_1, 'json', $context);
+                $values_1[] = \is_iterable($normalized_7) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_7) : $normalized_7;
             }
             $dataArray['PreAlertNotification'] = $values_1;
         }
-        if ($data->isInitialized('exchangeForwardIndicator') && null !== $data->getExchangeForwardIndicator()) {
-            $dataArray['ExchangeForwardIndicator'] = $data->getExchangeForwardIndicator();
+        if (array_key_exists('exchangeForwardIndicator', get_object_vars($data)) && null !== ($data->exchangeForwardIndicator ?? null)) {
+            $dataArray['ExchangeForwardIndicator'] = $data->exchangeForwardIndicator;
         }
-        if ($data->isInitialized('holdForPickupIndicator') && null !== $data->getHoldForPickupIndicator()) {
-            $dataArray['HoldForPickupIndicator'] = $data->getHoldForPickupIndicator();
+        if (array_key_exists('holdForPickupIndicator', get_object_vars($data)) && null !== ($data->holdForPickupIndicator ?? null)) {
+            $dataArray['HoldForPickupIndicator'] = $data->holdForPickupIndicator;
         }
-        if ($data->isInitialized('dropoffAtUPSFacilityIndicator') && null !== $data->getDropoffAtUPSFacilityIndicator()) {
-            $dataArray['DropoffAtUPSFacilityIndicator'] = $data->getDropoffAtUPSFacilityIndicator();
+        if (array_key_exists('dropoffAtUPSFacilityIndicator', get_object_vars($data)) && null !== ($data->dropoffAtUPSFacilityIndicator ?? null)) {
+            $dataArray['DropoffAtUPSFacilityIndicator'] = $data->dropoffAtUPSFacilityIndicator;
         }
-        if ($data->isInitialized('liftGateForPickUpIndicator') && null !== $data->getLiftGateForPickUpIndicator()) {
-            $dataArray['LiftGateForPickUpIndicator'] = $data->getLiftGateForPickUpIndicator();
+        if (array_key_exists('liftGateForPickUpIndicator', get_object_vars($data)) && null !== ($data->liftGateForPickUpIndicator ?? null)) {
+            $dataArray['LiftGateForPickUpIndicator'] = $data->liftGateForPickUpIndicator;
         }
-        if ($data->isInitialized('liftGateForDeliveryIndicator') && null !== $data->getLiftGateForDeliveryIndicator()) {
-            $dataArray['LiftGateForDeliveryIndicator'] = $data->getLiftGateForDeliveryIndicator();
+        if (array_key_exists('liftGateForDeliveryIndicator', get_object_vars($data)) && null !== ($data->liftGateForDeliveryIndicator ?? null)) {
+            $dataArray['LiftGateForDeliveryIndicator'] = $data->liftGateForDeliveryIndicator;
         }
-        if ($data->isInitialized('sDLShipmentIndicator') && null !== $data->getSDLShipmentIndicator()) {
-            $dataArray['SDLShipmentIndicator'] = $data->getSDLShipmentIndicator();
+        if (array_key_exists('sDLShipmentIndicator', get_object_vars($data)) && null !== ($data->sDLShipmentIndicator ?? null)) {
+            $dataArray['SDLShipmentIndicator'] = $data->sDLShipmentIndicator;
         }
-        if ($data->isInitialized('ePRAReleaseCode') && null !== $data->getEPRAReleaseCode()) {
-            $dataArray['EPRAReleaseCode'] = $data->getEPRAReleaseCode();
+        if (array_key_exists('ePRAReleaseCode', get_object_vars($data)) && null !== ($data->ePRAReleaseCode ?? null)) {
+            $dataArray['EPRAReleaseCode'] = $data->ePRAReleaseCode;
         }
-        if ($data->isInitialized('restrictedArticles') && null !== $data->getRestrictedArticles()) {
-            $dataArray['RestrictedArticles'] = $this->normalizer->normalize($data->getRestrictedArticles(), 'json', $context);
+        if (array_key_exists('restrictedArticles', get_object_vars($data)) && null !== ($data->restrictedArticles ?? null)) {
+            $normalized_8 = $this->normalizer->normalize($data->restrictedArticles, 'json', $context);
+            $dataArray['RestrictedArticles'] = \is_iterable($normalized_8) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_8) : $normalized_8;
         }
-        if ($data->isInitialized('insideDelivery') && null !== $data->getInsideDelivery()) {
-            $dataArray['InsideDelivery'] = $data->getInsideDelivery();
+        if (array_key_exists('insideDelivery', get_object_vars($data)) && null !== ($data->insideDelivery ?? null)) {
+            $dataArray['InsideDelivery'] = $data->insideDelivery;
         }
-        if ($data->isInitialized('itemDisposal') && null !== $data->getItemDisposal()) {
-            $dataArray['ItemDisposal'] = $data->getItemDisposal();
+        if (array_key_exists('itemDisposal', get_object_vars($data)) && null !== ($data->itemDisposal ?? null)) {
+            $dataArray['ItemDisposal'] = $data->itemDisposal;
         }
-        foreach ($data as $key => $value_2) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_2) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value_2;
             }

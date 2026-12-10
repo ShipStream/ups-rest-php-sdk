@@ -2,34 +2,37 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class SearchResultsGeocodeCandidate extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class SearchResultsGeocodeCandidate implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Contains all of the basic information about candidate address.
      *
      * @var GeocodeCandidateAddressKeyFormat
      */
-    protected $addressKeyFormat;
+    public GeocodeCandidateAddressKeyFormat $addressKeyFormat;
     /**
      * Geocode is the latitude and longitude of the origin candidate.
      *
      * @var GeocodeCandidateGeocode
      */
-    protected $geocode;
+    public GeocodeCandidateGeocode $geocode;
     /**
      * If a Landmark code was provided in the request, a candidate list of Landmark Names will be returned along with the corresponding address and Geocode.
      *
      * @var string
      */
-    protected $landmarkName;
+    public string $landmarkName;
+    public function definedProperties(): array
+    {
+        return ['addressKeyFormat' => 'AddressKeyFormat', 'geocode' => 'Geocode', 'landmarkName' => 'LandmarkName'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Contains all of the basic information about candidate address.
      *
@@ -48,7 +51,6 @@ class SearchResultsGeocodeCandidate extends \ArrayObject
      */
     public function setAddressKeyFormat(GeocodeCandidateAddressKeyFormat $addressKeyFormat): self
     {
-        $this->initialized['addressKeyFormat'] = true;
         $this->addressKeyFormat = $addressKeyFormat;
         return $this;
     }
@@ -70,7 +72,6 @@ class SearchResultsGeocodeCandidate extends \ArrayObject
      */
     public function setGeocode(GeocodeCandidateGeocode $geocode): self
     {
-        $this->initialized['geocode'] = true;
         $this->geocode = $geocode;
         return $this;
     }
@@ -92,7 +93,6 @@ class SearchResultsGeocodeCandidate extends \ArrayObject
      */
     public function setLandmarkName(string $landmarkName): self
     {
-        $this->initialized['landmarkName'] = true;
         $this->landmarkName = $landmarkName;
         return $this;
     }

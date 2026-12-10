@@ -27,38 +27,38 @@ class FreightShipmentServiceOptionsPickupOptionsNormalizer implements Denormaliz
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\FreightShipmentServiceOptionsPickupOptions();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\FreightShipmentServiceOptionsPickupOptions();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('HolidayPickupIndicator', $data)) {
-            $object->setHolidayPickupIndicator($data['HolidayPickupIndicator']);
+            $object->holidayPickupIndicator = $data['HolidayPickupIndicator'];
             unset($data['HolidayPickupIndicator']);
         }
         if (\array_key_exists('InsidePickupIndicator', $data)) {
-            $object->setInsidePickupIndicator($data['InsidePickupIndicator']);
+            $object->insidePickupIndicator = $data['InsidePickupIndicator'];
             unset($data['InsidePickupIndicator']);
         }
         if (\array_key_exists('ResidentialPickupIndicator', $data)) {
-            $object->setResidentialPickupIndicator($data['ResidentialPickupIndicator']);
+            $object->residentialPickupIndicator = $data['ResidentialPickupIndicator'];
             unset($data['ResidentialPickupIndicator']);
         }
         if (\array_key_exists('WeekendPickupIndicator', $data)) {
-            $object->setWeekendPickupIndicator($data['WeekendPickupIndicator']);
+            $object->weekendPickupIndicator = $data['WeekendPickupIndicator'];
             unset($data['WeekendPickupIndicator']);
         }
         if (\array_key_exists('LiftGateRequiredIndicator', $data)) {
-            $object->setLiftGateRequiredIndicator($data['LiftGateRequiredIndicator']);
+            $object->liftGateRequiredIndicator = $data['LiftGateRequiredIndicator'];
             unset($data['LiftGateRequiredIndicator']);
         }
         if (\array_key_exists('LimitedAccessPickupIndicator', $data)) {
-            $object->setLimitedAccessPickupIndicator($data['LimitedAccessPickupIndicator']);
+            $object->limitedAccessPickupIndicator = $data['LimitedAccessPickupIndicator'];
             unset($data['LimitedAccessPickupIndicator']);
         }
         foreach ($data as $key => $value) {
@@ -71,25 +71,25 @@ class FreightShipmentServiceOptionsPickupOptionsNormalizer implements Denormaliz
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('holidayPickupIndicator') && null !== $data->getHolidayPickupIndicator()) {
-            $dataArray['HolidayPickupIndicator'] = $data->getHolidayPickupIndicator();
+        if (array_key_exists('holidayPickupIndicator', get_object_vars($data)) && null !== ($data->holidayPickupIndicator ?? null)) {
+            $dataArray['HolidayPickupIndicator'] = $data->holidayPickupIndicator;
         }
-        if ($data->isInitialized('insidePickupIndicator') && null !== $data->getInsidePickupIndicator()) {
-            $dataArray['InsidePickupIndicator'] = $data->getInsidePickupIndicator();
+        if (array_key_exists('insidePickupIndicator', get_object_vars($data)) && null !== ($data->insidePickupIndicator ?? null)) {
+            $dataArray['InsidePickupIndicator'] = $data->insidePickupIndicator;
         }
-        if ($data->isInitialized('residentialPickupIndicator') && null !== $data->getResidentialPickupIndicator()) {
-            $dataArray['ResidentialPickupIndicator'] = $data->getResidentialPickupIndicator();
+        if (array_key_exists('residentialPickupIndicator', get_object_vars($data)) && null !== ($data->residentialPickupIndicator ?? null)) {
+            $dataArray['ResidentialPickupIndicator'] = $data->residentialPickupIndicator;
         }
-        if ($data->isInitialized('weekendPickupIndicator') && null !== $data->getWeekendPickupIndicator()) {
-            $dataArray['WeekendPickupIndicator'] = $data->getWeekendPickupIndicator();
+        if (array_key_exists('weekendPickupIndicator', get_object_vars($data)) && null !== ($data->weekendPickupIndicator ?? null)) {
+            $dataArray['WeekendPickupIndicator'] = $data->weekendPickupIndicator;
         }
-        if ($data->isInitialized('liftGateRequiredIndicator') && null !== $data->getLiftGateRequiredIndicator()) {
-            $dataArray['LiftGateRequiredIndicator'] = $data->getLiftGateRequiredIndicator();
+        if (array_key_exists('liftGateRequiredIndicator', get_object_vars($data)) && null !== ($data->liftGateRequiredIndicator ?? null)) {
+            $dataArray['LiftGateRequiredIndicator'] = $data->liftGateRequiredIndicator;
         }
-        if ($data->isInitialized('limitedAccessPickupIndicator') && null !== $data->getLimitedAccessPickupIndicator()) {
-            $dataArray['LimitedAccessPickupIndicator'] = $data->getLimitedAccessPickupIndicator();
+        if (array_key_exists('limitedAccessPickupIndicator', get_object_vars($data)) && null !== ($data->limitedAccessPickupIndicator ?? null)) {
+            $dataArray['LimitedAccessPickupIndicator'] = $data->limitedAccessPickupIndicator;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

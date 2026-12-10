@@ -2,34 +2,37 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class AddressArtifactFormatAddressExtendedInformation extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class AddressArtifactFormatAddressExtendedInformation implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Allows for secondary address information such as a suite or apartment.
      *
      * @var string
      */
-    protected $type;
+    public string $type;
     /**
      * The low number associated with an extended address.
      *
      * @var string
      */
-    protected $low;
+    public string $low;
     /**
      * The high number associated with an extended address.
      *
      * @var string
      */
-    protected $high;
+    public string $high;
+    public function definedProperties(): array
+    {
+        return ['type' => 'Type', 'low' => 'Low', 'high' => 'High'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Allows for secondary address information such as a suite or apartment.
      *
@@ -48,7 +51,6 @@ class AddressArtifactFormatAddressExtendedInformation extends \ArrayObject
      */
     public function setType(string $type): self
     {
-        $this->initialized['type'] = true;
         $this->type = $type;
         return $this;
     }
@@ -70,7 +72,6 @@ class AddressArtifactFormatAddressExtendedInformation extends \ArrayObject
      */
     public function setLow(string $low): self
     {
-        $this->initialized['low'] = true;
         $this->low = $low;
         return $this;
     }
@@ -92,7 +93,6 @@ class AddressArtifactFormatAddressExtendedInformation extends \ArrayObject
      */
     public function setHigh(string $high): self
     {
-        $this->initialized['high'] = true;
         $this->high = $high;
         return $this;
     }

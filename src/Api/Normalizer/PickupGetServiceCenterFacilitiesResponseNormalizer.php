@@ -27,22 +27,22 @@ class PickupGetServiceCenterFacilitiesResponseNormalizer implements Denormalizer
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\PickupGetServiceCenterFacilitiesResponse();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\PickupGetServiceCenterFacilitiesResponse();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('Response', $data)) {
-            $object->setResponse($this->denormalizer->denormalize($data['Response'], \ShipStream\Ups\Api\Model\PickupGetServiceCenterFacilitiesResponseResponse::class, 'json', $context));
+            $object->response = $this->denormalizer->denormalize($data['Response'], \ShipStream\Ups\Api\Model\PickupGetServiceCenterFacilitiesResponseResponse::class, 'json', $context);
             unset($data['Response']);
         }
         if (\array_key_exists('ServiceCenterLocation', $data)) {
-            $object->setServiceCenterLocation($this->denormalizer->denormalize($data['ServiceCenterLocation'], \ShipStream\Ups\Api\Model\PickupGetServiceCenterFacilitiesResponseServiceCenterLocation::class, 'json', $context));
+            $object->serviceCenterLocation = $this->denormalizer->denormalize($data['ServiceCenterLocation'], \ShipStream\Ups\Api\Model\PickupGetServiceCenterFacilitiesResponseServiceCenterLocation::class, 'json', $context);
             unset($data['ServiceCenterLocation']);
         }
         foreach ($data as $key => $value) {
@@ -55,9 +55,11 @@ class PickupGetServiceCenterFacilitiesResponseNormalizer implements Denormalizer
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['Response'] = $this->normalizer->normalize($data->getResponse(), 'json', $context);
-        $dataArray['ServiceCenterLocation'] = $this->normalizer->normalize($data->getServiceCenterLocation(), 'json', $context);
-        foreach ($data as $key => $value) {
+        $normalized = $data->response === null ? null : $this->normalizer->normalize($data->response, 'json', $context);
+        $dataArray['Response'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
+        $normalized_1 = $data->serviceCenterLocation === null ? null : $this->normalizer->normalize($data->serviceCenterLocation, 'json', $context);
+        $dataArray['ServiceCenterLocation'] = \is_iterable($normalized_1) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

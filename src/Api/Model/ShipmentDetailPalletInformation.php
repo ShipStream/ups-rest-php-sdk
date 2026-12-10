@@ -2,22 +2,25 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class ShipmentDetailPalletInformation extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class ShipmentDetailPalletInformation implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Dimensions of largest pallet
      *
      * @var PalletInformationDimensions
      */
-    protected $dimensions;
+    public PalletInformationDimensions $dimensions;
+    public function definedProperties(): array
+    {
+        return ['dimensions' => 'Dimensions'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Dimensions of largest pallet
      *
@@ -36,7 +39,6 @@ class ShipmentDetailPalletInformation extends \ArrayObject
      */
     public function setDimensions(PalletInformationDimensions $dimensions): self
     {
-        $this->initialized['dimensions'] = true;
         $this->dimensions = $dimensions;
         return $this;
     }

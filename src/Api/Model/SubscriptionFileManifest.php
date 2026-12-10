@@ -2,28 +2,23 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class SubscriptionFileManifest extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class SubscriptionFileManifest implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Shipper's record for a shipment.
      *
      * @var ManifestShipper
      */
-    protected $shipper;
+    public ManifestShipper $shipper;
     /**
      * Address and contact information describing the location where a return is to be delivered.
      *
      * @var ManifestShipTo
      */
-    protected $shipTo;
+    public ManifestShipTo $shipTo;
     /**
      * Shipment-level reference numbers.
      * 
@@ -32,31 +27,31 @@ class SubscriptionFileManifest extends \ArrayObject
      *
      * @var list<ManifestReferenceNumber>
      */
-    protected $referenceNumber;
+    public array $referenceNumber;
     /**
      * Container for service code and description.
      *
      * @var ManifestService
      */
-    protected $service;
+    public ManifestService $service;
     /**
      * Should be set equal to the date on while the packages were picked up (may be prior days date if the transmission occurs after midnight). Formatted as YYYYMMDD.
      *
      * @var string
      */
-    protected $pickupDate;
+    public string $pickupDate;
     /**
      * The date the shipment originally was scheduled for delivery. Formatted as YYYYMMDD.
      *
      * @var string
      */
-    protected $scheduledDeliveryDate;
+    public string $scheduledDeliveryDate;
     /**
      * Schedule delivery time. Time format is HHMMSS
      *
      * @var string
      */
-    protected $scheduledDeliveryTime;
+    public string $scheduledDeliveryTime;
     /**
      * If the tag is present then the shipment is a document, otherwise the shipment is a non-document. Valid values:
      * - 1 = Letter
@@ -67,7 +62,7 @@ class SubscriptionFileManifest extends \ArrayObject
      *
      * @var string
      */
-    protected $documentsOnly;
+    public string $documentsOnly;
     /**
      * Defines a package.
      * 
@@ -76,37 +71,37 @@ class SubscriptionFileManifest extends \ArrayObject
      *
      * @var list<ManifestPackage>
      */
-    protected $package;
+    public array $package;
     /**
      * Container tag for optional UPS services related to a shipment.
      *
      * @var ManifestShipmentServiceOptions
      */
-    protected $shipmentServiceOptions;
+    public ManifestShipmentServiceOptions $shipmentServiceOptions;
     /**
      * Country or Territory  of Manufacture of the contents of the package.
      *
      * @var string
      */
-    protected $manufactureCountry;
+    public string $manufactureCountry;
     /**
      * Harmonized code of the package.
      *
      * @var string
      */
-    protected $harmonizedCode;
+    public string $harmonizedCode;
     /**
      * Information about shipment's customs value.
      *
      * @var ManifestCustomsValue
      */
-    protected $customsValue;
+    public ManifestCustomsValue $customsValue;
     /**
      * User-defined special instructions for delivery.
      *
      * @var string
      */
-    protected $specialInstructions;
+    public string $specialInstructions;
     /**
      * Shipment charge type.
      * Valid values:
@@ -122,211 +117,211 @@ class SubscriptionFileManifest extends \ArrayObject
      *
      * @var string
      */
-    protected $shipmentChargeType;
+    public string $shipmentChargeType;
     /**
      * The information provided within this container identifies the shipper number and billing option the user specified to view during the subscription process.
      *
      * @var ManifestBillToAccount
      */
-    protected $billToAccount;
+    public ManifestBillToAccount $billToAccount;
     /**
      * Indicates if consignee will be billed the shipment.
      *
      * @var string
      */
-    protected $consigneeBillIndicator;
+    public string $consigneeBillIndicator;
     /**
      * Indicates whether or not to collect bill at time of delivery.
      *
      * @var string
      */
-    protected $collectBillIndicator;
+    public string $collectBillIndicator;
     /**
      * Indicates Location Assured Values: Y - Location Assured accessorial requested
      *
      * @var string
      */
-    protected $locationAssured;
+    public string $locationAssured;
     /**
      * Import Control Indication is used to designate that the shipment is an Import Control shipment. If the shipment is an import control shipment then this element will have value. For no import shipment this will not be appear
      *
      * @var string
      */
-    protected $importControl;
+    public string $importControl;
     /**
      * Indicates Label Delivery Method, Values are: LDE Electronic Label. LDO One Attempt. LDP Print Label. LDT Three Attempt. LPM Print and Mail Label.
      *
      * @var string
      */
-    protected $labelDeliveryMethod;
+    public string $labelDeliveryMethod;
     /**
      * Commercial Invoice Removal (CIR) is an accessorial or indication that will allow a shipper to dictate that UPS remove the Commercial Invoice from the user's shipment before the shipment is delivered to the ultimate consignee. If shipment is CIR then this element will have value. For no CIR this element will not be appear
      *
      * @var string
      */
-    protected $commercialInvoiceRemoval;
+    public string $commercialInvoiceRemoval;
     /**
      * Postal Service Tracking ID transport company tracking number.
      *
      * @var string
      */
-    protected $postalServiceTrackingID;
+    public string $postalServiceTrackingID;
     /**
      * (RFA) UPS returns flexible access. This element will appear with value only when returns flexible access uploaded. For no returns flexible access this element will not be appear
      *
      * @var string
      */
-    protected $returnsFlexibleAccess;
+    public string $returnsFlexibleAccess;
     /**
      * UPS carbon neutral is a term used to reflect a generic term for the tagging to be included on any document, label, e-mail, etc. used to identify that the UPS carbon neutral fee is applied. This element will appear only when shipment is UPS carbon neutral with value. For non UPS carbon neutral shipping this element appear.
      *
      * @var string
      */
-    protected $uPScarbonneutral;
+    public string $uPScarbonneutral;
     /**
      * This element will have value "PAC" for CAR shipments. For no CAR shipments this element will not be appeared.
      *
      * @var string
      */
-    protected $product;
+    public string $product;
     /**
      * UPS Return and Exchange – This element will appear with value Y only when UPS Return and Exchange was requested. For no UPS Returns and Exchange then this element will not appear
      *
      * @var string
      */
-    protected $uPSReturnsExchange;
+    public string $uPSReturnsExchange;
     /**
      * Lift Gate On Delivery - This element will appear only when Lift Gate For Delivery was requested for UPS World Wide Express Freight Shipments. If no Lift Gate for Delivery was requested, this element will not appear.
      *
      * @var string
      */
-    protected $liftGateOnDelivery;
+    public string $liftGateOnDelivery;
     /**
      * Lift Gate On PickUp - This element will appear only when Lift Gate For PickUp was requested for UPS World Wide Express Freight Shipments. If no Lift Gate for PickUp was requested, this element will not appear.
      *
      * @var string
      */
-    protected $liftGateOnPickUp;
+    public string $liftGateOnPickUp;
     /**
      * Pickup Preference -This element will appear only when Dropoff At UPS Facility was requested for UPS World Wide Express Freight Shipments. If no Dropoff At UPS Facility was requested, this element will not appear.
      *
      * @var string
      */
-    protected $pickupPreference;
+    public string $pickupPreference;
     /**
      * Delivery Preference - This element will appear only when Hold for pick up was requested for UPS World Wide Express Freight Shipments. If no Hold for pick up was requested, this element will not appear.
      *
      * @var string
      */
-    protected $deliveryPreference;
+    public string $deliveryPreference;
     /**
      * "Y" Indicates Shipment is Direct to Retail.
      *
      * @var string
      */
-    protected $holdForPickupAtUPSAccessPoint;
+    public string $holdForPickupAtUPSAccessPoint;
     /**
      * Information about Hold for Pickup UPS Access Point Address
      *
      * @var ManifestUAPAddress
      */
-    protected $uAPAddress;
+    public ManifestUAPAddress $uAPAddress;
     /**
      * "Y" Indicates Shipment is Deliver to Addressee.
      *
      * @var string
      */
-    protected $deliverToAddresseeOnlyIndicator;
+    public string $deliverToAddresseeOnlyIndicator;
     /**
      * "Y" Indicates Shipment is Cash on Delivery in Direct to Retail
      *
      * @var string
      */
-    protected $uPSAccessPointCODIndicator;
+    public string $uPSAccessPointCODIndicator;
     /**
      * An accessorial Indicator flag: Y = Clinical Trial accessorial provided in Manifest. Spaces = Clinical Trial accessorial not provided in Manifest.
      *
      * @var string
      */
-    protected $clinicalTrialIndicator;
+    public string $clinicalTrialIndicator;
     /**
      * An unique Clinical Trial associated with the shipment provided in Manifest.
      *
      * @var string
      */
-    protected $clinicalTrialIndicationNumber;
+    public string $clinicalTrialIndicationNumber;
     /**
      * An accessorial Indicator flag: Y = Category A Hazardous materials accessorial provided in Manifest. Spaces = Category A Hazardous materials accessorial not provided in Manifest.
      *
      * @var string
      */
-    protected $categoryAHazardousIndicator;
+    public string $categoryAHazardousIndicator;
     /**
      * An accessorial Indicator flag: Y = Direct Delivery accessorisal provided in Manifest. Spaces = Direct Delivery accessorial not provided in Manifest.
      *
      * @var string
      */
-    protected $directDeliveryIndicator;
+    public string $directDeliveryIndicator;
     /**
      * "Y" indicates Shipment has PackageReleaseCode Accessorial.
      *
      * @var string
      */
-    protected $packageReleaseCodeIndicator;
+    public string $packageReleaseCodeIndicator;
     /**
      * "Y" indicates that a UPS Proactive Response Accessorial is provided.
      *
      * @var string
      */
-    protected $proactiveResponseIndicator;
+    public string $proactiveResponseIndicator;
     /**
      * "Y" indicates that a Heavy Goods White Glove Delivery Accessorial is provided.
      *
      * @var string
      */
-    protected $whiteGloveDeliveryIndicator;
+    public string $whiteGloveDeliveryIndicator;
     /**
      * "Y" indicates that a Heavy Goods Room of Choice Accessorial is provided.
      *
      * @var string
      */
-    protected $roomOfChoiceIndicator;
+    public string $roomOfChoiceIndicator;
     /**
      * "Y" indicates that a Heavy Goods Installation Delivery Accessorial is provided.
      *
      * @var string
      */
-    protected $installationDeliveryIndicator;
+    public string $installationDeliveryIndicator;
     /**
      * "Y" indicates that a Heavy Goods Item Disposal Accessorial is provided.
      *
      * @var string
      */
-    protected $itemDisposalIndicator;
+    public string $itemDisposalIndicator;
     /**
      * Lead Tracking Number in shipment
      *
      * @var string
      */
-    protected $leadShipmentTrackingNumber;
+    public string $leadShipmentTrackingNumber;
     /**
      * "Y"  indicates that a SaturdayNonPremiumCommercialDeliveryIndicator is provided.
      *
      * @var string
      */
-    protected $saturdayNonPremiumCommercialDeliveryIndicator;
+    public string $saturdayNonPremiumCommercialDeliveryIndicator;
     /**
      * "Y"  indicates that a SundayNonPremiumCommercialDeliveryIndicator is provided.
      *
      * @var string
      */
-    protected $sundayNonPremiumCommercialDeliveryIndicator;
+    public string $sundayNonPremiumCommercialDeliveryIndicator;
     /**
      * "Y" indicates that the UPS Premier accessorial is provided.
      *
      * @var string
      */
-    protected $uPSPremierAccessorialIndicator;
+    public string $uPSPremierAccessorialIndicator;
     /**
      * Indicates the UPS Premier category applied to the package Valid values:
      * - 'PRS' – UPS Premier Silver
@@ -336,7 +331,15 @@ class SubscriptionFileManifest extends \ArrayObject
      *
      * @var string
      */
-    protected $uPSPremierCategoryCode;
+    public string $uPSPremierCategoryCode;
+    public function definedProperties(): array
+    {
+        return ['shipper' => 'Shipper', 'shipTo' => 'ShipTo', 'referenceNumber' => 'ReferenceNumber', 'service' => 'Service', 'pickupDate' => 'PickupDate', 'scheduledDeliveryDate' => 'ScheduledDeliveryDate', 'scheduledDeliveryTime' => 'ScheduledDeliveryTime', 'documentsOnly' => 'DocumentsOnly', 'package' => 'Package', 'shipmentServiceOptions' => 'ShipmentServiceOptions', 'manufactureCountry' => 'ManufactureCountry', 'harmonizedCode' => 'HarmonizedCode', 'customsValue' => 'CustomsValue', 'specialInstructions' => 'SpecialInstructions', 'shipmentChargeType' => 'ShipmentChargeType', 'billToAccount' => 'BillToAccount', 'consigneeBillIndicator' => 'ConsigneeBillIndicator', 'collectBillIndicator' => 'CollectBillIndicator', 'locationAssured' => 'LocationAssured', 'importControl' => 'ImportControl', 'labelDeliveryMethod' => 'LabelDeliveryMethod', 'commercialInvoiceRemoval' => 'CommercialInvoiceRemoval', 'postalServiceTrackingID' => 'PostalServiceTrackingID', 'returnsFlexibleAccess' => 'ReturnsFlexibleAccess', 'uPScarbonneutral' => 'UPScarbonneutral', 'product' => 'Product', 'uPSReturnsExchange' => 'UPSReturnsExchange', 'liftGateOnDelivery' => 'LiftGateOnDelivery', 'liftGateOnPickUp' => 'LiftGateOnPickUp', 'pickupPreference' => 'PickupPreference', 'deliveryPreference' => 'DeliveryPreference', 'holdForPickupAtUPSAccessPoint' => 'HoldForPickupAtUPSAccessPoint', 'uAPAddress' => 'UAPAddress', 'deliverToAddresseeOnlyIndicator' => 'DeliverToAddresseeOnlyIndicator', 'uPSAccessPointCODIndicator' => 'UPSAccessPointCODIndicator', 'clinicalTrialIndicator' => 'ClinicalTrialIndicator', 'clinicalTrialIndicationNumber' => 'ClinicalTrialIndicationNumber', 'categoryAHazardousIndicator' => 'CategoryAHazardousIndicator', 'directDeliveryIndicator' => 'DirectDeliveryIndicator', 'packageReleaseCodeIndicator' => 'PackageReleaseCodeIndicator', 'proactiveResponseIndicator' => 'ProactiveResponseIndicator', 'whiteGloveDeliveryIndicator' => 'WhiteGloveDeliveryIndicator', 'roomOfChoiceIndicator' => 'RoomOfChoiceIndicator', 'installationDeliveryIndicator' => 'InstallationDeliveryIndicator', 'itemDisposalIndicator' => 'ItemDisposalIndicator', 'leadShipmentTrackingNumber' => 'LeadShipmentTrackingNumber', 'saturdayNonPremiumCommercialDeliveryIndicator' => 'SaturdayNonPremiumCommercialDeliveryIndicator', 'sundayNonPremiumCommercialDeliveryIndicator' => 'SundayNonPremiumCommercialDeliveryIndicator', 'uPSPremierAccessorialIndicator' => 'UPSPremierAccessorialIndicator', 'uPSPremierCategoryCode' => 'UPSPremierCategoryCode'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Shipper's record for a shipment.
      *
@@ -355,7 +358,6 @@ class SubscriptionFileManifest extends \ArrayObject
      */
     public function setShipper(ManifestShipper $shipper): self
     {
-        $this->initialized['shipper'] = true;
         $this->shipper = $shipper;
         return $this;
     }
@@ -377,15 +379,13 @@ class SubscriptionFileManifest extends \ArrayObject
      */
     public function setShipTo(ManifestShipTo $shipTo): self
     {
-        $this->initialized['shipTo'] = true;
         $this->shipTo = $shipTo;
         return $this;
     }
     /**
      * Shipment-level reference numbers.
-     * 
+     *
      * **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
-     * 
      *
      * @return list<ManifestReferenceNumber>
      */
@@ -395,7 +395,8 @@ class SubscriptionFileManifest extends \ArrayObject
     }
     /**
      * Shipment-level reference numbers.
-     **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
+     *
+     * **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
      *
      * @param list<ManifestReferenceNumber> $referenceNumber
      *
@@ -403,7 +404,6 @@ class SubscriptionFileManifest extends \ArrayObject
      */
     public function setReferenceNumber(array $referenceNumber): self
     {
-        $this->initialized['referenceNumber'] = true;
         $this->referenceNumber = $referenceNumber;
         return $this;
     }
@@ -425,7 +425,6 @@ class SubscriptionFileManifest extends \ArrayObject
      */
     public function setService(ManifestService $service): self
     {
-        $this->initialized['service'] = true;
         $this->service = $service;
         return $this;
     }
@@ -447,7 +446,6 @@ class SubscriptionFileManifest extends \ArrayObject
      */
     public function setPickupDate(string $pickupDate): self
     {
-        $this->initialized['pickupDate'] = true;
         $this->pickupDate = $pickupDate;
         return $this;
     }
@@ -469,7 +467,6 @@ class SubscriptionFileManifest extends \ArrayObject
      */
     public function setScheduledDeliveryDate(string $scheduledDeliveryDate): self
     {
-        $this->initialized['scheduledDeliveryDate'] = true;
         $this->scheduledDeliveryDate = $scheduledDeliveryDate;
         return $this;
     }
@@ -491,7 +488,6 @@ class SubscriptionFileManifest extends \ArrayObject
      */
     public function setScheduledDeliveryTime(string $scheduledDeliveryTime): self
     {
-        $this->initialized['scheduledDeliveryTime'] = true;
         $this->scheduledDeliveryTime = $scheduledDeliveryTime;
         return $this;
     }
@@ -501,7 +497,6 @@ class SubscriptionFileManifest extends \ArrayObject
      * - 2 = Document (Non-Letter Document)
      * - 3 = Non-Document
      * - 4 = Pallet
-     * 
      *
      * @return string
      */
@@ -510,28 +505,25 @@ class SubscriptionFileManifest extends \ArrayObject
         return $this->documentsOnly;
     }
     /**
-    * If the tag is present then the shipment is a document, otherwise the shipment is a non-document. Valid values:
-    - 1 = Letter
-    - 2 = Document (Non-Letter Document)
-    - 3 = Non-Document
-    - 4 = Pallet
-    
-    *
-    * @param string $documentsOnly
-    *
-    * @return self
-    */
+     * If the tag is present then the shipment is a document, otherwise the shipment is a non-document. Valid values:
+     * - 1 = Letter
+     * - 2 = Document (Non-Letter Document)
+     * - 3 = Non-Document
+     * - 4 = Pallet
+     *
+     * @param string $documentsOnly
+     *
+     * @return self
+     */
     public function setDocumentsOnly(string $documentsOnly): self
     {
-        $this->initialized['documentsOnly'] = true;
         $this->documentsOnly = $documentsOnly;
         return $this;
     }
     /**
      * Defines a package.
-     * 
+     *
      * **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
-     * 
      *
      * @return list<ManifestPackage>
      */
@@ -541,7 +533,8 @@ class SubscriptionFileManifest extends \ArrayObject
     }
     /**
      * Defines a package.
-     **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
+     *
+     * **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
      *
      * @param list<ManifestPackage> $package
      *
@@ -549,7 +542,6 @@ class SubscriptionFileManifest extends \ArrayObject
      */
     public function setPackage(array $package): self
     {
-        $this->initialized['package'] = true;
         $this->package = $package;
         return $this;
     }
@@ -571,7 +563,6 @@ class SubscriptionFileManifest extends \ArrayObject
      */
     public function setShipmentServiceOptions(ManifestShipmentServiceOptions $shipmentServiceOptions): self
     {
-        $this->initialized['shipmentServiceOptions'] = true;
         $this->shipmentServiceOptions = $shipmentServiceOptions;
         return $this;
     }
@@ -593,7 +584,6 @@ class SubscriptionFileManifest extends \ArrayObject
      */
     public function setManufactureCountry(string $manufactureCountry): self
     {
-        $this->initialized['manufactureCountry'] = true;
         $this->manufactureCountry = $manufactureCountry;
         return $this;
     }
@@ -615,7 +605,6 @@ class SubscriptionFileManifest extends \ArrayObject
      */
     public function setHarmonizedCode(string $harmonizedCode): self
     {
-        $this->initialized['harmonizedCode'] = true;
         $this->harmonizedCode = $harmonizedCode;
         return $this;
     }
@@ -637,7 +626,6 @@ class SubscriptionFileManifest extends \ArrayObject
      */
     public function setCustomsValue(ManifestCustomsValue $customsValue): self
     {
-        $this->initialized['customsValue'] = true;
         $this->customsValue = $customsValue;
         return $this;
     }
@@ -659,7 +647,6 @@ class SubscriptionFileManifest extends \ArrayObject
      */
     public function setSpecialInstructions(string $specialInstructions): self
     {
-        $this->initialized['specialInstructions'] = true;
         $this->specialInstructions = $specialInstructions;
         return $this;
     }
@@ -683,25 +670,24 @@ class SubscriptionFileManifest extends \ArrayObject
         return $this->shipmentChargeType;
     }
     /**
-    * Shipment charge type.
-    Valid values:
-    C/F - Cost and Freight
-    C/B - Consignee Billed Package
-    F/C - Freight Collect
-    DDP - Delivered Duty Paid
-    VAT Unpaid
-    FOB - Free On Board
-    P/P - Prepaid
-    F/D - Free Domicile
-    T/P - Third Party Billing
-    *
-    * @param string $shipmentChargeType
-    *
-    * @return self
-    */
+     * Shipment charge type.
+     * Valid values:
+     * C/F - Cost and Freight
+     * C/B - Consignee Billed Package
+     * F/C - Freight Collect
+     * DDP - Delivered Duty Paid
+     * VAT Unpaid
+     * FOB - Free On Board
+     * P/P - Prepaid
+     * F/D - Free Domicile
+     * T/P - Third Party Billing
+     *
+     * @param string $shipmentChargeType
+     *
+     * @return self
+     */
     public function setShipmentChargeType(string $shipmentChargeType): self
     {
-        $this->initialized['shipmentChargeType'] = true;
         $this->shipmentChargeType = $shipmentChargeType;
         return $this;
     }
@@ -723,7 +709,6 @@ class SubscriptionFileManifest extends \ArrayObject
      */
     public function setBillToAccount(ManifestBillToAccount $billToAccount): self
     {
-        $this->initialized['billToAccount'] = true;
         $this->billToAccount = $billToAccount;
         return $this;
     }
@@ -745,7 +730,6 @@ class SubscriptionFileManifest extends \ArrayObject
      */
     public function setConsigneeBillIndicator(string $consigneeBillIndicator): self
     {
-        $this->initialized['consigneeBillIndicator'] = true;
         $this->consigneeBillIndicator = $consigneeBillIndicator;
         return $this;
     }
@@ -767,7 +751,6 @@ class SubscriptionFileManifest extends \ArrayObject
      */
     public function setCollectBillIndicator(string $collectBillIndicator): self
     {
-        $this->initialized['collectBillIndicator'] = true;
         $this->collectBillIndicator = $collectBillIndicator;
         return $this;
     }
@@ -789,7 +772,6 @@ class SubscriptionFileManifest extends \ArrayObject
      */
     public function setLocationAssured(string $locationAssured): self
     {
-        $this->initialized['locationAssured'] = true;
         $this->locationAssured = $locationAssured;
         return $this;
     }
@@ -811,7 +793,6 @@ class SubscriptionFileManifest extends \ArrayObject
      */
     public function setImportControl(string $importControl): self
     {
-        $this->initialized['importControl'] = true;
         $this->importControl = $importControl;
         return $this;
     }
@@ -833,7 +814,6 @@ class SubscriptionFileManifest extends \ArrayObject
      */
     public function setLabelDeliveryMethod(string $labelDeliveryMethod): self
     {
-        $this->initialized['labelDeliveryMethod'] = true;
         $this->labelDeliveryMethod = $labelDeliveryMethod;
         return $this;
     }
@@ -855,7 +835,6 @@ class SubscriptionFileManifest extends \ArrayObject
      */
     public function setCommercialInvoiceRemoval(string $commercialInvoiceRemoval): self
     {
-        $this->initialized['commercialInvoiceRemoval'] = true;
         $this->commercialInvoiceRemoval = $commercialInvoiceRemoval;
         return $this;
     }
@@ -877,7 +856,6 @@ class SubscriptionFileManifest extends \ArrayObject
      */
     public function setPostalServiceTrackingID(string $postalServiceTrackingID): self
     {
-        $this->initialized['postalServiceTrackingID'] = true;
         $this->postalServiceTrackingID = $postalServiceTrackingID;
         return $this;
     }
@@ -899,7 +877,6 @@ class SubscriptionFileManifest extends \ArrayObject
      */
     public function setReturnsFlexibleAccess(string $returnsFlexibleAccess): self
     {
-        $this->initialized['returnsFlexibleAccess'] = true;
         $this->returnsFlexibleAccess = $returnsFlexibleAccess;
         return $this;
     }
@@ -921,7 +898,6 @@ class SubscriptionFileManifest extends \ArrayObject
      */
     public function setUPScarbonneutral(string $uPScarbonneutral): self
     {
-        $this->initialized['uPScarbonneutral'] = true;
         $this->uPScarbonneutral = $uPScarbonneutral;
         return $this;
     }
@@ -943,7 +919,6 @@ class SubscriptionFileManifest extends \ArrayObject
      */
     public function setProduct(string $product): self
     {
-        $this->initialized['product'] = true;
         $this->product = $product;
         return $this;
     }
@@ -965,7 +940,6 @@ class SubscriptionFileManifest extends \ArrayObject
      */
     public function setUPSReturnsExchange(string $uPSReturnsExchange): self
     {
-        $this->initialized['uPSReturnsExchange'] = true;
         $this->uPSReturnsExchange = $uPSReturnsExchange;
         return $this;
     }
@@ -987,7 +961,6 @@ class SubscriptionFileManifest extends \ArrayObject
      */
     public function setLiftGateOnDelivery(string $liftGateOnDelivery): self
     {
-        $this->initialized['liftGateOnDelivery'] = true;
         $this->liftGateOnDelivery = $liftGateOnDelivery;
         return $this;
     }
@@ -1009,7 +982,6 @@ class SubscriptionFileManifest extends \ArrayObject
      */
     public function setLiftGateOnPickUp(string $liftGateOnPickUp): self
     {
-        $this->initialized['liftGateOnPickUp'] = true;
         $this->liftGateOnPickUp = $liftGateOnPickUp;
         return $this;
     }
@@ -1031,7 +1003,6 @@ class SubscriptionFileManifest extends \ArrayObject
      */
     public function setPickupPreference(string $pickupPreference): self
     {
-        $this->initialized['pickupPreference'] = true;
         $this->pickupPreference = $pickupPreference;
         return $this;
     }
@@ -1053,7 +1024,6 @@ class SubscriptionFileManifest extends \ArrayObject
      */
     public function setDeliveryPreference(string $deliveryPreference): self
     {
-        $this->initialized['deliveryPreference'] = true;
         $this->deliveryPreference = $deliveryPreference;
         return $this;
     }
@@ -1075,7 +1045,6 @@ class SubscriptionFileManifest extends \ArrayObject
      */
     public function setHoldForPickupAtUPSAccessPoint(string $holdForPickupAtUPSAccessPoint): self
     {
-        $this->initialized['holdForPickupAtUPSAccessPoint'] = true;
         $this->holdForPickupAtUPSAccessPoint = $holdForPickupAtUPSAccessPoint;
         return $this;
     }
@@ -1097,7 +1066,6 @@ class SubscriptionFileManifest extends \ArrayObject
      */
     public function setUAPAddress(ManifestUAPAddress $uAPAddress): self
     {
-        $this->initialized['uAPAddress'] = true;
         $this->uAPAddress = $uAPAddress;
         return $this;
     }
@@ -1119,7 +1087,6 @@ class SubscriptionFileManifest extends \ArrayObject
      */
     public function setDeliverToAddresseeOnlyIndicator(string $deliverToAddresseeOnlyIndicator): self
     {
-        $this->initialized['deliverToAddresseeOnlyIndicator'] = true;
         $this->deliverToAddresseeOnlyIndicator = $deliverToAddresseeOnlyIndicator;
         return $this;
     }
@@ -1141,7 +1108,6 @@ class SubscriptionFileManifest extends \ArrayObject
      */
     public function setUPSAccessPointCODIndicator(string $uPSAccessPointCODIndicator): self
     {
-        $this->initialized['uPSAccessPointCODIndicator'] = true;
         $this->uPSAccessPointCODIndicator = $uPSAccessPointCODIndicator;
         return $this;
     }
@@ -1163,7 +1129,6 @@ class SubscriptionFileManifest extends \ArrayObject
      */
     public function setClinicalTrialIndicator(string $clinicalTrialIndicator): self
     {
-        $this->initialized['clinicalTrialIndicator'] = true;
         $this->clinicalTrialIndicator = $clinicalTrialIndicator;
         return $this;
     }
@@ -1185,7 +1150,6 @@ class SubscriptionFileManifest extends \ArrayObject
      */
     public function setClinicalTrialIndicationNumber(string $clinicalTrialIndicationNumber): self
     {
-        $this->initialized['clinicalTrialIndicationNumber'] = true;
         $this->clinicalTrialIndicationNumber = $clinicalTrialIndicationNumber;
         return $this;
     }
@@ -1207,7 +1171,6 @@ class SubscriptionFileManifest extends \ArrayObject
      */
     public function setCategoryAHazardousIndicator(string $categoryAHazardousIndicator): self
     {
-        $this->initialized['categoryAHazardousIndicator'] = true;
         $this->categoryAHazardousIndicator = $categoryAHazardousIndicator;
         return $this;
     }
@@ -1229,7 +1192,6 @@ class SubscriptionFileManifest extends \ArrayObject
      */
     public function setDirectDeliveryIndicator(string $directDeliveryIndicator): self
     {
-        $this->initialized['directDeliveryIndicator'] = true;
         $this->directDeliveryIndicator = $directDeliveryIndicator;
         return $this;
     }
@@ -1251,7 +1213,6 @@ class SubscriptionFileManifest extends \ArrayObject
      */
     public function setPackageReleaseCodeIndicator(string $packageReleaseCodeIndicator): self
     {
-        $this->initialized['packageReleaseCodeIndicator'] = true;
         $this->packageReleaseCodeIndicator = $packageReleaseCodeIndicator;
         return $this;
     }
@@ -1273,7 +1234,6 @@ class SubscriptionFileManifest extends \ArrayObject
      */
     public function setProactiveResponseIndicator(string $proactiveResponseIndicator): self
     {
-        $this->initialized['proactiveResponseIndicator'] = true;
         $this->proactiveResponseIndicator = $proactiveResponseIndicator;
         return $this;
     }
@@ -1295,7 +1255,6 @@ class SubscriptionFileManifest extends \ArrayObject
      */
     public function setWhiteGloveDeliveryIndicator(string $whiteGloveDeliveryIndicator): self
     {
-        $this->initialized['whiteGloveDeliveryIndicator'] = true;
         $this->whiteGloveDeliveryIndicator = $whiteGloveDeliveryIndicator;
         return $this;
     }
@@ -1317,7 +1276,6 @@ class SubscriptionFileManifest extends \ArrayObject
      */
     public function setRoomOfChoiceIndicator(string $roomOfChoiceIndicator): self
     {
-        $this->initialized['roomOfChoiceIndicator'] = true;
         $this->roomOfChoiceIndicator = $roomOfChoiceIndicator;
         return $this;
     }
@@ -1339,7 +1297,6 @@ class SubscriptionFileManifest extends \ArrayObject
      */
     public function setInstallationDeliveryIndicator(string $installationDeliveryIndicator): self
     {
-        $this->initialized['installationDeliveryIndicator'] = true;
         $this->installationDeliveryIndicator = $installationDeliveryIndicator;
         return $this;
     }
@@ -1361,7 +1318,6 @@ class SubscriptionFileManifest extends \ArrayObject
      */
     public function setItemDisposalIndicator(string $itemDisposalIndicator): self
     {
-        $this->initialized['itemDisposalIndicator'] = true;
         $this->itemDisposalIndicator = $itemDisposalIndicator;
         return $this;
     }
@@ -1383,7 +1339,6 @@ class SubscriptionFileManifest extends \ArrayObject
      */
     public function setLeadShipmentTrackingNumber(string $leadShipmentTrackingNumber): self
     {
-        $this->initialized['leadShipmentTrackingNumber'] = true;
         $this->leadShipmentTrackingNumber = $leadShipmentTrackingNumber;
         return $this;
     }
@@ -1405,7 +1360,6 @@ class SubscriptionFileManifest extends \ArrayObject
      */
     public function setSaturdayNonPremiumCommercialDeliveryIndicator(string $saturdayNonPremiumCommercialDeliveryIndicator): self
     {
-        $this->initialized['saturdayNonPremiumCommercialDeliveryIndicator'] = true;
         $this->saturdayNonPremiumCommercialDeliveryIndicator = $saturdayNonPremiumCommercialDeliveryIndicator;
         return $this;
     }
@@ -1427,7 +1381,6 @@ class SubscriptionFileManifest extends \ArrayObject
      */
     public function setSundayNonPremiumCommercialDeliveryIndicator(string $sundayNonPremiumCommercialDeliveryIndicator): self
     {
-        $this->initialized['sundayNonPremiumCommercialDeliveryIndicator'] = true;
         $this->sundayNonPremiumCommercialDeliveryIndicator = $sundayNonPremiumCommercialDeliveryIndicator;
         return $this;
     }
@@ -1449,7 +1402,6 @@ class SubscriptionFileManifest extends \ArrayObject
      */
     public function setUPSPremierAccessorialIndicator(string $uPSPremierAccessorialIndicator): self
     {
-        $this->initialized['uPSPremierAccessorialIndicator'] = true;
         $this->uPSPremierAccessorialIndicator = $uPSPremierAccessorialIndicator;
         return $this;
     }
@@ -1458,7 +1410,6 @@ class SubscriptionFileManifest extends \ArrayObject
      * - 'PRS' – UPS Premier Silver
      * - 'PRG' – UPS Premier Gold
      * - 'PRP' - UPS Premier Platinum
-     * 
      *
      * @return string
      */
@@ -1467,19 +1418,17 @@ class SubscriptionFileManifest extends \ArrayObject
         return $this->uPSPremierCategoryCode;
     }
     /**
-    * Indicates the UPS Premier category applied to the package Valid values:
-    - 'PRS' – UPS Premier Silver
-    - 'PRG' – UPS Premier Gold
-    - 'PRP' - UPS Premier Platinum
-    
-    *
-    * @param string $uPSPremierCategoryCode
-    *
-    * @return self
-    */
+     * Indicates the UPS Premier category applied to the package Valid values:
+     * - 'PRS' – UPS Premier Silver
+     * - 'PRG' – UPS Premier Gold
+     * - 'PRP' - UPS Premier Platinum
+     *
+     * @param string $uPSPremierCategoryCode
+     *
+     * @return self
+     */
     public function setUPSPremierCategoryCode(string $uPSPremierCategoryCode): self
     {
-        $this->initialized['uPSPremierCategoryCode'] = true;
         $this->uPSPremierCategoryCode = $uPSPremierCategoryCode;
         return $this;
     }

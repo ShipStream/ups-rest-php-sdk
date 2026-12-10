@@ -2,40 +2,43 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class FreightRatePaymentInformationPayer extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class FreightRatePaymentInformationPayer implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Payer's company name
      *
      * @var string
      */
-    protected $name;
+    public string $name;
     /**
      * Address Container.
      *
      * @var PayerAddress
      */
-    protected $address;
+    public PayerAddress $address;
     /**
      * Payer's six digit account number.
      *
      * @var string
      */
-    protected $shipperNumber;
+    public string $shipperNumber;
     /**
      * Contact name at the payer's location.
      *
      * @var string
      */
-    protected $attentionName;
+    public string $attentionName;
+    public function definedProperties(): array
+    {
+        return ['name' => 'Name', 'address' => 'Address', 'shipperNumber' => 'ShipperNumber', 'attentionName' => 'AttentionName'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Payer's company name
      *
@@ -54,7 +57,6 @@ class FreightRatePaymentInformationPayer extends \ArrayObject
      */
     public function setName(string $name): self
     {
-        $this->initialized['name'] = true;
         $this->name = $name;
         return $this;
     }
@@ -76,7 +78,6 @@ class FreightRatePaymentInformationPayer extends \ArrayObject
      */
     public function setAddress(PayerAddress $address): self
     {
-        $this->initialized['address'] = true;
         $this->address = $address;
         return $this;
     }
@@ -98,7 +99,6 @@ class FreightRatePaymentInformationPayer extends \ArrayObject
      */
     public function setShipperNumber(string $shipperNumber): self
     {
-        $this->initialized['shipperNumber'] = true;
         $this->shipperNumber = $shipperNumber;
         return $this;
     }
@@ -120,7 +120,6 @@ class FreightRatePaymentInformationPayer extends \ArrayObject
      */
     public function setAttentionName(string $attentionName): self
     {
-        $this->initialized['attentionName'] = true;
         $this->attentionName = $attentionName;
         return $this;
     }

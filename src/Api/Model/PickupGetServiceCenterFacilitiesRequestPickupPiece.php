@@ -2,30 +2,33 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class PickupGetServiceCenterFacilitiesRequestPickupPiece extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class PickupGetServiceCenterFacilitiesRequestPickupPiece implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * The service code.
      * 96 = WWEF  Required for WWEF shipments.
      *
      * @var string
      */
-    protected $serviceCode;
+    public string $serviceCode;
     /**
      * The container type
      * 03 = PALLET  Required for WWEF shipments.
      *
      * @var string
      */
-    protected $containerCode;
+    public string $containerCode;
+    public function definedProperties(): array
+    {
+        return ['serviceCode' => 'ServiceCode', 'containerCode' => 'ContainerCode'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * The service code.
      * 96 = WWEF  Required for WWEF shipments.
@@ -37,16 +40,15 @@ class PickupGetServiceCenterFacilitiesRequestPickupPiece extends \ArrayObject
         return $this->serviceCode;
     }
     /**
-    * The service code.
-    96 = WWEF  Required for WWEF shipments.
-    *
-    * @param string $serviceCode
-    *
-    * @return self
-    */
+     * The service code.
+     * 96 = WWEF  Required for WWEF shipments.
+     *
+     * @param string $serviceCode
+     *
+     * @return self
+     */
     public function setServiceCode(string $serviceCode): self
     {
-        $this->initialized['serviceCode'] = true;
         $this->serviceCode = $serviceCode;
         return $this;
     }
@@ -61,16 +63,15 @@ class PickupGetServiceCenterFacilitiesRequestPickupPiece extends \ArrayObject
         return $this->containerCode;
     }
     /**
-    * The container type
-    03 = PALLET  Required for WWEF shipments.
-    *
-    * @param string $containerCode
-    *
-    * @return self
-    */
+     * The container type
+     * 03 = PALLET  Required for WWEF shipments.
+     *
+     * @param string $containerCode
+     *
+     * @return self
+     */
     public function setContainerCode(string $containerCode): self
     {
-        $this->initialized['containerCode'] = true;
         $this->containerCode = $containerCode;
         return $this;
     }

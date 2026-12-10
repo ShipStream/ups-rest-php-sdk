@@ -27,22 +27,22 @@ class ShipmentDeliveryTimeInformationNormalizer implements DenormalizerInterface
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\ShipmentDeliveryTimeInformation();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\ShipmentDeliveryTimeInformation();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('PackageBillType', $data)) {
-            $object->setPackageBillType($data['PackageBillType']);
+            $object->packageBillType = $data['PackageBillType'];
             unset($data['PackageBillType']);
         }
         if (\array_key_exists('Pickup', $data)) {
-            $object->setPickup($this->denormalizer->denormalize($data['Pickup'], \ShipStream\Ups\Api\Model\DeliveryTimeInformationPickup::class, 'json', $context));
+            $object->pickup = $this->denormalizer->denormalize($data['Pickup'], \ShipStream\Ups\Api\Model\DeliveryTimeInformationPickup::class, 'json', $context);
             unset($data['Pickup']);
         }
         if (\array_key_exists('ReturnContractServices', $data)) {
@@ -50,7 +50,7 @@ class ShipmentDeliveryTimeInformationNormalizer implements DenormalizerInterface
             foreach ($data['ReturnContractServices'] as $value) {
                 $values[] = $this->denormalizer->denormalize($value, \ShipStream\Ups\Api\Model\DeliveryTimeInformationReturnContractServices::class, 'json', $context);
             }
-            $object->setReturnContractServices($values);
+            $object->returnContractServices = $values;
             unset($data['ReturnContractServices']);
         }
         foreach ($data as $key => $value_1) {
@@ -63,18 +63,20 @@ class ShipmentDeliveryTimeInformationNormalizer implements DenormalizerInterface
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['PackageBillType'] = $data->getPackageBillType();
-        if ($data->isInitialized('pickup') && null !== $data->getPickup()) {
-            $dataArray['Pickup'] = $this->normalizer->normalize($data->getPickup(), 'json', $context);
+        $dataArray['PackageBillType'] = $data->packageBillType;
+        if (array_key_exists('pickup', get_object_vars($data)) && null !== ($data->pickup ?? null)) {
+            $normalized = $this->normalizer->normalize($data->pickup, 'json', $context);
+            $dataArray['Pickup'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
         }
-        if ($data->isInitialized('returnContractServices') && null !== $data->getReturnContractServices()) {
+        if (array_key_exists('returnContractServices', get_object_vars($data)) && null !== ($data->returnContractServices ?? null)) {
             $values = [];
-            foreach ($data->getReturnContractServices() as $value) {
-                $values[] = $this->normalizer->normalize($value, 'json', $context);
+            foreach ($data->returnContractServices as $value) {
+                $normalized_1 = $value === null ? null : $this->normalizer->normalize($value, 'json', $context);
+                $values[] = \is_iterable($normalized_1) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
             }
             $dataArray['ReturnContractServices'] = $values;
         }
-        foreach ($data as $key => $value_1) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value_1;
             }

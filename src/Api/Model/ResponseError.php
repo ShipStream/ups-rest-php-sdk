@@ -2,40 +2,35 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class ResponseError extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class ResponseError implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Describes the severity of the error. Required if the error is present.
      *
      * @var string
      */
-    protected $errorSeverity;
+    public string $errorSeverity;
     /**
      * A numeric value that describes the error. Each tool defines a range of error codes. Required if the error is present.
      *
      * @var string
      */
-    protected $errorCode;
+    public string $errorCode;
     /**
      * Describes the error code.
      *
      * @var string
      */
-    protected $errorDescription;
+    public string $errorDescription;
     /**
      * Number of seconds to wait until retry. This field is populated on special conditions of the Transient Error only, as defined by the service. A number between 1 and 86400 (24 hours)
      *
      * @var string
      */
-    protected $minimumRetrySeconds;
+    public string $minimumRetrySeconds;
     /**
      * Identifies the element in error.
      * 
@@ -44,7 +39,7 @@ class ResponseError extends \ArrayObject
      *
      * @var list<ErrorErrorLocation>
      */
-    protected $errorLocation;
+    public array $errorLocation;
     /**
      * The contents of the element in error.
      * 
@@ -53,7 +48,15 @@ class ResponseError extends \ArrayObject
      *
      * @var list<string>
      */
-    protected $errorDigest;
+    public array $errorDigest;
+    public function definedProperties(): array
+    {
+        return ['errorSeverity' => 'ErrorSeverity', 'errorCode' => 'ErrorCode', 'errorDescription' => 'ErrorDescription', 'minimumRetrySeconds' => 'MinimumRetrySeconds', 'errorLocation' => 'ErrorLocation', 'errorDigest' => 'ErrorDigest'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Describes the severity of the error. Required if the error is present.
      *
@@ -72,7 +75,6 @@ class ResponseError extends \ArrayObject
      */
     public function setErrorSeverity(string $errorSeverity): self
     {
-        $this->initialized['errorSeverity'] = true;
         $this->errorSeverity = $errorSeverity;
         return $this;
     }
@@ -94,7 +96,6 @@ class ResponseError extends \ArrayObject
      */
     public function setErrorCode(string $errorCode): self
     {
-        $this->initialized['errorCode'] = true;
         $this->errorCode = $errorCode;
         return $this;
     }
@@ -116,7 +117,6 @@ class ResponseError extends \ArrayObject
      */
     public function setErrorDescription(string $errorDescription): self
     {
-        $this->initialized['errorDescription'] = true;
         $this->errorDescription = $errorDescription;
         return $this;
     }
@@ -138,15 +138,13 @@ class ResponseError extends \ArrayObject
      */
     public function setMinimumRetrySeconds(string $minimumRetrySeconds): self
     {
-        $this->initialized['minimumRetrySeconds'] = true;
         $this->minimumRetrySeconds = $minimumRetrySeconds;
         return $this;
     }
     /**
      * Identifies the element in error.
-     * 
+     *
      * **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
-     * 
      *
      * @return list<ErrorErrorLocation>
      */
@@ -156,7 +154,8 @@ class ResponseError extends \ArrayObject
     }
     /**
      * Identifies the element in error.
-     **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
+     *
+     * **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
      *
      * @param list<ErrorErrorLocation> $errorLocation
      *
@@ -164,15 +163,13 @@ class ResponseError extends \ArrayObject
      */
     public function setErrorLocation(array $errorLocation): self
     {
-        $this->initialized['errorLocation'] = true;
         $this->errorLocation = $errorLocation;
         return $this;
     }
     /**
      * The contents of the element in error.
-     * 
+     *
      * **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
-     * 
      *
      * @return list<string>
      */
@@ -182,7 +179,8 @@ class ResponseError extends \ArrayObject
     }
     /**
      * The contents of the element in error.
-     **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
+     *
+     * **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
      *
      * @param list<string> $errorDigest
      *
@@ -190,7 +188,6 @@ class ResponseError extends \ArrayObject
      */
     public function setErrorDigest(array $errorDigest): self
     {
-        $this->initialized['errorDigest'] = true;
         $this->errorDigest = $errorDigest;
         return $this;
     }

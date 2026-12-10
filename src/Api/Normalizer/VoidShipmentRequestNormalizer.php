@@ -27,22 +27,22 @@ class VoidShipmentRequestNormalizer implements DenormalizerInterface, Normalizer
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\VoidShipmentRequest();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\VoidShipmentRequest();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('Request', $data)) {
-            $object->setRequest($this->denormalizer->denormalize($data['Request'], \ShipStream\Ups\Api\Model\VoidShipmentRequestRequest::class, 'json', $context));
+            $object->request = $this->denormalizer->denormalize($data['Request'], \ShipStream\Ups\Api\Model\VoidShipmentRequestRequest::class, 'json', $context);
             unset($data['Request']);
         }
         if (\array_key_exists('VoidShipment', $data)) {
-            $object->setVoidShipment($this->denormalizer->denormalize($data['VoidShipment'], \ShipStream\Ups\Api\Model\VoidShipmentRequestVoidShipment::class, 'json', $context));
+            $object->voidShipment = $this->denormalizer->denormalize($data['VoidShipment'], \ShipStream\Ups\Api\Model\VoidShipmentRequestVoidShipment::class, 'json', $context);
             unset($data['VoidShipment']);
         }
         foreach ($data as $key => $value) {
@@ -55,9 +55,11 @@ class VoidShipmentRequestNormalizer implements DenormalizerInterface, Normalizer
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['Request'] = $this->normalizer->normalize($data->getRequest(), 'json', $context);
-        $dataArray['VoidShipment'] = $this->normalizer->normalize($data->getVoidShipment(), 'json', $context);
-        foreach ($data as $key => $value) {
+        $normalized = $data->request === null ? null : $this->normalizer->normalize($data->request, 'json', $context);
+        $dataArray['Request'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
+        $normalized_1 = $data->voidShipment === null ? null : $this->normalizer->normalize($data->voidShipment, 'json', $context);
+        $dataArray['VoidShipment'] = \is_iterable($normalized_1) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

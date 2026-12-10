@@ -2,20 +2,23 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class TrackApiResponse extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class TrackApiResponse implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * @var TrackResponse
      */
-    protected $trackResponse;
+    public TrackResponse $trackResponse;
+    public function definedProperties(): array
+    {
+        return ['trackResponse' => 'trackResponse'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * @return TrackResponse
      */
@@ -30,7 +33,6 @@ class TrackApiResponse extends \ArrayObject
      */
     public function setTrackResponse(TrackResponse $trackResponse): self
     {
-        $this->initialized['trackResponse'] = true;
         $this->trackResponse = $trackResponse;
         return $this;
     }

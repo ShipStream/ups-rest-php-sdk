@@ -27,22 +27,22 @@ class UploadResponseNormalizer implements DenormalizerInterface, NormalizerInter
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\UploadResponse();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\UploadResponse();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('Response', $data)) {
-            $object->setResponse($this->denormalizer->denormalize($data['Response'], \ShipStream\Ups\Api\Model\UploadResponseResponse::class, 'json', $context));
+            $object->response = $this->denormalizer->denormalize($data['Response'], \ShipStream\Ups\Api\Model\UploadResponseResponse::class, 'json', $context);
             unset($data['Response']);
         }
         if (\array_key_exists('FormsHistoryDocumentID', $data)) {
-            $object->setFormsHistoryDocumentID($this->denormalizer->denormalize($data['FormsHistoryDocumentID'], \ShipStream\Ups\Api\Model\UploadResponseFormsHistoryDocumentID::class, 'json', $context));
+            $object->formsHistoryDocumentID = $this->denormalizer->denormalize($data['FormsHistoryDocumentID'], \ShipStream\Ups\Api\Model\UploadResponseFormsHistoryDocumentID::class, 'json', $context);
             unset($data['FormsHistoryDocumentID']);
         }
         foreach ($data as $key => $value) {
@@ -55,11 +55,13 @@ class UploadResponseNormalizer implements DenormalizerInterface, NormalizerInter
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['Response'] = $this->normalizer->normalize($data->getResponse(), 'json', $context);
-        if ($data->isInitialized('formsHistoryDocumentID') && null !== $data->getFormsHistoryDocumentID()) {
-            $dataArray['FormsHistoryDocumentID'] = $this->normalizer->normalize($data->getFormsHistoryDocumentID(), 'json', $context);
+        $normalized = $data->response === null ? null : $this->normalizer->normalize($data->response, 'json', $context);
+        $dataArray['Response'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
+        if (array_key_exists('formsHistoryDocumentID', get_object_vars($data)) && null !== ($data->formsHistoryDocumentID ?? null)) {
+            $normalized_1 = $this->normalizer->normalize($data->formsHistoryDocumentID, 'json', $context);
+            $dataArray['FormsHistoryDocumentID'] = \is_iterable($normalized_1) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

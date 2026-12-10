@@ -2,28 +2,23 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class PickupRateResponse extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class PickupRateResponse implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Response Container.
      *
      * @var PickupRateResponseResponse
      */
-    protected $response;
+    public PickupRateResponseResponse $response;
     /**
      * The result of rating an on-callpickup.
      *
      * @var PickupRateResponseRateResult
      */
-    protected $rateResult;
+    public PickupRateResponseRateResult $rateResult;
     /**
      * Indicates if the pickup address qualifies for WST (Weekend Service Territory). Returned if the pickup date is Saturday and subversion greater or equal to 1607. Valid Values:
      * - Y = WST
@@ -31,13 +26,21 @@ class PickupRateResponse extends \ArrayObject
      *
      * @var string
      */
-    protected $weekendServiceTerritoryIndicator;
+    public string $weekendServiceTerritoryIndicator;
     /**
      * WeekendServiceTerritory Container.Returned if the  subversion greater or equal to 2007.
      *
      * @var PickupRateResponseWeekendServiceTerritory
      */
-    protected $weekendServiceTerritory;
+    public PickupRateResponseWeekendServiceTerritory $weekendServiceTerritory;
+    public function definedProperties(): array
+    {
+        return ['response' => 'Response', 'rateResult' => 'RateResult', 'weekendServiceTerritoryIndicator' => 'WeekendServiceTerritoryIndicator', 'weekendServiceTerritory' => 'WeekendServiceTerritory'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Response Container.
      *
@@ -56,7 +59,6 @@ class PickupRateResponse extends \ArrayObject
      */
     public function setResponse(PickupRateResponseResponse $response): self
     {
-        $this->initialized['response'] = true;
         $this->response = $response;
         return $this;
     }
@@ -78,7 +80,6 @@ class PickupRateResponse extends \ArrayObject
      */
     public function setRateResult(PickupRateResponseRateResult $rateResult): self
     {
-        $this->initialized['rateResult'] = true;
         $this->rateResult = $rateResult;
         return $this;
     }
@@ -94,17 +95,16 @@ class PickupRateResponse extends \ArrayObject
         return $this->weekendServiceTerritoryIndicator;
     }
     /**
-    * Indicates if the pickup address qualifies for WST (Weekend Service Territory). Returned if the pickup date is Saturday and subversion greater or equal to 1607. Valid Values:
-    - Y = WST
-    - N = Non-WST
-    *
-    * @param string $weekendServiceTerritoryIndicator
-    *
-    * @return self
-    */
+     * Indicates if the pickup address qualifies for WST (Weekend Service Territory). Returned if the pickup date is Saturday and subversion greater or equal to 1607. Valid Values:
+     * - Y = WST
+     * - N = Non-WST
+     *
+     * @param string $weekendServiceTerritoryIndicator
+     *
+     * @return self
+     */
     public function setWeekendServiceTerritoryIndicator(string $weekendServiceTerritoryIndicator): self
     {
-        $this->initialized['weekendServiceTerritoryIndicator'] = true;
         $this->weekendServiceTerritoryIndicator = $weekendServiceTerritoryIndicator;
         return $this;
     }
@@ -126,7 +126,6 @@ class PickupRateResponse extends \ArrayObject
      */
     public function setWeekendServiceTerritory(PickupRateResponseWeekendServiceTerritory $weekendServiceTerritory): self
     {
-        $this->initialized['weekendServiceTerritory'] = true;
         $this->weekendServiceTerritory = $weekendServiceTerritory;
         return $this;
     }

@@ -27,38 +27,38 @@ class PickupCreationResponseNormalizer implements DenormalizerInterface, Normali
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\PickupCreationResponse();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\PickupCreationResponse();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('Response', $data)) {
-            $object->setResponse($this->denormalizer->denormalize($data['Response'], \ShipStream\Ups\Api\Model\PickupCreationResponseResponse::class, 'json', $context));
+            $object->response = $this->denormalizer->denormalize($data['Response'], \ShipStream\Ups\Api\Model\PickupCreationResponseResponse::class, 'json', $context);
             unset($data['Response']);
         }
         if (\array_key_exists('PRN', $data)) {
-            $object->setPRN($data['PRN']);
+            $object->pRN = $data['PRN'];
             unset($data['PRN']);
         }
         if (\array_key_exists('WeekendServiceTerritory', $data)) {
-            $object->setWeekendServiceTerritory($this->denormalizer->denormalize($data['WeekendServiceTerritory'], \ShipStream\Ups\Api\Model\PickupCreationResponseWeekendServiceTerritory::class, 'json', $context));
+            $object->weekendServiceTerritory = $this->denormalizer->denormalize($data['WeekendServiceTerritory'], \ShipStream\Ups\Api\Model\PickupCreationResponseWeekendServiceTerritory::class, 'json', $context);
             unset($data['WeekendServiceTerritory']);
         }
         if (\array_key_exists('WeekendServiceTerritoryIndicator', $data)) {
-            $object->setWeekendServiceTerritoryIndicator($data['WeekendServiceTerritoryIndicator']);
+            $object->weekendServiceTerritoryIndicator = $data['WeekendServiceTerritoryIndicator'];
             unset($data['WeekendServiceTerritoryIndicator']);
         }
         if (\array_key_exists('RateStatus', $data)) {
-            $object->setRateStatus($this->denormalizer->denormalize($data['RateStatus'], \ShipStream\Ups\Api\Model\PickupCreationResponseRateStatus::class, 'json', $context));
+            $object->rateStatus = $this->denormalizer->denormalize($data['RateStatus'], \ShipStream\Ups\Api\Model\PickupCreationResponseRateStatus::class, 'json', $context);
             unset($data['RateStatus']);
         }
         if (\array_key_exists('RateResult', $data)) {
-            $object->setRateResult($this->denormalizer->denormalize($data['RateResult'], \ShipStream\Ups\Api\Model\PickupCreationResponseRateResult::class, 'json', $context));
+            $object->rateResult = $this->denormalizer->denormalize($data['RateResult'], \ShipStream\Ups\Api\Model\PickupCreationResponseRateResult::class, 'json', $context);
             unset($data['RateResult']);
         }
         foreach ($data as $key => $value) {
@@ -71,21 +71,25 @@ class PickupCreationResponseNormalizer implements DenormalizerInterface, Normali
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['Response'] = $this->normalizer->normalize($data->getResponse(), 'json', $context);
-        if ($data->isInitialized('pRN') && null !== $data->getPRN()) {
-            $dataArray['PRN'] = $data->getPRN();
+        $normalized = $data->response === null ? null : $this->normalizer->normalize($data->response, 'json', $context);
+        $dataArray['Response'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
+        if (array_key_exists('pRN', get_object_vars($data)) && null !== ($data->pRN ?? null)) {
+            $dataArray['PRN'] = $data->pRN;
         }
-        if ($data->isInitialized('weekendServiceTerritory') && null !== $data->getWeekendServiceTerritory()) {
-            $dataArray['WeekendServiceTerritory'] = $this->normalizer->normalize($data->getWeekendServiceTerritory(), 'json', $context);
+        if (array_key_exists('weekendServiceTerritory', get_object_vars($data)) && null !== ($data->weekendServiceTerritory ?? null)) {
+            $normalized_1 = $this->normalizer->normalize($data->weekendServiceTerritory, 'json', $context);
+            $dataArray['WeekendServiceTerritory'] = \is_iterable($normalized_1) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
-        if ($data->isInitialized('weekendServiceTerritoryIndicator') && null !== $data->getWeekendServiceTerritoryIndicator()) {
-            $dataArray['WeekendServiceTerritoryIndicator'] = $data->getWeekendServiceTerritoryIndicator();
+        if (array_key_exists('weekendServiceTerritoryIndicator', get_object_vars($data)) && null !== ($data->weekendServiceTerritoryIndicator ?? null)) {
+            $dataArray['WeekendServiceTerritoryIndicator'] = $data->weekendServiceTerritoryIndicator;
         }
-        $dataArray['RateStatus'] = $this->normalizer->normalize($data->getRateStatus(), 'json', $context);
-        if ($data->isInitialized('rateResult') && null !== $data->getRateResult()) {
-            $dataArray['RateResult'] = $this->normalizer->normalize($data->getRateResult(), 'json', $context);
+        $normalized_2 = $data->rateStatus === null ? null : $this->normalizer->normalize($data->rateStatus, 'json', $context);
+        $dataArray['RateStatus'] = \is_iterable($normalized_2) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_2) : $normalized_2;
+        if (array_key_exists('rateResult', get_object_vars($data)) && null !== ($data->rateResult ?? null)) {
+            $normalized_3 = $this->normalizer->normalize($data->rateResult, 'json', $context);
+            $dataArray['RateResult'] = \is_iterable($normalized_3) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_3) : $normalized_3;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

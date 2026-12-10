@@ -2,29 +2,32 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class ShipmentDetailPackagingType extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class ShipmentDetailPackagingType implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * The code for the UPS packaging type associated with the shipment.
      * For valid values, see Package Type Codes in the Appendix.
      *
      * @var string
      */
-    protected $code;
+    public string $code;
     /**
      * A text description of the code for the UPS packaging type associated with the shipment.
      *
      * @var string
      */
-    protected $description;
+    public string $description;
+    public function definedProperties(): array
+    {
+        return ['code' => 'Code', 'description' => 'Description'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * The code for the UPS packaging type associated with the shipment.
      * For valid values, see Package Type Codes in the Appendix.
@@ -36,16 +39,15 @@ class ShipmentDetailPackagingType extends \ArrayObject
         return $this->code;
     }
     /**
-    * The code for the UPS packaging type associated with the shipment.
-    For valid values, see Package Type Codes in the Appendix.
-    *
-    * @param string $code
-    *
-    * @return self
-    */
+     * The code for the UPS packaging type associated with the shipment.
+     * For valid values, see Package Type Codes in the Appendix.
+     *
+     * @param string $code
+     *
+     * @return self
+     */
     public function setCode(string $code): self
     {
-        $this->initialized['code'] = true;
         $this->code = $code;
         return $this;
     }
@@ -67,7 +69,6 @@ class ShipmentDetailPackagingType extends \ArrayObject
      */
     public function setDescription(string $description): self
     {
-        $this->initialized['description'] = true;
         $this->description = $description;
         return $this;
     }

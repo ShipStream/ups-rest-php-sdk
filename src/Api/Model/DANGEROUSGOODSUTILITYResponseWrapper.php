@@ -2,22 +2,25 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class DANGEROUSGOODSUTILITYResponseWrapper extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class DANGEROUSGOODSUTILITYResponseWrapper implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Dangerous Goods Utility Response container for Chemical Reference Data.
      *
      * @var ChemicalReferenceDataResponse
      */
-    protected $chemicalReferenceDataResponse;
+    public ChemicalReferenceDataResponse $chemicalReferenceDataResponse;
+    public function definedProperties(): array
+    {
+        return ['chemicalReferenceDataResponse' => 'ChemicalReferenceDataResponse'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Dangerous Goods Utility Response container for Chemical Reference Data.
      *
@@ -36,7 +39,6 @@ class DANGEROUSGOODSUTILITYResponseWrapper extends \ArrayObject
      */
     public function setChemicalReferenceDataResponse(ChemicalReferenceDataResponse $chemicalReferenceDataResponse): self
     {
-        $this->initialized['chemicalReferenceDataResponse'] = true;
         $this->chemicalReferenceDataResponse = $chemicalReferenceDataResponse;
         return $this;
     }

@@ -2,64 +2,67 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class ContactsSoldTo extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class ContactsSoldTo implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Company Name.
      *
      * @var string
      */
-    protected $name;
+    public string $name;
     /**
      * Sold to contact name.
      *
      * @var string
      */
-    protected $attentionName;
+    public string $attentionName;
     /**
      * SoldTo Tax Identification Number.
      *
      * @var string
      */
-    protected $taxIdentificationNumber;
+    public string $taxIdentificationNumber;
     /**
      * Phone Container.
      *
      * @var SoldToPhone
      */
-    protected $phone;
+    public SoldToPhone $phone;
     /**
      * The text associated with the code will be printed in the sold to section of the NAFTA CO form.  The values indicate the following: 01 – Unknown.  Applies to NAFTA CO form. Possible Values are 01 and 02.
      *
      * @var string
      */
-    protected $option;
+    public string $option;
     /**
      * Sold To Address Container.  Applies to NAFTA CO.
      *
      * @var SoldToAddress
      */
-    protected $address;
+    public SoldToAddress $address;
     /**
      * SoldTo email address.
      *
      * @var string
      */
-    protected $eMailAddress;
+    public string $eMailAddress;
     /**
      * SoldTo AccountNumber
      *
      * @var string
      */
-    protected $accountNumber;
+    public string $accountNumber;
+    public function definedProperties(): array
+    {
+        return ['name' => 'Name', 'attentionName' => 'AttentionName', 'taxIdentificationNumber' => 'TaxIdentificationNumber', 'phone' => 'Phone', 'option' => 'Option', 'address' => 'Address', 'eMailAddress' => 'EMailAddress', 'accountNumber' => 'AccountNumber'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Company Name.
      *
@@ -78,7 +81,6 @@ class ContactsSoldTo extends \ArrayObject
      */
     public function setName(string $name): self
     {
-        $this->initialized['name'] = true;
         $this->name = $name;
         return $this;
     }
@@ -100,7 +102,6 @@ class ContactsSoldTo extends \ArrayObject
      */
     public function setAttentionName(string $attentionName): self
     {
-        $this->initialized['attentionName'] = true;
         $this->attentionName = $attentionName;
         return $this;
     }
@@ -122,7 +123,6 @@ class ContactsSoldTo extends \ArrayObject
      */
     public function setTaxIdentificationNumber(string $taxIdentificationNumber): self
     {
-        $this->initialized['taxIdentificationNumber'] = true;
         $this->taxIdentificationNumber = $taxIdentificationNumber;
         return $this;
     }
@@ -144,7 +144,6 @@ class ContactsSoldTo extends \ArrayObject
      */
     public function setPhone(SoldToPhone $phone): self
     {
-        $this->initialized['phone'] = true;
         $this->phone = $phone;
         return $this;
     }
@@ -166,7 +165,6 @@ class ContactsSoldTo extends \ArrayObject
      */
     public function setOption(string $option): self
     {
-        $this->initialized['option'] = true;
         $this->option = $option;
         return $this;
     }
@@ -188,7 +186,6 @@ class ContactsSoldTo extends \ArrayObject
      */
     public function setAddress(SoldToAddress $address): self
     {
-        $this->initialized['address'] = true;
         $this->address = $address;
         return $this;
     }
@@ -210,7 +207,6 @@ class ContactsSoldTo extends \ArrayObject
      */
     public function setEMailAddress(string $eMailAddress): self
     {
-        $this->initialized['eMailAddress'] = true;
         $this->eMailAddress = $eMailAddress;
         return $this;
     }
@@ -232,7 +228,6 @@ class ContactsSoldTo extends \ArrayObject
      */
     public function setAccountNumber(string $accountNumber): self
     {
-        $this->initialized['accountNumber'] = true;
         $this->accountNumber = $accountNumber;
         return $this;
     }

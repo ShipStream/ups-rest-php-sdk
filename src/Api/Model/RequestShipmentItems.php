@@ -2,76 +2,79 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class RequestShipmentItems extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class RequestShipmentItems implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Commodity ID is used to associate tariffs with product in the output. Should be unique for each commodity in a request. It is an arbitrary string provided by the user of the API that will be returned with the Landed Cost Quote to indicate which commodity the tariffs apply to.
      *
      * @var string
      */
-    protected $commodityId;
+    public string $commodityId;
     /**
      * Specifies the gross weight of the commodity as any non-negative value.
      *
      * @var float
      */
-    protected $grossWeight;
+    public float $grossWeight;
     /**
      * Specifies the units of the gross weight. Required if GrossWeight is used. If GrossWeight is not specified, this value must not be set to anything but null. Supported values: LB, KG
      *
      * @var string
      */
-    protected $grossWeightUnit;
+    public string $grossWeightUnit;
     /**
      * Specifies the price for each commodity unit in the settlement currency. The total price of the entire number of shipmentItems may not exceed 999999999999.99
      *
      * @var float
      */
-    protected $priceEach;
+    public float $priceEach;
     /**
      * Specifies the Currency Code used for commodity price. All commodities must have the same currency code.
      *
      * @var string
      */
-    protected $commodityCurrencyCode;
+    public string $commodityCurrencyCode;
     /**
      * Specifies the number of product units to be shipped. The total price of the entire number of shipmentItems may not exceed 999999999999.99, 1 or greater than 1
      *
      * @var int
      */
-    protected $quantity;
+    public int $quantity;
     /**
      * Specifies unit of measure. Check UOM List in the Appendices section.
      *
      * @var string
      */
-    protected $uOM;
+    public string $uOM;
     /**
      * Specifies a valid HS or HTS code for the shipment's destination or import country. This field is required if description is not provided.
      *
      * @var string
      */
-    protected $hsCode;
+    public string $hsCode;
     /**
      * This field is populated with description of the commodity. This field is required if hsCode is not provided.
      *
      * @var string
      */
-    protected $description;
+    public string $description;
     /**
      * Country of Manufacture or origin.
      *
      * @var string
      */
-    protected $originCountryCode;
+    public string $originCountryCode;
+    public function definedProperties(): array
+    {
+        return ['commodityId' => 'commodityId', 'grossWeight' => 'grossWeight', 'grossWeightUnit' => 'grossWeightUnit', 'priceEach' => 'priceEach', 'commodityCurrencyCode' => 'commodityCurrencyCode', 'quantity' => 'quantity', 'uOM' => 'UOM', 'hsCode' => 'hsCode', 'description' => 'description', 'originCountryCode' => 'originCountryCode'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Commodity ID is used to associate tariffs with product in the output. Should be unique for each commodity in a request. It is an arbitrary string provided by the user of the API that will be returned with the Landed Cost Quote to indicate which commodity the tariffs apply to.
      *
@@ -90,7 +93,6 @@ class RequestShipmentItems extends \ArrayObject
      */
     public function setCommodityId(string $commodityId): self
     {
-        $this->initialized['commodityId'] = true;
         $this->commodityId = $commodityId;
         return $this;
     }
@@ -112,7 +114,6 @@ class RequestShipmentItems extends \ArrayObject
      */
     public function setGrossWeight(float $grossWeight): self
     {
-        $this->initialized['grossWeight'] = true;
         $this->grossWeight = $grossWeight;
         return $this;
     }
@@ -134,7 +135,6 @@ class RequestShipmentItems extends \ArrayObject
      */
     public function setGrossWeightUnit(string $grossWeightUnit): self
     {
-        $this->initialized['grossWeightUnit'] = true;
         $this->grossWeightUnit = $grossWeightUnit;
         return $this;
     }
@@ -156,7 +156,6 @@ class RequestShipmentItems extends \ArrayObject
      */
     public function setPriceEach(float $priceEach): self
     {
-        $this->initialized['priceEach'] = true;
         $this->priceEach = $priceEach;
         return $this;
     }
@@ -178,7 +177,6 @@ class RequestShipmentItems extends \ArrayObject
      */
     public function setCommodityCurrencyCode(string $commodityCurrencyCode): self
     {
-        $this->initialized['commodityCurrencyCode'] = true;
         $this->commodityCurrencyCode = $commodityCurrencyCode;
         return $this;
     }
@@ -200,7 +198,6 @@ class RequestShipmentItems extends \ArrayObject
      */
     public function setQuantity(int $quantity): self
     {
-        $this->initialized['quantity'] = true;
         $this->quantity = $quantity;
         return $this;
     }
@@ -222,7 +219,6 @@ class RequestShipmentItems extends \ArrayObject
      */
     public function setUOM(string $uOM): self
     {
-        $this->initialized['uOM'] = true;
         $this->uOM = $uOM;
         return $this;
     }
@@ -244,7 +240,6 @@ class RequestShipmentItems extends \ArrayObject
      */
     public function setHsCode(string $hsCode): self
     {
-        $this->initialized['hsCode'] = true;
         $this->hsCode = $hsCode;
         return $this;
     }
@@ -266,7 +261,6 @@ class RequestShipmentItems extends \ArrayObject
      */
     public function setDescription(string $description): self
     {
-        $this->initialized['description'] = true;
         $this->description = $description;
         return $this;
     }
@@ -288,7 +282,6 @@ class RequestShipmentItems extends \ArrayObject
      */
     public function setOriginCountryCode(string $originCountryCode): self
     {
-        $this->initialized['originCountryCode'] = true;
         $this->originCountryCode = $originCountryCode;
         return $this;
     }

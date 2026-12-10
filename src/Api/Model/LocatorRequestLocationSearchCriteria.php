@@ -2,26 +2,21 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class LocatorRequestLocationSearchCriteria extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class LocatorRequestLocationSearchCriteria implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * @var list<LocationSearchCriteriaSearchOption>
      */
-    protected $searchOption;
+    public array $searchOption;
     /**
      * If present, indicates the maximum number of locations the client wishes to receive in response; ranges from 1 to 50 with a default value of 5.
      *
      * @var string
      */
-    protected $maximumListSize;
+    public string $maximumListSize;
     /**
      * Defines the maximum radius the user wishes to search for a UPS location. If the user does not specify, the default value is 100 miles. Whole numbers only.
      * 
@@ -31,37 +26,45 @@ class LocatorRequestLocationSearchCriteria extends \ArrayObject
      *
      * @var string
      */
-    protected $searchRadius;
+    public string $searchRadius;
     /**
      * Allows for users to further define the search criteria. Refer to the rules specified in Service Search section.
      *
      * @var LocationSearchCriteriaServiceSearch
      */
-    protected $serviceSearch;
+    public LocationSearchCriteriaServiceSearch $serviceSearch;
     /**
      * Freight Will Call Search Container. Required if SearchOption is '05-Freight Will Call Search'
      *
      * @var LocationSearchCriteriaFreightWillCallSearch
      */
-    protected $freightWillCallSearch;
+    public LocationSearchCriteriaFreightWillCallSearch $freightWillCallSearch;
     /**
      * Applicable for request option 64 only. This contains inclusion and exclusion criteria for address search. It also contains Account Number and Access Point Public ID search elements.
      *
      * @var LocationSearchCriteriaAccessPointSearch
      */
-    protected $accessPointSearch;
+    public LocationSearchCriteriaAccessPointSearch $accessPointSearch;
     /**
      * Container to hold open times of the Location.
      *
      * @var LocationSearchCriteriaOpenTimeCriteria
      */
-    protected $openTimeCriteria;
+    public LocationSearchCriteriaOpenTimeCriteria $openTimeCriteria;
     /**
      * Brexit Filter. Applicable for country code GB; Pass the PostalCode for the address in the location search if Brexit functionality is desired. UAPs with postal code starts with BT returned when brexit filter starts with BT, else UAPs returned with non BT postal code. Applicable for UAP and Proximal building search.
      *
      * @var string
      */
-    protected $brexitFilter;
+    public string $brexitFilter;
+    public function definedProperties(): array
+    {
+        return ['searchOption' => 'SearchOption', 'maximumListSize' => 'MaximumListSize', 'searchRadius' => 'SearchRadius', 'serviceSearch' => 'ServiceSearch', 'freightWillCallSearch' => 'FreightWillCallSearch', 'accessPointSearch' => 'AccessPointSearch', 'openTimeCriteria' => 'OpenTimeCriteria', 'brexitFilter' => 'BrexitFilter'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * @return list<LocationSearchCriteriaSearchOption>
      */
@@ -76,7 +79,6 @@ class LocatorRequestLocationSearchCriteria extends \ArrayObject
      */
     public function setSearchOption(array $searchOption): self
     {
-        $this->initialized['searchOption'] = true;
         $this->searchOption = $searchOption;
         return $this;
     }
@@ -98,13 +100,12 @@ class LocatorRequestLocationSearchCriteria extends \ArrayObject
      */
     public function setMaximumListSize(string $maximumListSize): self
     {
-        $this->initialized['maximumListSize'] = true;
         $this->maximumListSize = $maximumListSize;
         return $this;
     }
     /**
      * Defines the maximum radius the user wishes to search for a UPS location. If the user does not specify, the default value is 100 miles. Whole numbers only.
-     * 
+     *
      * Valid values are:
      * 5-100 for UnitOfMeasure MI
      * 5-150 for UnitOfMesaure KM
@@ -116,19 +117,18 @@ class LocatorRequestLocationSearchCriteria extends \ArrayObject
         return $this->searchRadius;
     }
     /**
-    * Defines the maximum radius the user wishes to search for a UPS location. If the user does not specify, the default value is 100 miles. Whole numbers only. 
-    
-    Valid values are:
-    5-100 for UnitOfMeasure MI
-    5-150 for UnitOfMesaure KM
-    *
-    * @param string $searchRadius
-    *
-    * @return self
-    */
+     * Defines the maximum radius the user wishes to search for a UPS location. If the user does not specify, the default value is 100 miles. Whole numbers only.
+     *
+     * Valid values are:
+     * 5-100 for UnitOfMeasure MI
+     * 5-150 for UnitOfMesaure KM
+     *
+     * @param string $searchRadius
+     *
+     * @return self
+     */
     public function setSearchRadius(string $searchRadius): self
     {
-        $this->initialized['searchRadius'] = true;
         $this->searchRadius = $searchRadius;
         return $this;
     }
@@ -150,7 +150,6 @@ class LocatorRequestLocationSearchCriteria extends \ArrayObject
      */
     public function setServiceSearch(LocationSearchCriteriaServiceSearch $serviceSearch): self
     {
-        $this->initialized['serviceSearch'] = true;
         $this->serviceSearch = $serviceSearch;
         return $this;
     }
@@ -172,7 +171,6 @@ class LocatorRequestLocationSearchCriteria extends \ArrayObject
      */
     public function setFreightWillCallSearch(LocationSearchCriteriaFreightWillCallSearch $freightWillCallSearch): self
     {
-        $this->initialized['freightWillCallSearch'] = true;
         $this->freightWillCallSearch = $freightWillCallSearch;
         return $this;
     }
@@ -194,7 +192,6 @@ class LocatorRequestLocationSearchCriteria extends \ArrayObject
      */
     public function setAccessPointSearch(LocationSearchCriteriaAccessPointSearch $accessPointSearch): self
     {
-        $this->initialized['accessPointSearch'] = true;
         $this->accessPointSearch = $accessPointSearch;
         return $this;
     }
@@ -216,7 +213,6 @@ class LocatorRequestLocationSearchCriteria extends \ArrayObject
      */
     public function setOpenTimeCriteria(LocationSearchCriteriaOpenTimeCriteria $openTimeCriteria): self
     {
-        $this->initialized['openTimeCriteria'] = true;
         $this->openTimeCriteria = $openTimeCriteria;
         return $this;
     }
@@ -238,7 +234,6 @@ class LocatorRequestLocationSearchCriteria extends \ArrayObject
      */
     public function setBrexitFilter(string $brexitFilter): self
     {
-        $this->initialized['brexitFilter'] = true;
         $this->brexitFilter = $brexitFilter;
         return $this;
     }

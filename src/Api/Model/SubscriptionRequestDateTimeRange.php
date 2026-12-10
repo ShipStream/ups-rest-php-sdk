@@ -2,28 +2,31 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class SubscriptionRequestDateTimeRange extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class SubscriptionRequestDateTimeRange implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Beginning date time for the retrieval criteria of the subscriptions. It is required for date time request criteria. Format: YYYYMMDDHHmmss.
      *
      * @var string
      */
-    protected $beginDateTime;
+    public string $beginDateTime;
     /**
      * Ending date time for the retrieval criteria of the subscriptions. Format: YYYYMMDDHHmmss.  When a null or empty EndDateTime is passed in the request, it is defaulted to 7 days from the given begin date.
      *
      * @var string
      */
-    protected $endDateTime;
+    public string $endDateTime;
+    public function definedProperties(): array
+    {
+        return ['beginDateTime' => 'BeginDateTime', 'endDateTime' => 'EndDateTime'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Beginning date time for the retrieval criteria of the subscriptions. It is required for date time request criteria. Format: YYYYMMDDHHmmss.
      *
@@ -42,7 +45,6 @@ class SubscriptionRequestDateTimeRange extends \ArrayObject
      */
     public function setBeginDateTime(string $beginDateTime): self
     {
-        $this->initialized['beginDateTime'] = true;
         $this->beginDateTime = $beginDateTime;
         return $this;
     }
@@ -64,7 +66,6 @@ class SubscriptionRequestDateTimeRange extends \ArrayObject
      */
     public function setEndDateTime(string $endDateTime): self
     {
-        $this->initialized['endDateTime'] = true;
         $this->endDateTime = $endDateTime;
         return $this;
     }

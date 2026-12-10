@@ -2,34 +2,37 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class PickupGetPoliticalDivision1ListResponseResponse extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class PickupGetPoliticalDivision1ListResponseResponse implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Response Status Container.
      *
      * @var ResponseResponseStatus
      */
-    protected $responseStatus;
+    public ResponseResponseStatus $responseStatus;
     /**
      * Alert Container. There can be zero to many alert containers with code and description.
      *
      * @var ResponseAlert
      */
-    protected $alert;
+    public ResponseAlert $alert;
     /**
      * Transaction Reference Container.
      *
      * @var ResponseTransactionReference
      */
-    protected $transactionReference;
+    public ResponseTransactionReference $transactionReference;
+    public function definedProperties(): array
+    {
+        return ['responseStatus' => 'ResponseStatus', 'alert' => 'Alert', 'transactionReference' => 'TransactionReference'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Response Status Container.
      *
@@ -48,7 +51,6 @@ class PickupGetPoliticalDivision1ListResponseResponse extends \ArrayObject
      */
     public function setResponseStatus(ResponseResponseStatus $responseStatus): self
     {
-        $this->initialized['responseStatus'] = true;
         $this->responseStatus = $responseStatus;
         return $this;
     }
@@ -70,7 +72,6 @@ class PickupGetPoliticalDivision1ListResponseResponse extends \ArrayObject
      */
     public function setAlert(ResponseAlert $alert): self
     {
-        $this->initialized['alert'] = true;
         $this->alert = $alert;
         return $this;
     }
@@ -92,7 +93,6 @@ class PickupGetPoliticalDivision1ListResponseResponse extends \ArrayObject
      */
     public function setTransactionReference(ResponseTransactionReference $transactionReference): self
     {
-        $this->initialized['transactionReference'] = true;
         $this->transactionReference = $transactionReference;
         return $this;
     }

@@ -2,16 +2,11 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class SearchOptionOptionType extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class SearchOptionOptionType implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Code for Option type valid values are:
      * 
@@ -25,17 +20,24 @@ class SearchOptionOptionType extends \ArrayObject
      *
      * @var string
      */
-    protected $code;
+    public string $code;
+    public function definedProperties(): array
+    {
+        return ['code' => 'Code'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Code for Option type valid values are:
-     * 
+     *
      * - 01-Location
      * - 02-Retail Location
      * - 03-Additional Services
      * - 04-Program Type
      * - 05-Service Level Option.
      * - 06-End Point Service Offering
-     * 
      *
      * @return string
      */
@@ -44,23 +46,21 @@ class SearchOptionOptionType extends \ArrayObject
         return $this->code;
     }
     /**
-    * Code for Option type valid values are:
-    
-    - 01-Location
-    - 02-Retail Location
-    - 03-Additional Services
-    - 04-Program Type
-    - 05-Service Level Option.
-    - 06-End Point Service Offering
-    
-    *
-    * @param string $code
-    *
-    * @return self
-    */
+     * Code for Option type valid values are:
+     *
+     * - 01-Location
+     * - 02-Retail Location
+     * - 03-Additional Services
+     * - 04-Program Type
+     * - 05-Service Level Option.
+     * - 06-End Point Service Offering
+     *
+     * @param string $code
+     *
+     * @return self
+     */
     public function setCode(string $code): self
     {
-        $this->initialized['code'] = true;
         $this->code = $code;
         return $this;
     }

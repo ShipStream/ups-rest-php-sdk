@@ -2,16 +2,11 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class SubscriptionFileException extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class SubscriptionFileException implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Package-level reference number.
      * 
@@ -20,7 +15,7 @@ class SubscriptionFileException extends \ArrayObject
      *
      * @var list<ExceptionPackageReferenceNumber>
      */
-    protected $packageReferenceNumber;
+    public array $packageReferenceNumber;
     /**
      * Container tag for shipment reference number.
      * 
@@ -29,102 +24,109 @@ class SubscriptionFileException extends \ArrayObject
      *
      * @var list<ExceptionShipmentReferenceNumber>
      */
-    protected $shipmentReferenceNumber;
+    public array $shipmentReferenceNumber;
     /**
      * Shipper's six digit alphanumeric account number.
      *
      * @var string
      */
-    protected $shipperNumber;
+    public string $shipperNumber;
     /**
      * Package's 1Z tracking number.
      *
      * @var string
      */
-    protected $trackingNumber;
+    public string $trackingNumber;
     /**
      * Date that the package is delivered. Date format is YYYYMMDD.
      *
      * @var string
      */
-    protected $date;
+    public string $date;
     /**
      * Time that the package is delivered. Time format is HHMMSS
      *
      * @var string
      */
-    protected $time;
+    public string $time;
     /**
      * Contains information about updated shipping address.
      *
      * @var ExceptionUpdatedAddress
      */
-    protected $updatedAddress;
+    public ExceptionUpdatedAddress $updatedAddress;
     /**
      * Code for status of updating shipping address issue.
      *
      * @var string
      */
-    protected $statusCode;
+    public string $statusCode;
     /**
      * Description for status of updating shipping address issue.
      *
      * @var string
      */
-    protected $statusDescription;
+    public string $statusDescription;
     /**
      * Code for reason of updating shipping address issue.
      *
      * @var string
      */
-    protected $reasonCode;
+    public string $reasonCode;
     /**
      * Description for reason of updating shipping address issue.
      *
      * @var string
      */
-    protected $reasonDescription;
+    public string $reasonDescription;
     /**
      * Resolution for updating shipping address issue.
      *
      * @var ExceptionResolution
      */
-    protected $resolution;
+    public ExceptionResolution $resolution;
     /**
      * Rescheduled delivery date for updated shipping address. Date format is YYYYMMDD.
      *
      * @var string
      */
-    protected $rescheduledDeliveryDate;
+    public string $rescheduledDeliveryDate;
     /**
      * Rescheduled delivery time for updated shipping address. Time format is HHMMSS
      *
      * @var string
      */
-    protected $rescheduledDeliveryTime;
+    public string $rescheduledDeliveryTime;
     /**
      * Geographic location where an activity occurred during a movement of a package or shipment.(ActivityLocation in Exception is identical to the one in Manifest. But three of all elements in Exception/ActivityLocation/AddressArtifactFormat are populated in this release. Refer to Manifest for remaining unpopulated elements.)
      *
      * @var ExceptionActivityLocation
      */
-    protected $activityLocation;
+    public ExceptionActivityLocation $activityLocation;
     /**
      * The information provided within this container identifies the shipper number and billing option the user specified to view during the subscription process.
      *
      * @var ExceptionBillToAccount
      */
-    protected $billToAccount;
+    public ExceptionBillToAccount $billToAccount;
     /**
      * The UPS Access Point Location ID.
      *
      * @var string
      */
-    protected $accessPointLocationID;
+    public string $accessPointLocationID;
+    public function definedProperties(): array
+    {
+        return ['packageReferenceNumber' => 'PackageReferenceNumber', 'shipmentReferenceNumber' => 'ShipmentReferenceNumber', 'shipperNumber' => 'ShipperNumber', 'trackingNumber' => 'TrackingNumber', 'date' => 'Date', 'time' => 'Time', 'updatedAddress' => 'UpdatedAddress', 'statusCode' => 'StatusCode', 'statusDescription' => 'StatusDescription', 'reasonCode' => 'ReasonCode', 'reasonDescription' => 'ReasonDescription', 'resolution' => 'Resolution', 'rescheduledDeliveryDate' => 'RescheduledDeliveryDate', 'rescheduledDeliveryTime' => 'RescheduledDeliveryTime', 'activityLocation' => 'ActivityLocation', 'billToAccount' => 'BillToAccount', 'accessPointLocationID' => 'AccessPointLocationID'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Package-level reference number.
-     * 
+     *
      * **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
-     * 
      *
      * @return list<ExceptionPackageReferenceNumber>
      */
@@ -134,7 +136,8 @@ class SubscriptionFileException extends \ArrayObject
     }
     /**
      * Package-level reference number.
-     **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
+     *
+     * **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
      *
      * @param list<ExceptionPackageReferenceNumber> $packageReferenceNumber
      *
@@ -142,15 +145,13 @@ class SubscriptionFileException extends \ArrayObject
      */
     public function setPackageReferenceNumber(array $packageReferenceNumber): self
     {
-        $this->initialized['packageReferenceNumber'] = true;
         $this->packageReferenceNumber = $packageReferenceNumber;
         return $this;
     }
     /**
      * Container tag for shipment reference number.
-     * 
+     *
      * **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
-     * 
      *
      * @return list<ExceptionShipmentReferenceNumber>
      */
@@ -160,7 +161,8 @@ class SubscriptionFileException extends \ArrayObject
     }
     /**
      * Container tag for shipment reference number.
-     **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
+     *
+     * **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
      *
      * @param list<ExceptionShipmentReferenceNumber> $shipmentReferenceNumber
      *
@@ -168,7 +170,6 @@ class SubscriptionFileException extends \ArrayObject
      */
     public function setShipmentReferenceNumber(array $shipmentReferenceNumber): self
     {
-        $this->initialized['shipmentReferenceNumber'] = true;
         $this->shipmentReferenceNumber = $shipmentReferenceNumber;
         return $this;
     }
@@ -190,7 +191,6 @@ class SubscriptionFileException extends \ArrayObject
      */
     public function setShipperNumber(string $shipperNumber): self
     {
-        $this->initialized['shipperNumber'] = true;
         $this->shipperNumber = $shipperNumber;
         return $this;
     }
@@ -212,7 +212,6 @@ class SubscriptionFileException extends \ArrayObject
      */
     public function setTrackingNumber(string $trackingNumber): self
     {
-        $this->initialized['trackingNumber'] = true;
         $this->trackingNumber = $trackingNumber;
         return $this;
     }
@@ -234,7 +233,6 @@ class SubscriptionFileException extends \ArrayObject
      */
     public function setDate(string $date): self
     {
-        $this->initialized['date'] = true;
         $this->date = $date;
         return $this;
     }
@@ -256,7 +254,6 @@ class SubscriptionFileException extends \ArrayObject
      */
     public function setTime(string $time): self
     {
-        $this->initialized['time'] = true;
         $this->time = $time;
         return $this;
     }
@@ -278,7 +275,6 @@ class SubscriptionFileException extends \ArrayObject
      */
     public function setUpdatedAddress(ExceptionUpdatedAddress $updatedAddress): self
     {
-        $this->initialized['updatedAddress'] = true;
         $this->updatedAddress = $updatedAddress;
         return $this;
     }
@@ -300,7 +296,6 @@ class SubscriptionFileException extends \ArrayObject
      */
     public function setStatusCode(string $statusCode): self
     {
-        $this->initialized['statusCode'] = true;
         $this->statusCode = $statusCode;
         return $this;
     }
@@ -322,7 +317,6 @@ class SubscriptionFileException extends \ArrayObject
      */
     public function setStatusDescription(string $statusDescription): self
     {
-        $this->initialized['statusDescription'] = true;
         $this->statusDescription = $statusDescription;
         return $this;
     }
@@ -344,7 +338,6 @@ class SubscriptionFileException extends \ArrayObject
      */
     public function setReasonCode(string $reasonCode): self
     {
-        $this->initialized['reasonCode'] = true;
         $this->reasonCode = $reasonCode;
         return $this;
     }
@@ -366,7 +359,6 @@ class SubscriptionFileException extends \ArrayObject
      */
     public function setReasonDescription(string $reasonDescription): self
     {
-        $this->initialized['reasonDescription'] = true;
         $this->reasonDescription = $reasonDescription;
         return $this;
     }
@@ -388,7 +380,6 @@ class SubscriptionFileException extends \ArrayObject
      */
     public function setResolution(ExceptionResolution $resolution): self
     {
-        $this->initialized['resolution'] = true;
         $this->resolution = $resolution;
         return $this;
     }
@@ -410,7 +401,6 @@ class SubscriptionFileException extends \ArrayObject
      */
     public function setRescheduledDeliveryDate(string $rescheduledDeliveryDate): self
     {
-        $this->initialized['rescheduledDeliveryDate'] = true;
         $this->rescheduledDeliveryDate = $rescheduledDeliveryDate;
         return $this;
     }
@@ -432,7 +422,6 @@ class SubscriptionFileException extends \ArrayObject
      */
     public function setRescheduledDeliveryTime(string $rescheduledDeliveryTime): self
     {
-        $this->initialized['rescheduledDeliveryTime'] = true;
         $this->rescheduledDeliveryTime = $rescheduledDeliveryTime;
         return $this;
     }
@@ -454,7 +443,6 @@ class SubscriptionFileException extends \ArrayObject
      */
     public function setActivityLocation(ExceptionActivityLocation $activityLocation): self
     {
-        $this->initialized['activityLocation'] = true;
         $this->activityLocation = $activityLocation;
         return $this;
     }
@@ -476,7 +464,6 @@ class SubscriptionFileException extends \ArrayObject
      */
     public function setBillToAccount(ExceptionBillToAccount $billToAccount): self
     {
-        $this->initialized['billToAccount'] = true;
         $this->billToAccount = $billToAccount;
         return $this;
     }
@@ -498,7 +485,6 @@ class SubscriptionFileException extends \ArrayObject
      */
     public function setAccessPointLocationID(string $accessPointLocationID): self
     {
-        $this->initialized['accessPointLocationID'] = true;
         $this->accessPointLocationID = $accessPointLocationID;
         return $this;
     }

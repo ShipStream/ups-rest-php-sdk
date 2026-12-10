@@ -2,28 +2,31 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class Location extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class Location implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * The container which has the physical address.
      *
      * @var Address|null
      */
-    protected $address;
+    public ?Address $address;
     /**
      * Site Location Indicator Code (SLIC)
      *
      * @var string
      */
-    protected $slic;
+    public string $slic;
+    public function definedProperties(): array
+    {
+        return ['address' => 'address', 'slic' => 'slic'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * The container which has the physical address.
      *
@@ -31,7 +34,7 @@ class Location extends \ArrayObject
      */
     public function getAddress(): ?Address
     {
-        return $this->address;
+        return $this->address ?? null;
     }
     /**
      * The container which has the physical address.
@@ -42,7 +45,6 @@ class Location extends \ArrayObject
      */
     public function setAddress(?Address $address): self
     {
-        $this->initialized['address'] = true;
         $this->address = $address;
         return $this;
     }
@@ -64,7 +66,6 @@ class Location extends \ArrayObject
      */
     public function setSlic(string $slic): self
     {
-        $this->initialized['slic'] = true;
         $this->slic = $slic;
         return $this;
     }

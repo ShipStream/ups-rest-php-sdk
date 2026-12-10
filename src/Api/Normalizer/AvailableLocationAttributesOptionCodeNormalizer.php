@@ -27,34 +27,34 @@ class AvailableLocationAttributesOptionCodeNormalizer implements DenormalizerInt
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\AvailableLocationAttributesOptionCode();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\AvailableLocationAttributesOptionCode();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('Code', $data)) {
-            $object->setCode($data['Code']);
+            $object->code = $data['Code'];
             unset($data['Code']);
         }
         if (\array_key_exists('Description', $data)) {
-            $object->setDescription($data['Description']);
+            $object->description = $data['Description'];
             unset($data['Description']);
         }
         if (\array_key_exists('Name', $data)) {
-            $object->setName($data['Name']);
+            $object->name = $data['Name'];
             unset($data['Name']);
         }
         if (\array_key_exists('Category', $data)) {
-            $object->setCategory($data['Category']);
+            $object->category = $data['Category'];
             unset($data['Category']);
         }
         if (\array_key_exists('TransportationPickUpSchedule', $data)) {
-            $object->setTransportationPickUpSchedule($this->denormalizer->denormalize($data['TransportationPickUpSchedule'], \ShipStream\Ups\Api\Model\AvailableLocationAttributesOptionCodeTransportationPickUpSchedule::class, 'json', $context));
+            $object->transportationPickUpSchedule = $this->denormalizer->denormalize($data['TransportationPickUpSchedule'], \ShipStream\Ups\Api\Model\AvailableLocationAttributesOptionCodeTransportationPickUpSchedule::class, 'json', $context);
             unset($data['TransportationPickUpSchedule']);
         }
         foreach ($data as $key => $value) {
@@ -67,18 +67,19 @@ class AvailableLocationAttributesOptionCodeNormalizer implements DenormalizerInt
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['Code'] = $data->getCode();
-        $dataArray['Description'] = $data->getDescription();
-        if ($data->isInitialized('name') && null !== $data->getName()) {
-            $dataArray['Name'] = $data->getName();
+        $dataArray['Code'] = $data->code;
+        $dataArray['Description'] = $data->description;
+        if (array_key_exists('name', get_object_vars($data)) && null !== ($data->name ?? null)) {
+            $dataArray['Name'] = $data->name;
         }
-        if ($data->isInitialized('category') && null !== $data->getCategory()) {
-            $dataArray['Category'] = $data->getCategory();
+        if (array_key_exists('category', get_object_vars($data)) && null !== ($data->category ?? null)) {
+            $dataArray['Category'] = $data->category;
         }
-        if ($data->isInitialized('transportationPickUpSchedule') && null !== $data->getTransportationPickUpSchedule()) {
-            $dataArray['TransportationPickUpSchedule'] = $this->normalizer->normalize($data->getTransportationPickUpSchedule(), 'json', $context);
+        if (array_key_exists('transportationPickUpSchedule', get_object_vars($data)) && null !== ($data->transportationPickUpSchedule ?? null)) {
+            $normalized = $this->normalizer->normalize($data->transportationPickUpSchedule, 'json', $context);
+            $dataArray['TransportationPickUpSchedule'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

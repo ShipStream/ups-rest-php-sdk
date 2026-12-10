@@ -2,22 +2,25 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class PICKUPCancelRequestWrapper extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class PICKUPCancelRequestWrapper implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * This request is to cancel an on-callpickup.
      *
      * @var PickupCancelRequest
      */
-    protected $pickupCancelRequest;
+    public PickupCancelRequest $pickupCancelRequest;
+    public function definedProperties(): array
+    {
+        return ['pickupCancelRequest' => 'PickupCancelRequest'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * This request is to cancel an on-callpickup.
      *
@@ -36,7 +39,6 @@ class PICKUPCancelRequestWrapper extends \ArrayObject
      */
     public function setPickupCancelRequest(PickupCancelRequest $pickupCancelRequest): self
     {
-        $this->initialized['pickupCancelRequest'] = true;
         $this->pickupCancelRequest = $pickupCancelRequest;
         return $this;
     }

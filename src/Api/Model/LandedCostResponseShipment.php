@@ -2,112 +2,115 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class LandedCostResponseShipment extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class LandedCostResponseShipment implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Specifies the Currency Code set at the commodity level. This currency is applicable for all duty, tax, VAT, and fee at the shipment and commodity level.
      *
      * @var string
      */
-    protected $currencyCode;
+    public string $currencyCode;
     /**
      * Specifies the Import/Ship-To/Destination/Final country of the shipment. Please check country list in the Appendices section.
      *
      * @var string
      */
-    protected $importCountryCode;
+    public string $importCountryCode;
     /**
      * Specifies the Shipment ID in the Landed Cost quote.
      *
      * @var string
      */
-    protected $id;
+    public string $id;
     /**
      * An array of Brokerage fees.
      *
      * @var list<BrokerageFeeItems>
      */
-    protected $brokerageFeeItems;
+    public array $brokerageFeeItems;
     /**
      * Grand total of all applicable Brokerage fees.
      *
      * @var float
      */
-    protected $totalBrokerageFees;
+    public float $totalBrokerageFees;
     /**
      * Total duty amount of this shipment.
      *
      * @var float
      */
-    protected $totalDuties;
+    public float $totalDuties;
     /**
      * Total tax and other fees at commodity level.
      *
      * @var float
      */
-    protected $totalCommodityLevelTaxesAndFees;
+    public float $totalCommodityLevelTaxesAndFees;
     /**
      * Total tax and other fees at shipment level.
      *
      * @var float
      */
-    protected $totalShipmentLevelTaxesAndFees;
+    public float $totalShipmentLevelTaxesAndFees;
     /**
      * Total VAT of the shipment.
      *
      * @var float
      */
-    protected $totalVAT;
+    public float $totalVAT;
     /**
      * Grand total of the combined duty, VAT, tax, and other fees of all commodities in this shipment including shipment level taxes and fees.
      *
      * @var float
      */
-    protected $totalDutyAndTax;
+    public float $totalDutyAndTax;
     /**
      * Sum of totalDutyAndTax + totalBrokerageFees
      *
      * @var float
      */
-    protected $grandTotal;
+    public float $grandTotal;
     /**
      * An array of Landed Cost for all valid commodities.
      *
      * @var list<ResponseShipmentItems>
      */
-    protected $shipmentItems;
+    public array $shipmentItems;
     /**
      * An identifier unique to the request.
      *
      * @var string
      */
-    protected $transID;
+    public string $transID;
     /**
      * See ALPerfStats
      *
      * @var LandedCostResponseShipmentPerfStats
      */
-    protected $perfStats;
+    public LandedCostResponseShipmentPerfStats $perfStats;
     /**
      * Version number of the instance that processed this request. Default is 1.
      *
      * @var int
      */
-    protected $alVersion;
+    public int $alVersion;
     /**
      * Error code and description
      *
      * @var Errors
      */
-    protected $errors;
+    public Errors $errors;
+    public function definedProperties(): array
+    {
+        return ['currencyCode' => 'currencyCode', 'importCountryCode' => 'importCountryCode', 'id' => 'id', 'brokerageFeeItems' => 'brokerageFeeItems', 'totalBrokerageFees' => 'totalBrokerageFees', 'totalDuties' => 'totalDuties', 'totalCommodityLevelTaxesAndFees' => 'totalCommodityLevelTaxesAndFees', 'totalShipmentLevelTaxesAndFees' => 'totalShipmentLevelTaxesAndFees', 'totalVAT' => 'totalVAT', 'totalDutyAndTax' => 'totalDutyAndTax', 'grandTotal' => 'grandTotal', 'shipmentItems' => 'shipmentItems', 'transID' => 'transID', 'perfStats' => 'perfStats', 'alVersion' => 'alVersion', 'errors' => 'errors'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Specifies the Currency Code set at the commodity level. This currency is applicable for all duty, tax, VAT, and fee at the shipment and commodity level.
      *
@@ -126,7 +129,6 @@ class LandedCostResponseShipment extends \ArrayObject
      */
     public function setCurrencyCode(string $currencyCode): self
     {
-        $this->initialized['currencyCode'] = true;
         $this->currencyCode = $currencyCode;
         return $this;
     }
@@ -148,7 +150,6 @@ class LandedCostResponseShipment extends \ArrayObject
      */
     public function setImportCountryCode(string $importCountryCode): self
     {
-        $this->initialized['importCountryCode'] = true;
         $this->importCountryCode = $importCountryCode;
         return $this;
     }
@@ -170,7 +171,6 @@ class LandedCostResponseShipment extends \ArrayObject
      */
     public function setId(string $id): self
     {
-        $this->initialized['id'] = true;
         $this->id = $id;
         return $this;
     }
@@ -192,7 +192,6 @@ class LandedCostResponseShipment extends \ArrayObject
      */
     public function setBrokerageFeeItems(array $brokerageFeeItems): self
     {
-        $this->initialized['brokerageFeeItems'] = true;
         $this->brokerageFeeItems = $brokerageFeeItems;
         return $this;
     }
@@ -214,7 +213,6 @@ class LandedCostResponseShipment extends \ArrayObject
      */
     public function setTotalBrokerageFees(float $totalBrokerageFees): self
     {
-        $this->initialized['totalBrokerageFees'] = true;
         $this->totalBrokerageFees = $totalBrokerageFees;
         return $this;
     }
@@ -236,7 +234,6 @@ class LandedCostResponseShipment extends \ArrayObject
      */
     public function setTotalDuties(float $totalDuties): self
     {
-        $this->initialized['totalDuties'] = true;
         $this->totalDuties = $totalDuties;
         return $this;
     }
@@ -258,7 +255,6 @@ class LandedCostResponseShipment extends \ArrayObject
      */
     public function setTotalCommodityLevelTaxesAndFees(float $totalCommodityLevelTaxesAndFees): self
     {
-        $this->initialized['totalCommodityLevelTaxesAndFees'] = true;
         $this->totalCommodityLevelTaxesAndFees = $totalCommodityLevelTaxesAndFees;
         return $this;
     }
@@ -280,7 +276,6 @@ class LandedCostResponseShipment extends \ArrayObject
      */
     public function setTotalShipmentLevelTaxesAndFees(float $totalShipmentLevelTaxesAndFees): self
     {
-        $this->initialized['totalShipmentLevelTaxesAndFees'] = true;
         $this->totalShipmentLevelTaxesAndFees = $totalShipmentLevelTaxesAndFees;
         return $this;
     }
@@ -302,7 +297,6 @@ class LandedCostResponseShipment extends \ArrayObject
      */
     public function setTotalVAT(float $totalVAT): self
     {
-        $this->initialized['totalVAT'] = true;
         $this->totalVAT = $totalVAT;
         return $this;
     }
@@ -324,7 +318,6 @@ class LandedCostResponseShipment extends \ArrayObject
      */
     public function setTotalDutyAndTax(float $totalDutyAndTax): self
     {
-        $this->initialized['totalDutyAndTax'] = true;
         $this->totalDutyAndTax = $totalDutyAndTax;
         return $this;
     }
@@ -346,7 +339,6 @@ class LandedCostResponseShipment extends \ArrayObject
      */
     public function setGrandTotal(float $grandTotal): self
     {
-        $this->initialized['grandTotal'] = true;
         $this->grandTotal = $grandTotal;
         return $this;
     }
@@ -368,7 +360,6 @@ class LandedCostResponseShipment extends \ArrayObject
      */
     public function setShipmentItems(array $shipmentItems): self
     {
-        $this->initialized['shipmentItems'] = true;
         $this->shipmentItems = $shipmentItems;
         return $this;
     }
@@ -390,7 +381,6 @@ class LandedCostResponseShipment extends \ArrayObject
      */
     public function setTransID(string $transID): self
     {
-        $this->initialized['transID'] = true;
         $this->transID = $transID;
         return $this;
     }
@@ -412,7 +402,6 @@ class LandedCostResponseShipment extends \ArrayObject
      */
     public function setPerfStats(LandedCostResponseShipmentPerfStats $perfStats): self
     {
-        $this->initialized['perfStats'] = true;
         $this->perfStats = $perfStats;
         return $this;
     }
@@ -434,7 +423,6 @@ class LandedCostResponseShipment extends \ArrayObject
      */
     public function setAlVersion(int $alVersion): self
     {
-        $this->initialized['alVersion'] = true;
         $this->alVersion = $alVersion;
         return $this;
     }
@@ -456,7 +444,6 @@ class LandedCostResponseShipment extends \ArrayObject
      */
     public function setErrors(Errors $errors): self
     {
-        $this->initialized['errors'] = true;
         $this->errors = $errors;
         return $this;
     }

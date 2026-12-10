@@ -2,16 +2,11 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class PackagePackageServiceOptions extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class PackagePackageServiceOptions implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Delivery Confirmation container.
      * Refer to Delivery Confirmation Origin-
@@ -19,47 +14,47 @@ class PackagePackageServiceOptions extends \ArrayObject
      *
      * @var PackageServiceOptionsDeliveryConfirmation
      */
-    protected $deliveryConfirmation;
+    public PackageServiceOptionsDeliveryConfirmation $deliveryConfirmation;
     /**
      * Container for Declared Value.
      *
      * @var PackageServiceOptionsDeclaredValue
      */
-    protected $declaredValue;
+    public PackageServiceOptionsDeclaredValue $declaredValue;
     /**
      * Container for COD.  Indicates COD is requested. Package level COD is available for shipment without return service from US/PR to US/PR, CA to CA, and CA to US. CA to US COD is not allowed for package Letter/ Envelope. COD is not valid for return service movements.
      *
      * @var PackageServiceOptionsCOD
      */
-    protected $cOD;
+    public PackageServiceOptionsCOD $cOD;
     /**
      * Access Point COD indicates Package COD is requested for a shipment.  Valid only for "01 - Hold For Pickup At UPS Access Point" Shipment Indication type. Package Access Point COD is valid only for shipment without return service from US/PR to US/PR and CA to CA. Not valid with COD at package level.
      *
      * @var PackageServiceOptionsAccessPointCOD
      */
-    protected $accessPointCOD;
+    public PackageServiceOptionsAccessPointCOD $accessPointCOD;
     /**
      * The presence indicates that the package may be released by driver without a signature from the consignee.  Empty Tag. Only available for US50/PR to US50/PR packages without return service.
      *
      * @var string
      */
-    protected $shipperReleaseIndicator;
+    public string $shipperReleaseIndicator;
     /**
      * Receiver Return Notification.  Applicable for Shipment with returned service.
      *
      * @var PackageServiceOptionsNotification
      */
-    protected $notification;
+    public PackageServiceOptionsNotification $notification;
     /**
      * @var list<PackageServiceOptionsHazMat>
      */
-    protected $hazMat;
+    public array $hazMat;
     /**
      * Container for Dry Ice.  Maximum 1 Dry Ice is allowed. Lane check will happen based on postal code/ city.
      *
      * @var PackageServiceOptionsDryIce
      */
-    protected $dryIce;
+    public PackageServiceOptionsDryIce $dryIce;
     /**
      * An UPSPremiumCareIndicator indicates special handling is required for shipment having controlled substances. Empty Tag means indicator is present.
      * 
@@ -82,31 +77,39 @@ class PackagePackageServiceOptions extends \ArrayObject
      *
      * @var string
      */
-    protected $uPSPremiumCareIndicator;
+    public string $uPSPremiumCareIndicator;
     /**
      * Presence/Absence Indicator. Any value is ignored. If present, the package is rated for UPS Proactive Response and proactive package tracking. Contractual accessorial for health care companies to allow package monitoring throughout the UPS system.  Shippers account needs to have valid contract for UPS Proactive Reponse.
      *
      * @var string
      */
-    protected $proactiveIndicator;
+    public string $proactiveIndicator;
     /**
      * Identifies the package containing Dangerous Goods.  Required for Hazmat shipment if SubVersion is greater than or equal to 1701.
      *
      * @var string
      */
-    protected $packageIdentifier;
+    public string $packageIdentifier;
     /**
      * Unique identifier for clinical trials
      *
      * @var string
      */
-    protected $clinicalTrialsID;
+    public string $clinicalTrialsID;
     /**
      * Presence/Absence Indicator. Any value is ignored. If present, indicates that the package contains an item that needs refrigeration.  Shippers account needs to have a valid contract for Refrigeration.
      *
      * @var string
      */
-    protected $refrigerationIndicator;
+    public string $refrigerationIndicator;
+    public function definedProperties(): array
+    {
+        return ['deliveryConfirmation' => 'DeliveryConfirmation', 'declaredValue' => 'DeclaredValue', 'cOD' => 'COD', 'accessPointCOD' => 'AccessPointCOD', 'shipperReleaseIndicator' => 'ShipperReleaseIndicator', 'notification' => 'Notification', 'hazMat' => 'HazMat', 'dryIce' => 'DryIce', 'uPSPremiumCareIndicator' => 'UPSPremiumCareIndicator', 'proactiveIndicator' => 'ProactiveIndicator', 'packageIdentifier' => 'PackageIdentifier', 'clinicalTrialsID' => 'ClinicalTrialsID', 'refrigerationIndicator' => 'RefrigerationIndicator'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Delivery Confirmation container.
      * Refer to Delivery Confirmation Origin-
@@ -119,17 +122,16 @@ class PackagePackageServiceOptions extends \ArrayObject
         return $this->deliveryConfirmation;
     }
     /**
-    * Delivery Confirmation container. 
-    Refer to Delivery Confirmation Origin-
-    Destination Pairs in the Appendix for a list of valid values.  Valid only for forward shipment only.
-    *
-    * @param PackageServiceOptionsDeliveryConfirmation $deliveryConfirmation
-    *
-    * @return self
-    */
+     * Delivery Confirmation container.
+     * Refer to Delivery Confirmation Origin-
+     * Destination Pairs in the Appendix for a list of valid values.  Valid only for forward shipment only.
+     *
+     * @param PackageServiceOptionsDeliveryConfirmation $deliveryConfirmation
+     *
+     * @return self
+     */
     public function setDeliveryConfirmation(PackageServiceOptionsDeliveryConfirmation $deliveryConfirmation): self
     {
-        $this->initialized['deliveryConfirmation'] = true;
         $this->deliveryConfirmation = $deliveryConfirmation;
         return $this;
     }
@@ -151,7 +153,6 @@ class PackagePackageServiceOptions extends \ArrayObject
      */
     public function setDeclaredValue(PackageServiceOptionsDeclaredValue $declaredValue): self
     {
-        $this->initialized['declaredValue'] = true;
         $this->declaredValue = $declaredValue;
         return $this;
     }
@@ -173,7 +174,6 @@ class PackagePackageServiceOptions extends \ArrayObject
      */
     public function setCOD(PackageServiceOptionsCOD $cOD): self
     {
-        $this->initialized['cOD'] = true;
         $this->cOD = $cOD;
         return $this;
     }
@@ -195,7 +195,6 @@ class PackagePackageServiceOptions extends \ArrayObject
      */
     public function setAccessPointCOD(PackageServiceOptionsAccessPointCOD $accessPointCOD): self
     {
-        $this->initialized['accessPointCOD'] = true;
         $this->accessPointCOD = $accessPointCOD;
         return $this;
     }
@@ -217,7 +216,6 @@ class PackagePackageServiceOptions extends \ArrayObject
      */
     public function setShipperReleaseIndicator(string $shipperReleaseIndicator): self
     {
-        $this->initialized['shipperReleaseIndicator'] = true;
         $this->shipperReleaseIndicator = $shipperReleaseIndicator;
         return $this;
     }
@@ -239,7 +237,6 @@ class PackagePackageServiceOptions extends \ArrayObject
      */
     public function setNotification(PackageServiceOptionsNotification $notification): self
     {
-        $this->initialized['notification'] = true;
         $this->notification = $notification;
         return $this;
     }
@@ -257,7 +254,6 @@ class PackagePackageServiceOptions extends \ArrayObject
      */
     public function setHazMat(array $hazMat): self
     {
-        $this->initialized['hazMat'] = true;
         $this->hazMat = $hazMat;
         return $this;
     }
@@ -279,29 +275,27 @@ class PackagePackageServiceOptions extends \ArrayObject
      */
     public function setDryIce(PackageServiceOptionsDryIce $dryIce): self
     {
-        $this->initialized['dryIce'] = true;
         $this->dryIce = $dryIce;
         return $this;
     }
     /**
      * An UPSPremiumCareIndicator indicates special handling is required for shipment having controlled substances. Empty Tag means indicator is present.
-     * 
+     *
      * The UPSPremiumCareIndicator cannot be requested for package with Delivery Confirmation - Adult Signature Required and Delivery Confirmation- Signature Required.
-     * 
+     *
      * UPSPremiumCareIndicator is valid for following Return services:
      * - Returns Exchange (available with a contract)
      * - Print Return Label
      * - Print and Mail
      * - Electronic Return Label
      * - Return Service Three Attempt
-     * 
+     *
      * The UPSPremiumCareIndicator can be requested with following UPS services:
      * - UPS Express® Early
      * - UPS Express
      * - UPS Express Saver
      * - UPS Standard
      * - Valid only for Canada to Canada movements.
-     * 
      *
      * @return string
      */
@@ -310,32 +304,30 @@ class PackagePackageServiceOptions extends \ArrayObject
         return $this->uPSPremiumCareIndicator;
     }
     /**
-    * An UPSPremiumCareIndicator indicates special handling is required for shipment having controlled substances. Empty Tag means indicator is present.
-    
-    The UPSPremiumCareIndicator cannot be requested for package with Delivery Confirmation - Adult Signature Required and Delivery Confirmation- Signature Required.
-    
-    UPSPremiumCareIndicator is valid for following Return services:
-    - Returns Exchange (available with a contract)
-    - Print Return Label
-    - Print and Mail
-    - Electronic Return Label
-    - Return Service Three Attempt
-    
-    The UPSPremiumCareIndicator can be requested with following UPS services:
-    - UPS Express® Early
-    - UPS Express
-    - UPS Express Saver
-    - UPS Standard
-    - Valid only for Canada to Canada movements.
-    
-    *
-    * @param string $uPSPremiumCareIndicator
-    *
-    * @return self
-    */
+     * An UPSPremiumCareIndicator indicates special handling is required for shipment having controlled substances. Empty Tag means indicator is present.
+     *
+     * The UPSPremiumCareIndicator cannot be requested for package with Delivery Confirmation - Adult Signature Required and Delivery Confirmation- Signature Required.
+     *
+     * UPSPremiumCareIndicator is valid for following Return services:
+     * - Returns Exchange (available with a contract)
+     * - Print Return Label
+     * - Print and Mail
+     * - Electronic Return Label
+     * - Return Service Three Attempt
+     *
+     * The UPSPremiumCareIndicator can be requested with following UPS services:
+     * - UPS Express® Early
+     * - UPS Express
+     * - UPS Express Saver
+     * - UPS Standard
+     * - Valid only for Canada to Canada movements.
+     *
+     * @param string $uPSPremiumCareIndicator
+     *
+     * @return self
+     */
     public function setUPSPremiumCareIndicator(string $uPSPremiumCareIndicator): self
     {
-        $this->initialized['uPSPremiumCareIndicator'] = true;
         $this->uPSPremiumCareIndicator = $uPSPremiumCareIndicator;
         return $this;
     }
@@ -357,7 +349,6 @@ class PackagePackageServiceOptions extends \ArrayObject
      */
     public function setProactiveIndicator(string $proactiveIndicator): self
     {
-        $this->initialized['proactiveIndicator'] = true;
         $this->proactiveIndicator = $proactiveIndicator;
         return $this;
     }
@@ -379,7 +370,6 @@ class PackagePackageServiceOptions extends \ArrayObject
      */
     public function setPackageIdentifier(string $packageIdentifier): self
     {
-        $this->initialized['packageIdentifier'] = true;
         $this->packageIdentifier = $packageIdentifier;
         return $this;
     }
@@ -401,7 +391,6 @@ class PackagePackageServiceOptions extends \ArrayObject
      */
     public function setClinicalTrialsID(string $clinicalTrialsID): self
     {
-        $this->initialized['clinicalTrialsID'] = true;
         $this->clinicalTrialsID = $clinicalTrialsID;
         return $this;
     }
@@ -423,7 +412,6 @@ class PackagePackageServiceOptions extends \ArrayObject
      */
     public function setRefrigerationIndicator(string $refrigerationIndicator): self
     {
-        $this->initialized['refrigerationIndicator'] = true;
         $this->refrigerationIndicator = $refrigerationIndicator;
         return $this;
     }

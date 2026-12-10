@@ -2,16 +2,11 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class AvailableLocationAttributesTransportationPickUpSchedulePickUp extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class AvailableLocationAttributesTransportationPickUpSchedulePickUp implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Day of the week for scheduled pickup. Valid values are:
      * - 1 - Sunday
@@ -25,13 +20,21 @@ class AvailableLocationAttributesTransportationPickUpSchedulePickUp extends \Arr
      *
      * @var string
      */
-    protected $dayOfWeek;
+    public string $dayOfWeek;
     /**
      * Container to hold information regarding pickup time and pickup availability indicator.
      *
      * @var AvailableLocationAttributesPickUpPickUpDetails
      */
-    protected $pickUpDetails;
+    public AvailableLocationAttributesPickUpPickUpDetails $pickUpDetails;
+    public function definedProperties(): array
+    {
+        return ['dayOfWeek' => 'DayOfWeek', 'pickUpDetails' => 'PickUpDetails'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Day of the week for scheduled pickup. Valid values are:
      * - 1 - Sunday
@@ -41,7 +44,6 @@ class AvailableLocationAttributesTransportationPickUpSchedulePickUp extends \Arr
      * - 5 - Thursday
      * - 6 - Friday
      * - 7 - Saturday.
-     * 
      *
      * @return string
      */
@@ -50,23 +52,21 @@ class AvailableLocationAttributesTransportationPickUpSchedulePickUp extends \Arr
         return $this->dayOfWeek;
     }
     /**
-    * Day of the week for scheduled pickup. Valid values are:
-    - 1 - Sunday
-    - 2 - Monday
-    - 3 - Tuesday
-    - 4 - Wednesday
-    - 5 - Thursday
-    - 6 - Friday
-    - 7 - Saturday.
-    
-    *
-    * @param string $dayOfWeek
-    *
-    * @return self
-    */
+     * Day of the week for scheduled pickup. Valid values are:
+     * - 1 - Sunday
+     * - 2 - Monday
+     * - 3 - Tuesday
+     * - 4 - Wednesday
+     * - 5 - Thursday
+     * - 6 - Friday
+     * - 7 - Saturday.
+     *
+     * @param string $dayOfWeek
+     *
+     * @return self
+     */
     public function setDayOfWeek(string $dayOfWeek): self
     {
-        $this->initialized['dayOfWeek'] = true;
         $this->dayOfWeek = $dayOfWeek;
         return $this;
     }
@@ -88,7 +88,6 @@ class AvailableLocationAttributesTransportationPickUpSchedulePickUp extends \Arr
      */
     public function setPickUpDetails(AvailableLocationAttributesPickUpPickUpDetails $pickUpDetails): self
     {
-        $this->initialized['pickUpDetails'] = true;
         $this->pickUpDetails = $pickUpDetails;
         return $this;
     }

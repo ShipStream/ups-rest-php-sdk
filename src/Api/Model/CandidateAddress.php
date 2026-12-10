@@ -2,64 +2,67 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class CandidateAddress extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class CandidateAddress implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Spelled out country name.
      *
      * @var string
      */
-    protected $countryName;
+    public string $countryName;
     /**
      * Country code, follows ISO-defined country codes.
      *
      * @var string
      */
-    protected $countryCode;
+    public string $countryCode;
     /**
      * Present on response when candidate value has a political division 1 value available.
      *
      * @var string
      */
-    protected $stateProvince;
+    public string $stateProvince;
     /**
      * Present on response when candidate value has a political division 2 value available.
      *
      * @var string
      */
-    protected $city;
+    public string $city;
     /**
      * Present on response when candidate value has a political division 3 value available.
      *
      * @var string
      */
-    protected $town;
+    public string $town;
     /**
      * Present on response when candidate has a postal code value available
      *
      * @var string
      */
-    protected $postalCode;
+    public string $postalCode;
     /**
      * Present on response when candidate value has a postal code range value available. This is the postal range low value.
      *
      * @var string
      */
-    protected $postalCodeLow;
+    public string $postalCodeLow;
     /**
      * Present on response when candidate value has a postal code range value available. This is the postal range high value.
      *
      * @var string
      */
-    protected $postalCodeHigh;
+    public string $postalCodeHigh;
+    public function definedProperties(): array
+    {
+        return ['countryName' => 'countryName', 'countryCode' => 'countryCode', 'stateProvince' => 'stateProvince', 'city' => 'city', 'town' => 'town', 'postalCode' => 'postalCode', 'postalCodeLow' => 'postalCodeLow', 'postalCodeHigh' => 'postalCodeHigh'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Spelled out country name.
      *
@@ -78,7 +81,6 @@ class CandidateAddress extends \ArrayObject
      */
     public function setCountryName(string $countryName): self
     {
-        $this->initialized['countryName'] = true;
         $this->countryName = $countryName;
         return $this;
     }
@@ -100,7 +102,6 @@ class CandidateAddress extends \ArrayObject
      */
     public function setCountryCode(string $countryCode): self
     {
-        $this->initialized['countryCode'] = true;
         $this->countryCode = $countryCode;
         return $this;
     }
@@ -122,7 +123,6 @@ class CandidateAddress extends \ArrayObject
      */
     public function setStateProvince(string $stateProvince): self
     {
-        $this->initialized['stateProvince'] = true;
         $this->stateProvince = $stateProvince;
         return $this;
     }
@@ -144,7 +144,6 @@ class CandidateAddress extends \ArrayObject
      */
     public function setCity(string $city): self
     {
-        $this->initialized['city'] = true;
         $this->city = $city;
         return $this;
     }
@@ -166,7 +165,6 @@ class CandidateAddress extends \ArrayObject
      */
     public function setTown(string $town): self
     {
-        $this->initialized['town'] = true;
         $this->town = $town;
         return $this;
     }
@@ -188,7 +186,6 @@ class CandidateAddress extends \ArrayObject
      */
     public function setPostalCode(string $postalCode): self
     {
-        $this->initialized['postalCode'] = true;
         $this->postalCode = $postalCode;
         return $this;
     }
@@ -210,7 +207,6 @@ class CandidateAddress extends \ArrayObject
      */
     public function setPostalCodeLow(string $postalCodeLow): self
     {
-        $this->initialized['postalCodeLow'] = true;
         $this->postalCodeLow = $postalCodeLow;
         return $this;
     }
@@ -232,7 +228,6 @@ class CandidateAddress extends \ArrayObject
      */
     public function setPostalCodeHigh(string $postalCodeHigh): self
     {
-        $this->initialized['postalCodeHigh'] = true;
         $this->postalCodeHigh = $postalCodeHigh;
         return $this;
     }

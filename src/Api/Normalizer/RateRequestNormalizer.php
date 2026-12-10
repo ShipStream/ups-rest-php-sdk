@@ -27,30 +27,30 @@ class RateRequestNormalizer implements DenormalizerInterface, NormalizerInterfac
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\RateRequest();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\RateRequest();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('Request', $data)) {
-            $object->setRequest($this->denormalizer->denormalize($data['Request'], \ShipStream\Ups\Api\Model\RateRequestRequest::class, 'json', $context));
+            $object->request = $this->denormalizer->denormalize($data['Request'], \ShipStream\Ups\Api\Model\RateRequestRequest::class, 'json', $context);
             unset($data['Request']);
         }
         if (\array_key_exists('PickupType', $data)) {
-            $object->setPickupType($this->denormalizer->denormalize($data['PickupType'], \ShipStream\Ups\Api\Model\RateRequestPickupType::class, 'json', $context));
+            $object->pickupType = $this->denormalizer->denormalize($data['PickupType'], \ShipStream\Ups\Api\Model\RateRequestPickupType::class, 'json', $context);
             unset($data['PickupType']);
         }
         if (\array_key_exists('CustomerClassification', $data)) {
-            $object->setCustomerClassification($this->denormalizer->denormalize($data['CustomerClassification'], \ShipStream\Ups\Api\Model\RateRequestCustomerClassification::class, 'json', $context));
+            $object->customerClassification = $this->denormalizer->denormalize($data['CustomerClassification'], \ShipStream\Ups\Api\Model\RateRequestCustomerClassification::class, 'json', $context);
             unset($data['CustomerClassification']);
         }
         if (\array_key_exists('Shipment', $data)) {
-            $object->setShipment($this->denormalizer->denormalize($data['Shipment'], \ShipStream\Ups\Api\Model\RateRequestShipment::class, 'json', $context));
+            $object->shipment = $this->denormalizer->denormalize($data['Shipment'], \ShipStream\Ups\Api\Model\RateRequestShipment::class, 'json', $context);
             unset($data['Shipment']);
         }
         foreach ($data as $key => $value) {
@@ -63,15 +63,19 @@ class RateRequestNormalizer implements DenormalizerInterface, NormalizerInterfac
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['Request'] = $this->normalizer->normalize($data->getRequest(), 'json', $context);
-        if ($data->isInitialized('pickupType') && null !== $data->getPickupType()) {
-            $dataArray['PickupType'] = $this->normalizer->normalize($data->getPickupType(), 'json', $context);
+        $normalized = $data->request === null ? null : $this->normalizer->normalize($data->request, 'json', $context);
+        $dataArray['Request'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
+        if (array_key_exists('pickupType', get_object_vars($data)) && null !== ($data->pickupType ?? null)) {
+            $normalized_1 = $this->normalizer->normalize($data->pickupType, 'json', $context);
+            $dataArray['PickupType'] = \is_iterable($normalized_1) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
-        if ($data->isInitialized('customerClassification') && null !== $data->getCustomerClassification()) {
-            $dataArray['CustomerClassification'] = $this->normalizer->normalize($data->getCustomerClassification(), 'json', $context);
+        if (array_key_exists('customerClassification', get_object_vars($data)) && null !== ($data->customerClassification ?? null)) {
+            $normalized_2 = $this->normalizer->normalize($data->customerClassification, 'json', $context);
+            $dataArray['CustomerClassification'] = \is_iterable($normalized_2) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_2) : $normalized_2;
         }
-        $dataArray['Shipment'] = $this->normalizer->normalize($data->getShipment(), 'json', $context);
-        foreach ($data as $key => $value) {
+        $normalized_3 = $data->shipment === null ? null : $this->normalizer->normalize($data->shipment, 'json', $context);
+        $dataArray['Shipment'] = \is_iterable($normalized_3) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_3) : $normalized_3;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

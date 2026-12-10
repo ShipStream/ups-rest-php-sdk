@@ -2,22 +2,25 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class VoidShipmentResponseSummaryResult extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class VoidShipmentResponseSummaryResult implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Container for the status of the Summary Result
      *
      * @var SummaryResultStatus
      */
-    protected $status;
+    public SummaryResultStatus $status;
+    public function definedProperties(): array
+    {
+        return ['status' => 'Status'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Container for the status of the Summary Result
      *
@@ -36,7 +39,6 @@ class VoidShipmentResponseSummaryResult extends \ArrayObject
      */
     public function setStatus(SummaryResultStatus $status): self
     {
-        $this->initialized['status'] = true;
         $this->status = $status;
         return $this;
     }

@@ -2,22 +2,25 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class ProductExcludeFromForm extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class ProductExcludeFromForm implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Indicates the name of the International form requested to NOT have product information.  Possible Values are 04 – NAFTA CO.  Please note that if this is used and you DO NOT have the corresponding form type requested this will be IGNORED.
      *
      * @var list<string>
      */
-    protected $formType;
+    public array $formType;
+    public function definedProperties(): array
+    {
+        return ['formType' => 'FormType'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Indicates the name of the International form requested to NOT have product information.  Possible Values are 04 – NAFTA CO.  Please note that if this is used and you DO NOT have the corresponding form type requested this will be IGNORED.
      *
@@ -36,7 +39,6 @@ class ProductExcludeFromForm extends \ArrayObject
      */
     public function setFormType(array $formType): self
     {
-        $this->initialized['formType'] = true;
         $this->formType = $formType;
         return $this;
     }

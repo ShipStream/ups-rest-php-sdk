@@ -27,22 +27,22 @@ class IncludeCriteriaMerchantAccountNumberListNormalizer implements Denormalizer
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\IncludeCriteriaMerchantAccountNumberList();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
-        }
-        $object = new \ShipStream\Ups\Api\Model\IncludeCriteriaMerchantAccountNumberList();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
         }
         if (\array_key_exists('MerchantAccountNumber', $data)) {
             $values = [];
             foreach ($data['MerchantAccountNumber'] as $value) {
                 $values[] = $value;
             }
-            $object->setMerchantAccountNumber($values);
+            $object->merchantAccountNumber = $values;
             unset($data['MerchantAccountNumber']);
         }
         foreach ($data as $key => $value_1) {
@@ -55,12 +55,15 @@ class IncludeCriteriaMerchantAccountNumberListNormalizer implements Denormalizer
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $values = [];
-        foreach ($data->getMerchantAccountNumber() as $value) {
-            $values[] = $value;
+        $values = null;
+        if (null !== $data->merchantAccountNumber) {
+            $values = [];
+            foreach ($data->merchantAccountNumber as $value) {
+                $values[] = $value;
+            }
         }
         $dataArray['MerchantAccountNumber'] = $values;
-        foreach ($data as $key => $value_1) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value_1;
             }

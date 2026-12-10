@@ -2,46 +2,49 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class PaymentDetailsShipmentCharge extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class PaymentDetailsShipmentCharge implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Values are 01 = Transportation, 02 = Duties and Taxes
      *
      * @var string
      */
-    protected $type;
+    public string $type;
     /**
      * Container for the BillShipper billing option.  This element or its sibling element, BillReceiver, BillThirdParty or ConsigneeBilledIndicator, must be present but no more than one can be present.
      *
      * @var RateShipmentChargeBillShipper
      */
-    protected $billShipper;
+    public RateShipmentChargeBillShipper $billShipper;
     /**
      * Container for the BillReceiver billing option.  This element or its sibling element, BillShipper, BillThirdParty or Consignee Billed, must be present but no more than one can be present. For a return shipment, Bill Receiver is invalid for Transportation charges.
      *
      * @var ShipmentChargeBillReceiver
      */
-    protected $billReceiver;
+    public ShipmentChargeBillReceiver $billReceiver;
     /**
      * Container for the third party billing option.  This element or its sibling element, BillShipper, BillReceiver or Consignee Billed, must be present but no more than one can be present.
      *
      * @var RateShipmentChargeBillThirdParty
      */
-    protected $billThirdParty;
+    public RateShipmentChargeBillThirdParty $billThirdParty;
     /**
      * Consignee Billing payment option indicator. The presence indicates consignee billing option is selected. The absence indicates one of the other payment options is selected.  Empty Tag. This element or its sibling element, BillShipper, BillReceiver or BillThirdParty, must be present but no more than one can be present. This billing option is valid for a shipment charge type of Transportation only. Only applies to US/PR and PR/US shipment origins and destination.
      *
      * @var string
      */
-    protected $consigneeBilledIndicator;
+    public string $consigneeBilledIndicator;
+    public function definedProperties(): array
+    {
+        return ['type' => 'Type', 'billShipper' => 'BillShipper', 'billReceiver' => 'BillReceiver', 'billThirdParty' => 'BillThirdParty', 'consigneeBilledIndicator' => 'ConsigneeBilledIndicator'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Values are 01 = Transportation, 02 = Duties and Taxes
      *
@@ -60,7 +63,6 @@ class PaymentDetailsShipmentCharge extends \ArrayObject
      */
     public function setType(string $type): self
     {
-        $this->initialized['type'] = true;
         $this->type = $type;
         return $this;
     }
@@ -82,7 +84,6 @@ class PaymentDetailsShipmentCharge extends \ArrayObject
      */
     public function setBillShipper(RateShipmentChargeBillShipper $billShipper): self
     {
-        $this->initialized['billShipper'] = true;
         $this->billShipper = $billShipper;
         return $this;
     }
@@ -104,7 +105,6 @@ class PaymentDetailsShipmentCharge extends \ArrayObject
      */
     public function setBillReceiver(ShipmentChargeBillReceiver $billReceiver): self
     {
-        $this->initialized['billReceiver'] = true;
         $this->billReceiver = $billReceiver;
         return $this;
     }
@@ -126,7 +126,6 @@ class PaymentDetailsShipmentCharge extends \ArrayObject
      */
     public function setBillThirdParty(RateShipmentChargeBillThirdParty $billThirdParty): self
     {
-        $this->initialized['billThirdParty'] = true;
         $this->billThirdParty = $billThirdParty;
         return $this;
     }
@@ -148,7 +147,6 @@ class PaymentDetailsShipmentCharge extends \ArrayObject
      */
     public function setConsigneeBilledIndicator(string $consigneeBilledIndicator): self
     {
-        $this->initialized['consigneeBilledIndicator'] = true;
         $this->consigneeBilledIndicator = $consigneeBilledIndicator;
         return $this;
     }

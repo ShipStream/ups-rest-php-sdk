@@ -2,34 +2,29 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class AcceptanceAuditPreCheckResponse extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class AcceptanceAuditPreCheckResponse implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Contains Dangerous Goods Utility Acceptance Audit Pre-check response components.
      *
      * @var AcceptanceAuditPreCheckResponseResponse
      */
-    protected $response;
+    public AcceptanceAuditPreCheckResponseResponse $response;
     /**
      * Shipper's six digit account number. This is same account number present in the request that is played back in response.
      *
      * @var string
      */
-    protected $shipperNumber;
+    public string $shipperNumber;
     /**
      * UPS service type. This is same UPS Service present in the request that is played back in response.
      *
      * @var AcceptanceAuditPreCheckResponseService
      */
-    protected $service;
+    public AcceptanceAuditPreCheckResponseService $service;
     /**
      * The Regulatory set associated with every regulated shipment. This is same Regulation set present in the request that is played back in response.  Valid values:
      * ADR
@@ -39,11 +34,19 @@ class AcceptanceAuditPreCheckResponse extends \ArrayObject
      *
      * @var string
      */
-    protected $regulationSet;
+    public string $regulationSet;
     /**
      * @var list<AcceptanceAuditPreCheckResponsePackageResults>
      */
-    protected $packageResults;
+    public array $packageResults;
+    public function definedProperties(): array
+    {
+        return ['response' => 'Response', 'shipperNumber' => 'ShipperNumber', 'service' => 'Service', 'regulationSet' => 'RegulationSet', 'packageResults' => 'PackageResults'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Contains Dangerous Goods Utility Acceptance Audit Pre-check response components.
      *
@@ -62,7 +65,6 @@ class AcceptanceAuditPreCheckResponse extends \ArrayObject
      */
     public function setResponse(AcceptanceAuditPreCheckResponseResponse $response): self
     {
-        $this->initialized['response'] = true;
         $this->response = $response;
         return $this;
     }
@@ -84,7 +86,6 @@ class AcceptanceAuditPreCheckResponse extends \ArrayObject
      */
     public function setShipperNumber(string $shipperNumber): self
     {
-        $this->initialized['shipperNumber'] = true;
         $this->shipperNumber = $shipperNumber;
         return $this;
     }
@@ -106,7 +107,6 @@ class AcceptanceAuditPreCheckResponse extends \ArrayObject
      */
     public function setService(AcceptanceAuditPreCheckResponseService $service): self
     {
-        $this->initialized['service'] = true;
         $this->service = $service;
         return $this;
     }
@@ -124,19 +124,18 @@ class AcceptanceAuditPreCheckResponse extends \ArrayObject
         return $this->regulationSet;
     }
     /**
-    * The Regulatory set associated with every regulated shipment. This is same Regulation set present in the request that is played back in response.  Valid values:
-    ADR
-    49CFR
-    IATA
-    TDG
-    *
-    * @param string $regulationSet
-    *
-    * @return self
-    */
+     * The Regulatory set associated with every regulated shipment. This is same Regulation set present in the request that is played back in response.  Valid values:
+     * ADR
+     * 49CFR
+     * IATA
+     * TDG
+     *
+     * @param string $regulationSet
+     *
+     * @return self
+     */
     public function setRegulationSet(string $regulationSet): self
     {
-        $this->initialized['regulationSet'] = true;
         $this->regulationSet = $regulationSet;
         return $this;
     }
@@ -154,7 +153,6 @@ class AcceptanceAuditPreCheckResponse extends \ArrayObject
      */
     public function setPackageResults(array $packageResults): self
     {
-        $this->initialized['packageResults'] = true;
         $this->packageResults = $packageResults;
         return $this;
     }

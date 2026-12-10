@@ -27,22 +27,22 @@ class PackageServiceOptionsDeliveryConfirmationNormalizer implements Denormalize
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\PackageServiceOptionsDeliveryConfirmation();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\PackageServiceOptionsDeliveryConfirmation();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('DCISType', $data)) {
-            $object->setDCISType($data['DCISType']);
+            $object->dCISType = $data['DCISType'];
             unset($data['DCISType']);
         }
         if (\array_key_exists('DCISNumber', $data)) {
-            $object->setDCISNumber($data['DCISNumber']);
+            $object->dCISNumber = $data['DCISNumber'];
             unset($data['DCISNumber']);
         }
         foreach ($data as $key => $value) {
@@ -55,11 +55,11 @@ class PackageServiceOptionsDeliveryConfirmationNormalizer implements Denormalize
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['DCISType'] = $data->getDCISType();
-        if ($data->isInitialized('dCISNumber') && null !== $data->getDCISNumber()) {
-            $dataArray['DCISNumber'] = $data->getDCISNumber();
+        $dataArray['DCISType'] = $data->dCISType;
+        if (array_key_exists('dCISNumber', get_object_vars($data)) && null !== ($data->dCISNumber ?? null)) {
+            $dataArray['DCISNumber'] = $data->dCISNumber;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

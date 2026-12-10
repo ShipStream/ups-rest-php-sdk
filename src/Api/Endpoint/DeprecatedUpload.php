@@ -12,13 +12,13 @@ class DeprecatedUpload extends \ShipStream\Ups\Api\Runtime\Client\BaseEndpoint i
     Valid values:
     - v1
     * @param \ShipStream\Ups\Api\Model\PAPERLESSDOCUMENTUploadRequestWrapper $requestBody
-    * @param array $headerParameters {
-    *     @var string $transId An identifier unique to the request. Length 32
-    *     @var string $transactionSrc An identifier of the client/source application that is making the request.Length 512
-    *     @var string $ShipperNumber Shipper Number
-    * }
+    * @param array{
+    *    "transId"?: string, //An identifier unique to the request. Length 32
+    *    "transactionSrc"?: string, //An identifier of the client/source application that is making the request.Length 512
+    *    "ShipperNumber": string, //Shipper Number
+    * } $headerParameters
     */
-    public function __construct(string $deprecatedVersion, \ShipStream\Ups\Api\Model\PAPERLESSDOCUMENTUploadRequestWrapper $requestBody, array $headerParameters = [])
+    public function __construct(string $deprecatedVersion, \ShipStream\Ups\Api\Model\PAPERLESSDOCUMENTUploadRequestWrapper $requestBody, array $headerParameters)
     {
         $this->deprecatedVersion = $deprecatedVersion;
         $this->body = $requestBody;
@@ -31,12 +31,12 @@ class DeprecatedUpload extends \ShipStream\Ups\Api\Runtime\Client\BaseEndpoint i
     }
     public function getUri(): string
     {
-        return str_replace(['{deprecatedVersion}'], [$this->deprecatedVersion], '/paperlessdocuments/{deprecatedVersion}/upload');
+        return str_replace(['{deprecatedVersion}'], [rawurlencode($this->deprecatedVersion)], '/paperlessdocuments/{deprecatedVersion}/upload');
     }
-    public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer, $streamFactory = null): array
+    public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
         if ($this->body instanceof \ShipStream\Ups\Api\Model\PAPERLESSDOCUMENTUploadRequestWrapper) {
-            return [['Content-Type' => ['application/json']], $serializer->serialize($this->body, 'json')];
+            return [['Content-Type' => ['application/json']], \ShipStream\Ups\Api\Runtime\Client\JsonPayload::encode($serializer, $this->body)];
         }
         return [[], null];
     }
@@ -62,33 +62,41 @@ class DeprecatedUpload extends \ShipStream\Ups\Api\Runtime\Client\BaseEndpoint i
      * @throws \ShipStream\Ups\Api\Exception\DeprecatedUploadUnauthorizedException
      * @throws \ShipStream\Ups\Api\Exception\DeprecatedUploadForbiddenException
      * @throws \ShipStream\Ups\Api\Exception\DeprecatedUploadTooManyRequestsException
-     * @throws \ShipStream\Ups\Api\Exception\UnexpectedStatusCodeException
+     * @throws \ShipStream\Ups\Api\Exception\BadResponseException
      *
      * @return \ShipStream\Ups\Api\Model\PAPERLESSDOCUMENTUploadResponseWrapper
      */
-    protected function transformResponseBody(\Psr\Http\Message\ResponseInterface $response, \Symfony\Component\Serializer\SerializerInterface $serializer, ?string $contentType = null)
+    protected function transformResponseBody(\Symfony\Contracts\HttpClient\ResponseInterface $response, \Symfony\Component\Serializer\SerializerInterface $serializer, ?string $contentType = null)
     {
         $status = $response->getStatusCode();
-        $body = (string) $response->getBody();
-        if (is_null($contentType) === false && (200 === $status && mb_strpos(strtolower($contentType), 'application/json') !== false)) {
+        $body = $response->getContent(false);
+        if ($contentType !== null && (200 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
             return $serializer->deserialize($body, 'ShipStream\Ups\Api\Model\PAPERLESSDOCUMENTUploadResponseWrapper', 'json');
         }
-        if (is_null($contentType) === false && (400 === $status && mb_strpos(strtolower($contentType), 'application/json') !== false)) {
+        if ($contentType !== null && (400 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
             throw new \ShipStream\Ups\Api\Exception\DeprecatedUploadBadRequestException($serializer->deserialize($body, 'ShipStream\Ups\Api\Model\ErrorResponse', 'json'), $response);
         }
-        if (is_null($contentType) === false && (401 === $status && mb_strpos(strtolower($contentType), 'application/json') !== false)) {
+        if ($contentType !== null && (401 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
             throw new \ShipStream\Ups\Api\Exception\DeprecatedUploadUnauthorizedException($serializer->deserialize($body, 'ShipStream\Ups\Api\Model\ErrorResponse', 'json'), $response);
         }
-        if (is_null($contentType) === false && (403 === $status && mb_strpos(strtolower($contentType), 'application/json') !== false)) {
+        if ($contentType !== null && (403 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
             throw new \ShipStream\Ups\Api\Exception\DeprecatedUploadForbiddenException($serializer->deserialize($body, 'ShipStream\Ups\Api\Model\ErrorResponse', 'json'), $response);
         }
-        if (is_null($contentType) === false && (429 === $status && mb_strpos(strtolower($contentType), 'application/json') !== false)) {
+        if ($contentType !== null && (429 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
             throw new \ShipStream\Ups\Api\Exception\DeprecatedUploadTooManyRequestsException($serializer->deserialize($body, 'ShipStream\Ups\Api\Model\ErrorResponse', 'json'), $response);
         }
-        throw new \ShipStream\Ups\Api\Exception\UnexpectedStatusCodeException($status, $body);
+        throw new \ShipStream\Ups\Api\Exception\BadResponseException($status, $body, $response);
     }
     public function getAuthenticationScopes(): array
     {
         return ['oauth2'];
+    }
+    public function getFetchMode(): string
+    {
+        return \Jane\Component\OpenApiRuntime\Client\FetchMode::Eager->value;
+    }
+    public function getTargetClass(): ?string
+    {
+        return null;
     }
 }

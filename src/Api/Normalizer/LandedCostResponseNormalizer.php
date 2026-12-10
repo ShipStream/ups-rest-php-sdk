@@ -27,18 +27,18 @@ class LandedCostResponseNormalizer implements DenormalizerInterface, NormalizerI
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\LandedCostResponse();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\LandedCostResponse();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('shipment', $data)) {
-            $object->setShipment($this->denormalizer->denormalize($data['shipment'], \ShipStream\Ups\Api\Model\LandedCostResponseShipment::class, 'json', $context));
+            $object->shipment = $this->denormalizer->denormalize($data['shipment'], \ShipStream\Ups\Api\Model\LandedCostResponseShipment::class, 'json', $context);
             unset($data['shipment']);
         }
         foreach ($data as $key => $value) {
@@ -51,8 +51,9 @@ class LandedCostResponseNormalizer implements DenormalizerInterface, NormalizerI
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['shipment'] = $this->normalizer->normalize($data->getShipment(), 'json', $context);
-        foreach ($data as $key => $value) {
+        $normalized = $data->shipment === null ? null : $this->normalizer->normalize($data->shipment, 'json', $context);
+        $dataArray['shipment'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

@@ -2,76 +2,71 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class OriginAddressAddressKeyFormat extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class OriginAddressAddressKeyFormat implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Name. Not relevant for this tool
      *
      * @var string
      */
-    protected $consigneeName;
+    public string $consigneeName;
     /**
      * Address Line Information. The user may submit street level address information or provide Intersection information.
      *
      * @var string
      */
-    protected $addressLine;
+    public string $addressLine;
     /**
      * Additional Address Line Information.
      *
      * @var string
      */
-    protected $addressLine2;
+    public string $addressLine2;
     /**
      * Additional Address Line Information.
      *
      * @var string
      */
-    protected $addressLine3;
+    public string $addressLine3;
     /**
      * Barrio or other sub-division of City
      *
      * @var string
      */
-    protected $politicalDivision3;
+    public string $politicalDivision3;
     /**
      * City or Town.
      *
      * @var string
      */
-    protected $politicalDivision2;
+    public string $politicalDivision2;
     /**
      * State or province
      *
      * @var string
      */
-    protected $politicalDivision1;
+    public string $politicalDivision1;
     /**
      * Main postal code. Required if the user does not submit the City, State/Province address combination.
      *
      * @var string
      */
-    protected $postcodePrimaryLow;
+    public string $postcodePrimaryLow;
     /**
      * 4 Digit postal code extension. Valid for US only.
      *
      * @var string
      */
-    protected $postcodeExtendedLow;
+    public string $postcodeExtendedLow;
     /**
      * Two-character country or territory abbreviation
      *
      * @var string
      */
-    protected $countryCode;
+    public string $countryCode;
     /**
      * Single line search information. Can contain values of origin address in a single line. Will override other origin address information.
      * 
@@ -84,7 +79,15 @@ class OriginAddressAddressKeyFormat extends \ArrayObject
      *
      * @var string
      */
-    protected $singleLineAddress;
+    public string $singleLineAddress;
+    public function definedProperties(): array
+    {
+        return ['consigneeName' => 'ConsigneeName', 'addressLine' => 'AddressLine', 'addressLine2' => 'AddressLine2', 'addressLine3' => 'AddressLine3', 'politicalDivision3' => 'PoliticalDivision3', 'politicalDivision2' => 'PoliticalDivision2', 'politicalDivision1' => 'PoliticalDivision1', 'postcodePrimaryLow' => 'PostcodePrimaryLow', 'postcodeExtendedLow' => 'PostcodeExtendedLow', 'countryCode' => 'CountryCode', 'singleLineAddress' => 'SingleLineAddress'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Name. Not relevant for this tool
      *
@@ -103,7 +106,6 @@ class OriginAddressAddressKeyFormat extends \ArrayObject
      */
     public function setConsigneeName(string $consigneeName): self
     {
-        $this->initialized['consigneeName'] = true;
         $this->consigneeName = $consigneeName;
         return $this;
     }
@@ -125,7 +127,6 @@ class OriginAddressAddressKeyFormat extends \ArrayObject
      */
     public function setAddressLine(string $addressLine): self
     {
-        $this->initialized['addressLine'] = true;
         $this->addressLine = $addressLine;
         return $this;
     }
@@ -147,7 +148,6 @@ class OriginAddressAddressKeyFormat extends \ArrayObject
      */
     public function setAddressLine2(string $addressLine2): self
     {
-        $this->initialized['addressLine2'] = true;
         $this->addressLine2 = $addressLine2;
         return $this;
     }
@@ -169,7 +169,6 @@ class OriginAddressAddressKeyFormat extends \ArrayObject
      */
     public function setAddressLine3(string $addressLine3): self
     {
-        $this->initialized['addressLine3'] = true;
         $this->addressLine3 = $addressLine3;
         return $this;
     }
@@ -191,7 +190,6 @@ class OriginAddressAddressKeyFormat extends \ArrayObject
      */
     public function setPoliticalDivision3(string $politicalDivision3): self
     {
-        $this->initialized['politicalDivision3'] = true;
         $this->politicalDivision3 = $politicalDivision3;
         return $this;
     }
@@ -213,7 +211,6 @@ class OriginAddressAddressKeyFormat extends \ArrayObject
      */
     public function setPoliticalDivision2(string $politicalDivision2): self
     {
-        $this->initialized['politicalDivision2'] = true;
         $this->politicalDivision2 = $politicalDivision2;
         return $this;
     }
@@ -235,7 +232,6 @@ class OriginAddressAddressKeyFormat extends \ArrayObject
      */
     public function setPoliticalDivision1(string $politicalDivision1): self
     {
-        $this->initialized['politicalDivision1'] = true;
         $this->politicalDivision1 = $politicalDivision1;
         return $this;
     }
@@ -257,7 +253,6 @@ class OriginAddressAddressKeyFormat extends \ArrayObject
      */
     public function setPostcodePrimaryLow(string $postcodePrimaryLow): self
     {
-        $this->initialized['postcodePrimaryLow'] = true;
         $this->postcodePrimaryLow = $postcodePrimaryLow;
         return $this;
     }
@@ -279,7 +274,6 @@ class OriginAddressAddressKeyFormat extends \ArrayObject
      */
     public function setPostcodeExtendedLow(string $postcodeExtendedLow): self
     {
-        $this->initialized['postcodeExtendedLow'] = true;
         $this->postcodeExtendedLow = $postcodeExtendedLow;
         return $this;
     }
@@ -301,19 +295,17 @@ class OriginAddressAddressKeyFormat extends \ArrayObject
      */
     public function setCountryCode(string $countryCode): self
     {
-        $this->initialized['countryCode'] = true;
         $this->countryCode = $countryCode;
         return $this;
     }
     /**
      * Single line search information. Can contain values of origin address in a single line. Will override other origin address information.
-     * 
+     *
      * Conditionally Required for Non-Postal Code Countries. Applicable Country Ireland (IE)
-     * 
+     *
      * SingleLineAddress used for the lookup
-     * 
+     *
      * SingleLineAddress (Format - CSV) (\"Values:\" + postalCode + city + state + address + landmark	+ phoneNumber)
-     * 
      *
      * @return string
      */
@@ -322,22 +314,20 @@ class OriginAddressAddressKeyFormat extends \ArrayObject
         return $this->singleLineAddress;
     }
     /**
-    * Single line search information. Can contain values of origin address in a single line. Will override other origin address information.
-    
-    Conditionally Required for Non-Postal Code Countries. Applicable Country Ireland (IE)
-    
-    SingleLineAddress used for the lookup
-    
-    SingleLineAddress (Format - CSV) (\"Values:\" + postalCode + city + state + address + landmark	+ phoneNumber)
-    
-    *
-    * @param string $singleLineAddress
-    *
-    * @return self
-    */
+     * Single line search information. Can contain values of origin address in a single line. Will override other origin address information.
+     *
+     * Conditionally Required for Non-Postal Code Countries. Applicable Country Ireland (IE)
+     *
+     * SingleLineAddress used for the lookup
+     *
+     * SingleLineAddress (Format - CSV) (\"Values:\" + postalCode + city + state + address + landmark	+ phoneNumber)
+     *
+     * @param string $singleLineAddress
+     *
+     * @return self
+     */
     public function setSingleLineAddress(string $singleLineAddress): self
     {
-        $this->initialized['singleLineAddress'] = true;
         $this->singleLineAddress = $singleLineAddress;
         return $this;
     }

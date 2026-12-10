@@ -2,28 +2,31 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class PackingListReference extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class PackingListReference implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Reference Label.
      *
      * @var string
      */
-    protected $label;
+    public string $label;
     /**
      * Reference Value.
      *
      * @var string
      */
-    protected $value;
+    public string $value;
+    public function definedProperties(): array
+    {
+        return ['label' => 'Label', 'value' => 'Value'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Reference Label.
      *
@@ -42,7 +45,6 @@ class PackingListReference extends \ArrayObject
      */
     public function setLabel(string $label): self
     {
-        $this->initialized['label'] = true;
         $this->label = $label;
         return $this;
     }
@@ -64,7 +66,6 @@ class PackingListReference extends \ArrayObject
      */
     public function setValue(string $value): self
     {
-        $this->initialized['value'] = true;
         $this->value = $value;
         return $this;
     }

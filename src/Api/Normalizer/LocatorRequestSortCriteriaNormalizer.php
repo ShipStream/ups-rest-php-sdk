@@ -27,18 +27,18 @@ class LocatorRequestSortCriteriaNormalizer implements DenormalizerInterface, Nor
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\LocatorRequestSortCriteria();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\LocatorRequestSortCriteria();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('SortType', $data)) {
-            $object->setSortType($data['SortType']);
+            $object->sortType = $data['SortType'];
             unset($data['SortType']);
         }
         foreach ($data as $key => $value) {
@@ -51,10 +51,10 @@ class LocatorRequestSortCriteriaNormalizer implements DenormalizerInterface, Nor
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('sortType') && null !== $data->getSortType()) {
-            $dataArray['SortType'] = $data->getSortType();
+        if (array_key_exists('sortType', get_object_vars($data)) && null !== ($data->sortType ?? null)) {
+            $dataArray['SortType'] = $data->sortType;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

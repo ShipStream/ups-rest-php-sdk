@@ -2,20 +2,23 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class AccessPointInformation extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class AccessPointInformation implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * @var string
      */
-    protected $pickupByDate;
+    public string $pickupByDate;
+    public function definedProperties(): array
+    {
+        return ['pickupByDate' => 'pickupByDate'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * @return string
      */
@@ -30,7 +33,6 @@ class AccessPointInformation extends \ArrayObject
      */
     public function setPickupByDate(string $pickupByDate): self
     {
-        $this->initialized['pickupByDate'] = true;
         $this->pickupByDate = $pickupByDate;
         return $this;
     }

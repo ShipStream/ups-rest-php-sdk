@@ -2,34 +2,37 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class FreightShipCommodityDimensions extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class FreightShipCommodityDimensions implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * The length of the line item used to determine density rate rating.
      *
      * @var string
      */
-    protected $length;
+    public string $length;
     /**
      * The width of the line item used to determine the density based rating.
      *
      * @var string
      */
-    protected $width;
+    public string $width;
     /**
      * The height of the line item used to determine density based rating.
      *
      * @var string
      */
-    protected $height;
+    public string $height;
+    public function definedProperties(): array
+    {
+        return ['length' => 'Length', 'width' => 'Width', 'height' => 'Height'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * The length of the line item used to determine density rate rating.
      *
@@ -48,7 +51,6 @@ class FreightShipCommodityDimensions extends \ArrayObject
      */
     public function setLength(string $length): self
     {
-        $this->initialized['length'] = true;
         $this->length = $length;
         return $this;
     }
@@ -70,7 +72,6 @@ class FreightShipCommodityDimensions extends \ArrayObject
      */
     public function setWidth(string $width): self
     {
-        $this->initialized['width'] = true;
         $this->width = $width;
         return $this;
     }
@@ -92,7 +93,6 @@ class FreightShipCommodityDimensions extends \ArrayObject
      */
     public function setHeight(string $height): self
     {
-        $this->initialized['height'] = true;
         $this->height = $height;
         return $this;
     }

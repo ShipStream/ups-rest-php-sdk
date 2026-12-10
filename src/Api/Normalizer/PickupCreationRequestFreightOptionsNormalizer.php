@@ -27,34 +27,34 @@ class PickupCreationRequestFreightOptionsNormalizer implements DenormalizerInter
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\PickupCreationRequestFreightOptions();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\PickupCreationRequestFreightOptions();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('ShipmentServiceOptions', $data)) {
-            $object->setShipmentServiceOptions($this->denormalizer->denormalize($data['ShipmentServiceOptions'], \ShipStream\Ups\Api\Model\FreightOptionsShipmentServiceOptions::class, 'json', $context));
+            $object->shipmentServiceOptions = $this->denormalizer->denormalize($data['ShipmentServiceOptions'], \ShipStream\Ups\Api\Model\FreightOptionsShipmentServiceOptions::class, 'json', $context);
             unset($data['ShipmentServiceOptions']);
         }
         if (\array_key_exists('OriginServiceCenterCode', $data)) {
-            $object->setOriginServiceCenterCode($data['OriginServiceCenterCode']);
+            $object->originServiceCenterCode = $data['OriginServiceCenterCode'];
             unset($data['OriginServiceCenterCode']);
         }
         if (\array_key_exists('OriginServiceCountryCode', $data)) {
-            $object->setOriginServiceCountryCode($data['OriginServiceCountryCode']);
+            $object->originServiceCountryCode = $data['OriginServiceCountryCode'];
             unset($data['OriginServiceCountryCode']);
         }
         if (\array_key_exists('DestinationAddress', $data)) {
-            $object->setDestinationAddress($this->denormalizer->denormalize($data['DestinationAddress'], \ShipStream\Ups\Api\Model\FreightOptionsDestinationAddress::class, 'json', $context));
+            $object->destinationAddress = $this->denormalizer->denormalize($data['DestinationAddress'], \ShipStream\Ups\Api\Model\FreightOptionsDestinationAddress::class, 'json', $context);
             unset($data['DestinationAddress']);
         }
         if (\array_key_exists('ShipmentDetail', $data)) {
-            $object->setShipmentDetail($this->denormalizer->denormalize($data['ShipmentDetail'], \ShipStream\Ups\Api\Model\FreightOptionsShipmentDetail::class, 'json', $context));
+            $object->shipmentDetail = $this->denormalizer->denormalize($data['ShipmentDetail'], \ShipStream\Ups\Api\Model\FreightOptionsShipmentDetail::class, 'json', $context);
             unset($data['ShipmentDetail']);
         }
         foreach ($data as $key => $value) {
@@ -67,20 +67,23 @@ class PickupCreationRequestFreightOptionsNormalizer implements DenormalizerInter
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('shipmentServiceOptions') && null !== $data->getShipmentServiceOptions()) {
-            $dataArray['ShipmentServiceOptions'] = $this->normalizer->normalize($data->getShipmentServiceOptions(), 'json', $context);
+        if (array_key_exists('shipmentServiceOptions', get_object_vars($data)) && null !== ($data->shipmentServiceOptions ?? null)) {
+            $normalized = $this->normalizer->normalize($data->shipmentServiceOptions, 'json', $context);
+            $dataArray['ShipmentServiceOptions'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
         }
-        if ($data->isInitialized('originServiceCenterCode') && null !== $data->getOriginServiceCenterCode()) {
-            $dataArray['OriginServiceCenterCode'] = $data->getOriginServiceCenterCode();
+        if (array_key_exists('originServiceCenterCode', get_object_vars($data)) && null !== ($data->originServiceCenterCode ?? null)) {
+            $dataArray['OriginServiceCenterCode'] = $data->originServiceCenterCode;
         }
-        if ($data->isInitialized('originServiceCountryCode') && null !== $data->getOriginServiceCountryCode()) {
-            $dataArray['OriginServiceCountryCode'] = $data->getOriginServiceCountryCode();
+        if (array_key_exists('originServiceCountryCode', get_object_vars($data)) && null !== ($data->originServiceCountryCode ?? null)) {
+            $dataArray['OriginServiceCountryCode'] = $data->originServiceCountryCode;
         }
-        if ($data->isInitialized('destinationAddress') && null !== $data->getDestinationAddress()) {
-            $dataArray['DestinationAddress'] = $this->normalizer->normalize($data->getDestinationAddress(), 'json', $context);
+        if (array_key_exists('destinationAddress', get_object_vars($data)) && null !== ($data->destinationAddress ?? null)) {
+            $normalized_1 = $this->normalizer->normalize($data->destinationAddress, 'json', $context);
+            $dataArray['DestinationAddress'] = \is_iterable($normalized_1) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
-        $dataArray['ShipmentDetail'] = $this->normalizer->normalize($data->getShipmentDetail(), 'json', $context);
-        foreach ($data as $key => $value) {
+        $normalized_2 = $data->shipmentDetail === null ? null : $this->normalizer->normalize($data->shipmentDetail, 'json', $context);
+        $dataArray['ShipmentDetail'] = \is_iterable($normalized_2) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_2) : $normalized_2;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

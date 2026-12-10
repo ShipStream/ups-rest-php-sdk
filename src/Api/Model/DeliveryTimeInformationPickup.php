@@ -2,28 +2,31 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class DeliveryTimeInformationPickup extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class DeliveryTimeInformationPickup implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Shipment Date; The Pickup date is a Shipment Date and it is a required input field.  The user is allowed to query up to 35 days into the past and 60 days into the future. Format: YYYYMMDD  If a date is not provided, it will be defaulted to the current system date.
      *
      * @var string
      */
-    protected $date;
+    public string $date;
     /**
      * Reflects the time the package is tendered to UPS for shipping (can be dropped off at UPS or picked up by UPS).  Military Time Format HHMMSS or HHMM.   Invalid pickup time will not be validated.
      *
      * @var string
      */
-    protected $time;
+    public string $time;
+    public function definedProperties(): array
+    {
+        return ['date' => 'Date', 'time' => 'Time'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Shipment Date; The Pickup date is a Shipment Date and it is a required input field.  The user is allowed to query up to 35 days into the past and 60 days into the future. Format: YYYYMMDD  If a date is not provided, it will be defaulted to the current system date.
      *
@@ -42,7 +45,6 @@ class DeliveryTimeInformationPickup extends \ArrayObject
      */
     public function setDate(string $date): self
     {
-        $this->initialized['date'] = true;
         $this->date = $date;
         return $this;
     }
@@ -64,7 +66,6 @@ class DeliveryTimeInformationPickup extends \ArrayObject
      */
     public function setTime(string $time): self
     {
-        $this->initialized['time'] = true;
         $this->time = $time;
         return $this;
     }

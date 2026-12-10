@@ -27,26 +27,26 @@ class ShipmentServiceOptionsDangerousGoodsNormalizer implements DenormalizerInte
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\ShipmentServiceOptionsDangerousGoods();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\ShipmentServiceOptionsDangerousGoods();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('Name', $data)) {
-            $object->setName($data['Name']);
+            $object->name = $data['Name'];
             unset($data['Name']);
         }
         if (\array_key_exists('Phone', $data)) {
-            $object->setPhone($this->denormalizer->denormalize($data['Phone'], \ShipStream\Ups\Api\Model\DangerousGoodsPhone::class, 'json', $context));
+            $object->phone = $this->denormalizer->denormalize($data['Phone'], \ShipStream\Ups\Api\Model\DangerousGoodsPhone::class, 'json', $context);
             unset($data['Phone']);
         }
         if (\array_key_exists('TransportationMode', $data)) {
-            $object->setTransportationMode($this->denormalizer->denormalize($data['TransportationMode'], \ShipStream\Ups\Api\Model\DangerousGoodsTransportationMode::class, 'json', $context));
+            $object->transportationMode = $this->denormalizer->denormalize($data['TransportationMode'], \ShipStream\Ups\Api\Model\DangerousGoodsTransportationMode::class, 'json', $context);
             unset($data['TransportationMode']);
         }
         foreach ($data as $key => $value) {
@@ -59,12 +59,14 @@ class ShipmentServiceOptionsDangerousGoodsNormalizer implements DenormalizerInte
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['Name'] = $data->getName();
-        $dataArray['Phone'] = $this->normalizer->normalize($data->getPhone(), 'json', $context);
-        if ($data->isInitialized('transportationMode') && null !== $data->getTransportationMode()) {
-            $dataArray['TransportationMode'] = $this->normalizer->normalize($data->getTransportationMode(), 'json', $context);
+        $dataArray['Name'] = $data->name;
+        $normalized = $data->phone === null ? null : $this->normalizer->normalize($data->phone, 'json', $context);
+        $dataArray['Phone'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
+        if (array_key_exists('transportationMode', get_object_vars($data)) && null !== ($data->transportationMode ?? null)) {
+            $normalized_1 = $this->normalizer->normalize($data->transportationMode, 'json', $context);
+            $dataArray['TransportationMode'] = \is_iterable($normalized_1) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

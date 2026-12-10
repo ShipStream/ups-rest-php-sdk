@@ -2,65 +2,68 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class EEIInformationDDTCInformation extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class EEIInformationDDTCInformation implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * The specific citation (exemption number) under the International Traffic in Arms Regulations (ITAR) from the Code of Federal Register (see 22 CFR 120-130) that exempts the shipment from the requirements for a license or other written authorization from the Directorate of Trade Controls (DDTC).
      * Refer to EEI License Codes in the Appendix for valid values.  Applies to EEI Form only. This field is applicable for EEIFiling option 1A and 3.
      *
      * @var string
      */
-    protected $iTARExemptionNumber;
+    public string $iTARExemptionNumber;
     /**
      * Digit numeric code (e.g. 01-18, 20 or 21). Indicates the U.S. Munitions List (USML) category article, service or related technical data as it applies to the article reported.  Applies to EEI form only. It is required for EEIFilingOption code 3.
      *
      * @var string
      */
-    protected $uSMLCategoryCode;
+    public string $uSMLCategoryCode;
     /**
      * Presence/Absent indicator. Certification by the U.S. exporter that the exporter is an eligible party to participate in the defense trade.
      *
      * @var string
      */
-    protected $eligiblePartyIndicator;
+    public string $eligiblePartyIndicator;
     /**
      * It is a unique registration code assigned to the registrant. The DDTC registration code consist of a letter prefix, M (assigned to a manufacturer and/or exporter) or K (assigned to a broker), followed by four or five digits (e.g. K-1234 or M12345).  It is required for EEIFilingOption code 3.
      *
      * @var string
      */
-    protected $registrationNumber;
+    public string $registrationNumber;
     /**
      * Export Quantity.  Applies to EEI form only. It is required for EEIFilingOption code 3. Only positive integer value is valid.
      *
      * @var string
      */
-    protected $quantity;
+    public string $quantity;
     /**
      * Container for unit of measurement.  Applies to EEI form only. It is required for EEIFilingOption code 3.
      *
      * @var DDTCInformationUnitOfMeasurement
      */
-    protected $unitOfMeasurement;
+    public DDTCInformationUnitOfMeasurement $unitOfMeasurement;
     /**
      * Presence/ Absence Indicator.  Applies to EEI form only.
      *
      * @var string
      */
-    protected $significantMilitaryEquipmentIndicator;
+    public string $significantMilitaryEquipmentIndicator;
     /**
      * Approved Community Member Number (ACM). It is required to be provided along with ITARExemptionNumber for some License code (SGB and SAU). The ACM# for the United Kingdom (License code SGB) must begin with UK followed by 9 numbers.  The ACM# for Australia (License Code SAU) must begin with DTT followed by 8 numbers.  Applies to EEI form only.  It is required for EEIFilingOption code 1A and 3.
      *
      * @var string
      */
-    protected $aCMNumber;
+    public string $aCMNumber;
+    public function definedProperties(): array
+    {
+        return ['iTARExemptionNumber' => 'ITARExemptionNumber', 'uSMLCategoryCode' => 'USMLCategoryCode', 'eligiblePartyIndicator' => 'EligiblePartyIndicator', 'registrationNumber' => 'RegistrationNumber', 'quantity' => 'Quantity', 'unitOfMeasurement' => 'UnitOfMeasurement', 'significantMilitaryEquipmentIndicator' => 'SignificantMilitaryEquipmentIndicator', 'aCMNumber' => 'ACMNumber'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * The specific citation (exemption number) under the International Traffic in Arms Regulations (ITAR) from the Code of Federal Register (see 22 CFR 120-130) that exempts the shipment from the requirements for a license or other written authorization from the Directorate of Trade Controls (DDTC).
      * Refer to EEI License Codes in the Appendix for valid values.  Applies to EEI Form only. This field is applicable for EEIFiling option 1A and 3.
@@ -72,16 +75,15 @@ class EEIInformationDDTCInformation extends \ArrayObject
         return $this->iTARExemptionNumber;
     }
     /**
-    * The specific citation (exemption number) under the International Traffic in Arms Regulations (ITAR) from the Code of Federal Register (see 22 CFR 120-130) that exempts the shipment from the requirements for a license or other written authorization from the Directorate of Trade Controls (DDTC). 
-    Refer to EEI License Codes in the Appendix for valid values.  Applies to EEI Form only. This field is applicable for EEIFiling option 1A and 3.
-    *
-    * @param string $iTARExemptionNumber
-    *
-    * @return self
-    */
+     * The specific citation (exemption number) under the International Traffic in Arms Regulations (ITAR) from the Code of Federal Register (see 22 CFR 120-130) that exempts the shipment from the requirements for a license or other written authorization from the Directorate of Trade Controls (DDTC).
+     * Refer to EEI License Codes in the Appendix for valid values.  Applies to EEI Form only. This field is applicable for EEIFiling option 1A and 3.
+     *
+     * @param string $iTARExemptionNumber
+     *
+     * @return self
+     */
     public function setITARExemptionNumber(string $iTARExemptionNumber): self
     {
-        $this->initialized['iTARExemptionNumber'] = true;
         $this->iTARExemptionNumber = $iTARExemptionNumber;
         return $this;
     }
@@ -103,7 +105,6 @@ class EEIInformationDDTCInformation extends \ArrayObject
      */
     public function setUSMLCategoryCode(string $uSMLCategoryCode): self
     {
-        $this->initialized['uSMLCategoryCode'] = true;
         $this->uSMLCategoryCode = $uSMLCategoryCode;
         return $this;
     }
@@ -125,7 +126,6 @@ class EEIInformationDDTCInformation extends \ArrayObject
      */
     public function setEligiblePartyIndicator(string $eligiblePartyIndicator): self
     {
-        $this->initialized['eligiblePartyIndicator'] = true;
         $this->eligiblePartyIndicator = $eligiblePartyIndicator;
         return $this;
     }
@@ -147,7 +147,6 @@ class EEIInformationDDTCInformation extends \ArrayObject
      */
     public function setRegistrationNumber(string $registrationNumber): self
     {
-        $this->initialized['registrationNumber'] = true;
         $this->registrationNumber = $registrationNumber;
         return $this;
     }
@@ -169,7 +168,6 @@ class EEIInformationDDTCInformation extends \ArrayObject
      */
     public function setQuantity(string $quantity): self
     {
-        $this->initialized['quantity'] = true;
         $this->quantity = $quantity;
         return $this;
     }
@@ -191,7 +189,6 @@ class EEIInformationDDTCInformation extends \ArrayObject
      */
     public function setUnitOfMeasurement(DDTCInformationUnitOfMeasurement $unitOfMeasurement): self
     {
-        $this->initialized['unitOfMeasurement'] = true;
         $this->unitOfMeasurement = $unitOfMeasurement;
         return $this;
     }
@@ -213,7 +210,6 @@ class EEIInformationDDTCInformation extends \ArrayObject
      */
     public function setSignificantMilitaryEquipmentIndicator(string $significantMilitaryEquipmentIndicator): self
     {
-        $this->initialized['significantMilitaryEquipmentIndicator'] = true;
         $this->significantMilitaryEquipmentIndicator = $significantMilitaryEquipmentIndicator;
         return $this;
     }
@@ -235,7 +231,6 @@ class EEIInformationDDTCInformation extends \ArrayObject
      */
     public function setACMNumber(string $aCMNumber): self
     {
-        $this->initialized['aCMNumber'] = true;
         $this->aCMNumber = $aCMNumber;
         return $this;
     }

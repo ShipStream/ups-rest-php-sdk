@@ -27,26 +27,26 @@ class PackingListInfoPackageAssociatedNormalizer implements DenormalizerInterfac
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\PackingListInfoPackageAssociated();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\PackingListInfoPackageAssociated();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('PackageNumber', $data)) {
-            $object->setPackageNumber($data['PackageNumber']);
+            $object->packageNumber = $data['PackageNumber'];
             unset($data['PackageNumber']);
         }
         if (\array_key_exists('ProductAmount', $data)) {
-            $object->setProductAmount($data['ProductAmount']);
+            $object->productAmount = $data['ProductAmount'];
             unset($data['ProductAmount']);
         }
         if (\array_key_exists('ProductNote', $data)) {
-            $object->setProductNote($data['ProductNote']);
+            $object->productNote = $data['ProductNote'];
             unset($data['ProductNote']);
         }
         foreach ($data as $key => $value) {
@@ -59,12 +59,12 @@ class PackingListInfoPackageAssociatedNormalizer implements DenormalizerInterfac
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['PackageNumber'] = $data->getPackageNumber();
-        $dataArray['ProductAmount'] = $data->getProductAmount();
-        if ($data->isInitialized('productNote') && null !== $data->getProductNote()) {
-            $dataArray['ProductNote'] = $data->getProductNote();
+        $dataArray['PackageNumber'] = $data->packageNumber;
+        $dataArray['ProductAmount'] = $data->productAmount;
+        if (array_key_exists('productNote', get_object_vars($data)) && null !== ($data->productNote ?? null)) {
+            $dataArray['ProductNote'] = $data->productNote;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

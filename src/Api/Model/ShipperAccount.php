@@ -2,29 +2,32 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class ShipperAccount extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class ShipperAccount implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * UPS account number.  Shipper's (requester of the pickup) UPS account number
      *
      * @var string
      */
-    protected $accountNumber;
+    public string $accountNumber;
     /**
      * Country or territory code as defined by ISO-3166.
      * Refer to Country or Terriotry Codes in the Appendix for valid values.
      *
      * @var string
      */
-    protected $accountCountryCode;
+    public string $accountCountryCode;
+    public function definedProperties(): array
+    {
+        return ['accountNumber' => 'AccountNumber', 'accountCountryCode' => 'AccountCountryCode'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * UPS account number.  Shipper's (requester of the pickup) UPS account number
      *
@@ -43,7 +46,6 @@ class ShipperAccount extends \ArrayObject
      */
     public function setAccountNumber(string $accountNumber): self
     {
-        $this->initialized['accountNumber'] = true;
         $this->accountNumber = $accountNumber;
         return $this;
     }
@@ -58,16 +60,15 @@ class ShipperAccount extends \ArrayObject
         return $this->accountCountryCode;
     }
     /**
-    * Country or territory code as defined by ISO-3166.
-    Refer to Country or Terriotry Codes in the Appendix for valid values.
-    *
-    * @param string $accountCountryCode
-    *
-    * @return self
-    */
+     * Country or territory code as defined by ISO-3166.
+     * Refer to Country or Terriotry Codes in the Appendix for valid values.
+     *
+     * @param string $accountCountryCode
+     *
+     * @return self
+     */
     public function setAccountCountryCode(string $accountCountryCode): self
     {
-        $this->initialized['accountCountryCode'] = true;
         $this->accountCountryCode = $accountCountryCode;
         return $this;
     }

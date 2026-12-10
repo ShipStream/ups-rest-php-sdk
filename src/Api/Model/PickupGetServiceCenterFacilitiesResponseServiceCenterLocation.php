@@ -2,26 +2,29 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class PickupGetServiceCenterFacilitiesResponseServiceCenterLocation extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class PickupGetServiceCenterFacilitiesResponseServiceCenterLocation implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * @var list<ServiceCenterLocationDropOffFacilities>
      */
-    protected $dropOffFacilities;
+    public array $dropOffFacilities;
     /**
      * Returns information for Pickup Facilities. This includes name of facility, address, and business hours.
      *
      * @var ServiceCenterLocationPickupFacilities
      */
-    protected $pickupFacilities;
+    public ServiceCenterLocationPickupFacilities $pickupFacilities;
+    public function definedProperties(): array
+    {
+        return ['dropOffFacilities' => 'DropOffFacilities', 'pickupFacilities' => 'PickupFacilities'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * @return list<ServiceCenterLocationDropOffFacilities>
      */
@@ -36,7 +39,6 @@ class PickupGetServiceCenterFacilitiesResponseServiceCenterLocation extends \Arr
      */
     public function setDropOffFacilities(array $dropOffFacilities): self
     {
-        $this->initialized['dropOffFacilities'] = true;
         $this->dropOffFacilities = $dropOffFacilities;
         return $this;
     }
@@ -58,7 +60,6 @@ class PickupGetServiceCenterFacilitiesResponseServiceCenterLocation extends \Arr
      */
     public function setPickupFacilities(ServiceCenterLocationPickupFacilities $pickupFacilities): self
     {
-        $this->initialized['pickupFacilities'] = true;
         $this->pickupFacilities = $pickupFacilities;
         return $this;
     }

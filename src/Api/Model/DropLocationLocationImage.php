@@ -2,28 +2,31 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class DropLocationLocationImage extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class DropLocationLocationImage implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Secure URL for Location Image.
      *
      * @var string
      */
-    protected $secureURL;
+    public string $secureURL;
     /**
      * Non Secure URL for Location Image.
      *
      * @var string
      */
-    protected $nonSecureURL;
+    public string $nonSecureURL;
+    public function definedProperties(): array
+    {
+        return ['secureURL' => 'SecureURL', 'nonSecureURL' => 'NonSecureURL'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Secure URL for Location Image.
      *
@@ -42,7 +45,6 @@ class DropLocationLocationImage extends \ArrayObject
      */
     public function setSecureURL(string $secureURL): self
     {
-        $this->initialized['secureURL'] = true;
         $this->secureURL = $secureURL;
         return $this;
     }
@@ -64,7 +66,6 @@ class DropLocationLocationImage extends \ArrayObject
      */
     public function setNonSecureURL(string $nonSecureURL): self
     {
-        $this->initialized['nonSecureURL'] = true;
         $this->nonSecureURL = $nonSecureURL;
         return $this;
     }

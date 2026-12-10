@@ -2,40 +2,43 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class ShipmentAlternateDeliveryAddress extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class ShipmentAlternateDeliveryAddress implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Retail Location Name.
      *
      * @var string
      */
-    protected $name;
+    public string $name;
     /**
      * Attention Name.
      *
      * @var string
      */
-    protected $attentionName;
+    public string $attentionName;
     /**
      * UPS Access Point ID.
      *
      * @var string
      */
-    protected $uPSAccessPointID;
+    public string $uPSAccessPointID;
     /**
      * Address Container.
      *
      * @var AlternateDeliveryAddressAddress
      */
-    protected $address;
+    public AlternateDeliveryAddressAddress $address;
+    public function definedProperties(): array
+    {
+        return ['name' => 'Name', 'attentionName' => 'AttentionName', 'uPSAccessPointID' => 'UPSAccessPointID', 'address' => 'Address'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Retail Location Name.
      *
@@ -54,7 +57,6 @@ class ShipmentAlternateDeliveryAddress extends \ArrayObject
      */
     public function setName(string $name): self
     {
-        $this->initialized['name'] = true;
         $this->name = $name;
         return $this;
     }
@@ -76,7 +78,6 @@ class ShipmentAlternateDeliveryAddress extends \ArrayObject
      */
     public function setAttentionName(string $attentionName): self
     {
-        $this->initialized['attentionName'] = true;
         $this->attentionName = $attentionName;
         return $this;
     }
@@ -98,7 +99,6 @@ class ShipmentAlternateDeliveryAddress extends \ArrayObject
      */
     public function setUPSAccessPointID(string $uPSAccessPointID): self
     {
-        $this->initialized['uPSAccessPointID'] = true;
         $this->uPSAccessPointID = $uPSAccessPointID;
         return $this;
     }
@@ -120,7 +120,6 @@ class ShipmentAlternateDeliveryAddress extends \ArrayObject
      */
     public function setAddress(AlternateDeliveryAddressAddress $address): self
     {
-        $this->initialized['address'] = true;
         $this->address = $address;
         return $this;
     }

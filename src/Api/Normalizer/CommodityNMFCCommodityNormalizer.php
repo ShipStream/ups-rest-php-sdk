@@ -27,22 +27,22 @@ class CommodityNMFCCommodityNormalizer implements DenormalizerInterface, Normali
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\CommodityNMFCCommodity();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\CommodityNMFCCommodity();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('PrimeCode', $data)) {
-            $object->setPrimeCode($data['PrimeCode']);
+            $object->primeCode = $data['PrimeCode'];
             unset($data['PrimeCode']);
         }
         if (\array_key_exists('SubCode', $data)) {
-            $object->setSubCode($data['SubCode']);
+            $object->subCode = $data['SubCode'];
             unset($data['SubCode']);
         }
         foreach ($data as $key => $value) {
@@ -55,13 +55,13 @@ class CommodityNMFCCommodityNormalizer implements DenormalizerInterface, Normali
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('primeCode') && null !== $data->getPrimeCode()) {
-            $dataArray['PrimeCode'] = $data->getPrimeCode();
+        if (array_key_exists('primeCode', get_object_vars($data)) && null !== ($data->primeCode ?? null)) {
+            $dataArray['PrimeCode'] = $data->primeCode;
         }
-        if ($data->isInitialized('subCode') && null !== $data->getSubCode()) {
-            $dataArray['SubCode'] = $data->getSubCode();
+        if (array_key_exists('subCode', get_object_vars($data)) && null !== ($data->subCode ?? null)) {
+            $dataArray['SubCode'] = $data->subCode;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

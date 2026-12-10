@@ -2,16 +2,11 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class PackageResultsForm extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class PackageResultsForm implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Code that indicates the type of form.  Valid values:
      * - 01 - All Requested International Forms.
@@ -19,35 +14,42 @@ class PackageResultsForm extends \ArrayObject
      *
      * @var string
      */
-    protected $code;
+    public string $code;
     /**
      * Description that indicates the type of form.  Possible Values: All Requested International Forms.
      *
      * @var string
      */
-    protected $description;
+    public string $description;
     /**
      * Container tag for the International forms image.
      *
      * @var FormImage
      */
-    protected $image;
+    public FormImage $image;
     /**
      * Unique Id for later retrieval of saved version of the completed international forms.
      *
      * @var string
      */
-    protected $formGroupId;
+    public string $formGroupId;
     /**
      * Contains description text which identifies the group of International forms. This element is part of both request and response. This element does not appear on the forms.
      *
      * @var string
      */
-    protected $formGroupIdName;
+    public string $formGroupIdName;
+    public function definedProperties(): array
+    {
+        return ['code' => 'Code', 'description' => 'Description', 'image' => 'Image', 'formGroupId' => 'FormGroupId', 'formGroupIdName' => 'FormGroupIdName'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Code that indicates the type of form.  Valid values:
      * - 01 - All Requested International Forms.
-     * 
      *
      * @return string
      */
@@ -56,17 +58,15 @@ class PackageResultsForm extends \ArrayObject
         return $this->code;
     }
     /**
-    * Code that indicates the type of form.  Valid values:
-    - 01 - All Requested International Forms.
-    
-    *
-    * @param string $code
-    *
-    * @return self
-    */
+     * Code that indicates the type of form.  Valid values:
+     * - 01 - All Requested International Forms.
+     *
+     * @param string $code
+     *
+     * @return self
+     */
     public function setCode(string $code): self
     {
-        $this->initialized['code'] = true;
         $this->code = $code;
         return $this;
     }
@@ -88,7 +88,6 @@ class PackageResultsForm extends \ArrayObject
      */
     public function setDescription(string $description): self
     {
-        $this->initialized['description'] = true;
         $this->description = $description;
         return $this;
     }
@@ -110,7 +109,6 @@ class PackageResultsForm extends \ArrayObject
      */
     public function setImage(FormImage $image): self
     {
-        $this->initialized['image'] = true;
         $this->image = $image;
         return $this;
     }
@@ -132,7 +130,6 @@ class PackageResultsForm extends \ArrayObject
      */
     public function setFormGroupId(string $formGroupId): self
     {
-        $this->initialized['formGroupId'] = true;
         $this->formGroupId = $formGroupId;
         return $this;
     }
@@ -154,7 +151,6 @@ class PackageResultsForm extends \ArrayObject
      */
     public function setFormGroupIdName(string $formGroupIdName): self
     {
-        $this->initialized['formGroupIdName'] = true;
         $this->formGroupIdName = $formGroupIdName;
         return $this;
     }

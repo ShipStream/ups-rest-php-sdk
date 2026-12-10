@@ -2,34 +2,37 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class SecurityV1OauthTokenPostBody extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class SecurityV1OauthTokenPostBody implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Valid values: authorization_code
      *
      * @var string
      */
-    protected $grantType = 'authorization_code';
+    public string $grantType = 'authorization_code';
     /**
      * Authorization code from the UPS login system.
      *
      * @var string
      */
-    protected $code;
+    public string $code;
     /**
      * Callback URL for the requesting application.
      *
      * @var string
      */
-    protected $redirectUri;
+    public string $redirectUri;
+    public function definedProperties(): array
+    {
+        return ['grantType' => 'grant_type', 'code' => 'code', 'redirectUri' => 'redirect_uri'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Valid values: authorization_code
      *
@@ -48,7 +51,6 @@ class SecurityV1OauthTokenPostBody extends \ArrayObject
      */
     public function setGrantType(string $grantType): self
     {
-        $this->initialized['grantType'] = true;
         $this->grantType = $grantType;
         return $this;
     }
@@ -70,7 +72,6 @@ class SecurityV1OauthTokenPostBody extends \ArrayObject
      */
     public function setCode(string $code): self
     {
-        $this->initialized['code'] = true;
         $this->code = $code;
         return $this;
     }
@@ -92,7 +93,6 @@ class SecurityV1OauthTokenPostBody extends \ArrayObject
      */
     public function setRedirectUri(string $redirectUri): self
     {
-        $this->initialized['redirectUri'] = true;
         $this->redirectUri = $redirectUri;
         return $this;
     }

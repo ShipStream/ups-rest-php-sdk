@@ -27,18 +27,18 @@ class UPSPremierHandlingInstructionsNormalizer implements DenormalizerInterface,
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\UPSPremierHandlingInstructions();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\UPSPremierHandlingInstructions();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('Instruction', $data)) {
-            $object->setInstruction($data['Instruction']);
+            $object->instruction = $data['Instruction'];
             unset($data['Instruction']);
         }
         foreach ($data as $key => $value) {
@@ -51,8 +51,8 @@ class UPSPremierHandlingInstructionsNormalizer implements DenormalizerInterface,
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['Instruction'] = $data->getInstruction();
-        foreach ($data as $key => $value) {
+        $dataArray['Instruction'] = $data->instruction;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

@@ -2,64 +2,67 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class DropLocationAddressKeyFormat extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class DropLocationAddressKeyFormat implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Name. (Also includes the building name)Return if available.
      *
      * @var string
      */
-    protected $consigneeName;
+    public string $consigneeName;
     /**
      * Address Line Information of the UPS location The address level or Intersection information. Only two address lines will be returned. The second line may contain such information as the building name, the suite, and room.
      *
      * @var string
      */
-    protected $addressLine;
+    public string $addressLine;
     /**
      * Subdivision within a City. e.g., a Barrio.
      *
      * @var string
      */
-    protected $politicalDivision3;
+    public string $politicalDivision3;
     /**
      * City.
      *
      * @var string
      */
-    protected $politicalDivision2;
+    public string $politicalDivision2;
     /**
      * State/Province.
      *
      * @var string
      */
-    protected $politicalDivision1;
+    public string $politicalDivision1;
     /**
      * Postal Code.
      *
      * @var string
      */
-    protected $postcodePrimaryLow;
+    public string $postcodePrimaryLow;
     /**
      * 4 Digit postal code extension. Valid for US only.
      *
      * @var string
      */
-    protected $postcodeExtendedLow;
+    public string $postcodeExtendedLow;
     /**
      * A country or territory code. Valid values to be returned are: US-United States (meaning US 50).
      *
      * @var string
      */
-    protected $countryCode;
+    public string $countryCode;
+    public function definedProperties(): array
+    {
+        return ['consigneeName' => 'ConsigneeName', 'addressLine' => 'AddressLine', 'politicalDivision3' => 'PoliticalDivision3', 'politicalDivision2' => 'PoliticalDivision2', 'politicalDivision1' => 'PoliticalDivision1', 'postcodePrimaryLow' => 'PostcodePrimaryLow', 'postcodeExtendedLow' => 'PostcodeExtendedLow', 'countryCode' => 'CountryCode'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Name. (Also includes the building name)Return if available.
      *
@@ -78,7 +81,6 @@ class DropLocationAddressKeyFormat extends \ArrayObject
      */
     public function setConsigneeName(string $consigneeName): self
     {
-        $this->initialized['consigneeName'] = true;
         $this->consigneeName = $consigneeName;
         return $this;
     }
@@ -100,7 +102,6 @@ class DropLocationAddressKeyFormat extends \ArrayObject
      */
     public function setAddressLine(string $addressLine): self
     {
-        $this->initialized['addressLine'] = true;
         $this->addressLine = $addressLine;
         return $this;
     }
@@ -122,7 +123,6 @@ class DropLocationAddressKeyFormat extends \ArrayObject
      */
     public function setPoliticalDivision3(string $politicalDivision3): self
     {
-        $this->initialized['politicalDivision3'] = true;
         $this->politicalDivision3 = $politicalDivision3;
         return $this;
     }
@@ -144,7 +144,6 @@ class DropLocationAddressKeyFormat extends \ArrayObject
      */
     public function setPoliticalDivision2(string $politicalDivision2): self
     {
-        $this->initialized['politicalDivision2'] = true;
         $this->politicalDivision2 = $politicalDivision2;
         return $this;
     }
@@ -166,7 +165,6 @@ class DropLocationAddressKeyFormat extends \ArrayObject
      */
     public function setPoliticalDivision1(string $politicalDivision1): self
     {
-        $this->initialized['politicalDivision1'] = true;
         $this->politicalDivision1 = $politicalDivision1;
         return $this;
     }
@@ -188,7 +186,6 @@ class DropLocationAddressKeyFormat extends \ArrayObject
      */
     public function setPostcodePrimaryLow(string $postcodePrimaryLow): self
     {
-        $this->initialized['postcodePrimaryLow'] = true;
         $this->postcodePrimaryLow = $postcodePrimaryLow;
         return $this;
     }
@@ -210,7 +207,6 @@ class DropLocationAddressKeyFormat extends \ArrayObject
      */
     public function setPostcodeExtendedLow(string $postcodeExtendedLow): self
     {
-        $this->initialized['postcodeExtendedLow'] = true;
         $this->postcodeExtendedLow = $postcodeExtendedLow;
         return $this;
     }
@@ -232,7 +228,6 @@ class DropLocationAddressKeyFormat extends \ArrayObject
      */
     public function setCountryCode(string $countryCode): self
     {
-        $this->initialized['countryCode'] = true;
         $this->countryCode = $countryCode;
         return $this;
     }

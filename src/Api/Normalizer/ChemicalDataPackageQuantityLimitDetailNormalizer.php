@@ -27,30 +27,30 @@ class ChemicalDataPackageQuantityLimitDetailNormalizer implements DenormalizerIn
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\ChemicalDataPackageQuantityLimitDetail();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\ChemicalDataPackageQuantityLimitDetail();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('PackageQuantityLimitTypeCode', $data)) {
-            $object->setPackageQuantityLimitTypeCode($data['PackageQuantityLimitTypeCode']);
+            $object->packageQuantityLimitTypeCode = $data['PackageQuantityLimitTypeCode'];
             unset($data['PackageQuantityLimitTypeCode']);
         }
         if (\array_key_exists('Quantity', $data)) {
-            $object->setQuantity($data['Quantity']);
+            $object->quantity = $data['Quantity'];
             unset($data['Quantity']);
         }
         if (\array_key_exists('UOM', $data)) {
-            $object->setUOM($data['UOM']);
+            $object->uOM = $data['UOM'];
             unset($data['UOM']);
         }
         if (\array_key_exists('PackagingInstructionCode', $data)) {
-            $object->setPackagingInstructionCode($data['PackagingInstructionCode']);
+            $object->packagingInstructionCode = $data['PackagingInstructionCode'];
             unset($data['PackagingInstructionCode']);
         }
         foreach ($data as $key => $value) {
@@ -63,19 +63,19 @@ class ChemicalDataPackageQuantityLimitDetailNormalizer implements DenormalizerIn
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('packageQuantityLimitTypeCode') && null !== $data->getPackageQuantityLimitTypeCode()) {
-            $dataArray['PackageQuantityLimitTypeCode'] = $data->getPackageQuantityLimitTypeCode();
+        if (array_key_exists('packageQuantityLimitTypeCode', get_object_vars($data)) && null !== ($data->packageQuantityLimitTypeCode ?? null)) {
+            $dataArray['PackageQuantityLimitTypeCode'] = $data->packageQuantityLimitTypeCode;
         }
-        if ($data->isInitialized('quantity') && null !== $data->getQuantity()) {
-            $dataArray['Quantity'] = $data->getQuantity();
+        if (array_key_exists('quantity', get_object_vars($data)) && null !== ($data->quantity ?? null)) {
+            $dataArray['Quantity'] = $data->quantity;
         }
-        if ($data->isInitialized('uOM') && null !== $data->getUOM()) {
-            $dataArray['UOM'] = $data->getUOM();
+        if (array_key_exists('uOM', get_object_vars($data)) && null !== ($data->uOM ?? null)) {
+            $dataArray['UOM'] = $data->uOM;
         }
-        if ($data->isInitialized('packagingInstructionCode') && null !== $data->getPackagingInstructionCode()) {
-            $dataArray['PackagingInstructionCode'] = $data->getPackagingInstructionCode();
+        if (array_key_exists('packagingInstructionCode', get_object_vars($data)) && null !== ($data->packagingInstructionCode ?? null)) {
+            $dataArray['PackagingInstructionCode'] = $data->packagingInstructionCode;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

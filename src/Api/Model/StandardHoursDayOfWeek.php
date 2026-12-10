@@ -2,16 +2,11 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class StandardHoursDayOfWeek extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class StandardHoursDayOfWeek implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Day of week.
      * Valid values:
@@ -25,43 +20,51 @@ class StandardHoursDayOfWeek extends \ArrayObject
      *
      * @var string
      */
-    protected $day;
+    public string $day;
     /**
      * Open time of a location in military format (HHMM) e.g. 930, 1700, 1845 etc. with exception for midnight. For midnight the time will be returned as 0.
      *
      * @var list<string>|null
      */
-    protected $openHours;
+    public ?array $openHours;
     /**
      * Close time of a location in military format (HHMM) e.g. 930, 1700, 1845 etc. with exception for midnight. For midnight the time will be returned as 0.
      *
      * @var list<string>|null
      */
-    protected $closeHours;
+    public ?array $closeHours;
     /**
      * LatestDropOffHours for Hour Type 50. Latest Drop Off time of a location in military format (HHMM) e.g. 930, 1700, 1845 etc. with exception for midnight. For midnight the time will be returned as 0.
      *
      * @var string
      */
-    protected $latestDropOffHours;
+    public string $latestDropOffHours;
     /**
      * PrepHours for Hour Type 51. Prep Hours of a location in military format (HHMM) e.g. 930, 1700, 1845 etc. with exception for midnight. For midnight the time will be returned as 0.
      *
      * @var string
      */
-    protected $prepHours;
+    public string $prepHours;
     /**
      * Presence absence Indicator. Indicator present means location is closed.
      *
      * @var string
      */
-    protected $closedIndicator;
+    public string $closedIndicator;
     /**
      * Presence/ Absence Indicator. Presence denotes  for the given day, if the location is open 24 hours. Absence denotes the location is not open for 24 hours on the given day.
      *
      * @var string
      */
-    protected $open24HoursIndicator;
+    public string $open24HoursIndicator;
+    public function definedProperties(): array
+    {
+        return ['day' => 'Day', 'openHours' => 'OpenHours', 'closeHours' => 'CloseHours', 'latestDropOffHours' => 'LatestDropOffHours', 'prepHours' => 'PrepHours', 'closedIndicator' => 'ClosedIndicator', 'open24HoursIndicator' => 'Open24HoursIndicator'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Day of week.
      * Valid values:
@@ -80,23 +83,22 @@ class StandardHoursDayOfWeek extends \ArrayObject
         return $this->day;
     }
     /**
-    * Day of week. 
-    Valid values: 
-    1-Sunday
-    2-Monday
-    3-Tuesday
-    4-Wednesday
-    5-Thursday
-    6-Friday
-    7-Saturday.
-    *
-    * @param string $day
-    *
-    * @return self
-    */
+     * Day of week.
+     * Valid values:
+     * 1-Sunday
+     * 2-Monday
+     * 3-Tuesday
+     * 4-Wednesday
+     * 5-Thursday
+     * 6-Friday
+     * 7-Saturday.
+     *
+     * @param string $day
+     *
+     * @return self
+     */
     public function setDay(string $day): self
     {
-        $this->initialized['day'] = true;
         $this->day = $day;
         return $this;
     }
@@ -107,7 +109,7 @@ class StandardHoursDayOfWeek extends \ArrayObject
      */
     public function getOpenHours(): ?array
     {
-        return $this->openHours;
+        return $this->openHours ?? null;
     }
     /**
      * Open time of a location in military format (HHMM) e.g. 930, 1700, 1845 etc. with exception for midnight. For midnight the time will be returned as 0.
@@ -118,7 +120,6 @@ class StandardHoursDayOfWeek extends \ArrayObject
      */
     public function setOpenHours(?array $openHours): self
     {
-        $this->initialized['openHours'] = true;
         $this->openHours = $openHours;
         return $this;
     }
@@ -129,7 +130,7 @@ class StandardHoursDayOfWeek extends \ArrayObject
      */
     public function getCloseHours(): ?array
     {
-        return $this->closeHours;
+        return $this->closeHours ?? null;
     }
     /**
      * Close time of a location in military format (HHMM) e.g. 930, 1700, 1845 etc. with exception for midnight. For midnight the time will be returned as 0.
@@ -140,7 +141,6 @@ class StandardHoursDayOfWeek extends \ArrayObject
      */
     public function setCloseHours(?array $closeHours): self
     {
-        $this->initialized['closeHours'] = true;
         $this->closeHours = $closeHours;
         return $this;
     }
@@ -162,7 +162,6 @@ class StandardHoursDayOfWeek extends \ArrayObject
      */
     public function setLatestDropOffHours(string $latestDropOffHours): self
     {
-        $this->initialized['latestDropOffHours'] = true;
         $this->latestDropOffHours = $latestDropOffHours;
         return $this;
     }
@@ -184,7 +183,6 @@ class StandardHoursDayOfWeek extends \ArrayObject
      */
     public function setPrepHours(string $prepHours): self
     {
-        $this->initialized['prepHours'] = true;
         $this->prepHours = $prepHours;
         return $this;
     }
@@ -206,7 +204,6 @@ class StandardHoursDayOfWeek extends \ArrayObject
      */
     public function setClosedIndicator(string $closedIndicator): self
     {
-        $this->initialized['closedIndicator'] = true;
         $this->closedIndicator = $closedIndicator;
         return $this;
     }
@@ -228,7 +225,6 @@ class StandardHoursDayOfWeek extends \ArrayObject
      */
     public function setOpen24HoursIndicator(string $open24HoursIndicator): self
     {
-        $this->initialized['open24HoursIndicator'] = true;
         $this->open24HoursIndicator = $open24HoursIndicator;
         return $this;
     }

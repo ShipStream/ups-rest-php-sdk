@@ -2,29 +2,32 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class ShipmentFreightShipmentInformation extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class ShipmentFreightShipmentInformation implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Freight Density Info container.  Required if DensityEligibleIndicator is present.
      *
      * @var FreightShipmentInformationFreightDensityInfo
      */
-    protected $freightDensityInfo;
+    public FreightShipmentInformationFreightDensityInfo $freightDensityInfo;
     /**
      * The presence of the tag indicates that the rate request is density based.
      * For Density Based Rating (DBR), the customer must have DBR Contract Service.
      *
      * @var string
      */
-    protected $densityEligibleIndicator;
+    public string $densityEligibleIndicator;
+    public function definedProperties(): array
+    {
+        return ['freightDensityInfo' => 'FreightDensityInfo', 'densityEligibleIndicator' => 'DensityEligibleIndicator'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Freight Density Info container.  Required if DensityEligibleIndicator is present.
      *
@@ -43,7 +46,6 @@ class ShipmentFreightShipmentInformation extends \ArrayObject
      */
     public function setFreightDensityInfo(FreightShipmentInformationFreightDensityInfo $freightDensityInfo): self
     {
-        $this->initialized['freightDensityInfo'] = true;
         $this->freightDensityInfo = $freightDensityInfo;
         return $this;
     }
@@ -58,16 +60,15 @@ class ShipmentFreightShipmentInformation extends \ArrayObject
         return $this->densityEligibleIndicator;
     }
     /**
-    * The presence of the tag indicates that the rate request is density based.
-    For Density Based Rating (DBR), the customer must have DBR Contract Service.
-    *
-    * @param string $densityEligibleIndicator
-    *
-    * @return self
-    */
+     * The presence of the tag indicates that the rate request is density based.
+     * For Density Based Rating (DBR), the customer must have DBR Contract Service.
+     *
+     * @param string $densityEligibleIndicator
+     *
+     * @return self
+     */
     public function setDensityEligibleIndicator(string $densityEligibleIndicator): self
     {
-        $this->initialized['densityEligibleIndicator'] = true;
         $this->densityEligibleIndicator = $densityEligibleIndicator;
         return $this;
     }

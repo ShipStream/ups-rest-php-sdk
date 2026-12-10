@@ -2,34 +2,37 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class ActivityLocationAddressArtifactFormat extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class ActivityLocationAddressArtifactFormat implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * City of an activity occurred during a package shipment.
      *
      * @var string
      */
-    protected $politicalDivision2;
+    public string $politicalDivision2;
     /**
      * State or province code of an activity occurred during a package shipment. Must be valid US state. If the country or territory is US or CA a two character code is required, otherwise, the StateProvinceCode is optional.
      *
      * @var string
      */
-    protected $politicalDivision1;
+    public string $politicalDivision1;
     /**
      * Country or Territory code of an activity occurred during a package shipment. Valid values: CA, MX, PR, US, AT, BE, DE, DK, ES, FI, FR, GB, IE, IT, NL, PT, SE, MC, and VA
      *
      * @var string
      */
-    protected $countryCode;
+    public string $countryCode;
+    public function definedProperties(): array
+    {
+        return ['politicalDivision2' => 'PoliticalDivision2', 'politicalDivision1' => 'PoliticalDivision1', 'countryCode' => 'CountryCode'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * City of an activity occurred during a package shipment.
      *
@@ -48,7 +51,6 @@ class ActivityLocationAddressArtifactFormat extends \ArrayObject
      */
     public function setPoliticalDivision2(string $politicalDivision2): self
     {
-        $this->initialized['politicalDivision2'] = true;
         $this->politicalDivision2 = $politicalDivision2;
         return $this;
     }
@@ -70,7 +72,6 @@ class ActivityLocationAddressArtifactFormat extends \ArrayObject
      */
     public function setPoliticalDivision1(string $politicalDivision1): self
     {
-        $this->initialized['politicalDivision1'] = true;
         $this->politicalDivision1 = $politicalDivision1;
         return $this;
     }
@@ -92,7 +93,6 @@ class ActivityLocationAddressArtifactFormat extends \ArrayObject
      */
     public function setCountryCode(string $countryCode): self
     {
-        $this->initialized['countryCode'] = true;
         $this->countryCode = $countryCode;
         return $this;
     }

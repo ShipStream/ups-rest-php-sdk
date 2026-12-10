@@ -27,26 +27,26 @@ class DeliveryInformationNormalizer implements DenormalizerInterface, Normalizer
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\DeliveryInformation();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\DeliveryInformation();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('location', $data)) {
-            $object->setLocation($data['location']);
+            $object->location = $data['location'];
             unset($data['location']);
         }
         if (\array_key_exists('receivedBy', $data)) {
-            $object->setReceivedBy($data['receivedBy']);
+            $object->receivedBy = $data['receivedBy'];
             unset($data['receivedBy']);
         }
         if (\array_key_exists('signature', $data)) {
-            $object->setSignature($this->denormalizer->denormalize($data['signature'], \ShipStream\Ups\Api\Model\Signature::class, 'json', $context));
+            $object->signature = $this->denormalizer->denormalize($data['signature'], \ShipStream\Ups\Api\Model\Signature::class, 'json', $context);
             unset($data['signature']);
         }
         foreach ($data as $key => $value) {
@@ -59,16 +59,17 @@ class DeliveryInformationNormalizer implements DenormalizerInterface, Normalizer
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('location') && null !== $data->getLocation()) {
-            $dataArray['location'] = $data->getLocation();
+        if (array_key_exists('location', get_object_vars($data)) && null !== ($data->location ?? null)) {
+            $dataArray['location'] = $data->location;
         }
-        if ($data->isInitialized('receivedBy') && null !== $data->getReceivedBy()) {
-            $dataArray['receivedBy'] = $data->getReceivedBy();
+        if (array_key_exists('receivedBy', get_object_vars($data)) && null !== ($data->receivedBy ?? null)) {
+            $dataArray['receivedBy'] = $data->receivedBy;
         }
-        if ($data->isInitialized('signature') && null !== $data->getSignature()) {
-            $dataArray['signature'] = $this->normalizer->normalize($data->getSignature(), 'json', $context);
+        if (array_key_exists('signature', get_object_vars($data)) && null !== ($data->signature ?? null)) {
+            $normalized = $this->normalizer->normalize($data->signature, 'json', $context);
+            $dataArray['signature'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

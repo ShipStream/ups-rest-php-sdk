@@ -2,28 +2,31 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class EstimatedArrivalPickup extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class EstimatedArrivalPickup implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * The date UPS picks up the package from the origin. Format: YYYYMMDD. In the event the Pickup date differs from the Ship On Date, provided in the request, a warning message will be returned.
      *
      * @var string
      */
-    protected $date;
+    public string $date;
     /**
      * The time UPS will pick up the shipment. Military Time Format HHMMSS or HHMM
      *
      * @var string
      */
-    protected $time;
+    public string $time;
+    public function definedProperties(): array
+    {
+        return ['date' => 'Date', 'time' => 'Time'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * The date UPS picks up the package from the origin. Format: YYYYMMDD. In the event the Pickup date differs from the Ship On Date, provided in the request, a warning message will be returned.
      *
@@ -42,7 +45,6 @@ class EstimatedArrivalPickup extends \ArrayObject
      */
     public function setDate(string $date): self
     {
-        $this->initialized['date'] = true;
         $this->date = $date;
         return $this;
     }
@@ -64,7 +66,6 @@ class EstimatedArrivalPickup extends \ArrayObject
      */
     public function setTime(string $time): self
     {
-        $this->initialized['time'] = true;
         $this->time = $time;
         return $this;
     }

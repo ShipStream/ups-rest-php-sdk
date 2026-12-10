@@ -27,22 +27,22 @@ class FreightDensityInfoAdjustedHeightNormalizer implements DenormalizerInterfac
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\FreightDensityInfoAdjustedHeight();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\FreightDensityInfoAdjustedHeight();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('Value', $data)) {
-            $object->setValue($data['Value']);
+            $object->value = $data['Value'];
             unset($data['Value']);
         }
         if (\array_key_exists('UnitOfMeasurement', $data)) {
-            $object->setUnitOfMeasurement($this->denormalizer->denormalize($data['UnitOfMeasurement'], \ShipStream\Ups\Api\Model\AdjustedHeightUnitOfMeasurement::class, 'json', $context));
+            $object->unitOfMeasurement = $this->denormalizer->denormalize($data['UnitOfMeasurement'], \ShipStream\Ups\Api\Model\AdjustedHeightUnitOfMeasurement::class, 'json', $context);
             unset($data['UnitOfMeasurement']);
         }
         foreach ($data as $key => $value) {
@@ -55,9 +55,10 @@ class FreightDensityInfoAdjustedHeightNormalizer implements DenormalizerInterfac
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['Value'] = $data->getValue();
-        $dataArray['UnitOfMeasurement'] = $this->normalizer->normalize($data->getUnitOfMeasurement(), 'json', $context);
-        foreach ($data as $key => $value) {
+        $dataArray['Value'] = $data->value;
+        $normalized = $data->unitOfMeasurement === null ? null : $this->normalizer->normalize($data->unitOfMeasurement, 'json', $context);
+        $dataArray['UnitOfMeasurement'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

@@ -27,26 +27,26 @@ class AddressArtifactFormatAddressExtendedInformationNormalizer implements Denor
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\AddressArtifactFormatAddressExtendedInformation();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\AddressArtifactFormatAddressExtendedInformation();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('Type', $data)) {
-            $object->setType($data['Type']);
+            $object->type = $data['Type'];
             unset($data['Type']);
         }
         if (\array_key_exists('Low', $data)) {
-            $object->setLow($data['Low']);
+            $object->low = $data['Low'];
             unset($data['Low']);
         }
         if (\array_key_exists('High', $data)) {
-            $object->setHigh($data['High']);
+            $object->high = $data['High'];
             unset($data['High']);
         }
         foreach ($data as $key => $value) {
@@ -59,16 +59,16 @@ class AddressArtifactFormatAddressExtendedInformationNormalizer implements Denor
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('type') && null !== $data->getType()) {
-            $dataArray['Type'] = $data->getType();
+        if (array_key_exists('type', get_object_vars($data)) && null !== ($data->type ?? null)) {
+            $dataArray['Type'] = $data->type;
         }
-        if ($data->isInitialized('low') && null !== $data->getLow()) {
-            $dataArray['Low'] = $data->getLow();
+        if (array_key_exists('low', get_object_vars($data)) && null !== ($data->low ?? null)) {
+            $dataArray['Low'] = $data->low;
         }
-        if ($data->isInitialized('high') && null !== $data->getHigh()) {
-            $dataArray['High'] = $data->getHigh();
+        if (array_key_exists('high', get_object_vars($data)) && null !== ($data->high ?? null)) {
+            $dataArray['High'] = $data->high;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

@@ -2,28 +2,31 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class AlternateTrackingNumber extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class AlternateTrackingNumber implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * The alternate tracking number.
      *
      * @var string
      */
-    protected $number;
+    public string $number;
     /**
      * The type of alternate number. Non-typed numbers are typically UPS tracking numbers.
      *
      * @var string
      */
-    protected $type;
+    public string $type;
+    public function definedProperties(): array
+    {
+        return ['number' => 'number', 'type' => 'type'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * The alternate tracking number.
      *
@@ -42,7 +45,6 @@ class AlternateTrackingNumber extends \ArrayObject
      */
     public function setNumber(string $number): self
     {
-        $this->initialized['number'] = true;
         $this->number = $number;
         return $this;
     }
@@ -64,7 +66,6 @@ class AlternateTrackingNumber extends \ArrayObject
      */
     public function setType(string $type): self
     {
-        $this->initialized['type'] = true;
         $this->type = $type;
         return $this;
     }

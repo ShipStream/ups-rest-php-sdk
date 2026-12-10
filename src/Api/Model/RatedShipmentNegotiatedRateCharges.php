@@ -2,16 +2,11 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class RatedShipmentNegotiatedRateCharges extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class RatedShipmentNegotiatedRateCharges implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Itemized Charges are returned only when the subversion element is present and greater than or equal to '1601'.  These charges would be returned only when subversion is greater than or equal to 1601.
      * 
@@ -20,7 +15,7 @@ class RatedShipmentNegotiatedRateCharges extends \ArrayObject
      *
      * @var list<NegotiatedRateChargesItemizedCharges>
      */
-    protected $itemizedCharges;
+    public array $itemizedCharges;
     /**
      * TaxCharges container are returned only when TaxInformationIndicator is present in request. TaxCharges container contains Tax information for a given shipment.
      * 
@@ -29,24 +24,31 @@ class RatedShipmentNegotiatedRateCharges extends \ArrayObject
      *
      * @var list<NegotiatedRateChargesTaxCharges>
      */
-    protected $taxCharges;
+    public array $taxCharges;
     /**
      * Total charges container. Account Based Rates info. Total charges are only returned for ABR eligible shipper account/UserId combinations when the user includes the NegotiatedRatesIndicator in the request.
      *
      * @var NegotiatedRateChargesTotalCharge
      */
-    protected $totalCharge;
+    public NegotiatedRateChargesTotalCharge $totalCharge;
     /**
      * TotalChargesWithTaxes container would be returned only if TaxInformationIndicator is present in request. TotalChargesWithTaxes contains total charges including total taxes applied to a shipment.
      *
      * @var NegotiatedRateChargesTotalChargesWithTaxes
      */
-    protected $totalChargesWithTaxes;
+    public NegotiatedRateChargesTotalChargesWithTaxes $totalChargesWithTaxes;
+    public function definedProperties(): array
+    {
+        return ['itemizedCharges' => 'ItemizedCharges', 'taxCharges' => 'TaxCharges', 'totalCharge' => 'TotalCharge', 'totalChargesWithTaxes' => 'TotalChargesWithTaxes'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Itemized Charges are returned only when the subversion element is present and greater than or equal to '1601'.  These charges would be returned only when subversion is greater than or equal to 1601.
-     * 
+     *
      * **NOTE:** For versions >= v2403, this element will always be returned as an array. For requests using versions < v2403, this element will be returned as an array if there is more than one object and a single object if there is only 1.
-     * 
      *
      * @return list<NegotiatedRateChargesItemizedCharges>
      */
@@ -56,7 +58,8 @@ class RatedShipmentNegotiatedRateCharges extends \ArrayObject
     }
     /**
      * Itemized Charges are returned only when the subversion element is present and greater than or equal to '1601'.  These charges would be returned only when subversion is greater than or equal to 1601.
-     **NOTE:** For versions >= v2403, this element will always be returned as an array. For requests using versions < v2403, this element will be returned as an array if there is more than one object and a single object if there is only 1.
+     *
+     * **NOTE:** For versions >= v2403, this element will always be returned as an array. For requests using versions < v2403, this element will be returned as an array if there is more than one object and a single object if there is only 1.
      *
      * @param list<NegotiatedRateChargesItemizedCharges> $itemizedCharges
      *
@@ -64,15 +67,13 @@ class RatedShipmentNegotiatedRateCharges extends \ArrayObject
      */
     public function setItemizedCharges(array $itemizedCharges): self
     {
-        $this->initialized['itemizedCharges'] = true;
         $this->itemizedCharges = $itemizedCharges;
         return $this;
     }
     /**
      * TaxCharges container are returned only when TaxInformationIndicator is present in request. TaxCharges container contains Tax information for a given shipment.
-     * 
+     *
      * **NOTE:** For versions >= v2403, this element will always be returned as an array. For requests using versions < v2403, this element will be returned as an array if there is more than one object and a single object if there is only 1.
-     * 
      *
      * @return list<NegotiatedRateChargesTaxCharges>
      */
@@ -82,7 +83,8 @@ class RatedShipmentNegotiatedRateCharges extends \ArrayObject
     }
     /**
      * TaxCharges container are returned only when TaxInformationIndicator is present in request. TaxCharges container contains Tax information for a given shipment.
-     **NOTE:** For versions >= v2403, this element will always be returned as an array. For requests using versions < v2403, this element will be returned as an array if there is more than one object and a single object if there is only 1.
+     *
+     * **NOTE:** For versions >= v2403, this element will always be returned as an array. For requests using versions < v2403, this element will be returned as an array if there is more than one object and a single object if there is only 1.
      *
      * @param list<NegotiatedRateChargesTaxCharges> $taxCharges
      *
@@ -90,7 +92,6 @@ class RatedShipmentNegotiatedRateCharges extends \ArrayObject
      */
     public function setTaxCharges(array $taxCharges): self
     {
-        $this->initialized['taxCharges'] = true;
         $this->taxCharges = $taxCharges;
         return $this;
     }
@@ -112,7 +113,6 @@ class RatedShipmentNegotiatedRateCharges extends \ArrayObject
      */
     public function setTotalCharge(NegotiatedRateChargesTotalCharge $totalCharge): self
     {
-        $this->initialized['totalCharge'] = true;
         $this->totalCharge = $totalCharge;
         return $this;
     }
@@ -134,7 +134,6 @@ class RatedShipmentNegotiatedRateCharges extends \ArrayObject
      */
     public function setTotalChargesWithTaxes(NegotiatedRateChargesTotalChargesWithTaxes $totalChargesWithTaxes): self
     {
-        $this->initialized['totalChargesWithTaxes'] = true;
         $this->totalChargesWithTaxes = $totalChargesWithTaxes;
         return $this;
     }

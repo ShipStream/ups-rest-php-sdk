@@ -2,23 +2,18 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class ValueCube extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class ValueCube implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Currency code type for Price per cubic feet.
      * Valid value: USD - United States Dollar
      *
      * @var string
      */
-    protected $currencyCode;
+    public string $currencyCode;
     /**
      * Price per cubic feet.
      * Valid characters: 0-9 and "." (Decimal).
@@ -31,7 +26,15 @@ class ValueCube extends \ArrayObject
      *
      * @var string
      */
-    protected $monetaryValue;
+    public string $monetaryValue;
+    public function definedProperties(): array
+    {
+        return ['currencyCode' => 'CurrencyCode', 'monetaryValue' => 'MonetaryValue'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Currency code type for Price per cubic feet.
      * Valid value: USD - United States Dollar
@@ -43,16 +46,15 @@ class ValueCube extends \ArrayObject
         return $this->currencyCode;
     }
     /**
-    * Currency code type for Price per cubic feet.
-    Valid value: USD - United States Dollar
-    *
-    * @param string $currencyCode
-    *
-    * @return self
-    */
+     * Currency code type for Price per cubic feet.
+     * Valid value: USD - United States Dollar
+     *
+     * @param string $currencyCode
+     *
+     * @return self
+     */
     public function setCurrencyCode(string $currencyCode): self
     {
-        $this->initialized['currencyCode'] = true;
         $this->currencyCode = $currencyCode;
         return $this;
     }
@@ -73,22 +75,21 @@ class ValueCube extends \ArrayObject
         return $this->monetaryValue;
     }
     /**
-    * Price per cubic feet.
-    Valid characters: 0-9 and "." (Decimal). 
-    Maximum of 2 digits after the decimal. 
-    Maximum field length: 16 characters. The decimal ".", does not count as a character.
-    Examples:
-    ##############.##
-    ###############.#
-    ################
-    *
-    * @param string $monetaryValue
-    *
-    * @return self
-    */
+     * Price per cubic feet.
+     * Valid characters: 0-9 and "." (Decimal).
+     * Maximum of 2 digits after the decimal.
+     * Maximum field length: 16 characters. The decimal ".", does not count as a character.
+     * Examples:
+     * ##############.##
+     * ###############.#
+     * ################
+     *
+     * @param string $monetaryValue
+     *
+     * @return self
+     */
     public function setMonetaryValue(string $monetaryValue): self
     {
-        $this->initialized['monetaryValue'] = true;
         $this->monetaryValue = $monetaryValue;
         return $this;
     }

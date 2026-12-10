@@ -2,52 +2,47 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class RatedShipmentRatedPackage extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class RatedShipmentRatedPackage implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Base Service Charge Container.  These charges would be returned only when subversion is greater than or equal to 1701
      *
      * @var RatedPackageBaseServiceCharge
      */
-    protected $baseServiceCharge;
+    public RatedPackageBaseServiceCharge $baseServiceCharge;
     /**
      * Transportation Charges Container.
      *
      * @var RatedPackageTransportationCharges
      */
-    protected $transportationCharges;
+    public RatedPackageTransportationCharges $transportationCharges;
     /**
      * Service Options Charges Container.
      *
      * @var RatedPackageServiceOptionsCharges
      */
-    protected $serviceOptionsCharges;
+    public RatedPackageServiceOptionsCharges $serviceOptionsCharges;
     /**
      * Total Charges Container.
      *
      * @var RatedPackageTotalCharges
      */
-    protected $totalCharges;
+    public RatedPackageTotalCharges $totalCharges;
     /**
      * The weight of the package in the rated Package.
      *
      * @var string
      */
-    protected $weight;
+    public string $weight;
     /**
      * Billing Weight Container.
      *
      * @var RatedPackageBillingWeight
      */
-    protected $billingWeight;
+    public RatedPackageBillingWeight $billingWeight;
     /**
      * The container for Accessorial indicators. This information would be returned only if ItemizedChargesRequested was present during Rate request. This is valid only for UPS Worldwide Express Freight and UPS Worldwide Express Freight Mid-day service request with Dry Ice or Oversize Pallet and SubVersion greater than or equal to 1707.  This is valid only for UPS Worldwide Express Freight and UPS Worldwide Express Freight Middday Service.
      * 
@@ -56,7 +51,7 @@ class RatedShipmentRatedPackage extends \ArrayObject
      *
      * @var list<RatedPackageAccessorial>
      */
-    protected $accessorial;
+    public array $accessorial;
     /**
      * Itemized Charges are returned only when the subversion element is present and greater than or equal to '1607'.  These charges would be returned only when subversion is greater than or equal to 1607.
      * 
@@ -65,19 +60,19 @@ class RatedShipmentRatedPackage extends \ArrayObject
      *
      * @var list<RatedPackageItemizedCharges>
      */
-    protected $itemizedCharges;
+    public array $itemizedCharges;
     /**
      * Negotiated Rates container.  These charges would be returned only when -1) subversion is greater than or equal to 16072) if negotiated rates were requested for GFP shipments and account number is eligible to receive negotiated rates.
      *
      * @var RatedPackageNegotiatedCharges
      */
-    protected $negotiatedCharges;
+    public RatedPackageNegotiatedCharges $negotiatedCharges;
     /**
      * SimpleRate will be returned if Simple Rate  present in request
      *
      * @var RatedPackageSimpleRate
      */
-    protected $simpleRate;
+    public RatedPackageSimpleRate $simpleRate;
     /**
      * Container for returned Rate Modifier information. Applies only if SubVersion is 2205 or greater.
      * 
@@ -86,7 +81,15 @@ class RatedShipmentRatedPackage extends \ArrayObject
      *
      * @var list<RatedPackageRateModifier>
      */
-    protected $rateModifier;
+    public array $rateModifier;
+    public function definedProperties(): array
+    {
+        return ['baseServiceCharge' => 'BaseServiceCharge', 'transportationCharges' => 'TransportationCharges', 'serviceOptionsCharges' => 'ServiceOptionsCharges', 'totalCharges' => 'TotalCharges', 'weight' => 'Weight', 'billingWeight' => 'BillingWeight', 'accessorial' => 'Accessorial', 'itemizedCharges' => 'ItemizedCharges', 'negotiatedCharges' => 'NegotiatedCharges', 'simpleRate' => 'SimpleRate', 'rateModifier' => 'RateModifier'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Base Service Charge Container.  These charges would be returned only when subversion is greater than or equal to 1701
      *
@@ -105,7 +108,6 @@ class RatedShipmentRatedPackage extends \ArrayObject
      */
     public function setBaseServiceCharge(RatedPackageBaseServiceCharge $baseServiceCharge): self
     {
-        $this->initialized['baseServiceCharge'] = true;
         $this->baseServiceCharge = $baseServiceCharge;
         return $this;
     }
@@ -127,7 +129,6 @@ class RatedShipmentRatedPackage extends \ArrayObject
      */
     public function setTransportationCharges(RatedPackageTransportationCharges $transportationCharges): self
     {
-        $this->initialized['transportationCharges'] = true;
         $this->transportationCharges = $transportationCharges;
         return $this;
     }
@@ -149,7 +150,6 @@ class RatedShipmentRatedPackage extends \ArrayObject
      */
     public function setServiceOptionsCharges(RatedPackageServiceOptionsCharges $serviceOptionsCharges): self
     {
-        $this->initialized['serviceOptionsCharges'] = true;
         $this->serviceOptionsCharges = $serviceOptionsCharges;
         return $this;
     }
@@ -171,7 +171,6 @@ class RatedShipmentRatedPackage extends \ArrayObject
      */
     public function setTotalCharges(RatedPackageTotalCharges $totalCharges): self
     {
-        $this->initialized['totalCharges'] = true;
         $this->totalCharges = $totalCharges;
         return $this;
     }
@@ -193,7 +192,6 @@ class RatedShipmentRatedPackage extends \ArrayObject
      */
     public function setWeight(string $weight): self
     {
-        $this->initialized['weight'] = true;
         $this->weight = $weight;
         return $this;
     }
@@ -215,15 +213,13 @@ class RatedShipmentRatedPackage extends \ArrayObject
      */
     public function setBillingWeight(RatedPackageBillingWeight $billingWeight): self
     {
-        $this->initialized['billingWeight'] = true;
         $this->billingWeight = $billingWeight;
         return $this;
     }
     /**
      * The container for Accessorial indicators. This information would be returned only if ItemizedChargesRequested was present during Rate request. This is valid only for UPS Worldwide Express Freight and UPS Worldwide Express Freight Mid-day service request with Dry Ice or Oversize Pallet and SubVersion greater than or equal to 1707.  This is valid only for UPS Worldwide Express Freight and UPS Worldwide Express Freight Middday Service.
-     * 
+     *
      * **NOTE:** For versions >= v2403, this element will always be returned as an array. For requests using versions < v2403, this element will be returned as an array if there is more than one object and a single object if there is only 1.
-     * 
      *
      * @return list<RatedPackageAccessorial>
      */
@@ -233,7 +229,8 @@ class RatedShipmentRatedPackage extends \ArrayObject
     }
     /**
      * The container for Accessorial indicators. This information would be returned only if ItemizedChargesRequested was present during Rate request. This is valid only for UPS Worldwide Express Freight and UPS Worldwide Express Freight Mid-day service request with Dry Ice or Oversize Pallet and SubVersion greater than or equal to 1707.  This is valid only for UPS Worldwide Express Freight and UPS Worldwide Express Freight Middday Service.
-     **NOTE:** For versions >= v2403, this element will always be returned as an array. For requests using versions < v2403, this element will be returned as an array if there is more than one object and a single object if there is only 1.
+     *
+     * **NOTE:** For versions >= v2403, this element will always be returned as an array. For requests using versions < v2403, this element will be returned as an array if there is more than one object and a single object if there is only 1.
      *
      * @param list<RatedPackageAccessorial> $accessorial
      *
@@ -241,15 +238,13 @@ class RatedShipmentRatedPackage extends \ArrayObject
      */
     public function setAccessorial(array $accessorial): self
     {
-        $this->initialized['accessorial'] = true;
         $this->accessorial = $accessorial;
         return $this;
     }
     /**
      * Itemized Charges are returned only when the subversion element is present and greater than or equal to '1607'.  These charges would be returned only when subversion is greater than or equal to 1607.
-     * 
+     *
      * **NOTE:** For versions >= v2403, this element will always be returned as an array. For requests using versions < v2403, this element will be returned as an array if there is more than one object and a single object if there is only 1.
-     * 
      *
      * @return list<RatedPackageItemizedCharges>
      */
@@ -259,7 +254,8 @@ class RatedShipmentRatedPackage extends \ArrayObject
     }
     /**
      * Itemized Charges are returned only when the subversion element is present and greater than or equal to '1607'.  These charges would be returned only when subversion is greater than or equal to 1607.
-     **NOTE:** For versions >= v2403, this element will always be returned as an array. For requests using versions < v2403, this element will be returned as an array if there is more than one object and a single object if there is only 1.
+     *
+     * **NOTE:** For versions >= v2403, this element will always be returned as an array. For requests using versions < v2403, this element will be returned as an array if there is more than one object and a single object if there is only 1.
      *
      * @param list<RatedPackageItemizedCharges> $itemizedCharges
      *
@@ -267,7 +263,6 @@ class RatedShipmentRatedPackage extends \ArrayObject
      */
     public function setItemizedCharges(array $itemizedCharges): self
     {
-        $this->initialized['itemizedCharges'] = true;
         $this->itemizedCharges = $itemizedCharges;
         return $this;
     }
@@ -289,7 +284,6 @@ class RatedShipmentRatedPackage extends \ArrayObject
      */
     public function setNegotiatedCharges(RatedPackageNegotiatedCharges $negotiatedCharges): self
     {
-        $this->initialized['negotiatedCharges'] = true;
         $this->negotiatedCharges = $negotiatedCharges;
         return $this;
     }
@@ -311,15 +305,13 @@ class RatedShipmentRatedPackage extends \ArrayObject
      */
     public function setSimpleRate(RatedPackageSimpleRate $simpleRate): self
     {
-        $this->initialized['simpleRate'] = true;
         $this->simpleRate = $simpleRate;
         return $this;
     }
     /**
      * Container for returned Rate Modifier information. Applies only if SubVersion is 2205 or greater.
-     * 
+     *
      * **NOTE:** For versions >= v2403, this element will always be returned as an array. For requests using versions < v2403, this element will be returned as an array if there is more than one object and a single object if there is only 1.
-     * 
      *
      * @return list<RatedPackageRateModifier>
      */
@@ -329,7 +321,8 @@ class RatedShipmentRatedPackage extends \ArrayObject
     }
     /**
      * Container for returned Rate Modifier information. Applies only if SubVersion is 2205 or greater.
-     **NOTE:** For versions >= v2403, this element will always be returned as an array. For requests using versions < v2403, this element will be returned as an array if there is more than one object and a single object if there is only 1.
+     *
+     * **NOTE:** For versions >= v2403, this element will always be returned as an array. For requests using versions < v2403, this element will be returned as an array if there is more than one object and a single object if there is only 1.
      *
      * @param list<RatedPackageRateModifier> $rateModifier
      *
@@ -337,7 +330,6 @@ class RatedShipmentRatedPackage extends \ArrayObject
      */
     public function setRateModifier(array $rateModifier): self
     {
-        $this->initialized['rateModifier'] = true;
         $this->rateModifier = $rateModifier;
         return $this;
     }

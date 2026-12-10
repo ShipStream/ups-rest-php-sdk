@@ -2,34 +2,37 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class PackingListInfoPackageAssociated extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class PackingListInfoPackageAssociated implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Package number the product should be allocated to ont he packing list.  Required for packaging list and Air Freight Packing list.
      *
      * @var string
      */
-    protected $packageNumber;
+    public string $packageNumber;
     /**
      * Amount of Product associated with a package.  Required for packaging list and Air Freight Packing list.
      *
      * @var string
      */
-    protected $productAmount;
+    public string $productAmount;
     /**
      * Product Note.
      *
      * @var string
      */
-    protected $productNote;
+    public string $productNote;
+    public function definedProperties(): array
+    {
+        return ['packageNumber' => 'PackageNumber', 'productAmount' => 'ProductAmount', 'productNote' => 'ProductNote'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Package number the product should be allocated to ont he packing list.  Required for packaging list and Air Freight Packing list.
      *
@@ -48,7 +51,6 @@ class PackingListInfoPackageAssociated extends \ArrayObject
      */
     public function setPackageNumber(string $packageNumber): self
     {
-        $this->initialized['packageNumber'] = true;
         $this->packageNumber = $packageNumber;
         return $this;
     }
@@ -70,7 +72,6 @@ class PackingListInfoPackageAssociated extends \ArrayObject
      */
     public function setProductAmount(string $productAmount): self
     {
-        $this->initialized['productAmount'] = true;
         $this->productAmount = $productAmount;
         return $this;
     }
@@ -92,7 +93,6 @@ class PackingListInfoPackageAssociated extends \ArrayObject
      */
     public function setProductNote(string $productNote): self
     {
-        $this->initialized['productNote'] = true;
         $this->productNote = $productNote;
         return $this;
     }

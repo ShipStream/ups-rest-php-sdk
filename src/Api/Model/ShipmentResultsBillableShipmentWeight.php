@@ -2,28 +2,31 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class ShipmentResultsBillableShipmentWeight extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class ShipmentResultsBillableShipmentWeight implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * UnitOfMeasurement Container.
      *
      * @var BillableShipmentWeightUnitOfMeasurement
      */
-    protected $unitOfMeasurement;
+    public BillableShipmentWeightUnitOfMeasurement $unitOfMeasurement;
     /**
      * The value for the billable weight associated with the shipment.
      *
      * @var string
      */
-    protected $value;
+    public string $value;
+    public function definedProperties(): array
+    {
+        return ['unitOfMeasurement' => 'UnitOfMeasurement', 'value' => 'Value'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * UnitOfMeasurement Container.
      *
@@ -42,7 +45,6 @@ class ShipmentResultsBillableShipmentWeight extends \ArrayObject
      */
     public function setUnitOfMeasurement(BillableShipmentWeightUnitOfMeasurement $unitOfMeasurement): self
     {
-        $this->initialized['unitOfMeasurement'] = true;
         $this->unitOfMeasurement = $unitOfMeasurement;
         return $this;
     }
@@ -64,7 +66,6 @@ class ShipmentResultsBillableShipmentWeight extends \ArrayObject
      */
     public function setValue(string $value): self
     {
-        $this->initialized['value'] = true;
         $this->value = $value;
         return $this;
     }

@@ -27,30 +27,30 @@ class FreightRatePaymentInformationPayerNormalizer implements DenormalizerInterf
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\FreightRatePaymentInformationPayer();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\FreightRatePaymentInformationPayer();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('Name', $data)) {
-            $object->setName($data['Name']);
+            $object->name = $data['Name'];
             unset($data['Name']);
         }
         if (\array_key_exists('Address', $data)) {
-            $object->setAddress($this->denormalizer->denormalize($data['Address'], \ShipStream\Ups\Api\Model\PayerAddress::class, 'json', $context));
+            $object->address = $this->denormalizer->denormalize($data['Address'], \ShipStream\Ups\Api\Model\PayerAddress::class, 'json', $context);
             unset($data['Address']);
         }
         if (\array_key_exists('ShipperNumber', $data)) {
-            $object->setShipperNumber($data['ShipperNumber']);
+            $object->shipperNumber = $data['ShipperNumber'];
             unset($data['ShipperNumber']);
         }
         if (\array_key_exists('AttentionName', $data)) {
-            $object->setAttentionName($data['AttentionName']);
+            $object->attentionName = $data['AttentionName'];
             unset($data['AttentionName']);
         }
         foreach ($data as $key => $value) {
@@ -63,15 +63,16 @@ class FreightRatePaymentInformationPayerNormalizer implements DenormalizerInterf
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['Name'] = $data->getName();
-        $dataArray['Address'] = $this->normalizer->normalize($data->getAddress(), 'json', $context);
-        if ($data->isInitialized('shipperNumber') && null !== $data->getShipperNumber()) {
-            $dataArray['ShipperNumber'] = $data->getShipperNumber();
+        $dataArray['Name'] = $data->name;
+        $normalized = $data->address === null ? null : $this->normalizer->normalize($data->address, 'json', $context);
+        $dataArray['Address'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
+        if (array_key_exists('shipperNumber', get_object_vars($data)) && null !== ($data->shipperNumber ?? null)) {
+            $dataArray['ShipperNumber'] = $data->shipperNumber;
         }
-        if ($data->isInitialized('attentionName') && null !== $data->getAttentionName()) {
-            $dataArray['AttentionName'] = $data->getAttentionName();
+        if (array_key_exists('attentionName', get_object_vars($data)) && null !== ($data->attentionName ?? null)) {
+            $dataArray['AttentionName'] = $data->attentionName;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

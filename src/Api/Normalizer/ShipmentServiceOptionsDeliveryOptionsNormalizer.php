@@ -27,22 +27,22 @@ class ShipmentServiceOptionsDeliveryOptionsNormalizer implements DenormalizerInt
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\ShipmentServiceOptionsDeliveryOptions();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\ShipmentServiceOptionsDeliveryOptions();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('LiftGateAtDeliveryIndicator', $data)) {
-            $object->setLiftGateAtDeliveryIndicator($data['LiftGateAtDeliveryIndicator']);
+            $object->liftGateAtDeliveryIndicator = $data['LiftGateAtDeliveryIndicator'];
             unset($data['LiftGateAtDeliveryIndicator']);
         }
         if (\array_key_exists('DropOffAtUPSFacilityIndicator', $data)) {
-            $object->setDropOffAtUPSFacilityIndicator($data['DropOffAtUPSFacilityIndicator']);
+            $object->dropOffAtUPSFacilityIndicator = $data['DropOffAtUPSFacilityIndicator'];
             unset($data['DropOffAtUPSFacilityIndicator']);
         }
         foreach ($data as $key => $value) {
@@ -55,13 +55,13 @@ class ShipmentServiceOptionsDeliveryOptionsNormalizer implements DenormalizerInt
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('liftGateAtDeliveryIndicator') && null !== $data->getLiftGateAtDeliveryIndicator()) {
-            $dataArray['LiftGateAtDeliveryIndicator'] = $data->getLiftGateAtDeliveryIndicator();
+        if (array_key_exists('liftGateAtDeliveryIndicator', get_object_vars($data)) && null !== ($data->liftGateAtDeliveryIndicator ?? null)) {
+            $dataArray['LiftGateAtDeliveryIndicator'] = $data->liftGateAtDeliveryIndicator;
         }
-        if ($data->isInitialized('dropOffAtUPSFacilityIndicator') && null !== $data->getDropOffAtUPSFacilityIndicator()) {
-            $dataArray['DropOffAtUPSFacilityIndicator'] = $data->getDropOffAtUPSFacilityIndicator();
+        if (array_key_exists('dropOffAtUPSFacilityIndicator', get_object_vars($data)) && null !== ($data->dropOffAtUPSFacilityIndicator ?? null)) {
+            $dataArray['DropOffAtUPSFacilityIndicator'] = $data->dropOffAtUPSFacilityIndicator;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

@@ -2,22 +2,25 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class EEIFilingOptionUPSFiled extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class EEIFilingOptionUPSFiled implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Container for POA.  Applicable for EEI form.
      *
      * @var UPSFiledPOA
      */
-    protected $pOA;
+    public UPSFiledPOA $pOA;
+    public function definedProperties(): array
+    {
+        return ['pOA' => 'POA'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Container for POA.  Applicable for EEI form.
      *
@@ -36,7 +39,6 @@ class EEIFilingOptionUPSFiled extends \ArrayObject
      */
     public function setPOA(UPSFiledPOA $pOA): self
     {
-        $this->initialized['pOA'] = true;
         $this->pOA = $pOA;
         return $this;
     }

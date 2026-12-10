@@ -2,28 +2,31 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class ShipmentServiceOptionsPickupOptions extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class ShipmentServiceOptionsPickupOptions implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * The presence of the tag LiftGatePickupRequiredIndicator indicates that the shipment requires a lift gate for pickup.
      *
      * @var string
      */
-    protected $liftGateAtPickupIndicator;
+    public string $liftGateAtPickupIndicator;
     /**
      * The presence of the tag HoldForPickupIndicator indicates that the user opted to hold the shipment at UPS location for pickup.
      *
      * @var string
      */
-    protected $holdForPickupIndicator;
+    public string $holdForPickupIndicator;
+    public function definedProperties(): array
+    {
+        return ['liftGateAtPickupIndicator' => 'LiftGateAtPickupIndicator', 'holdForPickupIndicator' => 'HoldForPickupIndicator'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * The presence of the tag LiftGatePickupRequiredIndicator indicates that the shipment requires a lift gate for pickup.
      *
@@ -42,7 +45,6 @@ class ShipmentServiceOptionsPickupOptions extends \ArrayObject
      */
     public function setLiftGateAtPickupIndicator(string $liftGateAtPickupIndicator): self
     {
-        $this->initialized['liftGateAtPickupIndicator'] = true;
         $this->liftGateAtPickupIndicator = $liftGateAtPickupIndicator;
         return $this;
     }
@@ -64,7 +66,6 @@ class ShipmentServiceOptionsPickupOptions extends \ArrayObject
      */
     public function setHoldForPickupIndicator(string $holdForPickupIndicator): self
     {
-        $this->initialized['holdForPickupIndicator'] = true;
         $this->holdForPickupIndicator = $holdForPickupIndicator;
         return $this;
     }

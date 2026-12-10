@@ -2,34 +2,37 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class ManifestShipmentServiceOptions extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class ManifestShipmentServiceOptions implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * A flag indicating if the shipment requires a Saturday pickup. True if tag exists, false otherwise.
      *
      * @var string
      */
-    protected $saturdayPickup;
+    public string $saturdayPickup;
     /**
      * A flag indicating if the shipment requires a Saturday Delivery. True if tag exists, false otherwise.
      *
      * @var string
      */
-    protected $saturdayDelivery;
+    public string $saturdayDelivery;
     /**
      * Container for Call Tag service.
      *
      * @var ShipmentServiceOptionsCallTagARS
      */
-    protected $callTagARS;
+    public ShipmentServiceOptionsCallTagARS $callTagARS;
+    public function definedProperties(): array
+    {
+        return ['saturdayPickup' => 'SaturdayPickup', 'saturdayDelivery' => 'SaturdayDelivery', 'callTagARS' => 'CallTagARS'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * A flag indicating if the shipment requires a Saturday pickup. True if tag exists, false otherwise.
      *
@@ -48,7 +51,6 @@ class ManifestShipmentServiceOptions extends \ArrayObject
      */
     public function setSaturdayPickup(string $saturdayPickup): self
     {
-        $this->initialized['saturdayPickup'] = true;
         $this->saturdayPickup = $saturdayPickup;
         return $this;
     }
@@ -70,7 +72,6 @@ class ManifestShipmentServiceOptions extends \ArrayObject
      */
     public function setSaturdayDelivery(string $saturdayDelivery): self
     {
-        $this->initialized['saturdayDelivery'] = true;
         $this->saturdayDelivery = $saturdayDelivery;
         return $this;
     }
@@ -92,7 +93,6 @@ class ManifestShipmentServiceOptions extends \ArrayObject
      */
     public function setCallTagARS(ShipmentServiceOptionsCallTagARS $callTagARS): self
     {
-        $this->initialized['callTagARS'] = true;
         $this->callTagARS = $callTagARS;
         return $this;
     }

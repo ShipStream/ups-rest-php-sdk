@@ -16,14 +16,14 @@ class PickupPendingStatus extends \ShipStream\Ups\Api\Runtime\Client\BaseEndpoin
     oncall
     smart
     both. Length 6
-    * @param array $headerParameters {
-    *     @var string $transId An identifier unique to the request. Length 32
-    *     @var string $transactionSrc An identifier of the client/source application that is making the request.Length 512
-    *     @var string $AccountNumber The specific account number that belongs to the
-    shipper.Length 6 or 10
-    * }
+    * @param array{
+    *    "transId"?: string, //An identifier unique to the request. Length 32
+    *    "transactionSrc"?: string, //An identifier of the client/source application that is making the request.Length 512
+    *    "AccountNumber": string, //The specific account number that belongs to the
+    *                             //shipper.Length 6 or 10
+    * } $headerParameters
     */
-    public function __construct(string $version, string $pickuptype, array $headerParameters = [])
+    public function __construct(string $version, string $pickuptype, array $headerParameters)
     {
         $this->version = $version;
         $this->pickuptype = $pickuptype;
@@ -36,9 +36,9 @@ class PickupPendingStatus extends \ShipStream\Ups\Api\Runtime\Client\BaseEndpoin
     }
     public function getUri(): string
     {
-        return str_replace(['{version}', '{pickuptype}'], [$this->version, $this->pickuptype], '/shipments/{version}/pickup/{pickuptype}');
+        return str_replace(['{version}', '{pickuptype}'], [rawurlencode($this->version), rawurlencode($this->pickuptype)], '/shipments/{version}/pickup/{pickuptype}');
     }
-    public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer, $streamFactory = null): array
+    public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
         return [[], null];
     }
@@ -64,33 +64,41 @@ class PickupPendingStatus extends \ShipStream\Ups\Api\Runtime\Client\BaseEndpoin
      * @throws \ShipStream\Ups\Api\Exception\PickupPendingStatusUnauthorizedException
      * @throws \ShipStream\Ups\Api\Exception\PickupPendingStatusForbiddenException
      * @throws \ShipStream\Ups\Api\Exception\PickupPendingStatusTooManyRequestsException
-     * @throws \ShipStream\Ups\Api\Exception\UnexpectedStatusCodeException
+     * @throws \ShipStream\Ups\Api\Exception\BadResponseException
      *
      * @return \ShipStream\Ups\Api\Model\PICKUPPendingResponseWrapper
      */
-    protected function transformResponseBody(\Psr\Http\Message\ResponseInterface $response, \Symfony\Component\Serializer\SerializerInterface $serializer, ?string $contentType = null)
+    protected function transformResponseBody(\Symfony\Contracts\HttpClient\ResponseInterface $response, \Symfony\Component\Serializer\SerializerInterface $serializer, ?string $contentType = null)
     {
         $status = $response->getStatusCode();
-        $body = (string) $response->getBody();
-        if (is_null($contentType) === false && (200 === $status && mb_strpos(strtolower($contentType), 'application/json') !== false)) {
+        $body = $response->getContent(false);
+        if ($contentType !== null && (200 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
             return $serializer->deserialize($body, 'ShipStream\Ups\Api\Model\PICKUPPendingResponseWrapper', 'json');
         }
-        if (is_null($contentType) === false && (400 === $status && mb_strpos(strtolower($contentType), 'application/json') !== false)) {
+        if ($contentType !== null && (400 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
             throw new \ShipStream\Ups\Api\Exception\PickupPendingStatusBadRequestException($serializer->deserialize($body, 'ShipStream\Ups\Api\Model\ErrorResponse', 'json'), $response);
         }
-        if (is_null($contentType) === false && (401 === $status && mb_strpos(strtolower($contentType), 'application/json') !== false)) {
+        if ($contentType !== null && (401 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
             throw new \ShipStream\Ups\Api\Exception\PickupPendingStatusUnauthorizedException($serializer->deserialize($body, 'ShipStream\Ups\Api\Model\ErrorResponse', 'json'), $response);
         }
-        if (is_null($contentType) === false && (403 === $status && mb_strpos(strtolower($contentType), 'application/json') !== false)) {
+        if ($contentType !== null && (403 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
             throw new \ShipStream\Ups\Api\Exception\PickupPendingStatusForbiddenException($serializer->deserialize($body, 'ShipStream\Ups\Api\Model\ErrorResponse', 'json'), $response);
         }
-        if (is_null($contentType) === false && (429 === $status && mb_strpos(strtolower($contentType), 'application/json') !== false)) {
+        if ($contentType !== null && (429 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
             throw new \ShipStream\Ups\Api\Exception\PickupPendingStatusTooManyRequestsException($serializer->deserialize($body, 'ShipStream\Ups\Api\Model\ErrorResponse', 'json'), $response);
         }
-        throw new \ShipStream\Ups\Api\Exception\UnexpectedStatusCodeException($status, $body);
+        throw new \ShipStream\Ups\Api\Exception\BadResponseException($status, $body, $response);
     }
     public function getAuthenticationScopes(): array
     {
         return ['oauth2'];
+    }
+    public function getFetchMode(): string
+    {
+        return \Jane\Component\OpenApiRuntime\Client\FetchMode::Eager->value;
+    }
+    public function getTargetClass(): ?string
+    {
+        return \ShipStream\Ups\Api\Model\PICKUPPendingResponseWrapper::class;
     }
 }

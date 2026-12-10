@@ -2,36 +2,31 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class PickupCreationRequestPickupPiece extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class PickupCreationRequestPickupPiece implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Refer to Service Codes in the Appendix for valid values.
      *
      * @var string
      */
-    protected $serviceCode;
+    public string $serviceCode;
     /**
      * Number of pieces to be picked up.
      * Max per service: 999
      *
      * @var string
      */
-    protected $quantity;
+    public string $quantity;
     /**
      * The destination country code as defined by ISO-3166.
      * Refer to Country or Territory Codes in the Appendix for valid values.
      *
      * @var string
      */
-    protected $destinationCountryCode;
+    public string $destinationCountryCode;
     /**
      * Container type. Valid values:
      * - 01 = PACKAGE
@@ -43,7 +38,15 @@ class PickupCreationRequestPickupPiece extends \ArrayObject
      *
      * @var string
      */
-    protected $containerCode;
+    public string $containerCode;
+    public function definedProperties(): array
+    {
+        return ['serviceCode' => 'ServiceCode', 'quantity' => 'Quantity', 'destinationCountryCode' => 'DestinationCountryCode', 'containerCode' => 'ContainerCode'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Refer to Service Codes in the Appendix for valid values.
      *
@@ -62,7 +65,6 @@ class PickupCreationRequestPickupPiece extends \ArrayObject
      */
     public function setServiceCode(string $serviceCode): self
     {
-        $this->initialized['serviceCode'] = true;
         $this->serviceCode = $serviceCode;
         return $this;
     }
@@ -77,16 +79,15 @@ class PickupCreationRequestPickupPiece extends \ArrayObject
         return $this->quantity;
     }
     /**
-    * Number of pieces to be picked up. 
-    Max per service: 999
-    *
-    * @param string $quantity
-    *
-    * @return self
-    */
+     * Number of pieces to be picked up.
+     * Max per service: 999
+     *
+     * @param string $quantity
+     *
+     * @return self
+     */
     public function setQuantity(string $quantity): self
     {
-        $this->initialized['quantity'] = true;
         $this->quantity = $quantity;
         return $this;
     }
@@ -101,16 +102,15 @@ class PickupCreationRequestPickupPiece extends \ArrayObject
         return $this->destinationCountryCode;
     }
     /**
-    * The destination country code as defined by ISO-3166.
-    Refer to Country or Territory Codes in the Appendix for valid values.
-    *
-    * @param string $destinationCountryCode
-    *
-    * @return self
-    */
+     * The destination country code as defined by ISO-3166.
+     * Refer to Country or Territory Codes in the Appendix for valid values.
+     *
+     * @param string $destinationCountryCode
+     *
+     * @return self
+     */
     public function setDestinationCountryCode(string $destinationCountryCode): self
     {
-        $this->initialized['destinationCountryCode'] = true;
         $this->destinationCountryCode = $destinationCountryCode;
         return $this;
     }
@@ -119,9 +119,8 @@ class PickupCreationRequestPickupPiece extends \ArrayObject
      * - 01 = PACKAGE
      * - 02 = UPS LETTER
      * - 03 = PALLET
-     * 
+     *
      * Note: 03 is used for only WWEF services
-     * 
      *
      * @return string
      */
@@ -130,21 +129,19 @@ class PickupCreationRequestPickupPiece extends \ArrayObject
         return $this->containerCode;
     }
     /**
-    * Container type. Valid values:
-    - 01 = PACKAGE
-    - 02 = UPS LETTER
-    - 03 = PALLET
-    
-    Note: 03 is used for only WWEF services
-    
-    *
-    * @param string $containerCode
-    *
-    * @return self
-    */
+     * Container type. Valid values:
+     * - 01 = PACKAGE
+     * - 02 = UPS LETTER
+     * - 03 = PALLET
+     *
+     * Note: 03 is used for only WWEF services
+     *
+     * @param string $containerCode
+     *
+     * @return self
+     */
     public function setContainerCode(string $containerCode): self
     {
-        $this->initialized['containerCode'] = true;
         $this->containerCode = $containerCode;
         return $this;
     }

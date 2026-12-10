@@ -27,18 +27,18 @@ class DANGEROUSGOODSUTILITYAPCResponseWrapperNormalizer implements DenormalizerI
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\DANGEROUSGOODSUTILITYAPCResponseWrapper();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\DANGEROUSGOODSUTILITYAPCResponseWrapper();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('AcceptanceAuditPreCheckResponse', $data)) {
-            $object->setAcceptanceAuditPreCheckResponse($this->denormalizer->denormalize($data['AcceptanceAuditPreCheckResponse'], \ShipStream\Ups\Api\Model\AcceptanceAuditPreCheckResponse::class, 'json', $context));
+            $object->acceptanceAuditPreCheckResponse = $this->denormalizer->denormalize($data['AcceptanceAuditPreCheckResponse'], \ShipStream\Ups\Api\Model\AcceptanceAuditPreCheckResponse::class, 'json', $context);
             unset($data['AcceptanceAuditPreCheckResponse']);
         }
         foreach ($data as $key => $value) {
@@ -51,8 +51,9 @@ class DANGEROUSGOODSUTILITYAPCResponseWrapperNormalizer implements DenormalizerI
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['AcceptanceAuditPreCheckResponse'] = $this->normalizer->normalize($data->getAcceptanceAuditPreCheckResponse(), 'json', $context);
-        foreach ($data as $key => $value) {
+        $normalized = $data->acceptanceAuditPreCheckResponse === null ? null : $this->normalizer->normalize($data->acceptanceAuditPreCheckResponse, 'json', $context);
+        $dataArray['AcceptanceAuditPreCheckResponse'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

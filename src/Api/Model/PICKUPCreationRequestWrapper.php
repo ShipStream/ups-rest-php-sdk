@@ -2,22 +2,25 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class PICKUPCreationRequestWrapper extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class PICKUPCreationRequestWrapper implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * This request is for scheduling an on-call pickup
      *
      * @var PickupCreationRequest
      */
-    protected $pickupCreationRequest;
+    public PickupCreationRequest $pickupCreationRequest;
+    public function definedProperties(): array
+    {
+        return ['pickupCreationRequest' => 'PickupCreationRequest'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * This request is for scheduling an on-call pickup
      *
@@ -36,7 +39,6 @@ class PICKUPCreationRequestWrapper extends \ArrayObject
      */
     public function setPickupCreationRequest(PickupCreationRequest $pickupCreationRequest): self
     {
-        $this->initialized['pickupCreationRequest'] = true;
         $this->pickupCreationRequest = $pickupCreationRequest;
         return $this;
     }

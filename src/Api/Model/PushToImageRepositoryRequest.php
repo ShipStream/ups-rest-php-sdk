@@ -2,70 +2,73 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class PushToImageRepositoryRequest extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class PushToImageRepositoryRequest implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Contains Paperless Document API PushToImageRepository request criteria components.
      *
      * @var PushToImageRepositoryRequestRequest
      */
-    protected $request;
+    public PushToImageRepositoryRequestRequest $request;
     /**
      * The Shipper's UPS Account Number.  Your UPS Account Number must have 'Upload Forms Created Offline' enabled to use this webservice.
      *
      * @var string
      */
-    protected $shipperNumber;
+    public string $shipperNumber;
     /**
      * The container for DocumentID(s).
      *
      * @var PushToImageRepositoryRequestFormsHistoryDocumentID
      */
-    protected $formsHistoryDocumentID;
+    public PushToImageRepositoryRequestFormsHistoryDocumentID $formsHistoryDocumentID;
     /**
      * FormsGroupID would be required in Push Request if user needs to update uploaded DocumentID(s) in Forms History.
      *
      * @var string
      */
-    protected $formsGroupID;
+    public string $formsGroupID;
     /**
      * Shipment Identifier is required for this request.
      *
      * @var string
      */
-    protected $shipmentIdentifier;
+    public string $shipmentIdentifier;
     /**
      * The date and time of the processed shipment. Required only for small package shipments. The valid format is yyyy-MM-dd-HH.mm.ss
      *
      * @var string
      */
-    protected $shipmentDateAndTime;
+    public string $shipmentDateAndTime;
     /**
      * Valid values are: 1 = small package, 2 = freight.
      *
      * @var string
      */
-    protected $shipmentType;
+    public string $shipmentType;
     /**
      * PRQ Confirmation being specified by client. Required for freight shipments.
      *
      * @var string
      */
-    protected $pRQConfirmationNumber;
+    public string $pRQConfirmationNumber;
     /**
      * UPS Tracking Number associated with this shipment. Required only for small package shipment.
      *
      * @var list<string>
      */
-    protected $trackingNumber;
+    public array $trackingNumber;
+    public function definedProperties(): array
+    {
+        return ['request' => 'Request', 'shipperNumber' => 'ShipperNumber', 'formsHistoryDocumentID' => 'FormsHistoryDocumentID', 'formsGroupID' => 'FormsGroupID', 'shipmentIdentifier' => 'ShipmentIdentifier', 'shipmentDateAndTime' => 'ShipmentDateAndTime', 'shipmentType' => 'ShipmentType', 'pRQConfirmationNumber' => 'PRQConfirmationNumber', 'trackingNumber' => 'TrackingNumber'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Contains Paperless Document API PushToImageRepository request criteria components.
      *
@@ -84,7 +87,6 @@ class PushToImageRepositoryRequest extends \ArrayObject
      */
     public function setRequest(PushToImageRepositoryRequestRequest $request): self
     {
-        $this->initialized['request'] = true;
         $this->request = $request;
         return $this;
     }
@@ -106,7 +108,6 @@ class PushToImageRepositoryRequest extends \ArrayObject
      */
     public function setShipperNumber(string $shipperNumber): self
     {
-        $this->initialized['shipperNumber'] = true;
         $this->shipperNumber = $shipperNumber;
         return $this;
     }
@@ -128,7 +129,6 @@ class PushToImageRepositoryRequest extends \ArrayObject
      */
     public function setFormsHistoryDocumentID(PushToImageRepositoryRequestFormsHistoryDocumentID $formsHistoryDocumentID): self
     {
-        $this->initialized['formsHistoryDocumentID'] = true;
         $this->formsHistoryDocumentID = $formsHistoryDocumentID;
         return $this;
     }
@@ -150,7 +150,6 @@ class PushToImageRepositoryRequest extends \ArrayObject
      */
     public function setFormsGroupID(string $formsGroupID): self
     {
-        $this->initialized['formsGroupID'] = true;
         $this->formsGroupID = $formsGroupID;
         return $this;
     }
@@ -172,7 +171,6 @@ class PushToImageRepositoryRequest extends \ArrayObject
      */
     public function setShipmentIdentifier(string $shipmentIdentifier): self
     {
-        $this->initialized['shipmentIdentifier'] = true;
         $this->shipmentIdentifier = $shipmentIdentifier;
         return $this;
     }
@@ -194,7 +192,6 @@ class PushToImageRepositoryRequest extends \ArrayObject
      */
     public function setShipmentDateAndTime(string $shipmentDateAndTime): self
     {
-        $this->initialized['shipmentDateAndTime'] = true;
         $this->shipmentDateAndTime = $shipmentDateAndTime;
         return $this;
     }
@@ -208,7 +205,7 @@ class PushToImageRepositoryRequest extends \ArrayObject
         return $this->shipmentType;
     }
     /**
-     * Valid values are: 1 = small package, 2 = freight. 
+     * Valid values are: 1 = small package, 2 = freight.
      *
      * @param string $shipmentType
      *
@@ -216,7 +213,6 @@ class PushToImageRepositoryRequest extends \ArrayObject
      */
     public function setShipmentType(string $shipmentType): self
     {
-        $this->initialized['shipmentType'] = true;
         $this->shipmentType = $shipmentType;
         return $this;
     }
@@ -238,7 +234,6 @@ class PushToImageRepositoryRequest extends \ArrayObject
      */
     public function setPRQConfirmationNumber(string $pRQConfirmationNumber): self
     {
-        $this->initialized['pRQConfirmationNumber'] = true;
         $this->pRQConfirmationNumber = $pRQConfirmationNumber;
         return $this;
     }
@@ -260,7 +255,6 @@ class PushToImageRepositoryRequest extends \ArrayObject
      */
     public function setTrackingNumber(array $trackingNumber): self
     {
-        $this->initialized['trackingNumber'] = true;
         $this->trackingNumber = $trackingNumber;
         return $this;
     }

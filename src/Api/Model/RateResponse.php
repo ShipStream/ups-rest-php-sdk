@@ -2,22 +2,17 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class RateResponse extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class RateResponse implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Response Container.
      *
      * @var RateResponseResponse
      */
-    protected $response;
+    public RateResponseResponse $response;
     /**
      * RatedShipment Container.
      * 
@@ -26,7 +21,15 @@ class RateResponse extends \ArrayObject
      *
      * @var list<RateResponseRatedShipment>
      */
-    protected $ratedShipment;
+    public array $ratedShipment;
+    public function definedProperties(): array
+    {
+        return ['response' => 'Response', 'ratedShipment' => 'RatedShipment'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Response Container.
      *
@@ -45,15 +48,13 @@ class RateResponse extends \ArrayObject
      */
     public function setResponse(RateResponseResponse $response): self
     {
-        $this->initialized['response'] = true;
         $this->response = $response;
         return $this;
     }
     /**
      * RatedShipment Container.
-     * 
+     *
      * **NOTE:** For versions >= v2403, this element will always be returned as an array. For requests using versions < v2403, this element will be returned as an array if there is more than one object and a single object if there is only 1.
-     * 
      *
      * @return list<RateResponseRatedShipment>
      */
@@ -63,7 +64,8 @@ class RateResponse extends \ArrayObject
     }
     /**
      * RatedShipment Container.
-     **NOTE:** For versions >= v2403, this element will always be returned as an array. For requests using versions < v2403, this element will be returned as an array if there is more than one object and a single object if there is only 1.
+     *
+     * **NOTE:** For versions >= v2403, this element will always be returned as an array. For requests using versions < v2403, this element will be returned as an array if there is more than one object and a single object if there is only 1.
      *
      * @param list<RateResponseRatedShipment> $ratedShipment
      *
@@ -71,7 +73,6 @@ class RateResponse extends \ArrayObject
      */
     public function setRatedShipment(array $ratedShipment): self
     {
-        $this->initialized['ratedShipment'] = true;
         $this->ratedShipment = $ratedShipment;
         return $this;
     }

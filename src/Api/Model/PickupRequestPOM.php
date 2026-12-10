@@ -2,35 +2,38 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class PickupRequestPOM extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class PickupRequestPOM implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * An identifier associated to the pickup request (may or may not be created by the user)
      *
      * @var string
      */
-    protected $pOMNumber;
+    public string $pOMNumber;
     /**
      * Identifies the kind of number used to identify the POM shipment.
      * For valid values, see POMNumberType Values in the Appendix.
      *
      * @var string
      */
-    protected $pOMNumberType;
+    public string $pOMNumberType;
     /**
      * Container for pre-pickup notifications events
      *
      * @var FreightShipPOMPickupNotifications
      */
-    protected $pickupNotifications;
+    public FreightShipPOMPickupNotifications $pickupNotifications;
+    public function definedProperties(): array
+    {
+        return ['pOMNumber' => 'POMNumber', 'pOMNumberType' => 'POMNumberType', 'pickupNotifications' => 'PickupNotifications'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * An identifier associated to the pickup request (may or may not be created by the user)
      *
@@ -49,7 +52,6 @@ class PickupRequestPOM extends \ArrayObject
      */
     public function setPOMNumber(string $pOMNumber): self
     {
-        $this->initialized['pOMNumber'] = true;
         $this->pOMNumber = $pOMNumber;
         return $this;
     }
@@ -64,16 +66,15 @@ class PickupRequestPOM extends \ArrayObject
         return $this->pOMNumberType;
     }
     /**
-    * Identifies the kind of number used to identify the POM shipment.
-    For valid values, see POMNumberType Values in the Appendix.
-    *
-    * @param string $pOMNumberType
-    *
-    * @return self
-    */
+     * Identifies the kind of number used to identify the POM shipment.
+     * For valid values, see POMNumberType Values in the Appendix.
+     *
+     * @param string $pOMNumberType
+     *
+     * @return self
+     */
     public function setPOMNumberType(string $pOMNumberType): self
     {
-        $this->initialized['pOMNumberType'] = true;
         $this->pOMNumberType = $pOMNumberType;
         return $this;
     }
@@ -95,7 +96,6 @@ class PickupRequestPOM extends \ArrayObject
      */
     public function setPickupNotifications(FreightShipPOMPickupNotifications $pickupNotifications): self
     {
-        $this->initialized['pickupNotifications'] = true;
         $this->pickupNotifications = $pickupNotifications;
         return $this;
     }

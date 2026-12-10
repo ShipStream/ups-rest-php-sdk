@@ -2,46 +2,41 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class DropOffFacilitiesAddress extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class DropOffFacilitiesAddress implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Address Line of the Facility.
      *
      * @var list<string>
      */
-    protected $addressLine;
+    public array $addressLine;
     /**
      * Facilities City.
      *
      * @var string
      */
-    protected $city;
+    public string $city;
     /**
      * Facility state or province code.
      *
      * @var string
      */
-    protected $stateProvince;
+    public string $stateProvince;
     /**
      * Facility Postal Code.
      *
      * @var string
      */
-    protected $postalCode;
+    public string $postalCode;
     /**
      * UPS Drop Off facility country or territory code.
      *
      * @var string
      */
-    protected $countryCode;
+    public string $countryCode;
     /**
      * Indicates if the pickup address is a residential place or not.
      * Valid Values:
@@ -50,7 +45,15 @@ class DropOffFacilitiesAddress extends \ArrayObject
      *
      * @var string
      */
-    protected $residentialIndicator;
+    public string $residentialIndicator;
+    public function definedProperties(): array
+    {
+        return ['addressLine' => 'AddressLine', 'city' => 'City', 'stateProvince' => 'StateProvince', 'postalCode' => 'PostalCode', 'countryCode' => 'CountryCode', 'residentialIndicator' => 'ResidentialIndicator'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Address Line of the Facility.
      *
@@ -69,7 +72,6 @@ class DropOffFacilitiesAddress extends \ArrayObject
      */
     public function setAddressLine(array $addressLine): self
     {
-        $this->initialized['addressLine'] = true;
         $this->addressLine = $addressLine;
         return $this;
     }
@@ -91,7 +93,6 @@ class DropOffFacilitiesAddress extends \ArrayObject
      */
     public function setCity(string $city): self
     {
-        $this->initialized['city'] = true;
         $this->city = $city;
         return $this;
     }
@@ -113,7 +114,6 @@ class DropOffFacilitiesAddress extends \ArrayObject
      */
     public function setStateProvince(string $stateProvince): self
     {
-        $this->initialized['stateProvince'] = true;
         $this->stateProvince = $stateProvince;
         return $this;
     }
@@ -135,7 +135,6 @@ class DropOffFacilitiesAddress extends \ArrayObject
      */
     public function setPostalCode(string $postalCode): self
     {
-        $this->initialized['postalCode'] = true;
         $this->postalCode = $postalCode;
         return $this;
     }
@@ -157,7 +156,6 @@ class DropOffFacilitiesAddress extends \ArrayObject
      */
     public function setCountryCode(string $countryCode): self
     {
-        $this->initialized['countryCode'] = true;
         $this->countryCode = $countryCode;
         return $this;
     }
@@ -174,18 +172,17 @@ class DropOffFacilitiesAddress extends \ArrayObject
         return $this->residentialIndicator;
     }
     /**
-    * Indicates if the pickup address is a residential place or not. 
-    Valid Values:
-    Y = Residential address
-    N = Non-residential (Commercial) address (default)
-    *
-    * @param string $residentialIndicator
-    *
-    * @return self
-    */
+     * Indicates if the pickup address is a residential place or not.
+     * Valid Values:
+     * Y = Residential address
+     * N = Non-residential (Commercial) address (default)
+     *
+     * @param string $residentialIndicator
+     *
+     * @return self
+     */
     public function setResidentialIndicator(string $residentialIndicator): self
     {
-        $this->initialized['residentialIndicator'] = true;
         $this->residentialIndicator = $residentialIndicator;
         return $this;
     }

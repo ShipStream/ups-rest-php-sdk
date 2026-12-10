@@ -27,26 +27,26 @@ class PickupGetServiceCenterFacilitiesResponseServiceCenterLocationNormalizer im
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\PickupGetServiceCenterFacilitiesResponseServiceCenterLocation();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
-        }
-        $object = new \ShipStream\Ups\Api\Model\PickupGetServiceCenterFacilitiesResponseServiceCenterLocation();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
         }
         if (\array_key_exists('DropOffFacilities', $data)) {
             $values = [];
             foreach ($data['DropOffFacilities'] as $value) {
                 $values[] = $this->denormalizer->denormalize($value, \ShipStream\Ups\Api\Model\ServiceCenterLocationDropOffFacilities::class, 'json', $context);
             }
-            $object->setDropOffFacilities($values);
+            $object->dropOffFacilities = $values;
             unset($data['DropOffFacilities']);
         }
         if (\array_key_exists('PickupFacilities', $data)) {
-            $object->setPickupFacilities($this->denormalizer->denormalize($data['PickupFacilities'], \ShipStream\Ups\Api\Model\ServiceCenterLocationPickupFacilities::class, 'json', $context));
+            $object->pickupFacilities = $this->denormalizer->denormalize($data['PickupFacilities'], \ShipStream\Ups\Api\Model\ServiceCenterLocationPickupFacilities::class, 'json', $context);
             unset($data['PickupFacilities']);
         }
         foreach ($data as $key => $value_1) {
@@ -59,17 +59,19 @@ class PickupGetServiceCenterFacilitiesResponseServiceCenterLocationNormalizer im
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('dropOffFacilities') && null !== $data->getDropOffFacilities()) {
+        if (array_key_exists('dropOffFacilities', get_object_vars($data)) && null !== ($data->dropOffFacilities ?? null)) {
             $values = [];
-            foreach ($data->getDropOffFacilities() as $value) {
-                $values[] = $this->normalizer->normalize($value, 'json', $context);
+            foreach ($data->dropOffFacilities as $value) {
+                $normalized = $value === null ? null : $this->normalizer->normalize($value, 'json', $context);
+                $values[] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
             }
             $dataArray['DropOffFacilities'] = $values;
         }
-        if ($data->isInitialized('pickupFacilities') && null !== $data->getPickupFacilities()) {
-            $dataArray['PickupFacilities'] = $this->normalizer->normalize($data->getPickupFacilities(), 'json', $context);
+        if (array_key_exists('pickupFacilities', get_object_vars($data)) && null !== ($data->pickupFacilities ?? null)) {
+            $normalized_1 = $this->normalizer->normalize($data->pickupFacilities, 'json', $context);
+            $dataArray['PickupFacilities'] = \is_iterable($normalized_1) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
-        foreach ($data as $key => $value_1) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value_1;
             }

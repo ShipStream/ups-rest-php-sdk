@@ -20,13 +20,13 @@ class Rate extends \ShipStream\Ups\Api\Runtime\Client\BaseEndpoint implements \S
     
     Rate is the only valid request option for UPS Ground Freight Pricing requests.
     * @param \ShipStream\Ups\Api\Model\RATERequestWrapper $requestBody
-    * @param array $queryParameters {
-    *     @var string $additionalinfo Valid Values: timeintransit = The server rates with transit time information combined with requestoption in URL.Rate is the only valid request option for Ground Freight Pricing requests. Length 15
-    * }
-    * @param array $headerParameters {
-    *     @var string $transId An identifier unique to the request. Length 32
-    *     @var string $transactionSrc An identifier of the client/source application that is making the request.Length 512
-    * }
+    * @param array{
+    *    "additionalinfo"?: string, //Valid Values: timeintransit = The server rates with transit time information combined with requestoption in URL.Rate is the only valid request option for Ground Freight Pricing requests. Length 15
+    * } $queryParameters
+    * @param array{
+    *    "transId"?: string, //An identifier unique to the request. Length 32
+    *    "transactionSrc"?: string, //An identifier of the client/source application that is making the request.Length 512
+    * } $headerParameters
     */
     public function __construct(string $version, string $requestoption, \ShipStream\Ups\Api\Model\RATERequestWrapper $requestBody, array $queryParameters = [], array $headerParameters = [])
     {
@@ -43,12 +43,12 @@ class Rate extends \ShipStream\Ups\Api\Runtime\Client\BaseEndpoint implements \S
     }
     public function getUri(): string
     {
-        return str_replace(['{version}', '{requestoption}'], [$this->version, $this->requestoption], '/rating/{version}/{requestoption}');
+        return str_replace(['{version}', '{requestoption}'], [rawurlencode($this->version), rawurlencode($this->requestoption)], '/rating/{version}/{requestoption}');
     }
-    public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer, $streamFactory = null): array
+    public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
         if ($this->body instanceof \ShipStream\Ups\Api\Model\RATERequestWrapper) {
-            return [['Content-Type' => ['application/json']], $serializer->serialize($this->body, 'json')];
+            return [['Content-Type' => ['application/json']], \ShipStream\Ups\Api\Runtime\Client\JsonPayload::encode($serializer, $this->body)];
         }
         return [[], null];
     }
@@ -82,33 +82,41 @@ class Rate extends \ShipStream\Ups\Api\Runtime\Client\BaseEndpoint implements \S
      * @throws \ShipStream\Ups\Api\Exception\RateUnauthorizedException
      * @throws \ShipStream\Ups\Api\Exception\RateForbiddenException
      * @throws \ShipStream\Ups\Api\Exception\RateTooManyRequestsException
-     * @throws \ShipStream\Ups\Api\Exception\UnexpectedStatusCodeException
+     * @throws \ShipStream\Ups\Api\Exception\BadResponseException
      *
      * @return \ShipStream\Ups\Api\Model\RATEResponseWrapper
      */
-    protected function transformResponseBody(\Psr\Http\Message\ResponseInterface $response, \Symfony\Component\Serializer\SerializerInterface $serializer, ?string $contentType = null)
+    protected function transformResponseBody(\Symfony\Contracts\HttpClient\ResponseInterface $response, \Symfony\Component\Serializer\SerializerInterface $serializer, ?string $contentType = null)
     {
         $status = $response->getStatusCode();
-        $body = (string) $response->getBody();
-        if (is_null($contentType) === false && (200 === $status && mb_strpos(strtolower($contentType), 'application/json') !== false)) {
+        $body = $response->getContent(false);
+        if ($contentType !== null && (200 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
             return $serializer->deserialize($body, 'ShipStream\Ups\Api\Model\RATEResponseWrapper', 'json');
         }
-        if (is_null($contentType) === false && (400 === $status && mb_strpos(strtolower($contentType), 'application/json') !== false)) {
+        if ($contentType !== null && (400 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
             throw new \ShipStream\Ups\Api\Exception\RateBadRequestException($serializer->deserialize($body, 'ShipStream\Ups\Api\Model\ErrorResponse', 'json'), $response);
         }
-        if (is_null($contentType) === false && (401 === $status && mb_strpos(strtolower($contentType), 'application/json') !== false)) {
+        if ($contentType !== null && (401 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
             throw new \ShipStream\Ups\Api\Exception\RateUnauthorizedException($serializer->deserialize($body, 'ShipStream\Ups\Api\Model\ErrorResponse', 'json'), $response);
         }
-        if (is_null($contentType) === false && (403 === $status && mb_strpos(strtolower($contentType), 'application/json') !== false)) {
+        if ($contentType !== null && (403 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
             throw new \ShipStream\Ups\Api\Exception\RateForbiddenException($serializer->deserialize($body, 'ShipStream\Ups\Api\Model\ErrorResponse', 'json'), $response);
         }
-        if (is_null($contentType) === false && (429 === $status && mb_strpos(strtolower($contentType), 'application/json') !== false)) {
+        if ($contentType !== null && (429 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
             throw new \ShipStream\Ups\Api\Exception\RateTooManyRequestsException($serializer->deserialize($body, 'ShipStream\Ups\Api\Model\ErrorResponse', 'json'), $response);
         }
-        throw new \ShipStream\Ups\Api\Exception\UnexpectedStatusCodeException($status, $body);
+        throw new \ShipStream\Ups\Api\Exception\BadResponseException($status, $body, $response);
     }
     public function getAuthenticationScopes(): array
     {
         return ['oauth2'];
+    }
+    public function getFetchMode(): string
+    {
+        return \Jane\Component\OpenApiRuntime\Client\FetchMode::Eager->value;
+    }
+    public function getTargetClass(): ?string
+    {
+        return null;
     }
 }

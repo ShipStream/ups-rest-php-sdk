@@ -2,28 +2,31 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class UploadResponse extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class UploadResponse implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Response container.
      *
      * @var UploadResponseResponse
      */
-    protected $response;
+    public UploadResponseResponse $response;
     /**
      * The container for DocumentID(s).
      *
      * @var UploadResponseFormsHistoryDocumentID
      */
-    protected $formsHistoryDocumentID;
+    public UploadResponseFormsHistoryDocumentID $formsHistoryDocumentID;
+    public function definedProperties(): array
+    {
+        return ['response' => 'Response', 'formsHistoryDocumentID' => 'FormsHistoryDocumentID'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Response container.
      *
@@ -42,7 +45,6 @@ class UploadResponse extends \ArrayObject
      */
     public function setResponse(UploadResponseResponse $response): self
     {
-        $this->initialized['response'] = true;
         $this->response = $response;
         return $this;
     }
@@ -64,7 +66,6 @@ class UploadResponse extends \ArrayObject
      */
     public function setFormsHistoryDocumentID(UploadResponseFormsHistoryDocumentID $formsHistoryDocumentID): self
     {
-        $this->initialized['formsHistoryDocumentID'] = true;
         $this->formsHistoryDocumentID = $formsHistoryDocumentID;
         return $this;
     }

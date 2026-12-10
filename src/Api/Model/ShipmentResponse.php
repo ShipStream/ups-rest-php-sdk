@@ -2,28 +2,31 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class ShipmentResponse extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class ShipmentResponse implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Response container for Shipment response.
      *
      * @var ShipmentResponseResponse
      */
-    protected $response;
+    public ShipmentResponseResponse $response;
     /**
      * Shipment Results container.
      *
      * @var ShipmentResponseShipmentResults
      */
-    protected $shipmentResults;
+    public ShipmentResponseShipmentResults $shipmentResults;
+    public function definedProperties(): array
+    {
+        return ['response' => 'Response', 'shipmentResults' => 'ShipmentResults'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Response container for Shipment response.
      *
@@ -42,7 +45,6 @@ class ShipmentResponse extends \ArrayObject
      */
     public function setResponse(ShipmentResponseResponse $response): self
     {
-        $this->initialized['response'] = true;
         $this->response = $response;
         return $this;
     }
@@ -64,7 +66,6 @@ class ShipmentResponse extends \ArrayObject
      */
     public function setShipmentResults(ShipmentResponseShipmentResults $shipmentResults): self
     {
-        $this->initialized['shipmentResults'] = true;
         $this->shipmentResults = $shipmentResults;
         return $this;
     }

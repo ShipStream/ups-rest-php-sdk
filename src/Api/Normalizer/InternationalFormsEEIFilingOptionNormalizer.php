@@ -27,34 +27,34 @@ class InternationalFormsEEIFilingOptionNormalizer implements DenormalizerInterfa
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\InternationalFormsEEIFilingOption();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\InternationalFormsEEIFilingOption();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('Code', $data)) {
-            $object->setCode($data['Code']);
+            $object->code = $data['Code'];
             unset($data['Code']);
         }
         if (\array_key_exists('EMailAddress', $data)) {
-            $object->setEMailAddress($data['EMailAddress']);
+            $object->eMailAddress = $data['EMailAddress'];
             unset($data['EMailAddress']);
         }
         if (\array_key_exists('Description', $data)) {
-            $object->setDescription($data['Description']);
+            $object->description = $data['Description'];
             unset($data['Description']);
         }
         if (\array_key_exists('UPSFiled', $data)) {
-            $object->setUPSFiled($this->denormalizer->denormalize($data['UPSFiled'], \ShipStream\Ups\Api\Model\EEIFilingOptionUPSFiled::class, 'json', $context));
+            $object->uPSFiled = $this->denormalizer->denormalize($data['UPSFiled'], \ShipStream\Ups\Api\Model\EEIFilingOptionUPSFiled::class, 'json', $context);
             unset($data['UPSFiled']);
         }
         if (\array_key_exists('ShipperFiled', $data)) {
-            $object->setShipperFiled($this->denormalizer->denormalize($data['ShipperFiled'], \ShipStream\Ups\Api\Model\EEIFilingOptionShipperFiled::class, 'json', $context));
+            $object->shipperFiled = $this->denormalizer->denormalize($data['ShipperFiled'], \ShipStream\Ups\Api\Model\EEIFilingOptionShipperFiled::class, 'json', $context);
             unset($data['ShipperFiled']);
         }
         foreach ($data as $key => $value) {
@@ -67,20 +67,22 @@ class InternationalFormsEEIFilingOptionNormalizer implements DenormalizerInterfa
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['Code'] = $data->getCode();
-        if ($data->isInitialized('eMailAddress') && null !== $data->getEMailAddress()) {
-            $dataArray['EMailAddress'] = $data->getEMailAddress();
+        $dataArray['Code'] = $data->code;
+        if (array_key_exists('eMailAddress', get_object_vars($data)) && null !== ($data->eMailAddress ?? null)) {
+            $dataArray['EMailAddress'] = $data->eMailAddress;
         }
-        if ($data->isInitialized('description') && null !== $data->getDescription()) {
-            $dataArray['Description'] = $data->getDescription();
+        if (array_key_exists('description', get_object_vars($data)) && null !== ($data->description ?? null)) {
+            $dataArray['Description'] = $data->description;
         }
-        if ($data->isInitialized('uPSFiled') && null !== $data->getUPSFiled()) {
-            $dataArray['UPSFiled'] = $this->normalizer->normalize($data->getUPSFiled(), 'json', $context);
+        if (array_key_exists('uPSFiled', get_object_vars($data)) && null !== ($data->uPSFiled ?? null)) {
+            $normalized = $this->normalizer->normalize($data->uPSFiled, 'json', $context);
+            $dataArray['UPSFiled'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
         }
-        if ($data->isInitialized('shipperFiled') && null !== $data->getShipperFiled()) {
-            $dataArray['ShipperFiled'] = $this->normalizer->normalize($data->getShipperFiled(), 'json', $context);
+        if (array_key_exists('shipperFiled', get_object_vars($data)) && null !== ($data->shipperFiled ?? null)) {
+            $normalized_1 = $this->normalizer->normalize($data->shipperFiled, 'json', $context);
+            $dataArray['ShipperFiled'] = \is_iterable($normalized_1) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

@@ -2,28 +2,31 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class FreightShipRequest extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class FreightShipRequest implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Freight Ship Request Container.
      *
      * @var FreightShipRequestRequest
      */
-    protected $request;
+    public FreightShipRequestRequest $request;
     /**
      * Shipment Container.
      *
      * @var FreightShipRequestShipment
      */
-    protected $shipment;
+    public FreightShipRequestShipment $shipment;
+    public function definedProperties(): array
+    {
+        return ['request' => 'Request', 'shipment' => 'Shipment'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Freight Ship Request Container.
      *
@@ -42,7 +45,6 @@ class FreightShipRequest extends \ArrayObject
      */
     public function setRequest(FreightShipRequestRequest $request): self
     {
-        $this->initialized['request'] = true;
         $this->request = $request;
         return $this;
     }
@@ -64,7 +66,6 @@ class FreightShipRequest extends \ArrayObject
      */
     public function setShipment(FreightShipRequestShipment $shipment): self
     {
-        $this->initialized['shipment'] = true;
         $this->shipment = $shipment;
         return $this;
     }

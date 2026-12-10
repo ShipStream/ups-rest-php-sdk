@@ -27,106 +27,106 @@ class ServicesNormalizer implements DenormalizerInterface, NormalizerInterface, 
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\Services();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\Services();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('serviceLevel', $data)) {
-            $object->setServiceLevel($data['serviceLevel']);
+            $object->serviceLevel = $data['serviceLevel'];
             unset($data['serviceLevel']);
         }
         if (\array_key_exists('serviceLevelDescription', $data)) {
-            $object->setServiceLevelDescription($data['serviceLevelDescription']);
+            $object->serviceLevelDescription = $data['serviceLevelDescription'];
             unset($data['serviceLevelDescription']);
         }
         if (\array_key_exists('shipDate', $data)) {
-            $object->setShipDate($data['shipDate']);
+            $object->shipDate = $data['shipDate'];
             unset($data['shipDate']);
         }
         if (\array_key_exists('deliveryDate', $data)) {
-            $object->setDeliveryDate($data['deliveryDate']);
+            $object->deliveryDate = $data['deliveryDate'];
             unset($data['deliveryDate']);
         }
         if (\array_key_exists('commitTime', $data)) {
-            $object->setCommitTime($data['commitTime']);
+            $object->commitTime = $data['commitTime'];
             unset($data['commitTime']);
         }
         if (\array_key_exists('deliveryTime', $data)) {
-            $object->setDeliveryTime($data['deliveryTime']);
+            $object->deliveryTime = $data['deliveryTime'];
             unset($data['deliveryTime']);
         }
         if (\array_key_exists('deliveryDayOfWeek', $data)) {
-            $object->setDeliveryDayOfWeek($data['deliveryDayOfWeek']);
+            $object->deliveryDayOfWeek = $data['deliveryDayOfWeek'];
             unset($data['deliveryDayOfWeek']);
         }
         if (\array_key_exists('nextDayPickupIndicator', $data)) {
-            $object->setNextDayPickupIndicator($data['nextDayPickupIndicator']);
+            $object->nextDayPickupIndicator = $data['nextDayPickupIndicator'];
             unset($data['nextDayPickupIndicator']);
         }
         if (\array_key_exists('saturdayPickupIndicator', $data)) {
-            $object->setSaturdayPickupIndicator($data['saturdayPickupIndicator']);
+            $object->saturdayPickupIndicator = $data['saturdayPickupIndicator'];
             unset($data['saturdayPickupIndicator']);
         }
         if (\array_key_exists('saturdayDeliveryDate', $data)) {
-            $object->setSaturdayDeliveryDate($data['saturdayDeliveryDate']);
+            $object->saturdayDeliveryDate = $data['saturdayDeliveryDate'];
             unset($data['saturdayDeliveryDate']);
         }
         if (\array_key_exists('saturdayDeliveryTime', $data)) {
-            $object->setSaturdayDeliveryTime($data['saturdayDeliveryTime']);
+            $object->saturdayDeliveryTime = $data['saturdayDeliveryTime'];
             unset($data['saturdayDeliveryTime']);
         }
         if (\array_key_exists('serviceRemarksText', $data)) {
-            $object->setServiceRemarksText($data['serviceRemarksText']);
+            $object->serviceRemarksText = $data['serviceRemarksText'];
             unset($data['serviceRemarksText']);
         }
         if (\array_key_exists('guaranteeIndicator', $data)) {
-            $object->setGuaranteeIndicator($data['guaranteeIndicator']);
+            $object->guaranteeIndicator = $data['guaranteeIndicator'];
             unset($data['guaranteeIndicator']);
         }
         if (\array_key_exists('totalTransitDays', $data)) {
-            $object->setTotalTransitDays($data['totalTransitDays']);
+            $object->totalTransitDays = $data['totalTransitDays'];
             unset($data['totalTransitDays']);
         }
         if (\array_key_exists('businessTransitDays', $data)) {
-            $object->setBusinessTransitDays($data['businessTransitDays']);
+            $object->businessTransitDays = $data['businessTransitDays'];
             unset($data['businessTransitDays']);
         }
         if (\array_key_exists('restDaysCount', $data)) {
-            $object->setRestDaysCount($data['restDaysCount']);
+            $object->restDaysCount = $data['restDaysCount'];
             unset($data['restDaysCount']);
         }
         if (\array_key_exists('holidayCount', $data)) {
-            $object->setHolidayCount($data['holidayCount']);
+            $object->holidayCount = $data['holidayCount'];
             unset($data['holidayCount']);
         }
         if (\array_key_exists('delayCount', $data)) {
-            $object->setDelayCount($data['delayCount']);
+            $object->delayCount = $data['delayCount'];
             unset($data['delayCount']);
         }
         if (\array_key_exists('pickupDate', $data)) {
-            $object->setPickupDate($data['pickupDate']);
+            $object->pickupDate = $data['pickupDate'];
             unset($data['pickupDate']);
         }
         if (\array_key_exists('pickupTime', $data)) {
-            $object->setPickupTime($data['pickupTime']);
+            $object->pickupTime = $data['pickupTime'];
             unset($data['pickupTime']);
         }
         if (\array_key_exists('cstccutoffTime', $data)) {
-            $object->setCstccutoffTime($data['cstccutoffTime']);
+            $object->cstccutoffTime = $data['cstccutoffTime'];
             unset($data['cstccutoffTime']);
         }
         if (\array_key_exists('poddate', $data)) {
-            $object->setPoddate($data['poddate']);
+            $object->poddate = $data['poddate'];
             unset($data['poddate']);
         }
         if (\array_key_exists('poddays', $data)) {
-            $object->setPoddays($data['poddays']);
+            $object->poddays = $data['poddays'];
             unset($data['poddays']);
         }
         foreach ($data as $key => $value) {
@@ -139,40 +139,40 @@ class ServicesNormalizer implements DenormalizerInterface, NormalizerInterface, 
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['serviceLevel'] = $data->getServiceLevel();
-        $dataArray['serviceLevelDescription'] = $data->getServiceLevelDescription();
-        $dataArray['shipDate'] = $data->getShipDate();
-        $dataArray['deliveryDate'] = $data->getDeliveryDate();
-        $dataArray['commitTime'] = $data->getCommitTime();
-        $dataArray['deliveryTime'] = $data->getDeliveryTime();
-        $dataArray['deliveryDayOfWeek'] = $data->getDeliveryDayOfWeek();
-        $dataArray['nextDayPickupIndicator'] = $data->getNextDayPickupIndicator();
-        $dataArray['saturdayPickupIndicator'] = $data->getSaturdayPickupIndicator();
-        if ($data->isInitialized('saturdayDeliveryDate') && null !== $data->getSaturdayDeliveryDate()) {
-            $dataArray['saturdayDeliveryDate'] = $data->getSaturdayDeliveryDate();
+        $dataArray['serviceLevel'] = $data->serviceLevel;
+        $dataArray['serviceLevelDescription'] = $data->serviceLevelDescription;
+        $dataArray['shipDate'] = $data->shipDate;
+        $dataArray['deliveryDate'] = $data->deliveryDate;
+        $dataArray['commitTime'] = $data->commitTime;
+        $dataArray['deliveryTime'] = $data->deliveryTime;
+        $dataArray['deliveryDayOfWeek'] = $data->deliveryDayOfWeek;
+        $dataArray['nextDayPickupIndicator'] = $data->nextDayPickupIndicator;
+        $dataArray['saturdayPickupIndicator'] = $data->saturdayPickupIndicator;
+        if (array_key_exists('saturdayDeliveryDate', get_object_vars($data)) && null !== ($data->saturdayDeliveryDate ?? null)) {
+            $dataArray['saturdayDeliveryDate'] = $data->saturdayDeliveryDate;
         }
-        if ($data->isInitialized('saturdayDeliveryTime') && null !== $data->getSaturdayDeliveryTime()) {
-            $dataArray['saturdayDeliveryTime'] = $data->getSaturdayDeliveryTime();
+        if (array_key_exists('saturdayDeliveryTime', get_object_vars($data)) && null !== ($data->saturdayDeliveryTime ?? null)) {
+            $dataArray['saturdayDeliveryTime'] = $data->saturdayDeliveryTime;
         }
-        if ($data->isInitialized('serviceRemarksText') && null !== $data->getServiceRemarksText()) {
-            $dataArray['serviceRemarksText'] = $data->getServiceRemarksText();
+        if (array_key_exists('serviceRemarksText', get_object_vars($data)) && null !== ($data->serviceRemarksText ?? null)) {
+            $dataArray['serviceRemarksText'] = $data->serviceRemarksText;
         }
-        $dataArray['guaranteeIndicator'] = $data->getGuaranteeIndicator();
-        $dataArray['totalTransitDays'] = $data->getTotalTransitDays();
-        $dataArray['businessTransitDays'] = $data->getBusinessTransitDays();
-        $dataArray['restDaysCount'] = $data->getRestDaysCount();
-        $dataArray['holidayCount'] = $data->getHolidayCount();
-        $dataArray['delayCount'] = $data->getDelayCount();
-        $dataArray['pickupDate'] = $data->getPickupDate();
-        $dataArray['pickupTime'] = $data->getPickupTime();
-        $dataArray['cstccutoffTime'] = $data->getCstccutoffTime();
-        if ($data->isInitialized('poddate') && null !== $data->getPoddate()) {
-            $dataArray['poddate'] = $data->getPoddate();
+        $dataArray['guaranteeIndicator'] = $data->guaranteeIndicator;
+        $dataArray['totalTransitDays'] = $data->totalTransitDays;
+        $dataArray['businessTransitDays'] = $data->businessTransitDays;
+        $dataArray['restDaysCount'] = $data->restDaysCount;
+        $dataArray['holidayCount'] = $data->holidayCount;
+        $dataArray['delayCount'] = $data->delayCount;
+        $dataArray['pickupDate'] = $data->pickupDate;
+        $dataArray['pickupTime'] = $data->pickupTime;
+        $dataArray['cstccutoffTime'] = $data->cstccutoffTime;
+        if (array_key_exists('poddate', get_object_vars($data)) && null !== ($data->poddate ?? null)) {
+            $dataArray['poddate'] = $data->poddate;
         }
-        if ($data->isInitialized('poddays') && null !== $data->getPoddays()) {
-            $dataArray['poddays'] = $data->getPoddays();
+        if (array_key_exists('poddays', get_object_vars($data)) && null !== ($data->poddays ?? null)) {
+            $dataArray['poddays'] = $data->poddays;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

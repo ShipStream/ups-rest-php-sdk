@@ -2,22 +2,25 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class VOIDSHIPMENTRequestWrapper extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class VOIDSHIPMENTRequestWrapper implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Void Shipment Request Container
      *
      * @var VoidShipmentRequest
      */
-    protected $voidShipmentRequest;
+    public VoidShipmentRequest $voidShipmentRequest;
+    public function definedProperties(): array
+    {
+        return ['voidShipmentRequest' => 'VoidShipmentRequest'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Void Shipment Request Container
      *
@@ -36,7 +39,6 @@ class VOIDSHIPMENTRequestWrapper extends \ArrayObject
      */
     public function setVoidShipmentRequest(VoidShipmentRequest $voidShipmentRequest): self
     {
-        $this->initialized['voidShipmentRequest'] = true;
         $this->voidShipmentRequest = $voidShipmentRequest;
         return $this;
     }

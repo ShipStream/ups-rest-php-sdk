@@ -2,58 +2,61 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class UAPAddressAddress extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class UAPAddressAddress implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Address Line 1 of the UPS Access Point.
      *
      * @var string
      */
-    protected $addressLine1;
+    public string $addressLine1;
     /**
      * Address Line 2 of the UPS Access Point. Usually room/floor information.
      *
      * @var string
      */
-    protected $addressLine2;
+    public string $addressLine2;
     /**
      * Address Line 3 of the UPS Access Point. Usually department information.
      *
      * @var string
      */
-    protected $addressLine3;
+    public string $addressLine3;
     /**
      * UPS Access Point City.
      *
      * @var string
      */
-    protected $city;
+    public string $city;
     /**
      * UPS Access Point's state or province code. Must be valid US state. If the UPS Access Point country or territory is US or CA a two character code is required, otherwise, the StateProvinceCode is optional.
      *
      * @var string
      */
-    protected $stateProvinceCode;
+    public string $stateProvinceCode;
     /**
      * UPS Access Point's postal code. If the address is US then 5 or 9 digits are required. CA addresses must provide a 6 character postal code that has the format of A#A#A#, where A is an alphabetic character and # is numeric digit. Otherwise, 1 to 16 alphanumeric characters are allowed.
      *
      * @var string
      */
-    protected $postalCode;
+    public string $postalCode;
     /**
      * UPS Access Point's country or territory code. Valid values: CA,MX, PR, US, AT, BE, DE, DK, ES, FI, FR, GB, IE, IT, NL, PT, SE, MC, and VA
      *
      * @var string
      */
-    protected $countryCode;
+    public string $countryCode;
+    public function definedProperties(): array
+    {
+        return ['addressLine1' => 'AddressLine1', 'addressLine2' => 'AddressLine2', 'addressLine3' => 'AddressLine3', 'city' => 'City', 'stateProvinceCode' => 'StateProvinceCode', 'postalCode' => 'PostalCode', 'countryCode' => 'CountryCode'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Address Line 1 of the UPS Access Point.
      *
@@ -72,7 +75,6 @@ class UAPAddressAddress extends \ArrayObject
      */
     public function setAddressLine1(string $addressLine1): self
     {
-        $this->initialized['addressLine1'] = true;
         $this->addressLine1 = $addressLine1;
         return $this;
     }
@@ -94,7 +96,6 @@ class UAPAddressAddress extends \ArrayObject
      */
     public function setAddressLine2(string $addressLine2): self
     {
-        $this->initialized['addressLine2'] = true;
         $this->addressLine2 = $addressLine2;
         return $this;
     }
@@ -116,7 +117,6 @@ class UAPAddressAddress extends \ArrayObject
      */
     public function setAddressLine3(string $addressLine3): self
     {
-        $this->initialized['addressLine3'] = true;
         $this->addressLine3 = $addressLine3;
         return $this;
     }
@@ -138,7 +138,6 @@ class UAPAddressAddress extends \ArrayObject
      */
     public function setCity(string $city): self
     {
-        $this->initialized['city'] = true;
         $this->city = $city;
         return $this;
     }
@@ -160,7 +159,6 @@ class UAPAddressAddress extends \ArrayObject
      */
     public function setStateProvinceCode(string $stateProvinceCode): self
     {
-        $this->initialized['stateProvinceCode'] = true;
         $this->stateProvinceCode = $stateProvinceCode;
         return $this;
     }
@@ -182,7 +180,6 @@ class UAPAddressAddress extends \ArrayObject
      */
     public function setPostalCode(string $postalCode): self
     {
-        $this->initialized['postalCode'] = true;
         $this->postalCode = $postalCode;
         return $this;
     }
@@ -204,7 +201,6 @@ class UAPAddressAddress extends \ArrayObject
      */
     public function setCountryCode(string $countryCode): self
     {
-        $this->initialized['countryCode'] = true;
         $this->countryCode = $countryCode;
         return $this;
     }

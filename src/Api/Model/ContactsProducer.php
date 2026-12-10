@@ -2,16 +2,11 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class ContactsProducer extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class ContactsProducer implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * The text associated with the code will be printed in the producer section instead of producer contact information.
      * Use attached List if more than one producer's good is included on the Certificate, attach a list of additional producers, including the legal name, address (including country or territory), and legal tax identification number, cross-referenced to the goods described in the Description of Goods field.  Applies to NAFTA CO.
@@ -23,43 +18,51 @@ class ContactsProducer extends \ArrayObject
      *
      * @var string
      */
-    protected $option;
+    public string $option;
     /**
      * Company Name or the Individual name of the Producer.  Applies to NAFTA CO.  Only applicable when producer option is empty or not present. Conditionally required for: NAFTA CO, when Producer option is not specified.
      *
      * @var string
      */
-    protected $companyName;
+    public string $companyName;
     /**
      * Tax ID of the Producer.  Applies to NAFTA CO. Only applicable when producer option is empty or not present
      *
      * @var string
      */
-    protected $taxIdentificationNumber;
+    public string $taxIdentificationNumber;
     /**
      * Address information of the Producer.  Applies to NAFTA CO. Only applicable if producer option is empty or not present. Conditionally required for: NAFTA CO, when Producer option is not specified.
      *
      * @var ProducerAddress
      */
-    protected $address;
+    public ProducerAddress $address;
     /**
      * Contact name at the Producer location.  Applies to NAFTA CO.
      *
      * @var string
      */
-    protected $attentionName;
+    public string $attentionName;
     /**
      * Phone number information of Producer.  Applies to NAFTA CO.
      *
      * @var ProducerPhone
      */
-    protected $phone;
+    public ProducerPhone $phone;
     /**
      * Producer email address.  Applies to NAFTA CO.
      *
      * @var string
      */
-    protected $eMailAddress;
+    public string $eMailAddress;
+    public function definedProperties(): array
+    {
+        return ['option' => 'Option', 'companyName' => 'CompanyName', 'taxIdentificationNumber' => 'TaxIdentificationNumber', 'address' => 'Address', 'attentionName' => 'AttentionName', 'phone' => 'Phone', 'eMailAddress' => 'EMailAddress'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * The text associated with the code will be printed in the producer section instead of producer contact information.
      * Use attached List if more than one producer's good is included on the Certificate, attach a list of additional producers, including the legal name, address (including country or territory), and legal tax identification number, cross-referenced to the goods described in the Description of Goods field.  Applies to NAFTA CO.
@@ -76,21 +79,20 @@ class ContactsProducer extends \ArrayObject
         return $this->option;
     }
     /**
-    * The text associated with the code will be printed in the producer section instead of producer contact information. 
-    Use attached List if more than one producer's good is included on the Certificate, attach a list of additional producers, including the legal name, address (including country or territory), and legal tax identification number, cross-referenced to the goods described in the Description of Goods field.  Applies to NAFTA CO.  
-    Valid values: 
-    01 - AVAILABLE TO CUSTOMS UPON REQUEST
-    02 - SAME AS EXPORTER
-    03 - ATTACHED LIST
-    04 - UNKNOWN
-    *
-    * @param string $option
-    *
-    * @return self
-    */
+     * The text associated with the code will be printed in the producer section instead of producer contact information.
+     * Use attached List if more than one producer's good is included on the Certificate, attach a list of additional producers, including the legal name, address (including country or territory), and legal tax identification number, cross-referenced to the goods described in the Description of Goods field.  Applies to NAFTA CO.
+     * Valid values:
+     * 01 - AVAILABLE TO CUSTOMS UPON REQUEST
+     * 02 - SAME AS EXPORTER
+     * 03 - ATTACHED LIST
+     * 04 - UNKNOWN
+     *
+     * @param string $option
+     *
+     * @return self
+     */
     public function setOption(string $option): self
     {
-        $this->initialized['option'] = true;
         $this->option = $option;
         return $this;
     }
@@ -112,7 +114,6 @@ class ContactsProducer extends \ArrayObject
      */
     public function setCompanyName(string $companyName): self
     {
-        $this->initialized['companyName'] = true;
         $this->companyName = $companyName;
         return $this;
     }
@@ -134,7 +135,6 @@ class ContactsProducer extends \ArrayObject
      */
     public function setTaxIdentificationNumber(string $taxIdentificationNumber): self
     {
-        $this->initialized['taxIdentificationNumber'] = true;
         $this->taxIdentificationNumber = $taxIdentificationNumber;
         return $this;
     }
@@ -156,7 +156,6 @@ class ContactsProducer extends \ArrayObject
      */
     public function setAddress(ProducerAddress $address): self
     {
-        $this->initialized['address'] = true;
         $this->address = $address;
         return $this;
     }
@@ -178,7 +177,6 @@ class ContactsProducer extends \ArrayObject
      */
     public function setAttentionName(string $attentionName): self
     {
-        $this->initialized['attentionName'] = true;
         $this->attentionName = $attentionName;
         return $this;
     }
@@ -200,7 +198,6 @@ class ContactsProducer extends \ArrayObject
      */
     public function setPhone(ProducerPhone $phone): self
     {
-        $this->initialized['phone'] = true;
         $this->phone = $phone;
         return $this;
     }
@@ -222,7 +219,6 @@ class ContactsProducer extends \ArrayObject
      */
     public function setEMailAddress(string $eMailAddress): self
     {
-        $this->initialized['eMailAddress'] = true;
         $this->eMailAddress = $eMailAddress;
         return $this;
     }

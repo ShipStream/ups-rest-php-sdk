@@ -2,30 +2,33 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class SubscriptionEventsDateRange extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class SubscriptionEventsDateRange implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Beginning date time of subscription requested by user.
      * Format: MM-DD-YYYY-HH-MM
      *
      * @var string
      */
-    protected $beginDate;
+    public string $beginDate;
     /**
      * Ending date time of subscription requested by user.
      * Format: MM-DD-YYYY-HH-MM
      *
      * @var string
      */
-    protected $endDate;
+    public string $endDate;
+    public function definedProperties(): array
+    {
+        return ['beginDate' => 'BeginDate', 'endDate' => 'EndDate'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Beginning date time of subscription requested by user.
      * Format: MM-DD-YYYY-HH-MM
@@ -37,16 +40,15 @@ class SubscriptionEventsDateRange extends \ArrayObject
         return $this->beginDate;
     }
     /**
-    * Beginning date time of subscription requested by user.
-    Format: MM-DD-YYYY-HH-MM
-    *
-    * @param string $beginDate
-    *
-    * @return self
-    */
+     * Beginning date time of subscription requested by user.
+     * Format: MM-DD-YYYY-HH-MM
+     *
+     * @param string $beginDate
+     *
+     * @return self
+     */
     public function setBeginDate(string $beginDate): self
     {
-        $this->initialized['beginDate'] = true;
         $this->beginDate = $beginDate;
         return $this;
     }
@@ -61,16 +63,15 @@ class SubscriptionEventsDateRange extends \ArrayObject
         return $this->endDate;
     }
     /**
-    * Ending date time of subscription requested by user.
-    Format: MM-DD-YYYY-HH-MM
-    *
-    * @param string $endDate
-    *
-    * @return self
-    */
+     * Ending date time of subscription requested by user.
+     * Format: MM-DD-YYYY-HH-MM
+     *
+     * @param string $endDate
+     *
+     * @return self
+     */
     public function setEndDate(string $endDate): self
     {
-        $this->initialized['endDate'] = true;
         $this->endDate = $endDate;
         return $this;
     }

@@ -27,18 +27,18 @@ class LabelRecoveryResponseFormNormalizer implements DenormalizerInterface, Norm
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\LabelRecoveryResponseForm();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\LabelRecoveryResponseForm();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('Image', $data)) {
-            $object->setImage($this->denormalizer->denormalize($data['Image'], \ShipStream\Ups\Api\Model\LabelRecoveryFormImage::class, 'json', $context));
+            $object->image = $this->denormalizer->denormalize($data['Image'], \ShipStream\Ups\Api\Model\LabelRecoveryFormImage::class, 'json', $context);
             unset($data['Image']);
         }
         foreach ($data as $key => $value) {
@@ -51,8 +51,9 @@ class LabelRecoveryResponseFormNormalizer implements DenormalizerInterface, Norm
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['Image'] = $this->normalizer->normalize($data->getImage(), 'json', $context);
-        foreach ($data as $key => $value) {
+        $normalized = $data->image === null ? null : $this->normalizer->normalize($data->image, 'json', $context);
+        $dataArray['Image'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

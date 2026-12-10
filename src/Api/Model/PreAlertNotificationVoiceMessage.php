@@ -2,16 +2,11 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class PreAlertNotificationVoiceMessage extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class PreAlertNotificationVoiceMessage implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Phone number for receiving Voice PreAlertNotification.  Valid values are 0 – 9.
      * 
@@ -26,18 +21,25 @@ class PreAlertNotificationVoiceMessage extends \ArrayObject
      *
      * @var string
      */
-    protected $phoneNumber;
+    public string $phoneNumber;
+    public function definedProperties(): array
+    {
+        return ['phoneNumber' => 'PhoneNumber'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Phone number for receiving Voice PreAlertNotification.  Valid values are 0 – 9.
-     * 
+     *
      * If the country or territory of the message recipient is US, PR, CA, and VI, the layout is:
-     * 
+     *
      * 1, area code, 7 digit phone number or
-     * 
+     *
      * 1, area code, 7 digit phone number, 4 digit extension number.
-     * 
+     *
      * For other countries or territories, the layout is country or territory code, area code, 7 digit number.
-     * 
      *
      * @return string
      */
@@ -46,24 +48,22 @@ class PreAlertNotificationVoiceMessage extends \ArrayObject
         return $this->phoneNumber;
     }
     /**
-    * Phone number for receiving Voice PreAlertNotification.  Valid values are 0 – 9.
-    
-    If the country or territory of the message recipient is US, PR, CA, and VI, the layout is:
-    
-    1, area code, 7 digit phone number or
-    
-    1, area code, 7 digit phone number, 4 digit extension number.
-    
-    For other countries or territories, the layout is country or territory code, area code, 7 digit number.
-    
-    *
-    * @param string $phoneNumber
-    *
-    * @return self
-    */
+     * Phone number for receiving Voice PreAlertNotification.  Valid values are 0 – 9.
+     *
+     * If the country or territory of the message recipient is US, PR, CA, and VI, the layout is:
+     *
+     * 1, area code, 7 digit phone number or
+     *
+     * 1, area code, 7 digit phone number, 4 digit extension number.
+     *
+     * For other countries or territories, the layout is country or territory code, area code, 7 digit number.
+     *
+     * @param string $phoneNumber
+     *
+     * @return self
+     */
     public function setPhoneNumber(string $phoneNumber): self
     {
-        $this->initialized['phoneNumber'] = true;
         $this->phoneNumber = $phoneNumber;
         return $this;
     }

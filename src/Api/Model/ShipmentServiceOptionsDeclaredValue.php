@@ -2,23 +2,18 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class ShipmentServiceOptionsDeclaredValue extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class ShipmentServiceOptionsDeclaredValue implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Declared value amount currency type.
      * Valid value: USD - United States Dollar
      *
      * @var string
      */
-    protected $currencyCode;
+    public string $currencyCode;
     /**
      * Declared value amount.
      * Valid characters: 0-9 and "." (Decimal).
@@ -31,7 +26,15 @@ class ShipmentServiceOptionsDeclaredValue extends \ArrayObject
      *
      * @var string
      */
-    protected $monetaryValue;
+    public string $monetaryValue;
+    public function definedProperties(): array
+    {
+        return ['currencyCode' => 'CurrencyCode', 'monetaryValue' => 'MonetaryValue'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Declared value amount currency type.
      * Valid value: USD - United States Dollar
@@ -43,16 +46,15 @@ class ShipmentServiceOptionsDeclaredValue extends \ArrayObject
         return $this->currencyCode;
     }
     /**
-    * Declared value amount currency type.
-    Valid value: USD - United States Dollar
-    *
-    * @param string $currencyCode
-    *
-    * @return self
-    */
+     * Declared value amount currency type.
+     * Valid value: USD - United States Dollar
+     *
+     * @param string $currencyCode
+     *
+     * @return self
+     */
     public function setCurrencyCode(string $currencyCode): self
     {
-        $this->initialized['currencyCode'] = true;
         $this->currencyCode = $currencyCode;
         return $this;
     }
@@ -73,22 +75,21 @@ class ShipmentServiceOptionsDeclaredValue extends \ArrayObject
         return $this->monetaryValue;
     }
     /**
-    * Declared value amount.
-    Valid characters: 0-9 and "." (Decimal). 
-    Maximum of 2 digits after the decimal. 
-    Maximum field length: 16 characters. The decimal ".", does not count as a character.
-    Examples:
-    ##############.##
-    ###############.#
-    ################
-    *
-    * @param string $monetaryValue
-    *
-    * @return self
-    */
+     * Declared value amount.
+     * Valid characters: 0-9 and "." (Decimal).
+     * Maximum of 2 digits after the decimal.
+     * Maximum field length: 16 characters. The decimal ".", does not count as a character.
+     * Examples:
+     * ##############.##
+     * ###############.#
+     * ################
+     *
+     * @param string $monetaryValue
+     *
+     * @return self
+     */
     public function setMonetaryValue(string $monetaryValue): self
     {
-        $this->initialized['monetaryValue'] = true;
         $this->monetaryValue = $monetaryValue;
         return $this;
     }

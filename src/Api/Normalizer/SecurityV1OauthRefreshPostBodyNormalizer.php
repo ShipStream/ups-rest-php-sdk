@@ -27,22 +27,22 @@ class SecurityV1OauthRefreshPostBodyNormalizer implements DenormalizerInterface,
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\SecurityV1OauthRefreshPostBody();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\SecurityV1OauthRefreshPostBody();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('grant_type', $data)) {
-            $object->setGrantType($data['grant_type']);
+            $object->grantType = $data['grant_type'];
             unset($data['grant_type']);
         }
         if (\array_key_exists('refresh_token', $data)) {
-            $object->setRefreshToken($data['refresh_token']);
+            $object->refreshToken = $data['refresh_token'];
             unset($data['refresh_token']);
         }
         foreach ($data as $key => $value) {
@@ -55,9 +55,9 @@ class SecurityV1OauthRefreshPostBodyNormalizer implements DenormalizerInterface,
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['grant_type'] = $data->getGrantType();
-        $dataArray['refresh_token'] = $data->getRefreshToken();
-        foreach ($data as $key => $value) {
+        $dataArray['grant_type'] = $data->grantType;
+        $dataArray['refresh_token'] = $data->refreshToken;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

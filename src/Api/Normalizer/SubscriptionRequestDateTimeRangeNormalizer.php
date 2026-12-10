@@ -27,22 +27,22 @@ class SubscriptionRequestDateTimeRangeNormalizer implements DenormalizerInterfac
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\SubscriptionRequestDateTimeRange();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\SubscriptionRequestDateTimeRange();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('BeginDateTime', $data)) {
-            $object->setBeginDateTime($data['BeginDateTime']);
+            $object->beginDateTime = $data['BeginDateTime'];
             unset($data['BeginDateTime']);
         }
         if (\array_key_exists('EndDateTime', $data)) {
-            $object->setEndDateTime($data['EndDateTime']);
+            $object->endDateTime = $data['EndDateTime'];
             unset($data['EndDateTime']);
         }
         foreach ($data as $key => $value) {
@@ -55,13 +55,13 @@ class SubscriptionRequestDateTimeRangeNormalizer implements DenormalizerInterfac
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('beginDateTime') && null !== $data->getBeginDateTime()) {
-            $dataArray['BeginDateTime'] = $data->getBeginDateTime();
+        if (array_key_exists('beginDateTime', get_object_vars($data)) && null !== ($data->beginDateTime ?? null)) {
+            $dataArray['BeginDateTime'] = $data->beginDateTime;
         }
-        if ($data->isInitialized('endDateTime') && null !== $data->getEndDateTime()) {
-            $dataArray['EndDateTime'] = $data->getEndDateTime();
+        if (array_key_exists('endDateTime', get_object_vars($data)) && null !== ($data->endDateTime ?? null)) {
+            $dataArray['EndDateTime'] = $data->endDateTime;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

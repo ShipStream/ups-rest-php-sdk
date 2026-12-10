@@ -2,28 +2,31 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class ProductNetCostDateRange extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class ProductNetCostDateRange implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * If the RVC is calculated over a period of time, it should be identified by the begin date (yyyyMMdd) of that period. (Reference: Articles 402.1, 402.5).  Applies to NAFTA CO only. Format is yyyyMMdd.
      *
      * @var string
      */
-    protected $beginDate;
+    public string $beginDate;
     /**
      * If the RVC is calculated over a period of time, it should be identified by the End date (yyyyMMdd) of that period. (Reference: Articles 402.1, 402.5).  Applies to NAFTA CO only. Format is yyyyMMdd.
      *
      * @var string
      */
-    protected $endDate;
+    public string $endDate;
+    public function definedProperties(): array
+    {
+        return ['beginDate' => 'BeginDate', 'endDate' => 'EndDate'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * If the RVC is calculated over a period of time, it should be identified by the begin date (yyyyMMdd) of that period. (Reference: Articles 402.1, 402.5).  Applies to NAFTA CO only. Format is yyyyMMdd.
      *
@@ -42,7 +45,6 @@ class ProductNetCostDateRange extends \ArrayObject
      */
     public function setBeginDate(string $beginDate): self
     {
-        $this->initialized['beginDate'] = true;
         $this->beginDate = $beginDate;
         return $this;
     }
@@ -64,7 +66,6 @@ class ProductNetCostDateRange extends \ArrayObject
      */
     public function setEndDate(string $endDate): self
     {
-        $this->initialized['endDate'] = true;
         $this->endDate = $endDate;
         return $this;
     }

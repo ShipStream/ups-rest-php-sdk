@@ -2,46 +2,41 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class XAVResponse extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class XAVResponse implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Response Container.
      *
      * @var XAVResponseResponse
      */
-    protected $response;
+    public XAVResponseResponse $response;
     /**
      * Indicates query found a valid match.
      *
      * @var string|null
      */
-    protected $validAddressIndicator;
+    public ?string $validAddressIndicator;
     /**
      * Indicates query could not find exact match. Candidate list follows.
      *
      * @var string|null
      */
-    protected $ambiguousAddressIndicator;
+    public ?string $ambiguousAddressIndicator;
     /**
      * No Candidate found.
      *
      * @var string|null
      */
-    protected $noCandidatesIndicator;
+    public ?string $noCandidatesIndicator;
     /**
      * AddressClassification Container.
      *
      * @var XAVResponseAddressClassification|null
      */
-    protected $addressClassification;
+    public ?XAVResponseAddressClassification $addressClassification;
     /**
      * Candidate Container.
      * 
@@ -50,7 +45,15 @@ class XAVResponse extends \ArrayObject
      *
      * @var list<XAVResponseCandidate>|null
      */
-    protected $candidate;
+    public ?array $candidate;
+    public function definedProperties(): array
+    {
+        return ['response' => 'Response', 'validAddressIndicator' => 'ValidAddressIndicator', 'ambiguousAddressIndicator' => 'AmbiguousAddressIndicator', 'noCandidatesIndicator' => 'NoCandidatesIndicator', 'addressClassification' => 'AddressClassification', 'candidate' => 'Candidate'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Response Container.
      *
@@ -69,7 +72,6 @@ class XAVResponse extends \ArrayObject
      */
     public function setResponse(XAVResponseResponse $response): self
     {
-        $this->initialized['response'] = true;
         $this->response = $response;
         return $this;
     }
@@ -80,7 +82,7 @@ class XAVResponse extends \ArrayObject
      */
     public function getValidAddressIndicator(): ?string
     {
-        return $this->validAddressIndicator;
+        return $this->validAddressIndicator ?? null;
     }
     /**
      * Indicates query found a valid match.
@@ -91,7 +93,6 @@ class XAVResponse extends \ArrayObject
      */
     public function setValidAddressIndicator(?string $validAddressIndicator): self
     {
-        $this->initialized['validAddressIndicator'] = true;
         $this->validAddressIndicator = $validAddressIndicator;
         return $this;
     }
@@ -102,7 +103,7 @@ class XAVResponse extends \ArrayObject
      */
     public function getAmbiguousAddressIndicator(): ?string
     {
-        return $this->ambiguousAddressIndicator;
+        return $this->ambiguousAddressIndicator ?? null;
     }
     /**
      * Indicates query could not find exact match. Candidate list follows.
@@ -113,7 +114,6 @@ class XAVResponse extends \ArrayObject
      */
     public function setAmbiguousAddressIndicator(?string $ambiguousAddressIndicator): self
     {
-        $this->initialized['ambiguousAddressIndicator'] = true;
         $this->ambiguousAddressIndicator = $ambiguousAddressIndicator;
         return $this;
     }
@@ -124,7 +124,7 @@ class XAVResponse extends \ArrayObject
      */
     public function getNoCandidatesIndicator(): ?string
     {
-        return $this->noCandidatesIndicator;
+        return $this->noCandidatesIndicator ?? null;
     }
     /**
      * No Candidate found.
@@ -135,7 +135,6 @@ class XAVResponse extends \ArrayObject
      */
     public function setNoCandidatesIndicator(?string $noCandidatesIndicator): self
     {
-        $this->initialized['noCandidatesIndicator'] = true;
         $this->noCandidatesIndicator = $noCandidatesIndicator;
         return $this;
     }
@@ -146,7 +145,7 @@ class XAVResponse extends \ArrayObject
      */
     public function getAddressClassification(): ?XAVResponseAddressClassification
     {
-        return $this->addressClassification;
+        return $this->addressClassification ?? null;
     }
     /**
      * AddressClassification Container.
@@ -157,25 +156,24 @@ class XAVResponse extends \ArrayObject
      */
     public function setAddressClassification(?XAVResponseAddressClassification $addressClassification): self
     {
-        $this->initialized['addressClassification'] = true;
         $this->addressClassification = $addressClassification;
         return $this;
     }
     /**
      * Candidate Container.
-     * 
+     *
      * **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
-     * 
      *
      * @return list<XAVResponseCandidate>|null
      */
     public function getCandidate(): ?array
     {
-        return $this->candidate;
+        return $this->candidate ?? null;
     }
     /**
      * Candidate Container.
-     **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
+     *
+     * **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
      *
      * @param list<XAVResponseCandidate>|null $candidate
      *
@@ -183,7 +181,6 @@ class XAVResponse extends \ArrayObject
      */
     public function setCandidate(?array $candidate): self
     {
-        $this->initialized['candidate'] = true;
         $this->candidate = $candidate;
         return $this;
     }

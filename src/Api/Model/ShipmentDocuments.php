@@ -2,26 +2,29 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class ShipmentDocuments extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class ShipmentDocuments implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * @var list<DocumentsImage>
      */
-    protected $image;
+    public array $image;
     /**
      * PackingList Container.
      *
      * @var DocumentsPackingList
      */
-    protected $packingList;
+    public DocumentsPackingList $packingList;
+    public function definedProperties(): array
+    {
+        return ['image' => 'Image', 'packingList' => 'PackingList'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * @return list<DocumentsImage>
      */
@@ -36,7 +39,6 @@ class ShipmentDocuments extends \ArrayObject
      */
     public function setImage(array $image): self
     {
-        $this->initialized['image'] = true;
         $this->image = $image;
         return $this;
     }
@@ -58,7 +60,6 @@ class ShipmentDocuments extends \ArrayObject
      */
     public function setPackingList(DocumentsPackingList $packingList): self
     {
-        $this->initialized['packingList'] = true;
         $this->packingList = $packingList;
         return $this;
     }

@@ -2,16 +2,11 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class EmsResponse extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class EmsResponse implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * The date the shipment is tendered to UPS for shipping (can be dropped off at UPS or picked up by UPS).  This date may or may not be the UPS business date.
      * 
@@ -19,7 +14,7 @@ class EmsResponse extends \ArrayObject
      *
      * @var string
      */
-    protected $shipDate;
+    public string $shipDate;
     /**
      * The time the shipment is tendered to UPS for shipping (can be dropped off at UPS or picked up by UPS).
      * 
@@ -27,7 +22,7 @@ class EmsResponse extends \ArrayObject
      *
      * @var string
      */
-    protected $shipTime;
+    public string $shipTime;
     /**
      * Service Levels being returned.
      * 
@@ -37,7 +32,7 @@ class EmsResponse extends \ArrayObject
      *
      * @var string
      */
-    protected $serviceLevel;
+    public string $serviceLevel;
     /**
      * Represents the shipment type.
      * 
@@ -49,7 +44,7 @@ class EmsResponse extends \ArrayObject
      *
      * @var string
      */
-    protected $billType;
+    public string $billType;
     /**
      * Populated with valid duty types for international transactions only.
      * 
@@ -66,7 +61,7 @@ class EmsResponse extends \ArrayObject
      *
      * @var string
      */
-    protected $dutyType;
+    public string $dutyType;
     /**
      * residential Indicator that was sent in on the request.
      * 
@@ -77,19 +72,19 @@ class EmsResponse extends \ArrayObject
      *
      * @var string
      */
-    protected $residentialIndicator;
+    public string $residentialIndicator;
     /**
      * Destination country name value
      *
      * @var string
      */
-    protected $destinationCountryName;
+    public string $destinationCountryName;
     /**
      * Destination country code, conforms to ISO-defined country codes.
      *
      * @var string
      */
-    protected $destinationCountryCode;
+    public string $destinationCountryCode;
     /**
      * The shipment destination postal code.  Required for US domestic requests.
      * 
@@ -97,7 +92,7 @@ class EmsResponse extends \ArrayObject
      *
      * @var string
      */
-    protected $destinationPostalCode;
+    public string $destinationPostalCode;
     /**
      * The shipment destination postal code low range.  Value may or may not differ from destinationPostalCode.
      * 
@@ -105,7 +100,7 @@ class EmsResponse extends \ArrayObject
      *
      * @var string
      */
-    protected $destinationPostalCodeLow;
+    public string $destinationPostalCodeLow;
     /**
      * The shipment destination postal code high range.  Value may or may not differ from destinationPostalCode.
      * 
@@ -113,7 +108,7 @@ class EmsResponse extends \ArrayObject
      *
      * @var string
      */
-    protected $destinationPostalCodeHigh;
+    public string $destinationPostalCodeHigh;
     /**
      * The shipment destination state or province.
      * 
@@ -123,7 +118,7 @@ class EmsResponse extends \ArrayObject
      *
      * @var string
      */
-    protected $destinationStateProvince;
+    public string $destinationStateProvince;
     /**
      * The shipment destination city.
      * 
@@ -131,19 +126,19 @@ class EmsResponse extends \ArrayObject
      *
      * @var string
      */
-    protected $destinationCityName;
+    public string $destinationCityName;
     /**
      * Origin country name value
      *
      * @var string
      */
-    protected $originCountryName;
+    public string $originCountryName;
     /**
      * Origin country code, conforms to ISO-defined country codes.
      *
      * @var string
      */
-    protected $originCountryCode;
+    public string $originCountryCode;
     /**
      * The shipment origin postal code.  Required for US domestic requests.
      * 
@@ -151,7 +146,7 @@ class EmsResponse extends \ArrayObject
      *
      * @var string
      */
-    protected $originPostalCode;
+    public string $originPostalCode;
     /**
      * The shipment origin postal code low range.  Value may or may not differ from destinationPostalCode.
      * 
@@ -159,7 +154,7 @@ class EmsResponse extends \ArrayObject
      *
      * @var string
      */
-    protected $originPostalCodeLow;
+    public string $originPostalCodeLow;
     /**
      * The shipment origin postal code high range.  Value may or may not differ from destinationPostalCode.
      * 
@@ -167,7 +162,7 @@ class EmsResponse extends \ArrayObject
      *
      * @var string
      */
-    protected $originPostalCodeHigh;
+    public string $originPostalCodeHigh;
     /**
      * The shipment origin state or province.
      * 
@@ -177,7 +172,7 @@ class EmsResponse extends \ArrayObject
      *
      * @var string
      */
-    protected $originStateProvince;
+    public string $originStateProvince;
     /**
      * The shipment origin city.
      * 
@@ -185,7 +180,7 @@ class EmsResponse extends \ArrayObject
      *
      * @var string
      */
-    protected $originCityName;
+    public string $originCityName;
     /**
      * Shipment weight.  Value is only required for international shipment.
      * 
@@ -193,13 +188,13 @@ class EmsResponse extends \ArrayObject
      *
      * @var string
      */
-    protected $weight;
+    public string $weight;
     /**
      * Returned on response when weight was present on the request.
      *
      * @var string
      */
-    protected $weightUnitOfMeasure;
+    public string $weightUnitOfMeasure;
     /**
      * Shipment contents value. Value is only required for international shipment.
      * 
@@ -207,13 +202,13 @@ class EmsResponse extends \ArrayObject
      *
      * @var string
      */
-    protected $shipmentContentsValue;
+    public string $shipmentContentsValue;
     /**
      * Returned on response when shipmentContentsValue was present on the request.
      *
      * @var string
      */
-    protected $shipmentContentsCurrencyCode;
+    public string $shipmentContentsCurrencyCode;
     /**
      * Returns TRUE if the shipment dates fall within a defined peak date range. When the guarantee is suspended, it is suspended for all services in the response.
      * 
@@ -225,20 +220,28 @@ class EmsResponse extends \ArrayObject
      *
      * @var bool
      */
-    protected $guaranteeSuspended;
+    public bool $guaranteeSuspended;
     /**
      * Number of services being returned in the services array.
      *
      * @var int
      */
-    protected $numberOfServices;
+    public int $numberOfServices;
     /**
      * @var list<Services>
      */
-    protected $services;
+    public array $services;
+    public function definedProperties(): array
+    {
+        return ['shipDate' => 'shipDate', 'shipTime' => 'shipTime', 'serviceLevel' => 'serviceLevel', 'billType' => 'billType', 'dutyType' => 'dutyType', 'residentialIndicator' => 'residentialIndicator', 'destinationCountryName' => 'destinationCountryName', 'destinationCountryCode' => 'destinationCountryCode', 'destinationPostalCode' => 'destinationPostalCode', 'destinationPostalCodeLow' => 'destinationPostalCodeLow', 'destinationPostalCodeHigh' => 'destinationPostalCodeHigh', 'destinationStateProvince' => 'destinationStateProvince', 'destinationCityName' => 'destinationCityName', 'originCountryName' => 'originCountryName', 'originCountryCode' => 'originCountryCode', 'originPostalCode' => 'originPostalCode', 'originPostalCodeLow' => 'originPostalCodeLow', 'originPostalCodeHigh' => 'originPostalCodeHigh', 'originStateProvince' => 'originStateProvince', 'originCityName' => 'originCityName', 'weight' => 'weight', 'weightUnitOfMeasure' => 'weightUnitOfMeasure', 'shipmentContentsValue' => 'shipmentContentsValue', 'shipmentContentsCurrencyCode' => 'shipmentContentsCurrencyCode', 'guaranteeSuspended' => 'guaranteeSuspended', 'numberOfServices' => 'numberOfServices', 'services' => 'services'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * The date the shipment is tendered to UPS for shipping (can be dropped off at UPS or picked up by UPS).  This date may or may not be the UPS business date.
-     * 
+     *
      *  Valid Format: YYYY-MM-DD
      *
      * @return string
@@ -248,23 +251,22 @@ class EmsResponse extends \ArrayObject
         return $this->shipDate;
     }
     /**
-    * The date the shipment is tendered to UPS for shipping (can be dropped off at UPS or picked up by UPS).  This date may or may not be the UPS business date. 
-    
-    Valid Format: YYYY-MM-DD
-    *
-    * @param string $shipDate
-    *
-    * @return self
-    */
+     * The date the shipment is tendered to UPS for shipping (can be dropped off at UPS or picked up by UPS).  This date may or may not be the UPS business date.
+     *
+     *  Valid Format: YYYY-MM-DD
+     *
+     * @param string $shipDate
+     *
+     * @return self
+     */
     public function setShipDate(string $shipDate): self
     {
-        $this->initialized['shipDate'] = true;
         $this->shipDate = $shipDate;
         return $this;
     }
     /**
      * The time the shipment is tendered to UPS for shipping (can be dropped off at UPS or picked up by UPS).
-     * 
+     *
      *  Valid Format: HH:MM:SS
      *
      * @return string
@@ -274,25 +276,24 @@ class EmsResponse extends \ArrayObject
         return $this->shipTime;
     }
     /**
-    * The time the shipment is tendered to UPS for shipping (can be dropped off at UPS or picked up by UPS).  
-    
-    Valid Format: HH:MM:SS
-    *
-    * @param string $shipTime
-    *
-    * @return self
-    */
+     * The time the shipment is tendered to UPS for shipping (can be dropped off at UPS or picked up by UPS).
+     *
+     *  Valid Format: HH:MM:SS
+     *
+     * @param string $shipTime
+     *
+     * @return self
+     */
     public function setShipTime(string $shipTime): self
     {
-        $this->initialized['shipTime'] = true;
         $this->shipTime = $shipTime;
         return $this;
     }
     /**
      * Service Levels being returned.
-     * 
+     *
      *  A = all service levels.
-     * 
+     *
      *  Blank is the default for all Service Level values.
      *
      * @return string
@@ -302,25 +303,24 @@ class EmsResponse extends \ArrayObject
         return $this->serviceLevel;
     }
     /**
-    * Service Levels being returned. 
-    
-    A = all service levels. 
-    
-    Blank is the default for all Service Level values.
-    *
-    * @param string $serviceLevel
-    *
-    * @return self
-    */
+     * Service Levels being returned.
+     *
+     *  A = all service levels.
+     *
+     *  Blank is the default for all Service Level values.
+     *
+     * @param string $serviceLevel
+     *
+     * @return self
+     */
     public function setServiceLevel(string $serviceLevel): self
     {
-        $this->initialized['serviceLevel'] = true;
         $this->serviceLevel = $serviceLevel;
         return $this;
     }
     /**
      * Represents the shipment type.
-     * 
+     *
      *  Valid values: "02","03","04","07"
      *  02 - Document
      *  03 - Non-Document
@@ -334,27 +334,26 @@ class EmsResponse extends \ArrayObject
         return $this->billType;
     }
     /**
-    * Represents the shipment type. 
-    
-    Valid values: "02","03","04","07" 
-    02 - Document 
-    03 - Non-Document 
-    04 - WWEF 
-    07 - Pallet
-    *
-    * @param string $billType
-    *
-    * @return self
-    */
+     * Represents the shipment type.
+     *
+     *  Valid values: "02","03","04","07"
+     *  02 - Document
+     *  03 - Non-Document
+     *  04 - WWEF
+     *  07 - Pallet
+     *
+     * @param string $billType
+     *
+     * @return self
+     */
     public function setBillType(string $billType): self
     {
-        $this->initialized['billType'] = true;
         $this->billType = $billType;
         return $this;
     }
     /**
      * Populated with valid duty types for international transactions only.
-     * 
+     *
      *  Valid Duty Types: "01","02","03","04","05","06","07","08","09"
      *  01 - Dutiable
      *  02 - Non Dutiable
@@ -373,34 +372,33 @@ class EmsResponse extends \ArrayObject
         return $this->dutyType;
     }
     /**
-    * Populated with valid duty types for international transactions only.  
-    
-    Valid Duty Types: "01","02","03","04","05","06","07","08","09" 
-    01 - Dutiable 
-    02 - Non Dutiable 
-    03 - Low Value 
-    04 - Courier Remission 
-    05 - Gift 
-    06 - Military 
-    07 - Exception 
-    08 - Line Release 
-    09 - Low Value
-    *
-    * @param string $dutyType
-    *
-    * @return self
-    */
+     * Populated with valid duty types for international transactions only.
+     *
+     *  Valid Duty Types: "01","02","03","04","05","06","07","08","09"
+     *  01 - Dutiable
+     *  02 - Non Dutiable
+     *  03 - Low Value
+     *  04 - Courier Remission
+     *  05 - Gift
+     *  06 - Military
+     *  07 - Exception
+     *  08 - Line Release
+     *  09 - Low Value
+     *
+     * @param string $dutyType
+     *
+     * @return self
+     */
     public function setDutyType(string $dutyType): self
     {
-        $this->initialized['dutyType'] = true;
         $this->dutyType = $dutyType;
         return $this;
     }
     /**
      * residential Indicator that was sent in on the request.
-     * 
+     *
      *  Valid values: "01","02"
-     * 
+     *
      *  01 - Residential
      *  02 - Commercial
      *
@@ -411,20 +409,19 @@ class EmsResponse extends \ArrayObject
         return $this->residentialIndicator;
     }
     /**
-    * residential Indicator that was sent in on the request. 
-    
-    Valid values: "01","02" 
-    
-    01 - Residential 
-    02 - Commercial
-    *
-    * @param string $residentialIndicator
-    *
-    * @return self
-    */
+     * residential Indicator that was sent in on the request.
+     *
+     *  Valid values: "01","02"
+     *
+     *  01 - Residential
+     *  02 - Commercial
+     *
+     * @param string $residentialIndicator
+     *
+     * @return self
+     */
     public function setResidentialIndicator(string $residentialIndicator): self
     {
-        $this->initialized['residentialIndicator'] = true;
         $this->residentialIndicator = $residentialIndicator;
         return $this;
     }
@@ -446,7 +443,6 @@ class EmsResponse extends \ArrayObject
      */
     public function setDestinationCountryName(string $destinationCountryName): self
     {
-        $this->initialized['destinationCountryName'] = true;
         $this->destinationCountryName = $destinationCountryName;
         return $this;
     }
@@ -468,13 +464,12 @@ class EmsResponse extends \ArrayObject
      */
     public function setDestinationCountryCode(string $destinationCountryCode): self
     {
-        $this->initialized['destinationCountryCode'] = true;
         $this->destinationCountryCode = $destinationCountryCode;
         return $this;
     }
     /**
      * The shipment destination postal code.  Required for US domestic requests.
-     * 
+     *
      *  Either 5, or 9-digit US zip codes must be used for U.S. addresses.  For non-US addresses, this is recommended for all countries that utilize postal codes.
      *
      * @return string
@@ -484,23 +479,22 @@ class EmsResponse extends \ArrayObject
         return $this->destinationPostalCode;
     }
     /**
-    * The shipment destination postal code.  Required for US domestic requests. 
-    
-    Either 5, or 9-digit US zip codes must be used for U.S. addresses.  For non-US addresses, this is recommended for all countries that utilize postal codes.
-    *
-    * @param string $destinationPostalCode
-    *
-    * @return self
-    */
+     * The shipment destination postal code.  Required for US domestic requests.
+     *
+     *  Either 5, or 9-digit US zip codes must be used for U.S. addresses.  For non-US addresses, this is recommended for all countries that utilize postal codes.
+     *
+     * @param string $destinationPostalCode
+     *
+     * @return self
+     */
     public function setDestinationPostalCode(string $destinationPostalCode): self
     {
-        $this->initialized['destinationPostalCode'] = true;
         $this->destinationPostalCode = $destinationPostalCode;
         return $this;
     }
     /**
      * The shipment destination postal code low range.  Value may or may not differ from destinationPostalCode.
-     * 
+     *
      *  Either 5, or 9-digit US zip codes must be used for U.S. addresses.  For non-US addresses, this is recommended for all countries that utilize postal codes.
      *
      * @return string
@@ -510,23 +504,22 @@ class EmsResponse extends \ArrayObject
         return $this->destinationPostalCodeLow;
     }
     /**
-    * The shipment destination postal code low range.  Value may or may not differ from destinationPostalCode.  
-    
-    Either 5, or 9-digit US zip codes must be used for U.S. addresses.  For non-US addresses, this is recommended for all countries that utilize postal codes.
-    *
-    * @param string $destinationPostalCodeLow
-    *
-    * @return self
-    */
+     * The shipment destination postal code low range.  Value may or may not differ from destinationPostalCode.
+     *
+     *  Either 5, or 9-digit US zip codes must be used for U.S. addresses.  For non-US addresses, this is recommended for all countries that utilize postal codes.
+     *
+     * @param string $destinationPostalCodeLow
+     *
+     * @return self
+     */
     public function setDestinationPostalCodeLow(string $destinationPostalCodeLow): self
     {
-        $this->initialized['destinationPostalCodeLow'] = true;
         $this->destinationPostalCodeLow = $destinationPostalCodeLow;
         return $this;
     }
     /**
      * The shipment destination postal code high range.  Value may or may not differ from destinationPostalCode.
-     * 
+     *
      *  Either 5, or 9-digit US zip codes must be used for U.S. addresses.  For non-US addresses, this is recommended for all countries that utilize postal codes.
      *
      * @return string
@@ -536,25 +529,24 @@ class EmsResponse extends \ArrayObject
         return $this->destinationPostalCodeHigh;
     }
     /**
-    * The shipment destination postal code high range.  Value may or may not differ from destinationPostalCode.  
-    
-    Either 5, or 9-digit US zip codes must be used for U.S. addresses.  For non-US addresses, this is recommended for all countries that utilize postal codes.
-    *
-    * @param string $destinationPostalCodeHigh
-    *
-    * @return self
-    */
+     * The shipment destination postal code high range.  Value may or may not differ from destinationPostalCode.
+     *
+     *  Either 5, or 9-digit US zip codes must be used for U.S. addresses.  For non-US addresses, this is recommended for all countries that utilize postal codes.
+     *
+     * @param string $destinationPostalCodeHigh
+     *
+     * @return self
+     */
     public function setDestinationPostalCodeHigh(string $destinationPostalCodeHigh): self
     {
-        $this->initialized['destinationPostalCodeHigh'] = true;
         $this->destinationPostalCodeHigh = $destinationPostalCodeHigh;
         return $this;
     }
     /**
      * The shipment destination state or province.
-     * 
+     *
      *  For U.S. addresses, the value will be a valid 2-Character value (per U.S. Mail Standards).
-     * 
+     *
      *  For non-U.S. addresses the full State or Province name will be returned.
      *
      * @return string
@@ -564,25 +556,24 @@ class EmsResponse extends \ArrayObject
         return $this->destinationStateProvince;
     }
     /**
-    * The shipment destination state or province. 
-    
-    For U.S. addresses, the value will be a valid 2-Character value (per U.S. Mail Standards). 
-    
-    For non-U.S. addresses the full State or Province name will be returned.
-    *
-    * @param string $destinationStateProvince
-    *
-    * @return self
-    */
+     * The shipment destination state or province.
+     *
+     *  For U.S. addresses, the value will be a valid 2-Character value (per U.S. Mail Standards).
+     *
+     *  For non-U.S. addresses the full State or Province name will be returned.
+     *
+     * @param string $destinationStateProvince
+     *
+     * @return self
+     */
     public function setDestinationStateProvince(string $destinationStateProvince): self
     {
-        $this->initialized['destinationStateProvince'] = true;
         $this->destinationStateProvince = $destinationStateProvince;
         return $this;
     }
     /**
      * The shipment destination city.
-     * 
+     *
      *  Required for International requests for those countries that do not utilize postal codes.
      *
      * @return string
@@ -592,17 +583,16 @@ class EmsResponse extends \ArrayObject
         return $this->destinationCityName;
     }
     /**
-    * The shipment destination city. 
-    
-    Required for International requests for those countries that do not utilize postal codes.
-    *
-    * @param string $destinationCityName
-    *
-    * @return self
-    */
+     * The shipment destination city.
+     *
+     *  Required for International requests for those countries that do not utilize postal codes.
+     *
+     * @param string $destinationCityName
+     *
+     * @return self
+     */
     public function setDestinationCityName(string $destinationCityName): self
     {
-        $this->initialized['destinationCityName'] = true;
         $this->destinationCityName = $destinationCityName;
         return $this;
     }
@@ -624,7 +614,6 @@ class EmsResponse extends \ArrayObject
      */
     public function setOriginCountryName(string $originCountryName): self
     {
-        $this->initialized['originCountryName'] = true;
         $this->originCountryName = $originCountryName;
         return $this;
     }
@@ -646,13 +635,12 @@ class EmsResponse extends \ArrayObject
      */
     public function setOriginCountryCode(string $originCountryCode): self
     {
-        $this->initialized['originCountryCode'] = true;
         $this->originCountryCode = $originCountryCode;
         return $this;
     }
     /**
      * The shipment origin postal code.  Required for US domestic requests.
-     * 
+     *
      *  Either 5, or 9-digit US zip codes must be used for U.S. addresses.  For non-US addresses, this is recommended for all countries that utilize postal codes.
      *
      * @return string
@@ -662,23 +650,22 @@ class EmsResponse extends \ArrayObject
         return $this->originPostalCode;
     }
     /**
-    * The shipment origin postal code.  Required for US domestic requests. 
-    
-    Either 5, or 9-digit US zip codes must be used for U.S. addresses.  For non-US addresses, this is recommended for all countries that utilize postal codes.
-    *
-    * @param string $originPostalCode
-    *
-    * @return self
-    */
+     * The shipment origin postal code.  Required for US domestic requests.
+     *
+     *  Either 5, or 9-digit US zip codes must be used for U.S. addresses.  For non-US addresses, this is recommended for all countries that utilize postal codes.
+     *
+     * @param string $originPostalCode
+     *
+     * @return self
+     */
     public function setOriginPostalCode(string $originPostalCode): self
     {
-        $this->initialized['originPostalCode'] = true;
         $this->originPostalCode = $originPostalCode;
         return $this;
     }
     /**
      * The shipment origin postal code low range.  Value may or may not differ from destinationPostalCode.
-     * 
+     *
      *  Either 5, or 9-digit US zip codes must be used for U.S. addresses.  For non-US addresses, this is recommended for all countries that utilize postal codes.
      *
      * @return string
@@ -688,23 +675,22 @@ class EmsResponse extends \ArrayObject
         return $this->originPostalCodeLow;
     }
     /**
-    * The shipment origin postal code low range.  Value may or may not differ from destinationPostalCode.  
-    
-    Either 5, or 9-digit US zip codes must be used for U.S. addresses.  For non-US addresses, this is recommended for all countries that utilize postal codes.
-    *
-    * @param string $originPostalCodeLow
-    *
-    * @return self
-    */
+     * The shipment origin postal code low range.  Value may or may not differ from destinationPostalCode.
+     *
+     *  Either 5, or 9-digit US zip codes must be used for U.S. addresses.  For non-US addresses, this is recommended for all countries that utilize postal codes.
+     *
+     * @param string $originPostalCodeLow
+     *
+     * @return self
+     */
     public function setOriginPostalCodeLow(string $originPostalCodeLow): self
     {
-        $this->initialized['originPostalCodeLow'] = true;
         $this->originPostalCodeLow = $originPostalCodeLow;
         return $this;
     }
     /**
      * The shipment origin postal code high range.  Value may or may not differ from destinationPostalCode.
-     * 
+     *
      *  Either 5, or 9-digit US zip codes must be used for U.S. addresses.  For non-US addresses, this is recommended for all countries that utilize postal codes.
      *
      * @return string
@@ -714,25 +700,24 @@ class EmsResponse extends \ArrayObject
         return $this->originPostalCodeHigh;
     }
     /**
-    * The shipment origin postal code high range.  Value may or may not differ from destinationPostalCode.  
-    
-    Either 5, or 9-digit US zip codes must be used for U.S. addresses.  For non-US addresses, this is recommended for all countries that utilize postal codes.
-    *
-    * @param string $originPostalCodeHigh
-    *
-    * @return self
-    */
+     * The shipment origin postal code high range.  Value may or may not differ from destinationPostalCode.
+     *
+     *  Either 5, or 9-digit US zip codes must be used for U.S. addresses.  For non-US addresses, this is recommended for all countries that utilize postal codes.
+     *
+     * @param string $originPostalCodeHigh
+     *
+     * @return self
+     */
     public function setOriginPostalCodeHigh(string $originPostalCodeHigh): self
     {
-        $this->initialized['originPostalCodeHigh'] = true;
         $this->originPostalCodeHigh = $originPostalCodeHigh;
         return $this;
     }
     /**
      * The shipment origin state or province.
-     * 
+     *
      *  For U.S. addresses, the value will be a valid 2-Character value (per U.S. Mail Standards).
-     * 
+     *
      *  For non-U.S. addresses the full State or Province name will be returned.
      *
      * @return string
@@ -742,25 +727,24 @@ class EmsResponse extends \ArrayObject
         return $this->originStateProvince;
     }
     /**
-    * The shipment origin state or province. 
-    
-    For U.S. addresses, the value will be a valid 2-Character value (per U.S. Mail Standards). 
-    
-    For non-U.S. addresses the full State or Province name will be returned.
-    *
-    * @param string $originStateProvince
-    *
-    * @return self
-    */
+     * The shipment origin state or province.
+     *
+     *  For U.S. addresses, the value will be a valid 2-Character value (per U.S. Mail Standards).
+     *
+     *  For non-U.S. addresses the full State or Province name will be returned.
+     *
+     * @param string $originStateProvince
+     *
+     * @return self
+     */
     public function setOriginStateProvince(string $originStateProvince): self
     {
-        $this->initialized['originStateProvince'] = true;
         $this->originStateProvince = $originStateProvince;
         return $this;
     }
     /**
      * The shipment origin city.
-     * 
+     *
      *  Required for International requests for those countries that do not utilize postal codes.
      *
      * @return string
@@ -770,23 +754,22 @@ class EmsResponse extends \ArrayObject
         return $this->originCityName;
     }
     /**
-    * The shipment origin city. 
-    
-    Required for International requests for those countries that do not utilize postal codes.
-    *
-    * @param string $originCityName
-    *
-    * @return self
-    */
+     * The shipment origin city.
+     *
+     *  Required for International requests for those countries that do not utilize postal codes.
+     *
+     * @param string $originCityName
+     *
+     * @return self
+     */
     public function setOriginCityName(string $originCityName): self
     {
-        $this->initialized['originCityName'] = true;
         $this->originCityName = $originCityName;
         return $this;
     }
     /**
      * Shipment weight.  Value is only required for international shipment.
-     * 
+     *
      *  Defaults to 0.0
      *
      * @return string
@@ -796,17 +779,16 @@ class EmsResponse extends \ArrayObject
         return $this->weight;
     }
     /**
-    * Shipment weight.  Value is only required for international shipment.  
-    
-    Defaults to 0.0
-    *
-    * @param string $weight
-    *
-    * @return self
-    */
+     * Shipment weight.  Value is only required for international shipment.
+     *
+     *  Defaults to 0.0
+     *
+     * @param string $weight
+     *
+     * @return self
+     */
     public function setWeight(string $weight): self
     {
-        $this->initialized['weight'] = true;
         $this->weight = $weight;
         return $this;
     }
@@ -828,13 +810,12 @@ class EmsResponse extends \ArrayObject
      */
     public function setWeightUnitOfMeasure(string $weightUnitOfMeasure): self
     {
-        $this->initialized['weightUnitOfMeasure'] = true;
         $this->weightUnitOfMeasure = $weightUnitOfMeasure;
         return $this;
     }
     /**
      * Shipment contents value. Value is only required for international shipment.
-     * 
+     *
      *  Defaults to 0.0
      *
      * @return string
@@ -844,17 +825,16 @@ class EmsResponse extends \ArrayObject
         return $this->shipmentContentsValue;
     }
     /**
-    * Shipment contents value. Value is only required for international shipment. 
-    
-    Defaults to 0.0
-    *
-    * @param string $shipmentContentsValue
-    *
-    * @return self
-    */
+     * Shipment contents value. Value is only required for international shipment.
+     *
+     *  Defaults to 0.0
+     *
+     * @param string $shipmentContentsValue
+     *
+     * @return self
+     */
     public function setShipmentContentsValue(string $shipmentContentsValue): self
     {
-        $this->initialized['shipmentContentsValue'] = true;
         $this->shipmentContentsValue = $shipmentContentsValue;
         return $this;
     }
@@ -876,17 +856,16 @@ class EmsResponse extends \ArrayObject
      */
     public function setShipmentContentsCurrencyCode(string $shipmentContentsCurrencyCode): self
     {
-        $this->initialized['shipmentContentsCurrencyCode'] = true;
         $this->shipmentContentsCurrencyCode = $shipmentContentsCurrencyCode;
         return $this;
     }
     /**
      * Returns TRUE if the shipment dates fall within a defined peak date range. When the guarantee is suspended, it is suspended for all services in the response.
-     * 
+     *
      *   The logic for determining if guarantees are suspended applies per origin country.
-     * 
+     *
      *  The following will be used to determine if a shipment falls within a defined peak date range: shipDate (from the response), deliveryDate (from the response), server Date.
-     * 
+     *
      *  Defined peak date range (range for when guarantees are suspended) is inclusive of start and end dates.
      *
      * @return bool
@@ -896,21 +875,20 @@ class EmsResponse extends \ArrayObject
         return $this->guaranteeSuspended;
     }
     /**
-    * Returns TRUE if the shipment dates fall within a defined peak date range. When the guarantee is suspended, it is suspended for all services in the response. 
-    
-     The logic for determining if guarantees are suspended applies per origin country. 
-    
-    The following will be used to determine if a shipment falls within a defined peak date range: shipDate (from the response), deliveryDate (from the response), server Date. 
-    
-    Defined peak date range (range for when guarantees are suspended) is inclusive of start and end dates.
-    *
-    * @param bool $guaranteeSuspended
-    *
-    * @return self
-    */
+     * Returns TRUE if the shipment dates fall within a defined peak date range. When the guarantee is suspended, it is suspended for all services in the response.
+     *
+     *   The logic for determining if guarantees are suspended applies per origin country.
+     *
+     *  The following will be used to determine if a shipment falls within a defined peak date range: shipDate (from the response), deliveryDate (from the response), server Date.
+     *
+     *  Defined peak date range (range for when guarantees are suspended) is inclusive of start and end dates.
+     *
+     * @param bool $guaranteeSuspended
+     *
+     * @return self
+     */
     public function setGuaranteeSuspended(bool $guaranteeSuspended): self
     {
-        $this->initialized['guaranteeSuspended'] = true;
         $this->guaranteeSuspended = $guaranteeSuspended;
         return $this;
     }
@@ -932,7 +910,6 @@ class EmsResponse extends \ArrayObject
      */
     public function setNumberOfServices(int $numberOfServices): self
     {
-        $this->initialized['numberOfServices'] = true;
         $this->numberOfServices = $numberOfServices;
         return $this;
     }
@@ -950,7 +927,6 @@ class EmsResponse extends \ArrayObject
      */
     public function setServices(array $services): self
     {
-        $this->initialized['services'] = true;
         $this->services = $services;
         return $this;
     }

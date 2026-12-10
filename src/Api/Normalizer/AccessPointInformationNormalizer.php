@@ -27,18 +27,18 @@ class AccessPointInformationNormalizer implements DenormalizerInterface, Normali
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\AccessPointInformation();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\AccessPointInformation();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('pickupByDate', $data)) {
-            $object->setPickupByDate($data['pickupByDate']);
+            $object->pickupByDate = $data['pickupByDate'];
             unset($data['pickupByDate']);
         }
         foreach ($data as $key => $value) {
@@ -51,10 +51,10 @@ class AccessPointInformationNormalizer implements DenormalizerInterface, Normali
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('pickupByDate') && null !== $data->getPickupByDate()) {
-            $dataArray['pickupByDate'] = $data->getPickupByDate();
+        if (array_key_exists('pickupByDate', get_object_vars($data)) && null !== ($data->pickupByDate ?? null)) {
+            $dataArray['pickupByDate'] = $data->pickupByDate;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

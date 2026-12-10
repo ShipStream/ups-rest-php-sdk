@@ -2,16 +2,11 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class PickupCreationResponseRateStatus extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class PickupCreationResponseRateStatus implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * The rating status.
      * - 01 = Rate available
@@ -26,20 +21,28 @@ class PickupCreationResponseRateStatus extends \ArrayObject
      *
      * @var string
      */
-    protected $code;
+    public string $code;
     /**
      * The matching description of rating status code (see above).
      *
      * @var string
      */
-    protected $description;
+    public string $description;
+    public function definedProperties(): array
+    {
+        return ['code' => 'Code', 'description' => 'Description'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * The rating status.
      * - 01 = Rate available
      * - 02 = Rate not available
      * - 03 = Rate not apply
      * - 04 = Rate not requested
-     * 
+     *
      * - If 01 is returned, then OnCallPickupRateResult will also be returned with rate details.
      * - If 02 is returned, then OnCallPickupRateResult will not be returned.
      * - If 03 is returned, then OnCallPickupRateResult will not be returned. The rate option is not appliable to this return pickup. The requester will not be charged.
@@ -52,24 +55,23 @@ class PickupCreationResponseRateStatus extends \ArrayObject
         return $this->code;
     }
     /**
-    * The rating status.
-    - 01 = Rate available
-    - 02 = Rate not available
-    - 03 = Rate not apply
-    - 04 = Rate not requested
-    
-    - If 01 is returned, then OnCallPickupRateResult will also be returned with rate details.
-    - If 02 is returned, then OnCallPickupRateResult will not be returned.
-    - If 03 is returned, then OnCallPickupRateResult will not be returned. The rate option is not appliable to this return pickup. The requester will not be charged.
-    - If 04 is returned, then OnCallPickupRateResult will not be returned. The requester did not ask for rating this on-callpickup.
-    *
-    * @param string $code
-    *
-    * @return self
-    */
+     * The rating status.
+     * - 01 = Rate available
+     * - 02 = Rate not available
+     * - 03 = Rate not apply
+     * - 04 = Rate not requested
+     *
+     * - If 01 is returned, then OnCallPickupRateResult will also be returned with rate details.
+     * - If 02 is returned, then OnCallPickupRateResult will not be returned.
+     * - If 03 is returned, then OnCallPickupRateResult will not be returned. The rate option is not appliable to this return pickup. The requester will not be charged.
+     * - If 04 is returned, then OnCallPickupRateResult will not be returned. The requester did not ask for rating this on-callpickup.
+     *
+     * @param string $code
+     *
+     * @return self
+     */
     public function setCode(string $code): self
     {
-        $this->initialized['code'] = true;
         $this->code = $code;
         return $this;
     }
@@ -91,7 +93,6 @@ class PickupCreationResponseRateStatus extends \ArrayObject
      */
     public function setDescription(string $description): self
     {
-        $this->initialized['description'] = true;
         $this->description = $description;
         return $this;
     }

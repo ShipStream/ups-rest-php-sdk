@@ -2,28 +2,31 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class PickupGetPoliticalDivision1ListRequest extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class PickupGetPoliticalDivision1ListRequest implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Common element for all services
      *
      * @var PickupGetPoliticalDivision1ListRequestRequest
      */
-    protected $request;
+    public PickupGetPoliticalDivision1ListRequestRequest $request;
     /**
      * Specifies the country for which the list of Political Division 1 will be returned if available.
      *
      * @var string
      */
-    protected $countryCode;
+    public string $countryCode;
+    public function definedProperties(): array
+    {
+        return ['request' => 'Request', 'countryCode' => 'CountryCode'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Common element for all services
      *
@@ -42,7 +45,6 @@ class PickupGetPoliticalDivision1ListRequest extends \ArrayObject
      */
     public function setRequest(PickupGetPoliticalDivision1ListRequestRequest $request): self
     {
-        $this->initialized['request'] = true;
         $this->request = $request;
         return $this;
     }
@@ -64,7 +66,6 @@ class PickupGetPoliticalDivision1ListRequest extends \ArrayObject
      */
     public function setCountryCode(string $countryCode): self
     {
-        $this->initialized['countryCode'] = true;
         $this->countryCode = $countryCode;
         return $this;
     }

@@ -2,28 +2,31 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class ShipmentServiceOptionsOverSeasLeg extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class ShipmentServiceOptionsOverSeasLeg implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Dimensions Container.
      *
      * @var OverSeasLegDimensions
      */
-    protected $dimensions;
+    public OverSeasLegDimensions $dimensions;
     /**
      * Dimensions Value Container.
      *
      * @var OverSeasLegValue
      */
-    protected $value;
+    public OverSeasLegValue $value;
+    public function definedProperties(): array
+    {
+        return ['dimensions' => 'Dimensions', 'value' => 'Value'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Dimensions Container.
      *
@@ -42,7 +45,6 @@ class ShipmentServiceOptionsOverSeasLeg extends \ArrayObject
      */
     public function setDimensions(OverSeasLegDimensions $dimensions): self
     {
-        $this->initialized['dimensions'] = true;
         $this->dimensions = $dimensions;
         return $this;
     }
@@ -64,7 +66,6 @@ class ShipmentServiceOptionsOverSeasLeg extends \ArrayObject
      */
     public function setValue(OverSeasLegValue $value): self
     {
-        $this->initialized['value'] = true;
         $this->value = $value;
         return $this;
     }

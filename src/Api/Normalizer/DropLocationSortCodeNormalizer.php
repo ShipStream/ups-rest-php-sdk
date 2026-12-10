@@ -27,22 +27,22 @@ class DropLocationSortCodeNormalizer implements DenormalizerInterface, Normalize
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\DropLocationSortCode();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\DropLocationSortCode();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('HubSortCode', $data)) {
-            $object->setHubSortCode($data['HubSortCode']);
+            $object->hubSortCode = $data['HubSortCode'];
             unset($data['HubSortCode']);
         }
         if (\array_key_exists('FreightSortFacilityCode', $data)) {
-            $object->setFreightSortFacilityCode($data['FreightSortFacilityCode']);
+            $object->freightSortFacilityCode = $data['FreightSortFacilityCode'];
             unset($data['FreightSortFacilityCode']);
         }
         foreach ($data as $key => $value) {
@@ -55,13 +55,13 @@ class DropLocationSortCodeNormalizer implements DenormalizerInterface, Normalize
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('hubSortCode') && null !== $data->getHubSortCode()) {
-            $dataArray['HubSortCode'] = $data->getHubSortCode();
+        if (array_key_exists('hubSortCode', get_object_vars($data)) && null !== ($data->hubSortCode ?? null)) {
+            $dataArray['HubSortCode'] = $data->hubSortCode;
         }
-        if ($data->isInitialized('freightSortFacilityCode') && null !== $data->getFreightSortFacilityCode()) {
-            $dataArray['FreightSortFacilityCode'] = $data->getFreightSortFacilityCode();
+        if (array_key_exists('freightSortFacilityCode', get_object_vars($data)) && null !== ($data->freightSortFacilityCode ?? null)) {
+            $dataArray['FreightSortFacilityCode'] = $data->freightSortFacilityCode;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

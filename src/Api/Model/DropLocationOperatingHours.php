@@ -2,16 +2,11 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class DropLocationOperatingHours extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class DropLocationOperatingHours implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * StandardHours Container.
      * 
@@ -20,12 +15,19 @@ class DropLocationOperatingHours extends \ArrayObject
      *
      * @var list<OperatingHoursStandardHours>
      */
-    protected $standardHours;
+    public array $standardHours;
+    public function definedProperties(): array
+    {
+        return ['standardHours' => 'StandardHours'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * StandardHours Container.
-     * 
+     *
      * **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
-     * 
      *
      * @return list<OperatingHoursStandardHours>
      */
@@ -35,7 +37,8 @@ class DropLocationOperatingHours extends \ArrayObject
     }
     /**
      * StandardHours Container.
-     **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
+     *
+     * **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
      *
      * @param list<OperatingHoursStandardHours> $standardHours
      *
@@ -43,7 +46,6 @@ class DropLocationOperatingHours extends \ArrayObject
      */
     public function setStandardHours(array $standardHours): self
     {
-        $this->initialized['standardHours'] = true;
         $this->standardHours = $standardHours;
         return $this;
     }

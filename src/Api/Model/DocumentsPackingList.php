@@ -2,38 +2,41 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class DocumentsPackingList extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class DocumentsPackingList implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * PackingList ShipFrom Container.
      *
      * @var PackingListShipFrom
      */
-    protected $shipFrom;
+    public PackingListShipFrom $shipFrom;
     /**
      * PackingList ShipTo Container.
      *
      * @var PackingListShipTo
      */
-    protected $shipTo;
+    public PackingListShipTo $shipTo;
     /**
      * @var list<PackingListReference>
      */
-    protected $reference;
+    public array $reference;
     /**
      * HandlingUnit Container.
      *
      * @var PackingListHandlingUnit
      */
-    protected $handlingUnit;
+    public PackingListHandlingUnit $handlingUnit;
+    public function definedProperties(): array
+    {
+        return ['shipFrom' => 'ShipFrom', 'shipTo' => 'ShipTo', 'reference' => 'Reference', 'handlingUnit' => 'HandlingUnit'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * PackingList ShipFrom Container.
      *
@@ -52,7 +55,6 @@ class DocumentsPackingList extends \ArrayObject
      */
     public function setShipFrom(PackingListShipFrom $shipFrom): self
     {
-        $this->initialized['shipFrom'] = true;
         $this->shipFrom = $shipFrom;
         return $this;
     }
@@ -74,7 +76,6 @@ class DocumentsPackingList extends \ArrayObject
      */
     public function setShipTo(PackingListShipTo $shipTo): self
     {
-        $this->initialized['shipTo'] = true;
         $this->shipTo = $shipTo;
         return $this;
     }
@@ -92,7 +93,6 @@ class DocumentsPackingList extends \ArrayObject
      */
     public function setReference(array $reference): self
     {
-        $this->initialized['reference'] = true;
         $this->reference = $reference;
         return $this;
     }
@@ -114,7 +114,6 @@ class DocumentsPackingList extends \ArrayObject
      */
     public function setHandlingUnit(PackingListHandlingUnit $handlingUnit): self
     {
-        $this->initialized['handlingUnit'] = true;
         $this->handlingUnit = $handlingUnit;
         return $this;
     }

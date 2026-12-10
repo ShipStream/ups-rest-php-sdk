@@ -27,38 +27,38 @@ class PackagePackageServiceOptionsNormalizer implements DenormalizerInterface, N
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\PackagePackageServiceOptions();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\PackagePackageServiceOptions();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('DeliveryConfirmation', $data)) {
-            $object->setDeliveryConfirmation($this->denormalizer->denormalize($data['DeliveryConfirmation'], \ShipStream\Ups\Api\Model\PackageServiceOptionsDeliveryConfirmation::class, 'json', $context));
+            $object->deliveryConfirmation = $this->denormalizer->denormalize($data['DeliveryConfirmation'], \ShipStream\Ups\Api\Model\PackageServiceOptionsDeliveryConfirmation::class, 'json', $context);
             unset($data['DeliveryConfirmation']);
         }
         if (\array_key_exists('DeclaredValue', $data)) {
-            $object->setDeclaredValue($this->denormalizer->denormalize($data['DeclaredValue'], \ShipStream\Ups\Api\Model\PackageServiceOptionsDeclaredValue::class, 'json', $context));
+            $object->declaredValue = $this->denormalizer->denormalize($data['DeclaredValue'], \ShipStream\Ups\Api\Model\PackageServiceOptionsDeclaredValue::class, 'json', $context);
             unset($data['DeclaredValue']);
         }
         if (\array_key_exists('COD', $data)) {
-            $object->setCOD($this->denormalizer->denormalize($data['COD'], \ShipStream\Ups\Api\Model\PackageServiceOptionsCOD::class, 'json', $context));
+            $object->cOD = $this->denormalizer->denormalize($data['COD'], \ShipStream\Ups\Api\Model\PackageServiceOptionsCOD::class, 'json', $context);
             unset($data['COD']);
         }
         if (\array_key_exists('AccessPointCOD', $data)) {
-            $object->setAccessPointCOD($this->denormalizer->denormalize($data['AccessPointCOD'], \ShipStream\Ups\Api\Model\PackageServiceOptionsAccessPointCOD::class, 'json', $context));
+            $object->accessPointCOD = $this->denormalizer->denormalize($data['AccessPointCOD'], \ShipStream\Ups\Api\Model\PackageServiceOptionsAccessPointCOD::class, 'json', $context);
             unset($data['AccessPointCOD']);
         }
         if (\array_key_exists('ShipperReleaseIndicator', $data)) {
-            $object->setShipperReleaseIndicator($data['ShipperReleaseIndicator']);
+            $object->shipperReleaseIndicator = $data['ShipperReleaseIndicator'];
             unset($data['ShipperReleaseIndicator']);
         }
         if (\array_key_exists('Notification', $data)) {
-            $object->setNotification($this->denormalizer->denormalize($data['Notification'], \ShipStream\Ups\Api\Model\PackageServiceOptionsNotification::class, 'json', $context));
+            $object->notification = $this->denormalizer->denormalize($data['Notification'], \ShipStream\Ups\Api\Model\PackageServiceOptionsNotification::class, 'json', $context);
             unset($data['Notification']);
         }
         if (\array_key_exists('HazMat', $data)) {
@@ -66,31 +66,31 @@ class PackagePackageServiceOptionsNormalizer implements DenormalizerInterface, N
             foreach ($data['HazMat'] as $value) {
                 $values[] = $this->denormalizer->denormalize($value, \ShipStream\Ups\Api\Model\PackageServiceOptionsHazMat::class, 'json', $context);
             }
-            $object->setHazMat($values);
+            $object->hazMat = $values;
             unset($data['HazMat']);
         }
         if (\array_key_exists('DryIce', $data)) {
-            $object->setDryIce($this->denormalizer->denormalize($data['DryIce'], \ShipStream\Ups\Api\Model\PackageServiceOptionsDryIce::class, 'json', $context));
+            $object->dryIce = $this->denormalizer->denormalize($data['DryIce'], \ShipStream\Ups\Api\Model\PackageServiceOptionsDryIce::class, 'json', $context);
             unset($data['DryIce']);
         }
         if (\array_key_exists('UPSPremiumCareIndicator', $data)) {
-            $object->setUPSPremiumCareIndicator($data['UPSPremiumCareIndicator']);
+            $object->uPSPremiumCareIndicator = $data['UPSPremiumCareIndicator'];
             unset($data['UPSPremiumCareIndicator']);
         }
         if (\array_key_exists('ProactiveIndicator', $data)) {
-            $object->setProactiveIndicator($data['ProactiveIndicator']);
+            $object->proactiveIndicator = $data['ProactiveIndicator'];
             unset($data['ProactiveIndicator']);
         }
         if (\array_key_exists('PackageIdentifier', $data)) {
-            $object->setPackageIdentifier($data['PackageIdentifier']);
+            $object->packageIdentifier = $data['PackageIdentifier'];
             unset($data['PackageIdentifier']);
         }
         if (\array_key_exists('ClinicalTrialsID', $data)) {
-            $object->setClinicalTrialsID($data['ClinicalTrialsID']);
+            $object->clinicalTrialsID = $data['ClinicalTrialsID'];
             unset($data['ClinicalTrialsID']);
         }
         if (\array_key_exists('RefrigerationIndicator', $data)) {
-            $object->setRefrigerationIndicator($data['RefrigerationIndicator']);
+            $object->refrigerationIndicator = $data['RefrigerationIndicator'];
             unset($data['RefrigerationIndicator']);
         }
         foreach ($data as $key => $value_1) {
@@ -103,50 +103,57 @@ class PackagePackageServiceOptionsNormalizer implements DenormalizerInterface, N
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('deliveryConfirmation') && null !== $data->getDeliveryConfirmation()) {
-            $dataArray['DeliveryConfirmation'] = $this->normalizer->normalize($data->getDeliveryConfirmation(), 'json', $context);
+        if (array_key_exists('deliveryConfirmation', get_object_vars($data)) && null !== ($data->deliveryConfirmation ?? null)) {
+            $normalized = $this->normalizer->normalize($data->deliveryConfirmation, 'json', $context);
+            $dataArray['DeliveryConfirmation'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
         }
-        if ($data->isInitialized('declaredValue') && null !== $data->getDeclaredValue()) {
-            $dataArray['DeclaredValue'] = $this->normalizer->normalize($data->getDeclaredValue(), 'json', $context);
+        if (array_key_exists('declaredValue', get_object_vars($data)) && null !== ($data->declaredValue ?? null)) {
+            $normalized_1 = $this->normalizer->normalize($data->declaredValue, 'json', $context);
+            $dataArray['DeclaredValue'] = \is_iterable($normalized_1) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
-        if ($data->isInitialized('cOD') && null !== $data->getCOD()) {
-            $dataArray['COD'] = $this->normalizer->normalize($data->getCOD(), 'json', $context);
+        if (array_key_exists('cOD', get_object_vars($data)) && null !== ($data->cOD ?? null)) {
+            $normalized_2 = $this->normalizer->normalize($data->cOD, 'json', $context);
+            $dataArray['COD'] = \is_iterable($normalized_2) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_2) : $normalized_2;
         }
-        if ($data->isInitialized('accessPointCOD') && null !== $data->getAccessPointCOD()) {
-            $dataArray['AccessPointCOD'] = $this->normalizer->normalize($data->getAccessPointCOD(), 'json', $context);
+        if (array_key_exists('accessPointCOD', get_object_vars($data)) && null !== ($data->accessPointCOD ?? null)) {
+            $normalized_3 = $this->normalizer->normalize($data->accessPointCOD, 'json', $context);
+            $dataArray['AccessPointCOD'] = \is_iterable($normalized_3) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_3) : $normalized_3;
         }
-        if ($data->isInitialized('shipperReleaseIndicator') && null !== $data->getShipperReleaseIndicator()) {
-            $dataArray['ShipperReleaseIndicator'] = $data->getShipperReleaseIndicator();
+        if (array_key_exists('shipperReleaseIndicator', get_object_vars($data)) && null !== ($data->shipperReleaseIndicator ?? null)) {
+            $dataArray['ShipperReleaseIndicator'] = $data->shipperReleaseIndicator;
         }
-        if ($data->isInitialized('notification') && null !== $data->getNotification()) {
-            $dataArray['Notification'] = $this->normalizer->normalize($data->getNotification(), 'json', $context);
+        if (array_key_exists('notification', get_object_vars($data)) && null !== ($data->notification ?? null)) {
+            $normalized_4 = $this->normalizer->normalize($data->notification, 'json', $context);
+            $dataArray['Notification'] = \is_iterable($normalized_4) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_4) : $normalized_4;
         }
-        if ($data->isInitialized('hazMat') && null !== $data->getHazMat()) {
+        if (array_key_exists('hazMat', get_object_vars($data)) && null !== ($data->hazMat ?? null)) {
             $values = [];
-            foreach ($data->getHazMat() as $value) {
-                $values[] = $this->normalizer->normalize($value, 'json', $context);
+            foreach ($data->hazMat as $value) {
+                $normalized_5 = $value === null ? null : $this->normalizer->normalize($value, 'json', $context);
+                $values[] = \is_iterable($normalized_5) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_5) : $normalized_5;
             }
             $dataArray['HazMat'] = $values;
         }
-        if ($data->isInitialized('dryIce') && null !== $data->getDryIce()) {
-            $dataArray['DryIce'] = $this->normalizer->normalize($data->getDryIce(), 'json', $context);
+        if (array_key_exists('dryIce', get_object_vars($data)) && null !== ($data->dryIce ?? null)) {
+            $normalized_6 = $this->normalizer->normalize($data->dryIce, 'json', $context);
+            $dataArray['DryIce'] = \is_iterable($normalized_6) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_6) : $normalized_6;
         }
-        if ($data->isInitialized('uPSPremiumCareIndicator') && null !== $data->getUPSPremiumCareIndicator()) {
-            $dataArray['UPSPremiumCareIndicator'] = $data->getUPSPremiumCareIndicator();
+        if (array_key_exists('uPSPremiumCareIndicator', get_object_vars($data)) && null !== ($data->uPSPremiumCareIndicator ?? null)) {
+            $dataArray['UPSPremiumCareIndicator'] = $data->uPSPremiumCareIndicator;
         }
-        if ($data->isInitialized('proactiveIndicator') && null !== $data->getProactiveIndicator()) {
-            $dataArray['ProactiveIndicator'] = $data->getProactiveIndicator();
+        if (array_key_exists('proactiveIndicator', get_object_vars($data)) && null !== ($data->proactiveIndicator ?? null)) {
+            $dataArray['ProactiveIndicator'] = $data->proactiveIndicator;
         }
-        if ($data->isInitialized('packageIdentifier') && null !== $data->getPackageIdentifier()) {
-            $dataArray['PackageIdentifier'] = $data->getPackageIdentifier();
+        if (array_key_exists('packageIdentifier', get_object_vars($data)) && null !== ($data->packageIdentifier ?? null)) {
+            $dataArray['PackageIdentifier'] = $data->packageIdentifier;
         }
-        if ($data->isInitialized('clinicalTrialsID') && null !== $data->getClinicalTrialsID()) {
-            $dataArray['ClinicalTrialsID'] = $data->getClinicalTrialsID();
+        if (array_key_exists('clinicalTrialsID', get_object_vars($data)) && null !== ($data->clinicalTrialsID ?? null)) {
+            $dataArray['ClinicalTrialsID'] = $data->clinicalTrialsID;
         }
-        if ($data->isInitialized('refrigerationIndicator') && null !== $data->getRefrigerationIndicator()) {
-            $dataArray['RefrigerationIndicator'] = $data->getRefrigerationIndicator();
+        if (array_key_exists('refrigerationIndicator', get_object_vars($data)) && null !== ($data->refrigerationIndicator ?? null)) {
+            $dataArray['RefrigerationIndicator'] = $data->refrigerationIndicator;
         }
-        foreach ($data as $key => $value_1) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value_1;
             }

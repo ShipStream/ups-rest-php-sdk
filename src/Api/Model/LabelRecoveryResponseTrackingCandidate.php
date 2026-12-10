@@ -2,40 +2,43 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class LabelRecoveryResponseTrackingCandidate extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class LabelRecoveryResponseTrackingCandidate implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Packaging Tracking Number  Only supported for the web small package shipment so only supported 18 digit
      *
      * @var string
      */
-    protected $trackingNumber;
+    public string $trackingNumber;
     /**
      * Destination postal code candidate
      *
      * @var string
      */
-    protected $destinationPostalCode;
+    public string $destinationPostalCode;
     /**
      * Destination country or territory code candidate, like US = USA, CA = Canada  Must be valid ups country or territory code
      *
      * @var string
      */
-    protected $destinationCountryCode;
+    public string $destinationCountryCode;
     /**
      * A range of time the package was picked up.
      *
      * @var TrackingCandidatePickupDateRange
      */
-    protected $pickupDateRange;
+    public TrackingCandidatePickupDateRange $pickupDateRange;
+    public function definedProperties(): array
+    {
+        return ['trackingNumber' => 'TrackingNumber', 'destinationPostalCode' => 'DestinationPostalCode', 'destinationCountryCode' => 'DestinationCountryCode', 'pickupDateRange' => 'PickupDateRange'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Packaging Tracking Number  Only supported for the web small package shipment so only supported 18 digit
      *
@@ -54,7 +57,6 @@ class LabelRecoveryResponseTrackingCandidate extends \ArrayObject
      */
     public function setTrackingNumber(string $trackingNumber): self
     {
-        $this->initialized['trackingNumber'] = true;
         $this->trackingNumber = $trackingNumber;
         return $this;
     }
@@ -76,7 +78,6 @@ class LabelRecoveryResponseTrackingCandidate extends \ArrayObject
      */
     public function setDestinationPostalCode(string $destinationPostalCode): self
     {
-        $this->initialized['destinationPostalCode'] = true;
         $this->destinationPostalCode = $destinationPostalCode;
         return $this;
     }
@@ -98,7 +99,6 @@ class LabelRecoveryResponseTrackingCandidate extends \ArrayObject
      */
     public function setDestinationCountryCode(string $destinationCountryCode): self
     {
-        $this->initialized['destinationCountryCode'] = true;
         $this->destinationCountryCode = $destinationCountryCode;
         return $this;
     }
@@ -120,7 +120,6 @@ class LabelRecoveryResponseTrackingCandidate extends \ArrayObject
      */
     public function setPickupDateRange(TrackingCandidatePickupDateRange $pickupDateRange): self
     {
-        $this->initialized['pickupDateRange'] = true;
         $this->pickupDateRange = $pickupDateRange;
         return $this;
     }

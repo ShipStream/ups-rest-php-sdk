@@ -27,22 +27,22 @@ class FreightPickupRequestExistingShipmentIDNormalizer implements DenormalizerIn
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\FreightPickupRequestExistingShipmentID();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\FreightPickupRequestExistingShipmentID();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('ShipmentNumber', $data)) {
-            $object->setShipmentNumber($data['ShipmentNumber']);
+            $object->shipmentNumber = $data['ShipmentNumber'];
             unset($data['ShipmentNumber']);
         }
         if (\array_key_exists('BOLID', $data)) {
-            $object->setBOLID($data['BOLID']);
+            $object->bOLID = $data['BOLID'];
             unset($data['BOLID']);
         }
         foreach ($data as $key => $value) {
@@ -55,9 +55,9 @@ class FreightPickupRequestExistingShipmentIDNormalizer implements DenormalizerIn
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['ShipmentNumber'] = $data->getShipmentNumber();
-        $dataArray['BOLID'] = $data->getBOLID();
-        foreach ($data as $key => $value) {
+        $dataArray['ShipmentNumber'] = $data->shipmentNumber;
+        $dataArray['BOLID'] = $data->bOLID;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

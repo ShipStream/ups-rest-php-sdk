@@ -2,28 +2,31 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class FreightRateResponseRate extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class FreightRateResponseRate implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Rate Type Container.
      *
      * @var RateType
      */
-    protected $type;
+    public RateType $type;
     /**
      * Factor Container.
      *
      * @var RateFactor
      */
-    protected $factor;
+    public RateFactor $factor;
+    public function definedProperties(): array
+    {
+        return ['type' => 'Type', 'factor' => 'Factor'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Rate Type Container.
      *
@@ -42,7 +45,6 @@ class FreightRateResponseRate extends \ArrayObject
      */
     public function setType(RateType $type): self
     {
-        $this->initialized['type'] = true;
         $this->type = $type;
         return $this;
     }
@@ -64,7 +66,6 @@ class FreightRateResponseRate extends \ArrayObject
      */
     public function setFactor(RateFactor $factor): self
     {
-        $this->initialized['factor'] = true;
         $this->factor = $factor;
         return $this;
     }

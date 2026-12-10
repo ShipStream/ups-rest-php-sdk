@@ -2,22 +2,17 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class XAVRequestRequest extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class XAVRequestRequest implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Not Used.
      *
      * @var string
      */
-    protected $subVersion;
+    public string $subVersion;
     /**
      * Identifies the optional processing to be performed. If not present or invalid value then an error will be sent back.
      * 
@@ -32,13 +27,21 @@ class XAVRequestRequest extends \ArrayObject
      *
      * @var string
      */
-    protected $requestOption;
+    public string $requestOption;
     /**
      * TransactionReference identifies transactions between client and server.
      *
      * @var RequestTransactionReference
      */
-    protected $transactionReference;
+    public RequestTransactionReference $transactionReference;
+    public function definedProperties(): array
+    {
+        return ['subVersion' => 'SubVersion', 'requestOption' => 'RequestOption', 'transactionReference' => 'TransactionReference'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Not Used.
      *
@@ -57,21 +60,19 @@ class XAVRequestRequest extends \ArrayObject
      */
     public function setSubVersion(string $subVersion): self
     {
-        $this->initialized['subVersion'] = true;
         $this->subVersion = $subVersion;
         return $this;
     }
     /**
      * Identifies the optional processing to be performed. If not present or invalid value then an error will be sent back.
-     * 
+     *
      * Valid values:
-     * 
+     *
      * - 1 - Address Validation
      * - 2 - Address Classification
      * - 3 - Address Validation and Address Classification.
-     * 
+     *
      * For a list of valid values, refer to Address Validation API Supported Countries or Territories in the Appendix.
-     * 
      *
      * @return string
      */
@@ -80,24 +81,22 @@ class XAVRequestRequest extends \ArrayObject
         return $this->requestOption;
     }
     /**
-    * Identifies the optional processing to be performed. If not present or invalid value then an error will be sent back.
-    
-    Valid values:
-    
-    - 1 - Address Validation
-    - 2 - Address Classification
-    - 3 - Address Validation and Address Classification.
-    
-    For a list of valid values, refer to Address Validation API Supported Countries or Territories in the Appendix.
-    
-    *
-    * @param string $requestOption
-    *
-    * @return self
-    */
+     * Identifies the optional processing to be performed. If not present or invalid value then an error will be sent back.
+     *
+     * Valid values:
+     *
+     * - 1 - Address Validation
+     * - 2 - Address Classification
+     * - 3 - Address Validation and Address Classification.
+     *
+     * For a list of valid values, refer to Address Validation API Supported Countries or Territories in the Appendix.
+     *
+     * @param string $requestOption
+     *
+     * @return self
+     */
     public function setRequestOption(string $requestOption): self
     {
-        $this->initialized['requestOption'] = true;
         $this->requestOption = $requestOption;
         return $this;
     }
@@ -119,7 +118,6 @@ class XAVRequestRequest extends \ArrayObject
      */
     public function setTransactionReference(RequestTransactionReference $transactionReference): self
     {
-        $this->initialized['transactionReference'] = true;
         $this->transactionReference = $transactionReference;
         return $this;
     }

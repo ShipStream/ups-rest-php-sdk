@@ -2,28 +2,31 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class PreAlertNotificationEMailMessage extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class PreAlertNotificationEMailMessage implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * EMailAddress where PreAlertNotification is sent.
      *
      * @var string
      */
-    protected $eMailAddress;
+    public string $eMailAddress;
     /**
      * This is used for notification when EMailAddress for PreAlertNotification is undeliverable.
      *
      * @var string
      */
-    protected $undeliverableEMailAddress;
+    public string $undeliverableEMailAddress;
+    public function definedProperties(): array
+    {
+        return ['eMailAddress' => 'EMailAddress', 'undeliverableEMailAddress' => 'UndeliverableEMailAddress'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * EMailAddress where PreAlertNotification is sent.
      *
@@ -42,7 +45,6 @@ class PreAlertNotificationEMailMessage extends \ArrayObject
      */
     public function setEMailAddress(string $eMailAddress): self
     {
-        $this->initialized['eMailAddress'] = true;
         $this->eMailAddress = $eMailAddress;
         return $this;
     }
@@ -64,7 +66,6 @@ class PreAlertNotificationEMailMessage extends \ArrayObject
      */
     public function setUndeliverableEMailAddress(string $undeliverableEMailAddress): self
     {
-        $this->initialized['undeliverableEMailAddress'] = true;
         $this->undeliverableEMailAddress = $undeliverableEMailAddress;
         return $this;
     }

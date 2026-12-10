@@ -2,22 +2,17 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class CommodityDimensions extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class CommodityDimensions implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * UnitOfMeasurement Container.
      *
      * @var DimensionsUnitOfMeasurement
      */
-    protected $unitOfMeasurement;
+    public DimensionsUnitOfMeasurement $unitOfMeasurement;
     /**
      * The length of the line item used to determine dimensional weight.
      * Valid characters: 0-9 and "." (Decimal point).
@@ -30,21 +25,29 @@ class CommodityDimensions extends \ArrayObject
      *
      * @var string
      */
-    protected $length;
+    public string $length;
     /**
      * The width of the line item used to determine dimensional weight.
      * Format: See Length Description.
      *
      * @var string
      */
-    protected $width;
+    public string $width;
     /**
      * The height of the line item used to determine dimensional weight.
      * Format: See Length Description.
      *
      * @var string
      */
-    protected $height;
+    public string $height;
+    public function definedProperties(): array
+    {
+        return ['unitOfMeasurement' => 'UnitOfMeasurement', 'length' => 'Length', 'width' => 'Width', 'height' => 'Height'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * UnitOfMeasurement Container.
      *
@@ -63,7 +66,6 @@ class CommodityDimensions extends \ArrayObject
      */
     public function setUnitOfMeasurement(DimensionsUnitOfMeasurement $unitOfMeasurement): self
     {
-        $this->initialized['unitOfMeasurement'] = true;
         $this->unitOfMeasurement = $unitOfMeasurement;
         return $this;
     }
@@ -84,22 +86,21 @@ class CommodityDimensions extends \ArrayObject
         return $this->length;
     }
     /**
-    * The length of the line item used to determine dimensional weight.
-    Valid characters: 0-9 and "." (Decimal point). 
-    Maximum of 2 digits after the decimal. 
-    Maximum field length: 16 characters. The decimal ".", does not count as a character.
-    Examples:
-    ##############.##
-    ###############.#
-    ################
-    *
-    * @param string $length
-    *
-    * @return self
-    */
+     * The length of the line item used to determine dimensional weight.
+     * Valid characters: 0-9 and "." (Decimal point).
+     * Maximum of 2 digits after the decimal.
+     * Maximum field length: 16 characters. The decimal ".", does not count as a character.
+     * Examples:
+     * ##############.##
+     * ###############.#
+     * ################
+     *
+     * @param string $length
+     *
+     * @return self
+     */
     public function setLength(string $length): self
     {
-        $this->initialized['length'] = true;
         $this->length = $length;
         return $this;
     }
@@ -114,16 +115,15 @@ class CommodityDimensions extends \ArrayObject
         return $this->width;
     }
     /**
-    * The width of the line item used to determine dimensional weight. 
-    Format: See Length Description.
-    *
-    * @param string $width
-    *
-    * @return self
-    */
+     * The width of the line item used to determine dimensional weight.
+     * Format: See Length Description.
+     *
+     * @param string $width
+     *
+     * @return self
+     */
     public function setWidth(string $width): self
     {
-        $this->initialized['width'] = true;
         $this->width = $width;
         return $this;
     }
@@ -138,16 +138,15 @@ class CommodityDimensions extends \ArrayObject
         return $this->height;
     }
     /**
-    * The height of the line item used to determine dimensional weight.
-    Format: See Length Description.
-    *
-    * @param string $height
-    *
-    * @return self
-    */
+     * The height of the line item used to determine dimensional weight.
+     * Format: See Length Description.
+     *
+     * @param string $height
+     *
+     * @return self
+     */
     public function setHeight(string $height): self
     {
-        $this->initialized['height'] = true;
         $this->height = $height;
         return $this;
     }

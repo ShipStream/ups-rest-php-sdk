@@ -27,22 +27,22 @@ class AccessPointInformationPrivateNetworkListNormalizer implements Denormalizer
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\AccessPointInformationPrivateNetworkList();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
-        }
-        $object = new \ShipStream\Ups\Api\Model\AccessPointInformationPrivateNetworkList();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
         }
         if (\array_key_exists('PrivateNetwork', $data)) {
             $values = [];
             foreach ($data['PrivateNetwork'] as $value) {
                 $values[] = $this->denormalizer->denormalize($value, \ShipStream\Ups\Api\Model\PrivateNetworkListPrivateNetwork::class, 'json', $context);
             }
-            $object->setPrivateNetwork($values);
+            $object->privateNetwork = $values;
             unset($data['PrivateNetwork']);
         }
         foreach ($data as $key => $value_1) {
@@ -55,12 +55,16 @@ class AccessPointInformationPrivateNetworkListNormalizer implements Denormalizer
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $values = [];
-        foreach ($data->getPrivateNetwork() as $value) {
-            $values[] = $this->normalizer->normalize($value, 'json', $context);
+        $values = null;
+        if (null !== $data->privateNetwork) {
+            $values = [];
+            foreach ($data->privateNetwork as $value) {
+                $normalized = $value === null ? null : $this->normalizer->normalize($value, 'json', $context);
+                $values[] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
+            }
         }
         $dataArray['PrivateNetwork'] = $values;
-        foreach ($data as $key => $value_1) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value_1;
             }

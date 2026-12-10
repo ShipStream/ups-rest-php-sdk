@@ -2,34 +2,37 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class PackageServiceOptionsDryIce extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class PackageServiceOptionsDryIce implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Regulation set for dryIce Shipment. Valid values: CFR = HazMat regulated by US Dept. of Transportation within the U.S. or ground shipments to Canada, IATA= Worldwide Air movement.  The following values are valid: IATA, CFR.
      *
      * @var string
      */
-    protected $regulationSet;
+    public string $regulationSet;
     /**
      * Container for Dry Ice weight.
      *
      * @var DryIceDryIceWeight
      */
-    protected $dryIceWeight;
+    public DryIceDryIceWeight $dryIceWeight;
     /**
      * Presence/Absence Indicator. Any value inside is ignored. Relevant only in CFR regulation set. If present it is used to designate the dry Ice is for any medical use and rates are adjusted for DryIce weight more than 2.5 Kgs or 5.7 Lbs.
      *
      * @var string
      */
-    protected $medicalUseIndicator;
+    public string $medicalUseIndicator;
+    public function definedProperties(): array
+    {
+        return ['regulationSet' => 'RegulationSet', 'dryIceWeight' => 'DryIceWeight', 'medicalUseIndicator' => 'MedicalUseIndicator'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Regulation set for dryIce Shipment. Valid values: CFR = HazMat regulated by US Dept. of Transportation within the U.S. or ground shipments to Canada, IATA= Worldwide Air movement.  The following values are valid: IATA, CFR.
      *
@@ -48,7 +51,6 @@ class PackageServiceOptionsDryIce extends \ArrayObject
      */
     public function setRegulationSet(string $regulationSet): self
     {
-        $this->initialized['regulationSet'] = true;
         $this->regulationSet = $regulationSet;
         return $this;
     }
@@ -70,7 +72,6 @@ class PackageServiceOptionsDryIce extends \ArrayObject
      */
     public function setDryIceWeight(DryIceDryIceWeight $dryIceWeight): self
     {
-        $this->initialized['dryIceWeight'] = true;
         $this->dryIceWeight = $dryIceWeight;
         return $this;
     }
@@ -92,7 +93,6 @@ class PackageServiceOptionsDryIce extends \ArrayObject
      */
     public function setMedicalUseIndicator(string $medicalUseIndicator): self
     {
-        $this->initialized['medicalUseIndicator'] = true;
         $this->medicalUseIndicator = $medicalUseIndicator;
         return $this;
     }

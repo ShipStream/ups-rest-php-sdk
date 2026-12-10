@@ -2,16 +2,11 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class RateResultChargeDetail extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class RateResultChargeDetail implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Indicates the general charge type
      * - A = ACCESSORIAL TYPE
@@ -20,7 +15,7 @@ class RateResultChargeDetail extends \ArrayObject
      *
      * @var string
      */
-    protected $chargeCode;
+    public string $chargeCode;
     /**
      * Description of each charge.The possible descriptions are:
      * - BASE CHARGE
@@ -32,25 +27,33 @@ class RateResultChargeDetail extends \ArrayObject
      *
      * @var string
      */
-    protected $chargeDescription;
+    public string $chargeDescription;
     /**
      * Monetary value of the charge.
      *
      * @var string
      */
-    protected $chargeAmount;
+    public string $chargeAmount;
     /**
      * Monetary value of the incented charge. Only present if 1. UserLevelDiscountIndicator = Y and User Level Promotion is applied to the pickup or 2 .if any incentive rate is applied to the pickup and SubVersion on the request is greater than or equal to 1707.
      *
      * @var string
      */
-    protected $incentedAmount;
+    public string $incentedAmount;
     /**
      * Monetary value of the tax if apply.
      *
      * @var string
      */
-    protected $taxAmount;
+    public string $taxAmount;
+    public function definedProperties(): array
+    {
+        return ['chargeCode' => 'ChargeCode', 'chargeDescription' => 'ChargeDescription', 'chargeAmount' => 'ChargeAmount', 'incentedAmount' => 'IncentedAmount', 'taxAmount' => 'TaxAmount'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Indicates the general charge type
      * - A = ACCESSORIAL TYPE
@@ -64,18 +67,17 @@ class RateResultChargeDetail extends \ArrayObject
         return $this->chargeCode;
     }
     /**
-    * Indicates the general charge type
-    - A = ACCESSORIAL TYPE
-    - B = BASE CHARGE TYPE
-    - S = SURCHARGE TYPE
-    *
-    * @param string $chargeCode
-    *
-    * @return self
-    */
+     * Indicates the general charge type
+     * - A = ACCESSORIAL TYPE
+     * - B = BASE CHARGE TYPE
+     * - S = SURCHARGE TYPE
+     *
+     * @param string $chargeCode
+     *
+     * @return self
+     */
     public function setChargeCode(string $chargeCode): self
     {
-        $this->initialized['chargeCode'] = true;
         $this->chargeCode = $chargeCode;
         return $this;
     }
@@ -95,21 +97,20 @@ class RateResultChargeDetail extends \ArrayObject
         return $this->chargeDescription;
     }
     /**
-    * Description of each charge.The possible descriptions are:
-    - BASE CHARGE
-    - EXTENDED AREA SURCHARGE
-    - FUEL SURCHARGE
-    - REMOTE AREA SURCHARGE
-    - RESIDENTIAL SURCHARGE
-    - SATURDAY ON-CALL STOP CHARGE
-    *
-    * @param string $chargeDescription
-    *
-    * @return self
-    */
+     * Description of each charge.The possible descriptions are:
+     * - BASE CHARGE
+     * - EXTENDED AREA SURCHARGE
+     * - FUEL SURCHARGE
+     * - REMOTE AREA SURCHARGE
+     * - RESIDENTIAL SURCHARGE
+     * - SATURDAY ON-CALL STOP CHARGE
+     *
+     * @param string $chargeDescription
+     *
+     * @return self
+     */
     public function setChargeDescription(string $chargeDescription): self
     {
-        $this->initialized['chargeDescription'] = true;
         $this->chargeDescription = $chargeDescription;
         return $this;
     }
@@ -131,7 +132,6 @@ class RateResultChargeDetail extends \ArrayObject
      */
     public function setChargeAmount(string $chargeAmount): self
     {
-        $this->initialized['chargeAmount'] = true;
         $this->chargeAmount = $chargeAmount;
         return $this;
     }
@@ -153,7 +153,6 @@ class RateResultChargeDetail extends \ArrayObject
      */
     public function setIncentedAmount(string $incentedAmount): self
     {
-        $this->initialized['incentedAmount'] = true;
         $this->incentedAmount = $incentedAmount;
         return $this;
     }
@@ -175,7 +174,6 @@ class RateResultChargeDetail extends \ArrayObject
      */
     public function setTaxAmount(string $taxAmount): self
     {
-        $this->initialized['taxAmount'] = true;
         $this->taxAmount = $taxAmount;
         return $this;
     }

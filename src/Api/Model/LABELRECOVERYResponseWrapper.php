@@ -2,22 +2,25 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class LABELRECOVERYResponseWrapper extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class LABELRECOVERYResponseWrapper implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Response for the Label recovery request  Validates the date range and label being present. Also if the shipment is return or not
      *
      * @var LabelRecoveryResponse
      */
-    protected $labelRecoveryResponse;
+    public LabelRecoveryResponse $labelRecoveryResponse;
+    public function definedProperties(): array
+    {
+        return ['labelRecoveryResponse' => 'LabelRecoveryResponse'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Response for the Label recovery request  Validates the date range and label being present. Also if the shipment is return or not
      *
@@ -36,7 +39,6 @@ class LABELRECOVERYResponseWrapper extends \ArrayObject
      */
     public function setLabelRecoveryResponse(LabelRecoveryResponse $labelRecoveryResponse): self
     {
-        $this->initialized['labelRecoveryResponse'] = true;
         $this->labelRecoveryResponse = $labelRecoveryResponse;
         return $this;
     }

@@ -2,16 +2,11 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class DropOffFacilitiesDistance extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class DropOffFacilitiesDistance implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Distance from origin address. Distance based on distance UOM in request.
      * 
@@ -19,17 +14,25 @@ class DropOffFacilitiesDistance extends \ArrayObject
      *
      * @var string
      */
-    protected $value;
+    public string $value;
     /**
      * Unit Of Measure.
      * Example: MI or KM
      *
      * @var string
      */
-    protected $unitOfMeasurement;
+    public string $unitOfMeasurement;
+    public function definedProperties(): array
+    {
+        return ['value' => 'Value', 'unitOfMeasurement' => 'UnitOfMeasurement'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Distance from origin address. Distance based on distance UOM in request.
-     * 
+     *
      * Numeric value up to 200 and .2 decimal positions. Distance will be retuned for drop off location search by proximity order.
      *
      * @return string
@@ -39,17 +42,16 @@ class DropOffFacilitiesDistance extends \ArrayObject
         return $this->value;
     }
     /**
-    * Distance from origin address. Distance based on distance UOM in request.
-    
-    Numeric value up to 200 and .2 decimal positions. Distance will be retuned for drop off location search by proximity order.
-    *
-    * @param string $value
-    *
-    * @return self
-    */
+     * Distance from origin address. Distance based on distance UOM in request.
+     *
+     * Numeric value up to 200 and .2 decimal positions. Distance will be retuned for drop off location search by proximity order.
+     *
+     * @param string $value
+     *
+     * @return self
+     */
     public function setValue(string $value): self
     {
-        $this->initialized['value'] = true;
         $this->value = $value;
         return $this;
     }
@@ -64,16 +66,15 @@ class DropOffFacilitiesDistance extends \ArrayObject
         return $this->unitOfMeasurement;
     }
     /**
-    * Unit Of Measure.
-    Example: MI or KM
-    *
-    * @param string $unitOfMeasurement
-    *
-    * @return self
-    */
+     * Unit Of Measure.
+     * Example: MI or KM
+     *
+     * @param string $unitOfMeasurement
+     *
+     * @return self
+     */
     public function setUnitOfMeasurement(string $unitOfMeasurement): self
     {
-        $this->initialized['unitOfMeasurement'] = true;
         $this->unitOfMeasurement = $unitOfMeasurement;
         return $this;
     }

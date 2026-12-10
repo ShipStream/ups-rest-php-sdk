@@ -2,34 +2,37 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class FreightRateCODRemitTo extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class FreightRateCODRemitTo implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * The payee company name for the COD charges.
      *
      * @var string
      */
-    protected $name;
+    public string $name;
     /**
      * Address Container.
      *
      * @var RemitToAddress
      */
-    protected $address;
+    public RemitToAddress $address;
     /**
      * Payee contact name for the COD charges.
      *
      * @var string
      */
-    protected $attentionName;
+    public string $attentionName;
+    public function definedProperties(): array
+    {
+        return ['name' => 'Name', 'address' => 'Address', 'attentionName' => 'AttentionName'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * The payee company name for the COD charges.
      *
@@ -48,7 +51,6 @@ class FreightRateCODRemitTo extends \ArrayObject
      */
     public function setName(string $name): self
     {
-        $this->initialized['name'] = true;
         $this->name = $name;
         return $this;
     }
@@ -70,7 +72,6 @@ class FreightRateCODRemitTo extends \ArrayObject
      */
     public function setAddress(RemitToAddress $address): self
     {
-        $this->initialized['address'] = true;
         $this->address = $address;
         return $this;
     }
@@ -92,7 +93,6 @@ class FreightRateCODRemitTo extends \ArrayObject
      */
     public function setAttentionName(string $attentionName): self
     {
-        $this->initialized['attentionName'] = true;
         $this->attentionName = $attentionName;
         return $this;
     }

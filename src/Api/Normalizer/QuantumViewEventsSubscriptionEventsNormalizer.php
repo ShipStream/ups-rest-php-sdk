@@ -27,30 +27,30 @@ class QuantumViewEventsSubscriptionEventsNormalizer implements DenormalizerInter
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\QuantumViewEventsSubscriptionEvents();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\QuantumViewEventsSubscriptionEvents();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('Name', $data)) {
-            $object->setName($data['Name']);
+            $object->name = $data['Name'];
             unset($data['Name']);
         }
         if (\array_key_exists('Number', $data)) {
-            $object->setNumber($data['Number']);
+            $object->number = $data['Number'];
             unset($data['Number']);
         }
         if (\array_key_exists('SubscriptionStatus', $data)) {
-            $object->setSubscriptionStatus($this->denormalizer->denormalize($data['SubscriptionStatus'], \ShipStream\Ups\Api\Model\SubscriptionEventsSubscriptionStatus::class, 'json', $context));
+            $object->subscriptionStatus = $this->denormalizer->denormalize($data['SubscriptionStatus'], \ShipStream\Ups\Api\Model\SubscriptionEventsSubscriptionStatus::class, 'json', $context);
             unset($data['SubscriptionStatus']);
         }
         if (\array_key_exists('DateRange', $data)) {
-            $object->setDateRange($this->denormalizer->denormalize($data['DateRange'], \ShipStream\Ups\Api\Model\SubscriptionEventsDateRange::class, 'json', $context));
+            $object->dateRange = $this->denormalizer->denormalize($data['DateRange'], \ShipStream\Ups\Api\Model\SubscriptionEventsDateRange::class, 'json', $context);
             unset($data['DateRange']);
         }
         if (\array_key_exists('SubscriptionFile', $data)) {
@@ -58,7 +58,7 @@ class QuantumViewEventsSubscriptionEventsNormalizer implements DenormalizerInter
             foreach ($data['SubscriptionFile'] as $value) {
                 $values[] = $this->denormalizer->denormalize($value, \ShipStream\Ups\Api\Model\SubscriptionEventsSubscriptionFile::class, 'json', $context);
             }
-            $object->setSubscriptionFile($values);
+            $object->subscriptionFile = $values;
             unset($data['SubscriptionFile']);
         }
         foreach ($data as $key => $value_1) {
@@ -71,24 +71,27 @@ class QuantumViewEventsSubscriptionEventsNormalizer implements DenormalizerInter
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('name') && null !== $data->getName()) {
-            $dataArray['Name'] = $data->getName();
+        if (array_key_exists('name', get_object_vars($data)) && null !== ($data->name ?? null)) {
+            $dataArray['Name'] = $data->name;
         }
-        if ($data->isInitialized('number') && null !== $data->getNumber()) {
-            $dataArray['Number'] = $data->getNumber();
+        if (array_key_exists('number', get_object_vars($data)) && null !== ($data->number ?? null)) {
+            $dataArray['Number'] = $data->number;
         }
-        $dataArray['SubscriptionStatus'] = $this->normalizer->normalize($data->getSubscriptionStatus(), 'json', $context);
-        if ($data->isInitialized('dateRange') && null !== $data->getDateRange()) {
-            $dataArray['DateRange'] = $this->normalizer->normalize($data->getDateRange(), 'json', $context);
+        $normalized = $data->subscriptionStatus === null ? null : $this->normalizer->normalize($data->subscriptionStatus, 'json', $context);
+        $dataArray['SubscriptionStatus'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
+        if (array_key_exists('dateRange', get_object_vars($data)) && null !== ($data->dateRange ?? null)) {
+            $normalized_1 = $this->normalizer->normalize($data->dateRange, 'json', $context);
+            $dataArray['DateRange'] = \is_iterable($normalized_1) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
-        if ($data->isInitialized('subscriptionFile') && null !== $data->getSubscriptionFile()) {
+        if (array_key_exists('subscriptionFile', get_object_vars($data)) && null !== ($data->subscriptionFile ?? null)) {
             $values = [];
-            foreach ($data->getSubscriptionFile() as $value) {
-                $values[] = $this->normalizer->normalize($value, 'json', $context);
+            foreach ($data->subscriptionFile as $value) {
+                $normalized_2 = $value === null ? null : $this->normalizer->normalize($value, 'json', $context);
+                $values[] = \is_iterable($normalized_2) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_2) : $normalized_2;
             }
             $dataArray['SubscriptionFile'] = $values;
         }
-        foreach ($data as $key => $value_1) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value_1;
             }

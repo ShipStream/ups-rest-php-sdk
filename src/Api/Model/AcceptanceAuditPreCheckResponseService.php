@@ -2,22 +2,25 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class AcceptanceAuditPreCheckResponseService extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class AcceptanceAuditPreCheckResponseService implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * UPS service type code.
      *
      * @var string
      */
-    protected $code;
+    public string $code;
+    public function definedProperties(): array
+    {
+        return ['code' => 'Code'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * UPS service type code.
      *
@@ -36,7 +39,6 @@ class AcceptanceAuditPreCheckResponseService extends \ArrayObject
      */
     public function setCode(string $code): self
     {
-        $this->initialized['code'] = true;
         $this->code = $code;
         return $this;
     }

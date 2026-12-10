@@ -2,46 +2,49 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class ShipmentChargesItemizedCharges extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class ShipmentChargesItemizedCharges implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Identification code for itemized charge.
      *
      * @var string
      */
-    protected $code;
+    public string $code;
     /**
      * Description of Itemized Charge that had been charged.
      *
      * @var string
      */
-    protected $description;
+    public string $description;
     /**
      * Itemized Charges currency code type. The currency code used in the Shipment request is returned.
      *
      * @var string
      */
-    protected $currencyCode;
+    public string $currencyCode;
     /**
      * Itemized Charges value amount.  Valid values are from 0 to 99999999999999.99
      *
      * @var string
      */
-    protected $monetaryValue;
+    public string $monetaryValue;
     /**
      * The sub-type of ItemizedCharges type.
      *
      * @var string
      */
-    protected $subType;
+    public string $subType;
+    public function definedProperties(): array
+    {
+        return ['code' => 'Code', 'description' => 'Description', 'currencyCode' => 'CurrencyCode', 'monetaryValue' => 'MonetaryValue', 'subType' => 'SubType'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Identification code for itemized charge.
      *
@@ -60,7 +63,6 @@ class ShipmentChargesItemizedCharges extends \ArrayObject
      */
     public function setCode(string $code): self
     {
-        $this->initialized['code'] = true;
         $this->code = $code;
         return $this;
     }
@@ -82,7 +84,6 @@ class ShipmentChargesItemizedCharges extends \ArrayObject
      */
     public function setDescription(string $description): self
     {
-        $this->initialized['description'] = true;
         $this->description = $description;
         return $this;
     }
@@ -104,7 +105,6 @@ class ShipmentChargesItemizedCharges extends \ArrayObject
      */
     public function setCurrencyCode(string $currencyCode): self
     {
-        $this->initialized['currencyCode'] = true;
         $this->currencyCode = $currencyCode;
         return $this;
     }
@@ -126,7 +126,6 @@ class ShipmentChargesItemizedCharges extends \ArrayObject
      */
     public function setMonetaryValue(string $monetaryValue): self
     {
-        $this->initialized['monetaryValue'] = true;
         $this->monetaryValue = $monetaryValue;
         return $this;
     }
@@ -148,7 +147,6 @@ class ShipmentChargesItemizedCharges extends \ArrayObject
      */
     public function setSubType(string $subType): self
     {
-        $this->initialized['subType'] = true;
         $this->subType = $subType;
         return $this;
     }

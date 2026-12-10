@@ -27,22 +27,22 @@ class FreightOptionsShipmentDetailNormalizer implements DenormalizerInterface, N
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\FreightOptionsShipmentDetail();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\FreightOptionsShipmentDetail();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('HazmatIndicator', $data)) {
-            $object->setHazmatIndicator($data['HazmatIndicator']);
+            $object->hazmatIndicator = $data['HazmatIndicator'];
             unset($data['HazmatIndicator']);
         }
         if (\array_key_exists('PalletInformation', $data)) {
-            $object->setPalletInformation($this->denormalizer->denormalize($data['PalletInformation'], \ShipStream\Ups\Api\Model\ShipmentDetailPalletInformation::class, 'json', $context));
+            $object->palletInformation = $this->denormalizer->denormalize($data['PalletInformation'], \ShipStream\Ups\Api\Model\ShipmentDetailPalletInformation::class, 'json', $context);
             unset($data['PalletInformation']);
         }
         foreach ($data as $key => $value) {
@@ -55,13 +55,14 @@ class FreightOptionsShipmentDetailNormalizer implements DenormalizerInterface, N
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('hazmatIndicator') && null !== $data->getHazmatIndicator()) {
-            $dataArray['HazmatIndicator'] = $data->getHazmatIndicator();
+        if (array_key_exists('hazmatIndicator', get_object_vars($data)) && null !== ($data->hazmatIndicator ?? null)) {
+            $dataArray['HazmatIndicator'] = $data->hazmatIndicator;
         }
-        if ($data->isInitialized('palletInformation') && null !== $data->getPalletInformation()) {
-            $dataArray['PalletInformation'] = $this->normalizer->normalize($data->getPalletInformation(), 'json', $context);
+        if (array_key_exists('palletInformation', get_object_vars($data)) && null !== ($data->palletInformation ?? null)) {
+            $normalized = $this->normalizer->normalize($data->palletInformation, 'json', $context);
+            $dataArray['PalletInformation'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

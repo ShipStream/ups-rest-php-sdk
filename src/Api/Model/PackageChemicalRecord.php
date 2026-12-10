@@ -2,28 +2,23 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class PackageChemicalRecord extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class PackageChemicalRecord implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Identifies the Chemcial Record.
      *
      * @var string
      */
-    protected $chemicalRecordIdentifier;
+    public string $chemicalRecordIdentifier;
     /**
      * Required if CommodityRegulatedLevelCode = LQ or FR and if the field applies to the material by regulation. If reportable quantity is met, RQ should be entered.
      *
      * @var string
      */
-    protected $reportableQuantity;
+    public string $reportableQuantity;
     /**
      * This is the hazard class associated to the specified commodity.
      * 
@@ -32,7 +27,7 @@ class PackageChemicalRecord extends \ArrayObject
      *
      * @var string
      */
-    protected $classDivisionNumber;
+    public string $classDivisionNumber;
     /**
      * Required if CommodityRegulatedLevelCode = LQ or FR and if the field applies to the material by regulation.
      * 
@@ -41,7 +36,7 @@ class PackageChemicalRecord extends \ArrayObject
      *
      * @var string
      */
-    protected $subRiskClass;
+    public string $subRiskClass;
     /**
      * This is the ID number (UN/NA/ID) for the specified commodity.
      * 
@@ -51,7 +46,7 @@ class PackageChemicalRecord extends \ArrayObject
      *
      * @var string
      */
-    protected $iDNumber;
+    public string $iDNumber;
     /**
      * This is the packing group category associated to the specified commodity.
      * Required if CommodityRegulatedLevelCode = LQ or FR and if the field applies to the material by regulation. Must be shown in Roman Numerals.  Valid values are:
@@ -62,26 +57,26 @@ class PackageChemicalRecord extends \ArrayObject
      *
      * @var string
      */
-    protected $packagingGroupType;
+    public string $packagingGroupType;
     /**
      * Required if CommodityRegulatedLevelCode = LQ or FR. The numerical value of the mass capacity of the regulated good.
      *
      * @var string
      */
-    protected $quantity;
+    public string $quantity;
     /**
      * Required if CommodityRegulatedLevelCode = LQ or FR. The unit of measure used for the mass capacity of the regulated good.
      *    Example: ml, L, g, mg, kg, cylinder, pound, pint, quart, gallon, ounce etc.
      *
      * @var string
      */
-    protected $uOM;
+    public string $uOM;
     /**
      * The packing instructions related to the chemical record. Required if CommodityRegulatedLevelCode = LQ or FR and if the field applies to the material by regulation.
      *
      * @var string
      */
-    protected $packagingInstructionCode;
+    public string $packagingInstructionCode;
     /**
      * The Proper Shipping Name assigned by ADR, CFR or IATA.
      * 
@@ -89,7 +84,7 @@ class PackageChemicalRecord extends \ArrayObject
      *
      * @var string
      */
-    protected $properShippingName;
+    public string $properShippingName;
     /**
      * The technical name (when required) for the specified commodity.
      * 
@@ -97,7 +92,7 @@ class PackageChemicalRecord extends \ArrayObject
      *
      * @var string
      */
-    protected $technicalName;
+    public string $technicalName;
     /**
      * Additional remarks or special provision information. Required if CommodityRegulatedLevelCode = LQ or FR and if the field applies to the material by regulation.
      * 
@@ -106,14 +101,14 @@ class PackageChemicalRecord extends \ArrayObject
      *
      * @var string
      */
-    protected $additionalDescription;
+    public string $additionalDescription;
     /**
      * The package type code identifying the type of packaging used for the commodity. (Ex: Fiberboard Box).
      * Required if CommodityRegulatedLevelCode = LQ or FR.
      *
      * @var string
      */
-    protected $packagingType;
+    public string $packagingType;
     /**
      * Defines the type of label that is required on the package for the commodity.
      * 
@@ -121,7 +116,7 @@ class PackageChemicalRecord extends \ArrayObject
      *
      * @var string
      */
-    protected $hazardLabelRequired;
+    public string $hazardLabelRequired;
     /**
      * The number of pieces of the specific commodity.
      * 
@@ -129,7 +124,7 @@ class PackageChemicalRecord extends \ArrayObject
      *
      * @var string
      */
-    protected $packagingTypeQuantity;
+    public string $packagingTypeQuantity;
     /**
      * Indicates the type of commodity.  Valid values: LR, FR, LQ, EQ
      * 
@@ -140,25 +135,33 @@ class PackageChemicalRecord extends \ArrayObject
      *
      * @var string
      */
-    protected $commodityRegulatedLevelCode;
+    public string $commodityRegulatedLevelCode;
     /**
      * Transport Category.  Valid values: 0 to 4
      *
      * @var string
      */
-    protected $transportCategory;
+    public string $transportCategory;
     /**
      * Defines what is restricted to pass through a tunnel.
      *
      * @var string
      */
-    protected $tunnelRestrictionCode;
+    public string $tunnelRestrictionCode;
     /**
      * Indicates the hazmat shipment/package is all packed in one.
      *
      * @var string
      */
-    protected $allPackedInOneIndicator;
+    public string $allPackedInOneIndicator;
+    public function definedProperties(): array
+    {
+        return ['chemicalRecordIdentifier' => 'ChemicalRecordIdentifier', 'reportableQuantity' => 'ReportableQuantity', 'classDivisionNumber' => 'ClassDivisionNumber', 'subRiskClass' => 'SubRiskClass', 'iDNumber' => 'IDNumber', 'packagingGroupType' => 'PackagingGroupType', 'quantity' => 'Quantity', 'uOM' => 'UOM', 'packagingInstructionCode' => 'PackagingInstructionCode', 'properShippingName' => 'ProperShippingName', 'technicalName' => 'TechnicalName', 'additionalDescription' => 'AdditionalDescription', 'packagingType' => 'PackagingType', 'hazardLabelRequired' => 'HazardLabelRequired', 'packagingTypeQuantity' => 'PackagingTypeQuantity', 'commodityRegulatedLevelCode' => 'CommodityRegulatedLevelCode', 'transportCategory' => 'TransportCategory', 'tunnelRestrictionCode' => 'TunnelRestrictionCode', 'allPackedInOneIndicator' => 'AllPackedInOneIndicator'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Identifies the Chemcial Record.
      *
@@ -177,7 +180,6 @@ class PackageChemicalRecord extends \ArrayObject
      */
     public function setChemicalRecordIdentifier(string $chemicalRecordIdentifier): self
     {
-        $this->initialized['chemicalRecordIdentifier'] = true;
         $this->chemicalRecordIdentifier = $chemicalRecordIdentifier;
         return $this;
     }
@@ -199,15 +201,13 @@ class PackageChemicalRecord extends \ArrayObject
      */
     public function setReportableQuantity(string $reportableQuantity): self
     {
-        $this->initialized['reportableQuantity'] = true;
         $this->reportableQuantity = $reportableQuantity;
         return $this;
     }
     /**
      * This is the hazard class associated to the specified commodity.
-     * 
+     *
      * Required if CommodityRegulatedLevelCode is 'LQ' or 'FR'
-     * 
      *
      * @return string
      */
@@ -216,26 +216,23 @@ class PackageChemicalRecord extends \ArrayObject
         return $this->classDivisionNumber;
     }
     /**
-    * This is the hazard class associated to the specified commodity.
-    
-    Required if CommodityRegulatedLevelCode is 'LQ' or 'FR'
-    
-    *
-    * @param string $classDivisionNumber
-    *
-    * @return self
-    */
+     * This is the hazard class associated to the specified commodity.
+     *
+     * Required if CommodityRegulatedLevelCode is 'LQ' or 'FR'
+     *
+     * @param string $classDivisionNumber
+     *
+     * @return self
+     */
     public function setClassDivisionNumber(string $classDivisionNumber): self
     {
-        $this->initialized['classDivisionNumber'] = true;
         $this->classDivisionNumber = $classDivisionNumber;
         return $this;
     }
     /**
      * Required if CommodityRegulatedLevelCode = LQ or FR and if the field applies to the material by regulation.
-     * 
+     *
      * Secondary hazardous characteristics of a package. (There can be more than one – separate each with a comma).
-     * 
      *
      * @return string
      */
@@ -244,26 +241,24 @@ class PackageChemicalRecord extends \ArrayObject
         return $this->subRiskClass;
     }
     /**
-    * Required if CommodityRegulatedLevelCode = LQ or FR and if the field applies to the material by regulation. 
-    
-    Secondary hazardous characteristics of a package. (There can be more than one – separate each with a comma).
-    
-    *
-    * @param string $subRiskClass
-    *
-    * @return self
-    */
+     * Required if CommodityRegulatedLevelCode = LQ or FR and if the field applies to the material by regulation.
+     *
+     * Secondary hazardous characteristics of a package. (There can be more than one – separate each with a comma).
+     *
+     * @param string $subRiskClass
+     *
+     * @return self
+     */
     public function setSubRiskClass(string $subRiskClass): self
     {
-        $this->initialized['subRiskClass'] = true;
         $this->subRiskClass = $subRiskClass;
         return $this;
     }
     /**
      * This is the ID number (UN/NA/ID) for the specified commodity.
-     * 
+     *
      * Required if CommodityRegulatedLevelCode = LR, LQ or FR and if the field applies to the material by regulation.
-     * 
+     *
      * UN/NA/ID Identification Number assigned to the specified regulated good. (Include the UN/NA/ID as part of the entry).
      *
      * @return string
@@ -273,19 +268,18 @@ class PackageChemicalRecord extends \ArrayObject
         return $this->iDNumber;
     }
     /**
-    * This is the ID number (UN/NA/ID) for the specified commodity. 
-    
-    Required if CommodityRegulatedLevelCode = LR, LQ or FR and if the field applies to the material by regulation. 
-    
-    UN/NA/ID Identification Number assigned to the specified regulated good. (Include the UN/NA/ID as part of the entry).
-    *
-    * @param string $iDNumber
-    *
-    * @return self
-    */
+     * This is the ID number (UN/NA/ID) for the specified commodity.
+     *
+     * Required if CommodityRegulatedLevelCode = LR, LQ or FR and if the field applies to the material by regulation.
+     *
+     * UN/NA/ID Identification Number assigned to the specified regulated good. (Include the UN/NA/ID as part of the entry).
+     *
+     * @param string $iDNumber
+     *
+     * @return self
+     */
     public function setIDNumber(string $iDNumber): self
     {
-        $this->initialized['iDNumber'] = true;
         $this->iDNumber = $iDNumber;
         return $this;
     }
@@ -304,20 +298,19 @@ class PackageChemicalRecord extends \ArrayObject
         return $this->packagingGroupType;
     }
     /**
-    * This is the packing group category associated to the specified commodity. 
-    Required if CommodityRegulatedLevelCode = LQ or FR and if the field applies to the material by regulation. Must be shown in Roman Numerals.  Valid values are: 
-    I
-    II
-    III 
-    blank
-    *
-    * @param string $packagingGroupType
-    *
-    * @return self
-    */
+     * This is the packing group category associated to the specified commodity.
+     * Required if CommodityRegulatedLevelCode = LQ or FR and if the field applies to the material by regulation. Must be shown in Roman Numerals.  Valid values are:
+     * I
+     * II
+     * III
+     * blank
+     *
+     * @param string $packagingGroupType
+     *
+     * @return self
+     */
     public function setPackagingGroupType(string $packagingGroupType): self
     {
-        $this->initialized['packagingGroupType'] = true;
         $this->packagingGroupType = $packagingGroupType;
         return $this;
     }
@@ -339,7 +332,6 @@ class PackageChemicalRecord extends \ArrayObject
      */
     public function setQuantity(string $quantity): self
     {
-        $this->initialized['quantity'] = true;
         $this->quantity = $quantity;
         return $this;
     }
@@ -354,16 +346,15 @@ class PackageChemicalRecord extends \ArrayObject
         return $this->uOM;
     }
     /**
-    * Required if CommodityRegulatedLevelCode = LQ or FR. The unit of measure used for the mass capacity of the regulated good.
-      Example: ml, L, g, mg, kg, cylinder, pound, pint, quart, gallon, ounce etc.
-    *
-    * @param string $uOM
-    *
-    * @return self
-    */
+     * Required if CommodityRegulatedLevelCode = LQ or FR. The unit of measure used for the mass capacity of the regulated good.
+     *    Example: ml, L, g, mg, kg, cylinder, pound, pint, quart, gallon, ounce etc.
+     *
+     * @param string $uOM
+     *
+     * @return self
+     */
     public function setUOM(string $uOM): self
     {
-        $this->initialized['uOM'] = true;
         $this->uOM = $uOM;
         return $this;
     }
@@ -385,13 +376,12 @@ class PackageChemicalRecord extends \ArrayObject
      */
     public function setPackagingInstructionCode(string $packagingInstructionCode): self
     {
-        $this->initialized['packagingInstructionCode'] = true;
         $this->packagingInstructionCode = $packagingInstructionCode;
         return $this;
     }
     /**
      * The Proper Shipping Name assigned by ADR, CFR or IATA.
-     * 
+     *
      * Required if CommodityRegulatedLevelCode = LR, LQ or FR.
      *
      * @return string
@@ -401,23 +391,22 @@ class PackageChemicalRecord extends \ArrayObject
         return $this->properShippingName;
     }
     /**
-    * The Proper Shipping Name assigned by ADR, CFR or IATA. 
-    
-    Required if CommodityRegulatedLevelCode = LR, LQ or FR.
-    *
-    * @param string $properShippingName
-    *
-    * @return self
-    */
+     * The Proper Shipping Name assigned by ADR, CFR or IATA.
+     *
+     * Required if CommodityRegulatedLevelCode = LR, LQ or FR.
+     *
+     * @param string $properShippingName
+     *
+     * @return self
+     */
     public function setProperShippingName(string $properShippingName): self
     {
-        $this->initialized['properShippingName'] = true;
         $this->properShippingName = $properShippingName;
         return $this;
     }
     /**
      * The technical name (when required) for the specified commodity.
-     * 
+     *
      * Required if CommodityRegulatedLevelCode = LQ or FR and if the field applies to the material by regulation.
      *
      * @return string
@@ -427,25 +416,23 @@ class PackageChemicalRecord extends \ArrayObject
         return $this->technicalName;
     }
     /**
-    * The technical name (when required) for the specified commodity. 
-    
-    Required if CommodityRegulatedLevelCode = LQ or FR and if the field applies to the material by regulation.
-    *
-    * @param string $technicalName
-    *
-    * @return self
-    */
+     * The technical name (when required) for the specified commodity.
+     *
+     * Required if CommodityRegulatedLevelCode = LQ or FR and if the field applies to the material by regulation.
+     *
+     * @param string $technicalName
+     *
+     * @return self
+     */
     public function setTechnicalName(string $technicalName): self
     {
-        $this->initialized['technicalName'] = true;
         $this->technicalName = $technicalName;
         return $this;
     }
     /**
      * Additional remarks or special provision information. Required if CommodityRegulatedLevelCode = LQ or FR and if the field applies to the material by regulation.
-     * 
+     *
      * Additional information that may be required by regulation about a hazardous material, such as, “Limited Quantity”, DOT-SP numbers, EX numbers.
-     * 
      *
      * @return string
      */
@@ -454,18 +441,16 @@ class PackageChemicalRecord extends \ArrayObject
         return $this->additionalDescription;
     }
     /**
-    * Additional remarks or special provision information. Required if CommodityRegulatedLevelCode = LQ or FR and if the field applies to the material by regulation. 
-    
-    Additional information that may be required by regulation about a hazardous material, such as, “Limited Quantity”, DOT-SP numbers, EX numbers.
-    
-    *
-    * @param string $additionalDescription
-    *
-    * @return self
-    */
+     * Additional remarks or special provision information. Required if CommodityRegulatedLevelCode = LQ or FR and if the field applies to the material by regulation.
+     *
+     * Additional information that may be required by regulation about a hazardous material, such as, “Limited Quantity”, DOT-SP numbers, EX numbers.
+     *
+     * @param string $additionalDescription
+     *
+     * @return self
+     */
     public function setAdditionalDescription(string $additionalDescription): self
     {
-        $this->initialized['additionalDescription'] = true;
         $this->additionalDescription = $additionalDescription;
         return $this;
     }
@@ -480,22 +465,21 @@ class PackageChemicalRecord extends \ArrayObject
         return $this->packagingType;
     }
     /**
-    * The package type code identifying the type of packaging used for the commodity. (Ex: Fiberboard Box). 
-    Required if CommodityRegulatedLevelCode = LQ or FR.
-    *
-    * @param string $packagingType
-    *
-    * @return self
-    */
+     * The package type code identifying the type of packaging used for the commodity. (Ex: Fiberboard Box).
+     * Required if CommodityRegulatedLevelCode = LQ or FR.
+     *
+     * @param string $packagingType
+     *
+     * @return self
+     */
     public function setPackagingType(string $packagingType): self
     {
-        $this->initialized['packagingType'] = true;
         $this->packagingType = $packagingType;
         return $this;
     }
     /**
      * Defines the type of label that is required on the package for the commodity.
-     * 
+     *
      * Not applicable if CommodityRegulatedLevelCode = LR or EQ.
      *
      * @return string
@@ -505,23 +489,22 @@ class PackageChemicalRecord extends \ArrayObject
         return $this->hazardLabelRequired;
     }
     /**
-    * Defines the type of label that is required on the package for the commodity. 
-    
-    Not applicable if CommodityRegulatedLevelCode = LR or EQ.
-    *
-    * @param string $hazardLabelRequired
-    *
-    * @return self
-    */
+     * Defines the type of label that is required on the package for the commodity.
+     *
+     * Not applicable if CommodityRegulatedLevelCode = LR or EQ.
+     *
+     * @param string $hazardLabelRequired
+     *
+     * @return self
+     */
     public function setHazardLabelRequired(string $hazardLabelRequired): self
     {
-        $this->initialized['hazardLabelRequired'] = true;
         $this->hazardLabelRequired = $hazardLabelRequired;
         return $this;
     }
     /**
      * The number of pieces of the specific commodity.
-     * 
+     *
      * Required if CommodityRegulatedLevelCode = LQ or FR.  Valid values: 1 to 999
      *
      * @return string
@@ -531,23 +514,22 @@ class PackageChemicalRecord extends \ArrayObject
         return $this->packagingTypeQuantity;
     }
     /**
-    * The number of pieces of the specific commodity. 
-    
-    Required if CommodityRegulatedLevelCode = LQ or FR.  Valid values: 1 to 999
-    *
-    * @param string $packagingTypeQuantity
-    *
-    * @return self
-    */
+     * The number of pieces of the specific commodity.
+     *
+     * Required if CommodityRegulatedLevelCode = LQ or FR.  Valid values: 1 to 999
+     *
+     * @param string $packagingTypeQuantity
+     *
+     * @return self
+     */
     public function setPackagingTypeQuantity(string $packagingTypeQuantity): self
     {
-        $this->initialized['packagingTypeQuantity'] = true;
         $this->packagingTypeQuantity = $packagingTypeQuantity;
         return $this;
     }
     /**
      * Indicates the type of commodity.  Valid values: LR, FR, LQ, EQ
-     * 
+     *
      * FR = Fully Regulated
      * LQ = Limited Quantity
      * EQ = Excepted Quantity
@@ -560,20 +542,19 @@ class PackageChemicalRecord extends \ArrayObject
         return $this->commodityRegulatedLevelCode;
     }
     /**
-    * Indicates the type of commodity.  Valid values: LR, FR, LQ, EQ
-    
-    FR = Fully Regulated
-    LQ = Limited Quantity
-    EQ = Excepted Quantity
-    LR = Lightly Regulated
-    *
-    * @param string $commodityRegulatedLevelCode
-    *
-    * @return self
-    */
+     * Indicates the type of commodity.  Valid values: LR, FR, LQ, EQ
+     *
+     * FR = Fully Regulated
+     * LQ = Limited Quantity
+     * EQ = Excepted Quantity
+     * LR = Lightly Regulated
+     *
+     * @param string $commodityRegulatedLevelCode
+     *
+     * @return self
+     */
     public function setCommodityRegulatedLevelCode(string $commodityRegulatedLevelCode): self
     {
-        $this->initialized['commodityRegulatedLevelCode'] = true;
         $this->commodityRegulatedLevelCode = $commodityRegulatedLevelCode;
         return $this;
     }
@@ -595,7 +576,6 @@ class PackageChemicalRecord extends \ArrayObject
      */
     public function setTransportCategory(string $transportCategory): self
     {
-        $this->initialized['transportCategory'] = true;
         $this->transportCategory = $transportCategory;
         return $this;
     }
@@ -617,7 +597,6 @@ class PackageChemicalRecord extends \ArrayObject
      */
     public function setTunnelRestrictionCode(string $tunnelRestrictionCode): self
     {
-        $this->initialized['tunnelRestrictionCode'] = true;
         $this->tunnelRestrictionCode = $tunnelRestrictionCode;
         return $this;
     }
@@ -639,7 +618,6 @@ class PackageChemicalRecord extends \ArrayObject
      */
     public function setAllPackedInOneIndicator(string $allPackedInOneIndicator): self
     {
-        $this->initialized['allPackedInOneIndicator'] = true;
         $this->allPackedInOneIndicator = $allPackedInOneIndicator;
         return $this;
     }

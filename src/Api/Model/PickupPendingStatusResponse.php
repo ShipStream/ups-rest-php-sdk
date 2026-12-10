@@ -2,26 +2,29 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class PickupPendingStatusResponse extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class PickupPendingStatusResponse implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Response Container.
      *
      * @var PickupPendingStatusResponseResponse
      */
-    protected $response;
+    public PickupPendingStatusResponseResponse $response;
     /**
      * @var list<PickupPendingStatusResponsePendingStatus>
      */
-    protected $pendingStatus;
+    public array $pendingStatus;
+    public function definedProperties(): array
+    {
+        return ['response' => 'Response', 'pendingStatus' => 'PendingStatus'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Response Container.
      *
@@ -40,7 +43,6 @@ class PickupPendingStatusResponse extends \ArrayObject
      */
     public function setResponse(PickupPendingStatusResponseResponse $response): self
     {
-        $this->initialized['response'] = true;
         $this->response = $response;
         return $this;
     }
@@ -58,7 +60,6 @@ class PickupPendingStatusResponse extends \ArrayObject
      */
     public function setPendingStatus(array $pendingStatus): self
     {
-        $this->initialized['pendingStatus'] = true;
         $this->pendingStatus = $pendingStatus;
         return $this;
     }

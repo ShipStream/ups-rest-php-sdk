@@ -2,22 +2,25 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class FREIGHTRATERequestWrapper extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class FREIGHTRATERequestWrapper implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Freight Rate Request Container.
      *
      * @var FreightRateRequest
      */
-    protected $freightRateRequest;
+    public FreightRateRequest $freightRateRequest;
+    public function definedProperties(): array
+    {
+        return ['freightRateRequest' => 'FreightRateRequest'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Freight Rate Request Container.
      *
@@ -36,7 +39,6 @@ class FREIGHTRATERequestWrapper extends \ArrayObject
      */
     public function setFreightRateRequest(FreightRateRequest $freightRateRequest): self
     {
-        $this->initialized['freightRateRequest'] = true;
         $this->freightRateRequest = $freightRateRequest;
         return $this;
     }

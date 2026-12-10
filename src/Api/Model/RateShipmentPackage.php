@@ -2,88 +2,91 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class RateShipmentPackage extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class RateShipmentPackage implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Packaging Type Container.
      *
      * @var PackagePackagingType
      */
-    protected $packagingType;
+    public PackagePackagingType $packagingType;
     /**
      * Dimensions information container. Note: Currently dimensions are not applicable to Ground Freight Pricing.  Length + 2*(Width + Height) must be less than or equal to 165 IN or 330 CM. Required for Heavy Goods service. Package Dimension will be ignored for Simple Rate
      *
      * @var PackageDimensions
      */
-    protected $dimensions;
+    public PackageDimensions $dimensions;
     /**
      * Dimensional weight of shipment. Please visit ups.com for rules on calculating. There is one implied decimal place (e.g. 115 = 11.5).  If dimensions are provided, dimensional weight is ignored. For US/PR/CA shipments, dimensional weight is ignored
      *
      * @var PackageDimWeight
      */
-    protected $dimWeight;
+    public PackageDimWeight $dimWeight;
     /**
      * Container to hold package weight information.  Package weight is a required for Ground Freight Pricing shipments and Heavy Goods service. Package Weight will be ignored for Simple Rate.
      *
      * @var PackagePackageWeight
      */
-    protected $packageWeight;
+    public PackagePackageWeight $packageWeight;
     /**
      * Container to hold the Commodity information.  It is required if the Ground Freight Pricing Shipment indicator is present in the request.
      *
      * @var PackageCommodity
      */
-    protected $commodity;
+    public PackageCommodity $commodity;
     /**
      * This element does not require a value and if one is entered it will be ignored.  If present, it indicates the shipment will be categorized as a Large Package.
      *
      * @var string
      */
-    protected $largePackageIndicator;
+    public string $largePackageIndicator;
     /**
      * PackageServiceOptions container.
      *
      * @var RatePackagePackageServiceOptions
      */
-    protected $packageServiceOptions;
+    public RatePackagePackageServiceOptions $packageServiceOptions;
     /**
      * A flag indicating if the packages require additional handling. True if AdditionalHandlingIndicator tag exists; false otherwise. Additional Handling indicator indicates it's a non-corrugated package.  Empty Tag.
      *
      * @var string
      */
-    protected $additionalHandlingIndicator;
+    public string $additionalHandlingIndicator;
     /**
      * SimpleRate Container
      *
      * @var PackageSimpleRate
      */
-    protected $simpleRate;
+    public PackageSimpleRate $simpleRate;
     /**
      * UPS Premier
      *
      * @var RatePackageUPSPremier
      */
-    protected $uPSPremier;
+    public RatePackageUPSPremier $uPSPremier;
     /**
      * Presence/Absence Indicator. Any value inside is ignored. It indicates if packge is oversized.  Applicable for UPS Worldwide Economy DDU service
      *
      * @var string
      */
-    protected $oversizeIndicator;
+    public string $oversizeIndicator;
     /**
      * Presence/Absence Indicator. Any value inside is ignored. It indicates if packge is qualified for minimum billable weight.  Applicable for UPS Worldwide Economy DDU service
      *
      * @var string
      */
-    protected $minimumBillableWeightIndicator;
+    public string $minimumBillableWeightIndicator;
+    public function definedProperties(): array
+    {
+        return ['packagingType' => 'PackagingType', 'dimensions' => 'Dimensions', 'dimWeight' => 'DimWeight', 'packageWeight' => 'PackageWeight', 'commodity' => 'Commodity', 'largePackageIndicator' => 'LargePackageIndicator', 'packageServiceOptions' => 'PackageServiceOptions', 'additionalHandlingIndicator' => 'AdditionalHandlingIndicator', 'simpleRate' => 'SimpleRate', 'uPSPremier' => 'UPSPremier', 'oversizeIndicator' => 'OversizeIndicator', 'minimumBillableWeightIndicator' => 'MinimumBillableWeightIndicator'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Packaging Type Container.
      *
@@ -102,7 +105,6 @@ class RateShipmentPackage extends \ArrayObject
      */
     public function setPackagingType(PackagePackagingType $packagingType): self
     {
-        $this->initialized['packagingType'] = true;
         $this->packagingType = $packagingType;
         return $this;
     }
@@ -124,7 +126,6 @@ class RateShipmentPackage extends \ArrayObject
      */
     public function setDimensions(PackageDimensions $dimensions): self
     {
-        $this->initialized['dimensions'] = true;
         $this->dimensions = $dimensions;
         return $this;
     }
@@ -146,7 +147,6 @@ class RateShipmentPackage extends \ArrayObject
      */
     public function setDimWeight(PackageDimWeight $dimWeight): self
     {
-        $this->initialized['dimWeight'] = true;
         $this->dimWeight = $dimWeight;
         return $this;
     }
@@ -168,7 +168,6 @@ class RateShipmentPackage extends \ArrayObject
      */
     public function setPackageWeight(PackagePackageWeight $packageWeight): self
     {
-        $this->initialized['packageWeight'] = true;
         $this->packageWeight = $packageWeight;
         return $this;
     }
@@ -190,7 +189,6 @@ class RateShipmentPackage extends \ArrayObject
      */
     public function setCommodity(PackageCommodity $commodity): self
     {
-        $this->initialized['commodity'] = true;
         $this->commodity = $commodity;
         return $this;
     }
@@ -212,7 +210,6 @@ class RateShipmentPackage extends \ArrayObject
      */
     public function setLargePackageIndicator(string $largePackageIndicator): self
     {
-        $this->initialized['largePackageIndicator'] = true;
         $this->largePackageIndicator = $largePackageIndicator;
         return $this;
     }
@@ -234,7 +231,6 @@ class RateShipmentPackage extends \ArrayObject
      */
     public function setPackageServiceOptions(RatePackagePackageServiceOptions $packageServiceOptions): self
     {
-        $this->initialized['packageServiceOptions'] = true;
         $this->packageServiceOptions = $packageServiceOptions;
         return $this;
     }
@@ -256,7 +252,6 @@ class RateShipmentPackage extends \ArrayObject
      */
     public function setAdditionalHandlingIndicator(string $additionalHandlingIndicator): self
     {
-        $this->initialized['additionalHandlingIndicator'] = true;
         $this->additionalHandlingIndicator = $additionalHandlingIndicator;
         return $this;
     }
@@ -278,7 +273,6 @@ class RateShipmentPackage extends \ArrayObject
      */
     public function setSimpleRate(PackageSimpleRate $simpleRate): self
     {
-        $this->initialized['simpleRate'] = true;
         $this->simpleRate = $simpleRate;
         return $this;
     }
@@ -300,7 +294,6 @@ class RateShipmentPackage extends \ArrayObject
      */
     public function setUPSPremier(RatePackageUPSPremier $uPSPremier): self
     {
-        $this->initialized['uPSPremier'] = true;
         $this->uPSPremier = $uPSPremier;
         return $this;
     }
@@ -322,7 +315,6 @@ class RateShipmentPackage extends \ArrayObject
      */
     public function setOversizeIndicator(string $oversizeIndicator): self
     {
-        $this->initialized['oversizeIndicator'] = true;
         $this->oversizeIndicator = $oversizeIndicator;
         return $this;
     }
@@ -344,7 +336,6 @@ class RateShipmentPackage extends \ArrayObject
      */
     public function setMinimumBillableWeightIndicator(string $minimumBillableWeightIndicator): self
     {
-        $this->initialized['minimumBillableWeightIndicator'] = true;
         $this->minimumBillableWeightIndicator = $minimumBillableWeightIndicator;
         return $this;
     }

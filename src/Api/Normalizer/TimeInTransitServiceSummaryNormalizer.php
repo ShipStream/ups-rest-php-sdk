@@ -27,46 +27,46 @@ class TimeInTransitServiceSummaryNormalizer implements DenormalizerInterface, No
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\TimeInTransitServiceSummary();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\TimeInTransitServiceSummary();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('Service', $data)) {
-            $object->setService($this->denormalizer->denormalize($data['Service'], \ShipStream\Ups\Api\Model\ServiceSummaryService::class, 'json', $context));
+            $object->service = $this->denormalizer->denormalize($data['Service'], \ShipStream\Ups\Api\Model\ServiceSummaryService::class, 'json', $context);
             unset($data['Service']);
         }
         if (\array_key_exists('GuaranteedIndicator', $data)) {
-            $object->setGuaranteedIndicator($data['GuaranteedIndicator']);
+            $object->guaranteedIndicator = $data['GuaranteedIndicator'];
             unset($data['GuaranteedIndicator']);
         }
         if (\array_key_exists('Disclaimer', $data)) {
-            $object->setDisclaimer($data['Disclaimer']);
+            $object->disclaimer = $data['Disclaimer'];
             unset($data['Disclaimer']);
         }
         if (\array_key_exists('EstimatedArrival', $data)) {
-            $object->setEstimatedArrival($this->denormalizer->denormalize($data['EstimatedArrival'], \ShipStream\Ups\Api\Model\ServiceSummaryEstimatedArrival::class, 'json', $context));
+            $object->estimatedArrival = $this->denormalizer->denormalize($data['EstimatedArrival'], \ShipStream\Ups\Api\Model\ServiceSummaryEstimatedArrival::class, 'json', $context);
             unset($data['EstimatedArrival']);
         }
         if (\array_key_exists('SaturdayDelivery', $data)) {
-            $object->setSaturdayDelivery($data['SaturdayDelivery']);
+            $object->saturdayDelivery = $data['SaturdayDelivery'];
             unset($data['SaturdayDelivery']);
         }
         if (\array_key_exists('SaturdayDeliveryDisclaimer', $data)) {
-            $object->setSaturdayDeliveryDisclaimer($data['SaturdayDeliveryDisclaimer']);
+            $object->saturdayDeliveryDisclaimer = $data['SaturdayDeliveryDisclaimer'];
             unset($data['SaturdayDeliveryDisclaimer']);
         }
         if (\array_key_exists('SundayDelivery', $data)) {
-            $object->setSundayDelivery($data['SundayDelivery']);
+            $object->sundayDelivery = $data['SundayDelivery'];
             unset($data['SundayDelivery']);
         }
         if (\array_key_exists('SundayDeliveryDisclaimer', $data)) {
-            $object->setSundayDeliveryDisclaimer($data['SundayDeliveryDisclaimer']);
+            $object->sundayDeliveryDisclaimer = $data['SundayDeliveryDisclaimer'];
             unset($data['SundayDeliveryDisclaimer']);
         }
         foreach ($data as $key => $value) {
@@ -79,27 +79,29 @@ class TimeInTransitServiceSummaryNormalizer implements DenormalizerInterface, No
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['Service'] = $this->normalizer->normalize($data->getService(), 'json', $context);
-        if ($data->isInitialized('guaranteedIndicator') && null !== $data->getGuaranteedIndicator()) {
-            $dataArray['GuaranteedIndicator'] = $data->getGuaranteedIndicator();
+        $normalized = $data->service === null ? null : $this->normalizer->normalize($data->service, 'json', $context);
+        $dataArray['Service'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
+        if (array_key_exists('guaranteedIndicator', get_object_vars($data)) && null !== ($data->guaranteedIndicator ?? null)) {
+            $dataArray['GuaranteedIndicator'] = $data->guaranteedIndicator;
         }
-        if ($data->isInitialized('disclaimer') && null !== $data->getDisclaimer()) {
-            $dataArray['Disclaimer'] = $data->getDisclaimer();
+        if (array_key_exists('disclaimer', get_object_vars($data)) && null !== ($data->disclaimer ?? null)) {
+            $dataArray['Disclaimer'] = $data->disclaimer;
         }
-        $dataArray['EstimatedArrival'] = $this->normalizer->normalize($data->getEstimatedArrival(), 'json', $context);
-        if ($data->isInitialized('saturdayDelivery') && null !== $data->getSaturdayDelivery()) {
-            $dataArray['SaturdayDelivery'] = $data->getSaturdayDelivery();
+        $normalized_1 = $data->estimatedArrival === null ? null : $this->normalizer->normalize($data->estimatedArrival, 'json', $context);
+        $dataArray['EstimatedArrival'] = \is_iterable($normalized_1) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
+        if (array_key_exists('saturdayDelivery', get_object_vars($data)) && null !== ($data->saturdayDelivery ?? null)) {
+            $dataArray['SaturdayDelivery'] = $data->saturdayDelivery;
         }
-        if ($data->isInitialized('saturdayDeliveryDisclaimer') && null !== $data->getSaturdayDeliveryDisclaimer()) {
-            $dataArray['SaturdayDeliveryDisclaimer'] = $data->getSaturdayDeliveryDisclaimer();
+        if (array_key_exists('saturdayDeliveryDisclaimer', get_object_vars($data)) && null !== ($data->saturdayDeliveryDisclaimer ?? null)) {
+            $dataArray['SaturdayDeliveryDisclaimer'] = $data->saturdayDeliveryDisclaimer;
         }
-        if ($data->isInitialized('sundayDelivery') && null !== $data->getSundayDelivery()) {
-            $dataArray['SundayDelivery'] = $data->getSundayDelivery();
+        if (array_key_exists('sundayDelivery', get_object_vars($data)) && null !== ($data->sundayDelivery ?? null)) {
+            $dataArray['SundayDelivery'] = $data->sundayDelivery;
         }
-        if ($data->isInitialized('sundayDeliveryDisclaimer') && null !== $data->getSundayDeliveryDisclaimer()) {
-            $dataArray['SundayDeliveryDisclaimer'] = $data->getSundayDeliveryDisclaimer();
+        if (array_key_exists('sundayDeliveryDisclaimer', get_object_vars($data)) && null !== ($data->sundayDeliveryDisclaimer ?? null)) {
+            $dataArray['SundayDeliveryDisclaimer'] = $data->sundayDeliveryDisclaimer;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

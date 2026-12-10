@@ -27,18 +27,18 @@ class GFPOptionsOnCallInformationNormalizer implements DenormalizerInterface, No
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\GFPOptionsOnCallInformation();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\GFPOptionsOnCallInformation();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('OnCallPickupIndicator', $data)) {
-            $object->setOnCallPickupIndicator($data['OnCallPickupIndicator']);
+            $object->onCallPickupIndicator = $data['OnCallPickupIndicator'];
             unset($data['OnCallPickupIndicator']);
         }
         foreach ($data as $key => $value) {
@@ -51,10 +51,10 @@ class GFPOptionsOnCallInformationNormalizer implements DenormalizerInterface, No
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('onCallPickupIndicator') && null !== $data->getOnCallPickupIndicator()) {
-            $dataArray['OnCallPickupIndicator'] = $data->getOnCallPickupIndicator();
+        if (array_key_exists('onCallPickupIndicator', get_object_vars($data)) && null !== ($data->onCallPickupIndicator ?? null)) {
+            $dataArray['OnCallPickupIndicator'] = $data->onCallPickupIndicator;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

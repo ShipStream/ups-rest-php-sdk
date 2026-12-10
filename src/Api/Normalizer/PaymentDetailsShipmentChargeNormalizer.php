@@ -27,34 +27,34 @@ class PaymentDetailsShipmentChargeNormalizer implements DenormalizerInterface, N
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\PaymentDetailsShipmentCharge();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\PaymentDetailsShipmentCharge();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('Type', $data)) {
-            $object->setType($data['Type']);
+            $object->type = $data['Type'];
             unset($data['Type']);
         }
         if (\array_key_exists('BillShipper', $data)) {
-            $object->setBillShipper($this->denormalizer->denormalize($data['BillShipper'], \ShipStream\Ups\Api\Model\RateShipmentChargeBillShipper::class, 'json', $context));
+            $object->billShipper = $this->denormalizer->denormalize($data['BillShipper'], \ShipStream\Ups\Api\Model\RateShipmentChargeBillShipper::class, 'json', $context);
             unset($data['BillShipper']);
         }
         if (\array_key_exists('BillReceiver', $data)) {
-            $object->setBillReceiver($this->denormalizer->denormalize($data['BillReceiver'], \ShipStream\Ups\Api\Model\ShipmentChargeBillReceiver::class, 'json', $context));
+            $object->billReceiver = $this->denormalizer->denormalize($data['BillReceiver'], \ShipStream\Ups\Api\Model\ShipmentChargeBillReceiver::class, 'json', $context);
             unset($data['BillReceiver']);
         }
         if (\array_key_exists('BillThirdParty', $data)) {
-            $object->setBillThirdParty($this->denormalizer->denormalize($data['BillThirdParty'], \ShipStream\Ups\Api\Model\RateShipmentChargeBillThirdParty::class, 'json', $context));
+            $object->billThirdParty = $this->denormalizer->denormalize($data['BillThirdParty'], \ShipStream\Ups\Api\Model\RateShipmentChargeBillThirdParty::class, 'json', $context);
             unset($data['BillThirdParty']);
         }
         if (\array_key_exists('ConsigneeBilledIndicator', $data)) {
-            $object->setConsigneeBilledIndicator($data['ConsigneeBilledIndicator']);
+            $object->consigneeBilledIndicator = $data['ConsigneeBilledIndicator'];
             unset($data['ConsigneeBilledIndicator']);
         }
         foreach ($data as $key => $value) {
@@ -67,20 +67,23 @@ class PaymentDetailsShipmentChargeNormalizer implements DenormalizerInterface, N
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['Type'] = $data->getType();
-        if ($data->isInitialized('billShipper') && null !== $data->getBillShipper()) {
-            $dataArray['BillShipper'] = $this->normalizer->normalize($data->getBillShipper(), 'json', $context);
+        $dataArray['Type'] = $data->type;
+        if (array_key_exists('billShipper', get_object_vars($data)) && null !== ($data->billShipper ?? null)) {
+            $normalized = $this->normalizer->normalize($data->billShipper, 'json', $context);
+            $dataArray['BillShipper'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
         }
-        if ($data->isInitialized('billReceiver') && null !== $data->getBillReceiver()) {
-            $dataArray['BillReceiver'] = $this->normalizer->normalize($data->getBillReceiver(), 'json', $context);
+        if (array_key_exists('billReceiver', get_object_vars($data)) && null !== ($data->billReceiver ?? null)) {
+            $normalized_1 = $this->normalizer->normalize($data->billReceiver, 'json', $context);
+            $dataArray['BillReceiver'] = \is_iterable($normalized_1) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
-        if ($data->isInitialized('billThirdParty') && null !== $data->getBillThirdParty()) {
-            $dataArray['BillThirdParty'] = $this->normalizer->normalize($data->getBillThirdParty(), 'json', $context);
+        if (array_key_exists('billThirdParty', get_object_vars($data)) && null !== ($data->billThirdParty ?? null)) {
+            $normalized_2 = $this->normalizer->normalize($data->billThirdParty, 'json', $context);
+            $dataArray['BillThirdParty'] = \is_iterable($normalized_2) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_2) : $normalized_2;
         }
-        if ($data->isInitialized('consigneeBilledIndicator') && null !== $data->getConsigneeBilledIndicator()) {
-            $dataArray['ConsigneeBilledIndicator'] = $data->getConsigneeBilledIndicator();
+        if (array_key_exists('consigneeBilledIndicator', get_object_vars($data)) && null !== ($data->consigneeBilledIndicator ?? null)) {
+            $dataArray['ConsigneeBilledIndicator'] = $data->consigneeBilledIndicator;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

@@ -2,28 +2,31 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class Weight extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class Weight implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
-     * @var array
+     * The weight units of measurement. Valid values: 'LBS' - pounds. 'KGS' - kilograms.
+     *
+     * @var string
      */
-    protected $initialized = [];
-    public function isInitialized($property): bool
+    public string $unitOfMeasurement;
+    /**
+     * The weight units of measurement. Valid values: 'LBS' - pounds. 'KGS' - kilograms.
+     *
+     * @var string
+     */
+    public string $weight;
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
+        return ['unitOfMeasurement' => 'unitOfMeasurement', 'weight' => 'weight'];
     }
-    /**
-     * The weight units of measurement. Valid values: 'LBS' - pounds. 'KGS' - kilograms.
-     *
-     * @var string
-     */
-    protected $unitOfMeasurement;
-    /**
-     * The weight units of measurement. Valid values: 'LBS' - pounds. 'KGS' - kilograms.
-     *
-     * @var string
-     */
-    protected $weight;
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * The weight units of measurement. Valid values: 'LBS' - pounds. 'KGS' - kilograms.
      *
@@ -42,7 +45,6 @@ class Weight extends \ArrayObject
      */
     public function setUnitOfMeasurement(string $unitOfMeasurement): self
     {
-        $this->initialized['unitOfMeasurement'] = true;
         $this->unitOfMeasurement = $unitOfMeasurement;
         return $this;
     }
@@ -64,7 +66,6 @@ class Weight extends \ArrayObject
      */
     public function setWeight(string $weight): self
     {
-        $this->initialized['weight'] = true;
         $this->weight = $weight;
         return $this;
     }

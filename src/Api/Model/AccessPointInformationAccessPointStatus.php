@@ -2,16 +2,11 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class AccessPointInformationAccessPointStatus extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class AccessPointInformationAccessPointStatus implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Valid status values are:
      * 01-Active-available
@@ -21,13 +16,21 @@ class AccessPointInformationAccessPointStatus extends \ArrayObject
      *
      * @var string
      */
-    protected $code;
+    public string $code;
     /**
      * Description of status code.
      *
      * @var string
      */
-    protected $description;
+    public string $description;
+    public function definedProperties(): array
+    {
+        return ['code' => 'Code', 'description' => 'Description'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Valid status values are:
      * 01-Active-available
@@ -42,19 +45,18 @@ class AccessPointInformationAccessPointStatus extends \ArrayObject
         return $this->code;
     }
     /**
-    * Valid status values are: 
-    01-Active-available
-    06-Suspended
-    07-Active-unavailable
-    08-Terminated
-    *
-    * @param string $code
-    *
-    * @return self
-    */
+     * Valid status values are:
+     * 01-Active-available
+     * 06-Suspended
+     * 07-Active-unavailable
+     * 08-Terminated
+     *
+     * @param string $code
+     *
+     * @return self
+     */
     public function setCode(string $code): self
     {
-        $this->initialized['code'] = true;
         $this->code = $code;
         return $this;
     }
@@ -76,7 +78,6 @@ class AccessPointInformationAccessPointStatus extends \ArrayObject
      */
     public function setDescription(string $description): self
     {
-        $this->initialized['description'] = true;
         $this->description = $description;
         return $this;
     }

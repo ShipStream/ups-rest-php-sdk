@@ -27,30 +27,30 @@ class LabelRecoveryResponseTrackingCandidateNormalizer implements DenormalizerIn
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\LabelRecoveryResponseTrackingCandidate();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\LabelRecoveryResponseTrackingCandidate();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('TrackingNumber', $data)) {
-            $object->setTrackingNumber($data['TrackingNumber']);
+            $object->trackingNumber = $data['TrackingNumber'];
             unset($data['TrackingNumber']);
         }
         if (\array_key_exists('DestinationPostalCode', $data)) {
-            $object->setDestinationPostalCode($data['DestinationPostalCode']);
+            $object->destinationPostalCode = $data['DestinationPostalCode'];
             unset($data['DestinationPostalCode']);
         }
         if (\array_key_exists('DestinationCountryCode', $data)) {
-            $object->setDestinationCountryCode($data['DestinationCountryCode']);
+            $object->destinationCountryCode = $data['DestinationCountryCode'];
             unset($data['DestinationCountryCode']);
         }
         if (\array_key_exists('PickupDateRange', $data)) {
-            $object->setPickupDateRange($this->denormalizer->denormalize($data['PickupDateRange'], \ShipStream\Ups\Api\Model\TrackingCandidatePickupDateRange::class, 'json', $context));
+            $object->pickupDateRange = $this->denormalizer->denormalize($data['PickupDateRange'], \ShipStream\Ups\Api\Model\TrackingCandidatePickupDateRange::class, 'json', $context);
             unset($data['PickupDateRange']);
         }
         foreach ($data as $key => $value) {
@@ -63,17 +63,18 @@ class LabelRecoveryResponseTrackingCandidateNormalizer implements DenormalizerIn
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['TrackingNumber'] = $data->getTrackingNumber();
-        if ($data->isInitialized('destinationPostalCode') && null !== $data->getDestinationPostalCode()) {
-            $dataArray['DestinationPostalCode'] = $data->getDestinationPostalCode();
+        $dataArray['TrackingNumber'] = $data->trackingNumber;
+        if (array_key_exists('destinationPostalCode', get_object_vars($data)) && null !== ($data->destinationPostalCode ?? null)) {
+            $dataArray['DestinationPostalCode'] = $data->destinationPostalCode;
         }
-        if ($data->isInitialized('destinationCountryCode') && null !== $data->getDestinationCountryCode()) {
-            $dataArray['DestinationCountryCode'] = $data->getDestinationCountryCode();
+        if (array_key_exists('destinationCountryCode', get_object_vars($data)) && null !== ($data->destinationCountryCode ?? null)) {
+            $dataArray['DestinationCountryCode'] = $data->destinationCountryCode;
         }
-        if ($data->isInitialized('pickupDateRange') && null !== $data->getPickupDateRange()) {
-            $dataArray['PickupDateRange'] = $this->normalizer->normalize($data->getPickupDateRange(), 'json', $context);
+        if (array_key_exists('pickupDateRange', get_object_vars($data)) && null !== ($data->pickupDateRange ?? null)) {
+            $normalized = $this->normalizer->normalize($data->pickupDateRange, 'json', $context);
+            $dataArray['PickupDateRange'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

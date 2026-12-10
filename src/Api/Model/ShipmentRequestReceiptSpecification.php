@@ -2,22 +2,25 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class ShipmentRequestReceiptSpecification extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class ShipmentRequestReceiptSpecification implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * ImageFormat Container.
      *
      * @var ReceiptSpecificationImageFormat
      */
-    protected $imageFormat;
+    public ReceiptSpecificationImageFormat $imageFormat;
+    public function definedProperties(): array
+    {
+        return ['imageFormat' => 'ImageFormat'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * ImageFormat Container.
      *
@@ -36,7 +39,6 @@ class ShipmentRequestReceiptSpecification extends \ArrayObject
      */
     public function setImageFormat(ReceiptSpecificationImageFormat $imageFormat): self
     {
-        $this->initialized['imageFormat'] = true;
         $this->imageFormat = $imageFormat;
         return $this;
     }

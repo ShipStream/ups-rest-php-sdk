@@ -2,29 +2,32 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class DropOffFacilitiesLocalizedInstruction extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class DropOffFacilitiesLocalizedInstruction implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Locale. Example: en_US
      *
      * @var string
      */
-    protected $locale;
+    public string $locale;
     /**
      * Last 50ft instructions that relates to an available facility and depend on the locale passing in request.
      * Last 50 feet instruction in the language asked in request or the English for that country.
      *
      * @var string
      */
-    protected $last50ftInstruction;
+    public string $last50ftInstruction;
+    public function definedProperties(): array
+    {
+        return ['locale' => 'Locale', 'last50ftInstruction' => 'Last50ftInstruction'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Locale. Example: en_US
      *
@@ -43,7 +46,6 @@ class DropOffFacilitiesLocalizedInstruction extends \ArrayObject
      */
     public function setLocale(string $locale): self
     {
-        $this->initialized['locale'] = true;
         $this->locale = $locale;
         return $this;
     }
@@ -58,16 +60,15 @@ class DropOffFacilitiesLocalizedInstruction extends \ArrayObject
         return $this->last50ftInstruction;
     }
     /**
-    * Last 50ft instructions that relates to an available facility and depend on the locale passing in request.
-    Last 50 feet instruction in the language asked in request or the English for that country.
-    *
-    * @param string $last50ftInstruction
-    *
-    * @return self
-    */
+     * Last 50ft instructions that relates to an available facility and depend on the locale passing in request.
+     * Last 50 feet instruction in the language asked in request or the English for that country.
+     *
+     * @param string $last50ftInstruction
+     *
+     * @return self
+     */
     public function setLast50ftInstruction(string $last50ftInstruction): self
     {
-        $this->initialized['last50ftInstruction'] = true;
         $this->last50ftInstruction = $last50ftInstruction;
         return $this;
     }

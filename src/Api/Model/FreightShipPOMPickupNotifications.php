@@ -2,34 +2,37 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class FreightShipPOMPickupNotifications extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class FreightShipPOMPickupNotifications implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Name of company
      *
      * @var string
      */
-    protected $companyName;
+    public string $companyName;
     /**
      * Container for email notifications
      *
      * @var FreightShipPickupNotificationsEMailNotification
      */
-    protected $eMailNotification;
+    public FreightShipPickupNotificationsEMailNotification $eMailNotification;
     /**
      * Alternate email address to receive failure notifications
      *
      * @var string
      */
-    protected $failedEMail;
+    public string $failedEMail;
+    public function definedProperties(): array
+    {
+        return ['companyName' => 'CompanyName', 'eMailNotification' => 'EMailNotification', 'failedEMail' => 'FailedEMail'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Name of company
      *
@@ -48,7 +51,6 @@ class FreightShipPOMPickupNotifications extends \ArrayObject
      */
     public function setCompanyName(string $companyName): self
     {
-        $this->initialized['companyName'] = true;
         $this->companyName = $companyName;
         return $this;
     }
@@ -70,7 +72,6 @@ class FreightShipPOMPickupNotifications extends \ArrayObject
      */
     public function setEMailNotification(FreightShipPickupNotificationsEMailNotification $eMailNotification): self
     {
-        $this->initialized['eMailNotification'] = true;
         $this->eMailNotification = $eMailNotification;
         return $this;
     }
@@ -92,7 +93,6 @@ class FreightShipPOMPickupNotifications extends \ArrayObject
      */
     public function setFailedEMail(string $failedEMail): self
     {
-        $this->initialized['failedEMail'] = true;
         $this->failedEMail = $failedEMail;
         return $this;
     }

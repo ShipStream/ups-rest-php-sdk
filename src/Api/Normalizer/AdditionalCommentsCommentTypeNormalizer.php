@@ -27,22 +27,22 @@ class AdditionalCommentsCommentTypeNormalizer implements DenormalizerInterface, 
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\AdditionalCommentsCommentType();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\AdditionalCommentsCommentType();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('Code', $data)) {
-            $object->setCode($data['Code']);
+            $object->code = $data['Code'];
             unset($data['Code']);
         }
         if (\array_key_exists('Text', $data)) {
-            $object->setText($data['Text']);
+            $object->text = $data['Text'];
             unset($data['Text']);
         }
         foreach ($data as $key => $value) {
@@ -55,9 +55,9 @@ class AdditionalCommentsCommentTypeNormalizer implements DenormalizerInterface, 
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['Code'] = $data->getCode();
-        $dataArray['Text'] = $data->getText();
-        foreach ($data as $key => $value) {
+        $dataArray['Code'] = $data->code;
+        $dataArray['Text'] = $data->text;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

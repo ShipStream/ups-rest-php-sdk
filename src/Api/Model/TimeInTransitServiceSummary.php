@@ -2,64 +2,67 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class TimeInTransitServiceSummary extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class TimeInTransitServiceSummary implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Container for the the UPS service selected for a shipment.
      *
      * @var ServiceSummaryService
      */
-    protected $service;
+    public ServiceSummaryService $service;
     /**
      * Empty Tag. Indicates whether the service will be guaranteed or not.  Required for International Requests.
      *
      * @var string
      */
-    protected $guaranteedIndicator;
+    public string $guaranteedIndicator;
     /**
      * The Disclaimer is provided based upon the origin and destination country or territory codes provided in the request document. The disclaimer is returned as a conditional statement to the validity of the service being guaranteed. The possible disclaimers that can be returned are available in the Service Guaranteed Disclaimers table.
      *
      * @var string
      */
-    protected $disclaimer;
+    public string $disclaimer;
     /**
      * Container for the Time-In-Transit arrival information by service
      *
      * @var ServiceSummaryEstimatedArrival
      */
-    protected $estimatedArrival;
+    public ServiceSummaryEstimatedArrival $estimatedArrival;
     /**
      * Saturday delivery information for a service. Values are1 - Saturday Delivery Available with additional charges 0 - Saturday Delivery not available or no additional charge, please check Delivery Date to confirm if the Delivery will be SaturdayPlease see Saturday Delivery business rules section for more information.
      *
      * @var string
      */
-    protected $saturdayDelivery;
+    public string $saturdayDelivery;
     /**
      * Saturday delivery disclaimer message.
      *
      * @var string
      */
-    protected $saturdayDeliveryDisclaimer;
+    public string $saturdayDeliveryDisclaimer;
     /**
      * Sunday delivery information for a service. Values are1 - Sunday Delivery Available with additional charges 0 - Sunday Delivery not available or no additional charge, please check Delivery Date to confirm if the Delivery will be SundayPlease see Saturday Delivery business rules section for more information.  Applies only if SubVersion is greater than or equal to 2007
      *
      * @var string
      */
-    protected $sundayDelivery;
+    public string $sundayDelivery;
     /**
      * Sunday delivery disclaimer message.  Applies only if SubVersion is greater than or equal to 2007
      *
      * @var string
      */
-    protected $sundayDeliveryDisclaimer;
+    public string $sundayDeliveryDisclaimer;
+    public function definedProperties(): array
+    {
+        return ['service' => 'Service', 'guaranteedIndicator' => 'GuaranteedIndicator', 'disclaimer' => 'Disclaimer', 'estimatedArrival' => 'EstimatedArrival', 'saturdayDelivery' => 'SaturdayDelivery', 'saturdayDeliveryDisclaimer' => 'SaturdayDeliveryDisclaimer', 'sundayDelivery' => 'SundayDelivery', 'sundayDeliveryDisclaimer' => 'SundayDeliveryDisclaimer'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Container for the the UPS service selected for a shipment.
      *
@@ -78,7 +81,6 @@ class TimeInTransitServiceSummary extends \ArrayObject
      */
     public function setService(ServiceSummaryService $service): self
     {
-        $this->initialized['service'] = true;
         $this->service = $service;
         return $this;
     }
@@ -100,7 +102,6 @@ class TimeInTransitServiceSummary extends \ArrayObject
      */
     public function setGuaranteedIndicator(string $guaranteedIndicator): self
     {
-        $this->initialized['guaranteedIndicator'] = true;
         $this->guaranteedIndicator = $guaranteedIndicator;
         return $this;
     }
@@ -122,7 +123,6 @@ class TimeInTransitServiceSummary extends \ArrayObject
      */
     public function setDisclaimer(string $disclaimer): self
     {
-        $this->initialized['disclaimer'] = true;
         $this->disclaimer = $disclaimer;
         return $this;
     }
@@ -144,7 +144,6 @@ class TimeInTransitServiceSummary extends \ArrayObject
      */
     public function setEstimatedArrival(ServiceSummaryEstimatedArrival $estimatedArrival): self
     {
-        $this->initialized['estimatedArrival'] = true;
         $this->estimatedArrival = $estimatedArrival;
         return $this;
     }
@@ -166,7 +165,6 @@ class TimeInTransitServiceSummary extends \ArrayObject
      */
     public function setSaturdayDelivery(string $saturdayDelivery): self
     {
-        $this->initialized['saturdayDelivery'] = true;
         $this->saturdayDelivery = $saturdayDelivery;
         return $this;
     }
@@ -188,7 +186,6 @@ class TimeInTransitServiceSummary extends \ArrayObject
      */
     public function setSaturdayDeliveryDisclaimer(string $saturdayDeliveryDisclaimer): self
     {
-        $this->initialized['saturdayDeliveryDisclaimer'] = true;
         $this->saturdayDeliveryDisclaimer = $saturdayDeliveryDisclaimer;
         return $this;
     }
@@ -210,7 +207,6 @@ class TimeInTransitServiceSummary extends \ArrayObject
      */
     public function setSundayDelivery(string $sundayDelivery): self
     {
-        $this->initialized['sundayDelivery'] = true;
         $this->sundayDelivery = $sundayDelivery;
         return $this;
     }
@@ -232,7 +228,6 @@ class TimeInTransitServiceSummary extends \ArrayObject
      */
     public function setSundayDeliveryDisclaimer(string $sundayDeliveryDisclaimer): self
     {
-        $this->initialized['sundayDeliveryDisclaimer'] = true;
         $this->sundayDeliveryDisclaimer = $sundayDeliveryDisclaimer;
         return $this;
     }

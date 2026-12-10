@@ -2,28 +2,31 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class PostalCodeListPostalCode extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class PostalCodeListPostalCode implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Primary postal code.
      *
      * @var string
      */
-    protected $primaryPostalCode;
+    public string $primaryPostalCode;
     /**
      * Secondary postal code.
      *
      * @var string
      */
-    protected $secondaryPostalCode;
+    public string $secondaryPostalCode;
+    public function definedProperties(): array
+    {
+        return ['primaryPostalCode' => 'PrimaryPostalCode', 'secondaryPostalCode' => 'SecondaryPostalCode'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Primary postal code.
      *
@@ -42,7 +45,6 @@ class PostalCodeListPostalCode extends \ArrayObject
      */
     public function setPrimaryPostalCode(string $primaryPostalCode): self
     {
-        $this->initialized['primaryPostalCode'] = true;
         $this->primaryPostalCode = $primaryPostalCode;
         return $this;
     }
@@ -64,7 +66,6 @@ class PostalCodeListPostalCode extends \ArrayObject
      */
     public function setSecondaryPostalCode(string $secondaryPostalCode): self
     {
-        $this->initialized['secondaryPostalCode'] = true;
         $this->secondaryPostalCode = $secondaryPostalCode;
         return $this;
     }

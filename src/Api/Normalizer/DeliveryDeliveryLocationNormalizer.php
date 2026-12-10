@@ -27,30 +27,30 @@ class DeliveryDeliveryLocationNormalizer implements DenormalizerInterface, Norma
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\DeliveryDeliveryLocation();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\DeliveryDeliveryLocation();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('AddressArtifactFormat', $data)) {
-            $object->setAddressArtifactFormat($this->denormalizer->denormalize($data['AddressArtifactFormat'], \ShipStream\Ups\Api\Model\DeliveryLocationAddressArtifactFormat::class, 'json', $context));
+            $object->addressArtifactFormat = $this->denormalizer->denormalize($data['AddressArtifactFormat'], \ShipStream\Ups\Api\Model\DeliveryLocationAddressArtifactFormat::class, 'json', $context);
             unset($data['AddressArtifactFormat']);
         }
         if (\array_key_exists('Code', $data)) {
-            $object->setCode($data['Code']);
+            $object->code = $data['Code'];
             unset($data['Code']);
         }
         if (\array_key_exists('Description', $data)) {
-            $object->setDescription($data['Description']);
+            $object->description = $data['Description'];
             unset($data['Description']);
         }
         if (\array_key_exists('SignedForByName', $data)) {
-            $object->setSignedForByName($data['SignedForByName']);
+            $object->signedForByName = $data['SignedForByName'];
             unset($data['SignedForByName']);
         }
         foreach ($data as $key => $value) {
@@ -63,17 +63,18 @@ class DeliveryDeliveryLocationNormalizer implements DenormalizerInterface, Norma
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['AddressArtifactFormat'] = $this->normalizer->normalize($data->getAddressArtifactFormat(), 'json', $context);
-        if ($data->isInitialized('code') && null !== $data->getCode()) {
-            $dataArray['Code'] = $data->getCode();
+        $normalized = $data->addressArtifactFormat === null ? null : $this->normalizer->normalize($data->addressArtifactFormat, 'json', $context);
+        $dataArray['AddressArtifactFormat'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
+        if (array_key_exists('code', get_object_vars($data)) && null !== ($data->code ?? null)) {
+            $dataArray['Code'] = $data->code;
         }
-        if ($data->isInitialized('description') && null !== $data->getDescription()) {
-            $dataArray['Description'] = $data->getDescription();
+        if (array_key_exists('description', get_object_vars($data)) && null !== ($data->description ?? null)) {
+            $dataArray['Description'] = $data->description;
         }
-        if ($data->isInitialized('signedForByName') && null !== $data->getSignedForByName()) {
-            $dataArray['SignedForByName'] = $data->getSignedForByName();
+        if (array_key_exists('signedForByName', get_object_vars($data)) && null !== ($data->signedForByName ?? null)) {
+            $dataArray['SignedForByName'] = $data->signedForByName;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

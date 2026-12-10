@@ -2,34 +2,29 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class PickupRateRequest extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class PickupRateRequest implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Common element for all services
      *
      * @var PickupRateRequestRequest
      */
-    protected $request;
+    public PickupRateRequestRequest $request;
     /**
      * Shipper account information.
      *
      * @var PickupRateRequestShipperAccount
      */
-    protected $shipperAccount;
+    public PickupRateRequestShipperAccount $shipperAccount;
     /**
      * The address to pickup the packages
      *
      * @var PickupRateRequestPickupAddress
      */
-    protected $pickupAddress;
+    public PickupRateRequestPickupAddress $pickupAddress;
     /**
      * Indicates if the pickup address is different than the address specified in the customer's profile.
      * Valid values:
@@ -38,7 +33,7 @@ class PickupRateRequest extends \ArrayObject
      *
      * @var string
      */
-    protected $alternateAddressIndicator;
+    public string $alternateAddressIndicator;
     /**
      * Indicates the pickup timeframe.
      * - 01 = Same-Day Pickup
@@ -49,14 +44,14 @@ class PickupRateRequest extends \ArrayObject
      *
      * @var string
      */
-    protected $serviceDateOption;
+    public string $serviceDateOption;
     /**
      * Required if the ServiceDateOption is:
      * 03 A Specific-Day Pickup
      *
      * @var PickupRateRequestPickupDateInfo
      */
-    protected $pickupDateInfo;
+    public PickupRateRequestPickupDateInfo $pickupDateInfo;
     /**
      * Rate Type with which pickup is rated. Possible RateChart values for different regions will be:
      * 
@@ -80,7 +75,7 @@ class PickupRateRequest extends \ArrayObject
      *
      * @var string
      */
-    protected $rateChartType;
+    public string $rateChartType;
     /**
      * Indicates whether to return detailed taxes for on-callpickups.
      * Valid values:
@@ -89,7 +84,7 @@ class PickupRateRequest extends \ArrayObject
      *
      * @var string
      */
-    protected $taxInformationIndicator;
+    public string $taxInformationIndicator;
     /**
      * Indicates whether to return user level promo discount for the on-callpickups.
      * Valid values:
@@ -98,7 +93,15 @@ class PickupRateRequest extends \ArrayObject
      *
      * @var string
      */
-    protected $userLevelDiscountIndicator;
+    public string $userLevelDiscountIndicator;
+    public function definedProperties(): array
+    {
+        return ['request' => 'Request', 'shipperAccount' => 'ShipperAccount', 'pickupAddress' => 'PickupAddress', 'alternateAddressIndicator' => 'AlternateAddressIndicator', 'serviceDateOption' => 'ServiceDateOption', 'pickupDateInfo' => 'PickupDateInfo', 'rateChartType' => 'RateChartType', 'taxInformationIndicator' => 'TaxInformationIndicator', 'userLevelDiscountIndicator' => 'UserLevelDiscountIndicator'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Common element for all services
      *
@@ -117,7 +120,6 @@ class PickupRateRequest extends \ArrayObject
      */
     public function setRequest(PickupRateRequestRequest $request): self
     {
-        $this->initialized['request'] = true;
         $this->request = $request;
         return $this;
     }
@@ -139,7 +141,6 @@ class PickupRateRequest extends \ArrayObject
      */
     public function setShipperAccount(PickupRateRequestShipperAccount $shipperAccount): self
     {
-        $this->initialized['shipperAccount'] = true;
         $this->shipperAccount = $shipperAccount;
         return $this;
     }
@@ -161,7 +162,6 @@ class PickupRateRequest extends \ArrayObject
      */
     public function setPickupAddress(PickupRateRequestPickupAddress $pickupAddress): self
     {
-        $this->initialized['pickupAddress'] = true;
         $this->pickupAddress = $pickupAddress;
         return $this;
     }
@@ -178,18 +178,17 @@ class PickupRateRequest extends \ArrayObject
         return $this->alternateAddressIndicator;
     }
     /**
-    * Indicates if the pickup address is different than the address specified in the customer's profile.  
-    Valid values:
-    Y = Alternate address
-    N = Original pickup address (default)
-    *
-    * @param string $alternateAddressIndicator
-    *
-    * @return self
-    */
+     * Indicates if the pickup address is different than the address specified in the customer's profile.
+     * Valid values:
+     * Y = Alternate address
+     * N = Original pickup address (default)
+     *
+     * @param string $alternateAddressIndicator
+     *
+     * @return self
+     */
     public function setAlternateAddressIndicator(string $alternateAddressIndicator): self
     {
-        $this->initialized['alternateAddressIndicator'] = true;
         $this->alternateAddressIndicator = $alternateAddressIndicator;
         return $this;
     }
@@ -198,7 +197,7 @@ class PickupRateRequest extends \ArrayObject
      * - 01 = Same-Day Pickup
      * - 02 = Future-Day Pickup
      * - 03 = A Specific-Day Pickup
-     * 
+     *
      * If 03 is selected, then PickupDate, EarliestReadyTime, and LatestClosetime must be specified.
      *
      * @return string
@@ -208,20 +207,19 @@ class PickupRateRequest extends \ArrayObject
         return $this->serviceDateOption;
     }
     /**
-    * Indicates the pickup timeframe.
-    - 01 = Same-Day Pickup
-    - 02 = Future-Day Pickup
-    - 03 = A Specific-Day Pickup
-    
-    If 03 is selected, then PickupDate, EarliestReadyTime, and LatestClosetime must be specified.
-    *
-    * @param string $serviceDateOption
-    *
-    * @return self
-    */
+     * Indicates the pickup timeframe.
+     * - 01 = Same-Day Pickup
+     * - 02 = Future-Day Pickup
+     * - 03 = A Specific-Day Pickup
+     *
+     * If 03 is selected, then PickupDate, EarliestReadyTime, and LatestClosetime must be specified.
+     *
+     * @param string $serviceDateOption
+     *
+     * @return self
+     */
     public function setServiceDateOption(string $serviceDateOption): self
     {
-        $this->initialized['serviceDateOption'] = true;
         $this->serviceDateOption = $serviceDateOption;
         return $this;
     }
@@ -236,39 +234,37 @@ class PickupRateRequest extends \ArrayObject
         return $this->pickupDateInfo;
     }
     /**
-    * Required if the ServiceDateOption is: 
-    03 A Specific-Day Pickup
-    *
-    * @param PickupRateRequestPickupDateInfo $pickupDateInfo
-    *
-    * @return self
-    */
+     * Required if the ServiceDateOption is:
+     * 03 A Specific-Day Pickup
+     *
+     * @param PickupRateRequestPickupDateInfo $pickupDateInfo
+     *
+     * @return self
+     */
     public function setPickupDateInfo(PickupRateRequestPickupDateInfo $pickupDateInfo): self
     {
-        $this->initialized['pickupDateInfo'] = true;
         $this->pickupDateInfo = $pickupDateInfo;
         return $this;
     }
     /**
      * Rate Type with which pickup is rated. Possible RateChart values for different regions will be:
-     * 
+     *
      * US 48 origin:
      * 1 – Daily Rates
      * 3 – Standard List Rates
      * 4 – Retail Rates.
-     * 
+     *
      *  Alaska/Hawaii origin:
      * 1 – Daily Rates
      * 3 – Standard List Rates
      * 4 – Retail Rates.
-     * 
+     *
      * All Other origins:
      * 1 – Rates
      * 5 - Regional Rates
      * 6 - General List Rates.
-     * 
+     *
      * 3 and 4 do not apply
-     * 
      *
      * @return string
      */
@@ -277,33 +273,31 @@ class PickupRateRequest extends \ArrayObject
         return $this->rateChartType;
     }
     /**
-    * Rate Type with which pickup is rated. Possible RateChart values for different regions will be:
-    
-    US 48 origin:
-    1 – Daily Rates
-    3 – Standard List Rates
-    4 – Retail Rates.
-    
-    Alaska/Hawaii origin:
-    1 – Daily Rates
-    3 – Standard List Rates
-    4 – Retail Rates.
-    
-    All Other origins:
-    1 – Rates
-    5 - Regional Rates
-    6 - General List Rates.
-    
-    3 and 4 do not apply
-    
-    *
-    * @param string $rateChartType
-    *
-    * @return self
-    */
+     * Rate Type with which pickup is rated. Possible RateChart values for different regions will be:
+     *
+     * US 48 origin:
+     * 1 – Daily Rates
+     * 3 – Standard List Rates
+     * 4 – Retail Rates.
+     *
+     *  Alaska/Hawaii origin:
+     * 1 – Daily Rates
+     * 3 – Standard List Rates
+     * 4 – Retail Rates.
+     *
+     * All Other origins:
+     * 1 – Rates
+     * 5 - Regional Rates
+     * 6 - General List Rates.
+     *
+     * 3 and 4 do not apply
+     *
+     * @param string $rateChartType
+     *
+     * @return self
+     */
     public function setRateChartType(string $rateChartType): self
     {
-        $this->initialized['rateChartType'] = true;
         $this->rateChartType = $rateChartType;
         return $this;
     }
@@ -320,18 +314,17 @@ class PickupRateRequest extends \ArrayObject
         return $this->taxInformationIndicator;
     }
     /**
-    * Indicates whether to return detailed taxes for on-callpickups.
-    Valid values:
-    - Y = Rate this pickup with taxes
-    - N = Do not rate this pickup with taxes (default)
-    *
-    * @param string $taxInformationIndicator
-    *
-    * @return self
-    */
+     * Indicates whether to return detailed taxes for on-callpickups.
+     * Valid values:
+     * - Y = Rate this pickup with taxes
+     * - N = Do not rate this pickup with taxes (default)
+     *
+     * @param string $taxInformationIndicator
+     *
+     * @return self
+     */
     public function setTaxInformationIndicator(string $taxInformationIndicator): self
     {
-        $this->initialized['taxInformationIndicator'] = true;
         $this->taxInformationIndicator = $taxInformationIndicator;
         return $this;
     }
@@ -348,18 +341,17 @@ class PickupRateRequest extends \ArrayObject
         return $this->userLevelDiscountIndicator;
     }
     /**
-    * Indicates whether to return user level promo discount for the on-callpickups. 
-    Valid values:
-    Y = Rate this pickup with user level promo discount
-    N = Do not rate this pickup with user level promo discount(default)
-    *
-    * @param string $userLevelDiscountIndicator
-    *
-    * @return self
-    */
+     * Indicates whether to return user level promo discount for the on-callpickups.
+     * Valid values:
+     * Y = Rate this pickup with user level promo discount
+     * N = Do not rate this pickup with user level promo discount(default)
+     *
+     * @param string $userLevelDiscountIndicator
+     *
+     * @return self
+     */
     public function setUserLevelDiscountIndicator(string $userLevelDiscountIndicator): self
     {
-        $this->initialized['userLevelDiscountIndicator'] = true;
         $this->userLevelDiscountIndicator = $userLevelDiscountIndicator;
         return $this;
     }

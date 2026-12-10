@@ -27,18 +27,18 @@ class TrackApiResponseNormalizer implements DenormalizerInterface, NormalizerInt
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\TrackApiResponse();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\TrackApiResponse();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('trackResponse', $data)) {
-            $object->setTrackResponse($this->denormalizer->denormalize($data['trackResponse'], \ShipStream\Ups\Api\Model\TrackResponse::class, 'json', $context));
+            $object->trackResponse = $this->denormalizer->denormalize($data['trackResponse'], \ShipStream\Ups\Api\Model\TrackResponse::class, 'json', $context);
             unset($data['trackResponse']);
         }
         foreach ($data as $key => $value) {
@@ -51,10 +51,11 @@ class TrackApiResponseNormalizer implements DenormalizerInterface, NormalizerInt
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('trackResponse') && null !== $data->getTrackResponse()) {
-            $dataArray['trackResponse'] = $this->normalizer->normalize($data->getTrackResponse(), 'json', $context);
+        if (array_key_exists('trackResponse', get_object_vars($data)) && null !== ($data->trackResponse ?? null)) {
+            $normalized = $this->normalizer->normalize($data->trackResponse, 'json', $context);
+            $dataArray['trackResponse'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

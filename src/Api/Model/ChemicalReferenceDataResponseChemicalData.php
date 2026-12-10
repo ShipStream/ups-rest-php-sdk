@@ -2,32 +2,35 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class ChemicalReferenceDataResponseChemicalData extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class ChemicalReferenceDataResponseChemicalData implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Container to hold Chemical details.
      *
      * @var ChemicalDataChemicalDetail
      */
-    protected $chemicalDetail;
+    public ChemicalDataChemicalDetail $chemicalDetail;
     /**
      * Container to hold Proper Shipping Name Detail information.  It will be returned if applies for a given chemical record.
      *
      * @var ChemicalDataProperShippingNameDetail
      */
-    protected $properShippingNameDetail;
+    public ChemicalDataProperShippingNameDetail $properShippingNameDetail;
     /**
      * @var list<ChemicalDataPackageQuantityLimitDetail>
      */
-    protected $packageQuantityLimitDetail;
+    public array $packageQuantityLimitDetail;
+    public function definedProperties(): array
+    {
+        return ['chemicalDetail' => 'ChemicalDetail', 'properShippingNameDetail' => 'ProperShippingNameDetail', 'packageQuantityLimitDetail' => 'PackageQuantityLimitDetail'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Container to hold Chemical details.
      *
@@ -46,7 +49,6 @@ class ChemicalReferenceDataResponseChemicalData extends \ArrayObject
      */
     public function setChemicalDetail(ChemicalDataChemicalDetail $chemicalDetail): self
     {
-        $this->initialized['chemicalDetail'] = true;
         $this->chemicalDetail = $chemicalDetail;
         return $this;
     }
@@ -68,7 +70,6 @@ class ChemicalReferenceDataResponseChemicalData extends \ArrayObject
      */
     public function setProperShippingNameDetail(ChemicalDataProperShippingNameDetail $properShippingNameDetail): self
     {
-        $this->initialized['properShippingNameDetail'] = true;
         $this->properShippingNameDetail = $properShippingNameDetail;
         return $this;
     }
@@ -86,7 +87,6 @@ class ChemicalReferenceDataResponseChemicalData extends \ArrayObject
      */
     public function setPackageQuantityLimitDetail(array $packageQuantityLimitDetail): self
     {
-        $this->initialized['packageQuantityLimitDetail'] = true;
         $this->packageQuantityLimitDetail = $packageQuantityLimitDetail;
         return $this;
     }

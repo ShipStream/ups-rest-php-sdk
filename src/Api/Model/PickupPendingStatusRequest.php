@@ -2,35 +2,38 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class PickupPendingStatusRequest extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class PickupPendingStatusRequest implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Common element for all services.
      *
      * @var PickupPendingStatusRequestRequest
      */
-    protected $request;
+    public PickupPendingStatusRequestRequest $request;
     /**
      * Specify the type of pending pickup.
      * 01 = On-Call Pickup
      *
      * @var string
      */
-    protected $pickupType;
+    public string $pickupType;
     /**
      * The specific account number belongs to the shipper
      *
      * @var string
      */
-    protected $accountNumber;
+    public string $accountNumber;
+    public function definedProperties(): array
+    {
+        return ['request' => 'Request', 'pickupType' => 'PickupType', 'accountNumber' => 'AccountNumber'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Common element for all services.
      *
@@ -49,7 +52,6 @@ class PickupPendingStatusRequest extends \ArrayObject
      */
     public function setRequest(PickupPendingStatusRequestRequest $request): self
     {
-        $this->initialized['request'] = true;
         $this->request = $request;
         return $this;
     }
@@ -64,16 +66,15 @@ class PickupPendingStatusRequest extends \ArrayObject
         return $this->pickupType;
     }
     /**
-    * Specify the type of pending pickup.
-    01 = On-Call Pickup
-    *
-    * @param string $pickupType
-    *
-    * @return self
-    */
+     * Specify the type of pending pickup.
+     * 01 = On-Call Pickup
+     *
+     * @param string $pickupType
+     *
+     * @return self
+     */
     public function setPickupType(string $pickupType): self
     {
-        $this->initialized['pickupType'] = true;
         $this->pickupType = $pickupType;
         return $this;
     }
@@ -95,7 +96,6 @@ class PickupPendingStatusRequest extends \ArrayObject
      */
     public function setAccountNumber(string $accountNumber): self
     {
-        $this->initialized['accountNumber'] = true;
         $this->accountNumber = $accountNumber;
         return $this;
     }

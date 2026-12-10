@@ -27,18 +27,18 @@ class PICKUPCancelRequestWrapperNormalizer implements DenormalizerInterface, Nor
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\PICKUPCancelRequestWrapper();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\PICKUPCancelRequestWrapper();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('PickupCancelRequest', $data)) {
-            $object->setPickupCancelRequest($this->denormalizer->denormalize($data['PickupCancelRequest'], \ShipStream\Ups\Api\Model\PickupCancelRequest::class, 'json', $context));
+            $object->pickupCancelRequest = $this->denormalizer->denormalize($data['PickupCancelRequest'], \ShipStream\Ups\Api\Model\PickupCancelRequest::class, 'json', $context);
             unset($data['PickupCancelRequest']);
         }
         foreach ($data as $key => $value) {
@@ -51,8 +51,9 @@ class PICKUPCancelRequestWrapperNormalizer implements DenormalizerInterface, Nor
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['PickupCancelRequest'] = $this->normalizer->normalize($data->getPickupCancelRequest(), 'json', $context);
-        foreach ($data as $key => $value) {
+        $normalized = $data->pickupCancelRequest === null ? null : $this->normalizer->normalize($data->pickupCancelRequest, 'json', $context);
+        $dataArray['PickupCancelRequest'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

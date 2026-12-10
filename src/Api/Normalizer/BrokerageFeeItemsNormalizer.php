@@ -27,25 +27,25 @@ class BrokerageFeeItemsNormalizer implements DenormalizerInterface, NormalizerIn
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\BrokerageFeeItems();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\BrokerageFeeItems();
         if (\array_key_exists('chargeAmount', $data) && \is_int($data['chargeAmount'])) {
-            $data['chargeAmount'] = (double) $data['chargeAmount'];
-        }
-        if (null === $data || false === \is_array($data)) {
-            return $object;
+            $data['chargeAmount'] = (float) $data['chargeAmount'];
         }
         if (\array_key_exists('chargeName', $data)) {
-            $object->setChargeName($data['chargeName']);
+            $object->chargeName = $data['chargeName'];
             unset($data['chargeName']);
         }
         if (\array_key_exists('chargeAmount', $data)) {
-            $object->setChargeAmount($data['chargeAmount']);
+            $object->chargeAmount = $data['chargeAmount'];
             unset($data['chargeAmount']);
         }
         foreach ($data as $key => $value) {
@@ -58,13 +58,13 @@ class BrokerageFeeItemsNormalizer implements DenormalizerInterface, NormalizerIn
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('chargeName') && null !== $data->getChargeName()) {
-            $dataArray['chargeName'] = $data->getChargeName();
+        if (array_key_exists('chargeName', get_object_vars($data)) && null !== ($data->chargeName ?? null)) {
+            $dataArray['chargeName'] = $data->chargeName;
         }
-        if ($data->isInitialized('chargeAmount') && null !== $data->getChargeAmount()) {
-            $dataArray['chargeAmount'] = $data->getChargeAmount();
+        if (array_key_exists('chargeAmount', get_object_vars($data)) && null !== ($data->chargeAmount ?? null)) {
+            $dataArray['chargeAmount'] = $data->chargeAmount;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

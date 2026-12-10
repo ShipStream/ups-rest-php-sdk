@@ -2,28 +2,31 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class DropLocationSortCode extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class DropLocationSortCode implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Holds the value of the hub sort code or airport code
      *
      * @var string
      */
-    protected $hubSortCode;
+    public string $hubSortCode;
     /**
      * Holds the value of the facility location code.
      *
      * @var string
      */
-    protected $freightSortFacilityCode;
+    public string $freightSortFacilityCode;
+    public function definedProperties(): array
+    {
+        return ['hubSortCode' => 'HubSortCode', 'freightSortFacilityCode' => 'FreightSortFacilityCode'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Holds the value of the hub sort code or airport code
      *
@@ -42,7 +45,6 @@ class DropLocationSortCode extends \ArrayObject
      */
     public function setHubSortCode(string $hubSortCode): self
     {
-        $this->initialized['hubSortCode'] = true;
         $this->hubSortCode = $hubSortCode;
         return $this;
     }
@@ -64,7 +66,6 @@ class DropLocationSortCode extends \ArrayObject
      */
     public function setFreightSortFacilityCode(string $freightSortFacilityCode): self
     {
-        $this->initialized['freightSortFacilityCode'] = true;
         $this->freightSortFacilityCode = $freightSortFacilityCode;
         return $this;
     }

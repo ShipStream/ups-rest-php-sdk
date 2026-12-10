@@ -27,53 +27,53 @@ class LandedCostRequestShipmentNormalizer implements DenormalizerInterface, Norm
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\LandedCostRequestShipment();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\LandedCostRequestShipment();
         if (\array_key_exists('transportCost', $data) && \is_int($data['transportCost'])) {
-            $data['transportCost'] = (double) $data['transportCost'];
-        }
-        if (null === $data || false === \is_array($data)) {
-            return $object;
+            $data['transportCost'] = (float) $data['transportCost'];
         }
         if (\array_key_exists('id', $data)) {
-            $object->setId($data['id']);
+            $object->id = $data['id'];
             unset($data['id']);
         }
         if (\array_key_exists('importCountryCode', $data)) {
-            $object->setImportCountryCode($data['importCountryCode']);
+            $object->importCountryCode = $data['importCountryCode'];
             unset($data['importCountryCode']);
         }
         if (\array_key_exists('importProvince', $data)) {
-            $object->setImportProvince($data['importProvince']);
+            $object->importProvince = $data['importProvince'];
             unset($data['importProvince']);
         }
         if (\array_key_exists('shipDate', $data)) {
-            $object->setShipDate($data['shipDate']);
+            $object->shipDate = $data['shipDate'];
             unset($data['shipDate']);
         }
         if (\array_key_exists('incoterms', $data)) {
-            $object->setIncoterms($data['incoterms']);
+            $object->incoterms = $data['incoterms'];
             unset($data['incoterms']);
         }
         if (\array_key_exists('exportCountryCode', $data)) {
-            $object->setExportCountryCode($data['exportCountryCode']);
+            $object->exportCountryCode = $data['exportCountryCode'];
             unset($data['exportCountryCode']);
         }
         if (\array_key_exists('transModes', $data)) {
-            $object->setTransModes($data['transModes']);
+            $object->transModes = $data['transModes'];
             unset($data['transModes']);
         }
         if (\array_key_exists('transportCost', $data)) {
-            $object->setTransportCost($data['transportCost']);
+            $object->transportCost = $data['transportCost'];
             unset($data['transportCost']);
         }
         if (\array_key_exists('shipmentType', $data)) {
-            $object->setShipmentType($data['shipmentType']);
+            $object->shipmentType = $data['shipmentType'];
             unset($data['shipmentType']);
         }
         if (\array_key_exists('shipmentItems', $data)) {
@@ -81,7 +81,7 @@ class LandedCostRequestShipmentNormalizer implements DenormalizerInterface, Norm
             foreach ($data['shipmentItems'] as $value) {
                 $values[] = $this->denormalizer->denormalize($value, \ShipStream\Ups\Api\Model\RequestShipmentItems::class, 'json', $context);
             }
-            $object->setShipmentItems($values);
+            $object->shipmentItems = $values;
             unset($data['shipmentItems']);
         }
         foreach ($data as $key => $value_1) {
@@ -94,33 +94,37 @@ class LandedCostRequestShipmentNormalizer implements DenormalizerInterface, Norm
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['id'] = $data->getId();
-        $dataArray['importCountryCode'] = $data->getImportCountryCode();
-        if ($data->isInitialized('importProvince') && null !== $data->getImportProvince()) {
-            $dataArray['importProvince'] = $data->getImportProvince();
+        $dataArray['id'] = $data->id;
+        $dataArray['importCountryCode'] = $data->importCountryCode;
+        if (array_key_exists('importProvince', get_object_vars($data)) && null !== ($data->importProvince ?? null)) {
+            $dataArray['importProvince'] = $data->importProvince;
         }
-        if ($data->isInitialized('shipDate') && null !== $data->getShipDate()) {
-            $dataArray['shipDate'] = $data->getShipDate();
+        if (array_key_exists('shipDate', get_object_vars($data)) && null !== ($data->shipDate ?? null)) {
+            $dataArray['shipDate'] = $data->shipDate;
         }
-        if ($data->isInitialized('incoterms') && null !== $data->getIncoterms()) {
-            $dataArray['incoterms'] = $data->getIncoterms();
+        if (array_key_exists('incoterms', get_object_vars($data)) && null !== ($data->incoterms ?? null)) {
+            $dataArray['incoterms'] = $data->incoterms;
         }
-        $dataArray['exportCountryCode'] = $data->getExportCountryCode();
-        if ($data->isInitialized('transModes') && null !== $data->getTransModes()) {
-            $dataArray['transModes'] = $data->getTransModes();
+        $dataArray['exportCountryCode'] = $data->exportCountryCode;
+        if (array_key_exists('transModes', get_object_vars($data)) && null !== ($data->transModes ?? null)) {
+            $dataArray['transModes'] = $data->transModes;
         }
-        if ($data->isInitialized('transportCost') && null !== $data->getTransportCost()) {
-            $dataArray['transportCost'] = $data->getTransportCost();
+        if (array_key_exists('transportCost', get_object_vars($data)) && null !== ($data->transportCost ?? null)) {
+            $dataArray['transportCost'] = $data->transportCost;
         }
-        if ($data->isInitialized('shipmentType') && null !== $data->getShipmentType()) {
-            $dataArray['shipmentType'] = $data->getShipmentType();
+        if (array_key_exists('shipmentType', get_object_vars($data)) && null !== ($data->shipmentType ?? null)) {
+            $dataArray['shipmentType'] = $data->shipmentType;
         }
-        $values = [];
-        foreach ($data->getShipmentItems() as $value) {
-            $values[] = $this->normalizer->normalize($value, 'json', $context);
+        $values = null;
+        if (null !== $data->shipmentItems) {
+            $values = [];
+            foreach ($data->shipmentItems as $value) {
+                $normalized = $value === null ? null : $this->normalizer->normalize($value, 'json', $context);
+                $values[] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
+            }
         }
         $dataArray['shipmentItems'] = $values;
-        foreach ($data as $key => $value_1) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value_1;
             }

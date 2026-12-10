@@ -27,26 +27,26 @@ class PickupCancelRequestNormalizer implements DenormalizerInterface, Normalizer
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\PickupCancelRequest();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\PickupCancelRequest();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('Request', $data)) {
-            $object->setRequest($this->denormalizer->denormalize($data['Request'], \ShipStream\Ups\Api\Model\PickupCancelRequestRequest::class, 'json', $context));
+            $object->request = $this->denormalizer->denormalize($data['Request'], \ShipStream\Ups\Api\Model\PickupCancelRequestRequest::class, 'json', $context);
             unset($data['Request']);
         }
         if (\array_key_exists('CancelBy', $data)) {
-            $object->setCancelBy($data['CancelBy']);
+            $object->cancelBy = $data['CancelBy'];
             unset($data['CancelBy']);
         }
         if (\array_key_exists('PRN', $data)) {
-            $object->setPRN($data['PRN']);
+            $object->pRN = $data['PRN'];
             unset($data['PRN']);
         }
         foreach ($data as $key => $value) {
@@ -59,12 +59,13 @@ class PickupCancelRequestNormalizer implements DenormalizerInterface, Normalizer
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['Request'] = $this->normalizer->normalize($data->getRequest(), 'json', $context);
-        $dataArray['CancelBy'] = $data->getCancelBy();
-        if ($data->isInitialized('pRN') && null !== $data->getPRN()) {
-            $dataArray['PRN'] = $data->getPRN();
+        $normalized = $data->request === null ? null : $this->normalizer->normalize($data->request, 'json', $context);
+        $dataArray['Request'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
+        $dataArray['CancelBy'] = $data->cancelBy;
+        if (array_key_exists('pRN', get_object_vars($data)) && null !== ($data->pRN ?? null)) {
+            $dataArray['PRN'] = $data->pRN;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

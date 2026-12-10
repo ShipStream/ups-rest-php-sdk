@@ -2,34 +2,37 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class UploadRequestRequest extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class UploadRequestRequest implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Enables the user to specify optional processing. Currently, there is no optional process in Paperless Document API.
      *
      * @var string
      */
-    protected $requestOption;
+    public string $requestOption;
     /**
      * Not Used.
      *
      * @var string
      */
-    protected $subVersion;
+    public string $subVersion;
     /**
      * TransactionReference identifies transactions between client and server.
      *
      * @var RequestTransactionReference
      */
-    protected $transactionReference;
+    public RequestTransactionReference $transactionReference;
+    public function definedProperties(): array
+    {
+        return ['requestOption' => 'RequestOption', 'subVersion' => 'SubVersion', 'transactionReference' => 'TransactionReference'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Enables the user to specify optional processing. Currently, there is no optional process in Paperless Document API.
      *
@@ -48,7 +51,6 @@ class UploadRequestRequest extends \ArrayObject
      */
     public function setRequestOption(string $requestOption): self
     {
-        $this->initialized['requestOption'] = true;
         $this->requestOption = $requestOption;
         return $this;
     }
@@ -70,7 +72,6 @@ class UploadRequestRequest extends \ArrayObject
      */
     public function setSubVersion(string $subVersion): self
     {
-        $this->initialized['subVersion'] = true;
         $this->subVersion = $subVersion;
         return $this;
     }
@@ -92,7 +93,6 @@ class UploadRequestRequest extends \ArrayObject
      */
     public function setTransactionReference(RequestTransactionReference $transactionReference): self
     {
-        $this->initialized['transactionReference'] = true;
         $this->transactionReference = $transactionReference;
         return $this;
     }

@@ -2,16 +2,11 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class TransportationPickUpSchedulePickUp extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class TransportationPickUpSchedulePickUp implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Day of week.
      * - 1 - Sunday
@@ -25,13 +20,21 @@ class TransportationPickUpSchedulePickUp extends \ArrayObject
      *
      * @var string
      */
-    protected $dayOfWeek;
+    public string $dayOfWeek;
     /**
      * PickUpDetails container contains either pickup time or NoPickupIndicator. Either PickUpTime or NoPickupIndicator
      *
      * @var PickUpPickUpDetails
      */
-    protected $pickUpDetails;
+    public PickUpPickUpDetails $pickUpDetails;
+    public function definedProperties(): array
+    {
+        return ['dayOfWeek' => 'DayOfWeek', 'pickUpDetails' => 'PickUpDetails'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Day of week.
      * - 1 - Sunday
@@ -41,7 +44,6 @@ class TransportationPickUpSchedulePickUp extends \ArrayObject
      * - 5 - Thursday
      * - 6 - Friday
      * - 7 - Saturday.
-     * 
      *
      * @return string
      */
@@ -50,23 +52,21 @@ class TransportationPickUpSchedulePickUp extends \ArrayObject
         return $this->dayOfWeek;
     }
     /**
-    * Day of week.
-    - 1 - Sunday
-    - 2 - Monday
-    - 3 - Tuesday
-    - 4 - Wednesday
-    - 5 - Thursday
-    - 6 - Friday
-    - 7 - Saturday.
-    
-    *
-    * @param string $dayOfWeek
-    *
-    * @return self
-    */
+     * Day of week.
+     * - 1 - Sunday
+     * - 2 - Monday
+     * - 3 - Tuesday
+     * - 4 - Wednesday
+     * - 5 - Thursday
+     * - 6 - Friday
+     * - 7 - Saturday.
+     *
+     * @param string $dayOfWeek
+     *
+     * @return self
+     */
     public function setDayOfWeek(string $dayOfWeek): self
     {
-        $this->initialized['dayOfWeek'] = true;
         $this->dayOfWeek = $dayOfWeek;
         return $this;
     }
@@ -88,7 +88,6 @@ class TransportationPickUpSchedulePickUp extends \ArrayObject
      */
     public function setPickUpDetails(PickUpPickUpDetails $pickUpDetails): self
     {
-        $this->initialized['pickUpDetails'] = true;
         $this->pickUpDetails = $pickUpDetails;
         return $this;
     }

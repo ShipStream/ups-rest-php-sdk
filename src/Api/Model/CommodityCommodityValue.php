@@ -2,16 +2,11 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class CommodityCommodityValue extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class CommodityCommodityValue implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Commodity value currency code type.
      * Required when value of commodity is entered.
@@ -20,13 +15,21 @@ class CommodityCommodityValue extends \ArrayObject
      *
      * @var string
      */
-    protected $currencyCode;
+    public string $currencyCode;
     /**
      * Commodity value amount.
      *
      * @var string
      */
-    protected $monetaryValue;
+    public string $monetaryValue;
+    public function definedProperties(): array
+    {
+        return ['currencyCode' => 'CurrencyCode', 'monetaryValue' => 'MonetaryValue'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Commodity value currency code type.
      * Required when value of commodity is entered.
@@ -40,18 +43,17 @@ class CommodityCommodityValue extends \ArrayObject
         return $this->currencyCode;
     }
     /**
-    * Commodity value currency code type.
-    Required when value of commodity is entered.
-    Valid value:
-    USD - United States Dollar
-    *
-    * @param string $currencyCode
-    *
-    * @return self
-    */
+     * Commodity value currency code type.
+     * Required when value of commodity is entered.
+     * Valid value:
+     * USD - United States Dollar
+     *
+     * @param string $currencyCode
+     *
+     * @return self
+     */
     public function setCurrencyCode(string $currencyCode): self
     {
-        $this->initialized['currencyCode'] = true;
         $this->currencyCode = $currencyCode;
         return $this;
     }
@@ -73,7 +75,6 @@ class CommodityCommodityValue extends \ArrayObject
      */
     public function setMonetaryValue(string $monetaryValue): self
     {
-        $this->initialized['monetaryValue'] = true;
         $this->monetaryValue = $monetaryValue;
         return $this;
     }

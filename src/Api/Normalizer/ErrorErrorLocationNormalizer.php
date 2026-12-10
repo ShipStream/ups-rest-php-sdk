@@ -27,22 +27,22 @@ class ErrorErrorLocationNormalizer implements DenormalizerInterface, NormalizerI
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\ErrorErrorLocation();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\ErrorErrorLocation();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('ErrorLocationElementName', $data)) {
-            $object->setErrorLocationElementName($data['ErrorLocationElementName']);
+            $object->errorLocationElementName = $data['ErrorLocationElementName'];
             unset($data['ErrorLocationElementName']);
         }
         if (\array_key_exists('ErrorLocationAttributeName', $data)) {
-            $object->setErrorLocationAttributeName($data['ErrorLocationAttributeName']);
+            $object->errorLocationAttributeName = $data['ErrorLocationAttributeName'];
             unset($data['ErrorLocationAttributeName']);
         }
         foreach ($data as $key => $value) {
@@ -55,13 +55,13 @@ class ErrorErrorLocationNormalizer implements DenormalizerInterface, NormalizerI
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('errorLocationElementName') && null !== $data->getErrorLocationElementName()) {
-            $dataArray['ErrorLocationElementName'] = $data->getErrorLocationElementName();
+        if (array_key_exists('errorLocationElementName', get_object_vars($data)) && null !== ($data->errorLocationElementName ?? null)) {
+            $dataArray['ErrorLocationElementName'] = $data->errorLocationElementName;
         }
-        if ($data->isInitialized('errorLocationAttributeName') && null !== $data->getErrorLocationAttributeName()) {
-            $dataArray['ErrorLocationAttributeName'] = $data->getErrorLocationAttributeName();
+        if (array_key_exists('errorLocationAttributeName', get_object_vars($data)) && null !== ($data->errorLocationAttributeName ?? null)) {
+            $dataArray['ErrorLocationAttributeName'] = $data->errorLocationAttributeName;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

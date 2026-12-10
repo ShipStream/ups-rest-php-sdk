@@ -2,34 +2,37 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class ContactsUltimateConsignee extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class ContactsUltimateConsignee implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Company Name or the Individual name of the Ultimate consignee.  Applicable for EEI form only.
      *
      * @var string
      */
-    protected $companyName;
+    public string $companyName;
     /**
      * Address information of the Ultimate consignee.  Applicable for EEI form only.
      *
      * @var UltimateConsigneeAddress
      */
-    protected $address;
+    public UltimateConsigneeAddress $address;
     /**
      * Container for providing UltimateConsignee Type.  Applicable for EEI form only.
      *
      * @var UltimateConsigneeUltimateConsigneeType
      */
-    protected $ultimateConsigneeType;
+    public UltimateConsigneeUltimateConsigneeType $ultimateConsigneeType;
+    public function definedProperties(): array
+    {
+        return ['companyName' => 'CompanyName', 'address' => 'Address', 'ultimateConsigneeType' => 'UltimateConsigneeType'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Company Name or the Individual name of the Ultimate consignee.  Applicable for EEI form only.
      *
@@ -48,7 +51,6 @@ class ContactsUltimateConsignee extends \ArrayObject
      */
     public function setCompanyName(string $companyName): self
     {
-        $this->initialized['companyName'] = true;
         $this->companyName = $companyName;
         return $this;
     }
@@ -70,7 +72,6 @@ class ContactsUltimateConsignee extends \ArrayObject
      */
     public function setAddress(UltimateConsigneeAddress $address): self
     {
-        $this->initialized['address'] = true;
         $this->address = $address;
         return $this;
     }
@@ -92,7 +93,6 @@ class ContactsUltimateConsignee extends \ArrayObject
      */
     public function setUltimateConsigneeType(UltimateConsigneeUltimateConsigneeType $ultimateConsigneeType): self
     {
-        $this->initialized['ultimateConsigneeType'] = true;
         $this->ultimateConsigneeType = $ultimateConsigneeType;
         return $this;
     }

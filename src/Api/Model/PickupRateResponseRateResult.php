@@ -2,22 +2,17 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class PickupRateResponseRateResult extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class PickupRateResponseRateResult implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Container to hold Disclaimer message applicable to taxes and charges. Available only when tax information is requested.
      *
      * @var RateResultDisclaimer
      */
-    protected $disclaimer;
+    public RateResultDisclaimer $disclaimer;
     /**
      * Indicates the pickup is rated as same-day or future-day pickup.
      * - SD = Same-day Pickup
@@ -25,55 +20,63 @@ class PickupRateResponseRateResult extends \ArrayObject
      *
      * @var string
      */
-    protected $rateType;
+    public string $rateType;
     /**
      * IATA currency codes for the pickup charge. Such as USD
      *
      * @var string
      */
-    protected $currencyCode;
+    public string $currencyCode;
     /**
      * Detailed charges.
      *
      * @var RateResultChargeDetail
      */
-    protected $chargeDetail;
+    public RateResultChargeDetail $chargeDetail;
     /**
      * Container to hold taxes when, detailed taxes are request via RateTaxIndicator.
      *
      * @var RateResultTaxCharges
      */
-    protected $taxCharges;
+    public RateResultTaxCharges $taxCharges;
     /**
      * The sum of all taxes.
      *
      * @var string
      */
-    protected $totalTax;
+    public string $totalTax;
     /**
      * The grand total of each charge and applied tax.
      *
      * @var string
      */
-    protected $grandTotalOfAllCharge;
+    public string $grandTotalOfAllCharge;
     /**
      * The grand total of each incented charge and applied tax. Only present if 1. UserLevelDiscountIndicator = Y and User Level Promotion is applied to the pickup or 2 .if any incentive rate is applied to the pickup and SubVersion on the request is greater than or equal to 1707.
      *
      * @var string
      */
-    protected $grandTotalOfAllIncentedCharge;
+    public string $grandTotalOfAllIncentedCharge;
     /**
      * Total of charges before taxes. Only present when tax details requested in input.
      *
      * @var string
      */
-    protected $preTaxTotalCharge;
+    public string $preTaxTotalCharge;
     /**
      * Total of incented charges before taxes. Only present if 1. UserLevelDiscountIndicator = Y and User Level Promotion is applied to the pickup or 2 .if any incentive rate is applied to the pickup and SubVersion on the request is greater than or equal to 1707.
      *
      * @var string
      */
-    protected $preTaxTotalIncentedCharge;
+    public string $preTaxTotalIncentedCharge;
+    public function definedProperties(): array
+    {
+        return ['disclaimer' => 'Disclaimer', 'rateType' => 'RateType', 'currencyCode' => 'CurrencyCode', 'chargeDetail' => 'ChargeDetail', 'taxCharges' => 'TaxCharges', 'totalTax' => 'TotalTax', 'grandTotalOfAllCharge' => 'GrandTotalOfAllCharge', 'grandTotalOfAllIncentedCharge' => 'GrandTotalOfAllIncentedCharge', 'preTaxTotalCharge' => 'PreTaxTotalCharge', 'preTaxTotalIncentedCharge' => 'PreTaxTotalIncentedCharge'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Container to hold Disclaimer message applicable to taxes and charges. Available only when tax information is requested.
      *
@@ -92,7 +95,6 @@ class PickupRateResponseRateResult extends \ArrayObject
      */
     public function setDisclaimer(RateResultDisclaimer $disclaimer): self
     {
-        $this->initialized['disclaimer'] = true;
         $this->disclaimer = $disclaimer;
         return $this;
     }
@@ -108,17 +110,16 @@ class PickupRateResponseRateResult extends \ArrayObject
         return $this->rateType;
     }
     /**
-    * Indicates the pickup is rated as same-day or future-day pickup.
-    - SD = Same-day Pickup
-    - FD = Future-day Pickup
-    *
-    * @param string $rateType
-    *
-    * @return self
-    */
+     * Indicates the pickup is rated as same-day or future-day pickup.
+     * - SD = Same-day Pickup
+     * - FD = Future-day Pickup
+     *
+     * @param string $rateType
+     *
+     * @return self
+     */
     public function setRateType(string $rateType): self
     {
-        $this->initialized['rateType'] = true;
         $this->rateType = $rateType;
         return $this;
     }
@@ -140,7 +141,6 @@ class PickupRateResponseRateResult extends \ArrayObject
      */
     public function setCurrencyCode(string $currencyCode): self
     {
-        $this->initialized['currencyCode'] = true;
         $this->currencyCode = $currencyCode;
         return $this;
     }
@@ -162,7 +162,6 @@ class PickupRateResponseRateResult extends \ArrayObject
      */
     public function setChargeDetail(RateResultChargeDetail $chargeDetail): self
     {
-        $this->initialized['chargeDetail'] = true;
         $this->chargeDetail = $chargeDetail;
         return $this;
     }
@@ -184,7 +183,6 @@ class PickupRateResponseRateResult extends \ArrayObject
      */
     public function setTaxCharges(RateResultTaxCharges $taxCharges): self
     {
-        $this->initialized['taxCharges'] = true;
         $this->taxCharges = $taxCharges;
         return $this;
     }
@@ -206,7 +204,6 @@ class PickupRateResponseRateResult extends \ArrayObject
      */
     public function setTotalTax(string $totalTax): self
     {
-        $this->initialized['totalTax'] = true;
         $this->totalTax = $totalTax;
         return $this;
     }
@@ -228,7 +225,6 @@ class PickupRateResponseRateResult extends \ArrayObject
      */
     public function setGrandTotalOfAllCharge(string $grandTotalOfAllCharge): self
     {
-        $this->initialized['grandTotalOfAllCharge'] = true;
         $this->grandTotalOfAllCharge = $grandTotalOfAllCharge;
         return $this;
     }
@@ -250,7 +246,6 @@ class PickupRateResponseRateResult extends \ArrayObject
      */
     public function setGrandTotalOfAllIncentedCharge(string $grandTotalOfAllIncentedCharge): self
     {
-        $this->initialized['grandTotalOfAllIncentedCharge'] = true;
         $this->grandTotalOfAllIncentedCharge = $grandTotalOfAllIncentedCharge;
         return $this;
     }
@@ -272,7 +267,6 @@ class PickupRateResponseRateResult extends \ArrayObject
      */
     public function setPreTaxTotalCharge(string $preTaxTotalCharge): self
     {
-        $this->initialized['preTaxTotalCharge'] = true;
         $this->preTaxTotalCharge = $preTaxTotalCharge;
         return $this;
     }
@@ -294,7 +288,6 @@ class PickupRateResponseRateResult extends \ArrayObject
      */
     public function setPreTaxTotalIncentedCharge(string $preTaxTotalIncentedCharge): self
     {
-        $this->initialized['preTaxTotalIncentedCharge'] = true;
         $this->preTaxTotalIncentedCharge = $preTaxTotalIncentedCharge;
         return $this;
     }

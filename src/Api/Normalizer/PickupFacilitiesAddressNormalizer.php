@@ -27,38 +27,38 @@ class PickupFacilitiesAddressNormalizer implements DenormalizerInterface, Normal
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\PickupFacilitiesAddress();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\PickupFacilitiesAddress();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('AddressLine', $data)) {
-            $object->setAddressLine($data['AddressLine']);
+            $object->addressLine = $data['AddressLine'];
             unset($data['AddressLine']);
         }
         if (\array_key_exists('City', $data)) {
-            $object->setCity($data['City']);
+            $object->city = $data['City'];
             unset($data['City']);
         }
         if (\array_key_exists('StateProvince', $data)) {
-            $object->setStateProvince($data['StateProvince']);
+            $object->stateProvince = $data['StateProvince'];
             unset($data['StateProvince']);
         }
         if (\array_key_exists('PostalCode', $data)) {
-            $object->setPostalCode($data['PostalCode']);
+            $object->postalCode = $data['PostalCode'];
             unset($data['PostalCode']);
         }
         if (\array_key_exists('CountryCode', $data)) {
-            $object->setCountryCode($data['CountryCode']);
+            $object->countryCode = $data['CountryCode'];
             unset($data['CountryCode']);
         }
         if (\array_key_exists('ResidentialIndicator', $data)) {
-            $object->setResidentialIndicator($data['ResidentialIndicator']);
+            $object->residentialIndicator = $data['ResidentialIndicator'];
             unset($data['ResidentialIndicator']);
         }
         foreach ($data as $key => $value) {
@@ -71,13 +71,13 @@ class PickupFacilitiesAddressNormalizer implements DenormalizerInterface, Normal
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['AddressLine'] = $data->getAddressLine();
-        $dataArray['City'] = $data->getCity();
-        $dataArray['StateProvince'] = $data->getStateProvince();
-        $dataArray['PostalCode'] = $data->getPostalCode();
-        $dataArray['CountryCode'] = $data->getCountryCode();
-        $dataArray['ResidentialIndicator'] = $data->getResidentialIndicator();
-        foreach ($data as $key => $value) {
+        $dataArray['AddressLine'] = $data->addressLine;
+        $dataArray['City'] = $data->city;
+        $dataArray['StateProvince'] = $data->stateProvince;
+        $dataArray['PostalCode'] = $data->postalCode;
+        $dataArray['CountryCode'] = $data->countryCode;
+        $dataArray['ResidentialIndicator'] = $data->residentialIndicator;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

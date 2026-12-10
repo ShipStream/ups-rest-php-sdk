@@ -2,16 +2,11 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class ShipmentServiceOptionsDeliveryConfirmation extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class ShipmentServiceOptionsDeliveryConfirmation implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Type of delivery confirmation.  Valid values:
      * 1 - Delivery Confirmation Signature Required
@@ -19,13 +14,21 @@ class ShipmentServiceOptionsDeliveryConfirmation extends \ArrayObject
      *
      * @var string
      */
-    protected $dCISType;
+    public string $dCISType;
     /**
      * DCIS Number.
      *
      * @var string
      */
-    protected $dCISNumber;
+    public string $dCISNumber;
+    public function definedProperties(): array
+    {
+        return ['dCISType' => 'DCISType', 'dCISNumber' => 'DCISNumber'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Type of delivery confirmation.  Valid values:
      * 1 - Delivery Confirmation Signature Required
@@ -38,17 +41,16 @@ class ShipmentServiceOptionsDeliveryConfirmation extends \ArrayObject
         return $this->dCISType;
     }
     /**
-    * Type of delivery confirmation.  Valid values: 
-    1 - Delivery Confirmation Signature Required
-    2 - Delivery Confirmation Adult Signature Required. Valid for forward shipments only.
-    *
-    * @param string $dCISType
-    *
-    * @return self
-    */
+     * Type of delivery confirmation.  Valid values:
+     * 1 - Delivery Confirmation Signature Required
+     * 2 - Delivery Confirmation Adult Signature Required. Valid for forward shipments only.
+     *
+     * @param string $dCISType
+     *
+     * @return self
+     */
     public function setDCISType(string $dCISType): self
     {
-        $this->initialized['dCISType'] = true;
         $this->dCISType = $dCISType;
         return $this;
     }
@@ -70,7 +72,6 @@ class ShipmentServiceOptionsDeliveryConfirmation extends \ArrayObject
      */
     public function setDCISNumber(string $dCISNumber): self
     {
-        $this->initialized['dCISNumber'] = true;
         $this->dCISNumber = $dCISNumber;
         return $this;
     }

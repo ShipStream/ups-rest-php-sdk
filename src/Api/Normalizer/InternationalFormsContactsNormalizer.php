@@ -27,34 +27,34 @@ class InternationalFormsContactsNormalizer implements DenormalizerInterface, Nor
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\InternationalFormsContacts();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\InternationalFormsContacts();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('ForwardAgent', $data)) {
-            $object->setForwardAgent($this->denormalizer->denormalize($data['ForwardAgent'], \ShipStream\Ups\Api\Model\ContactsForwardAgent::class, 'json', $context));
+            $object->forwardAgent = $this->denormalizer->denormalize($data['ForwardAgent'], \ShipStream\Ups\Api\Model\ContactsForwardAgent::class, 'json', $context);
             unset($data['ForwardAgent']);
         }
         if (\array_key_exists('UltimateConsignee', $data)) {
-            $object->setUltimateConsignee($this->denormalizer->denormalize($data['UltimateConsignee'], \ShipStream\Ups\Api\Model\ContactsUltimateConsignee::class, 'json', $context));
+            $object->ultimateConsignee = $this->denormalizer->denormalize($data['UltimateConsignee'], \ShipStream\Ups\Api\Model\ContactsUltimateConsignee::class, 'json', $context);
             unset($data['UltimateConsignee']);
         }
         if (\array_key_exists('IntermediateConsignee', $data)) {
-            $object->setIntermediateConsignee($this->denormalizer->denormalize($data['IntermediateConsignee'], \ShipStream\Ups\Api\Model\ContactsIntermediateConsignee::class, 'json', $context));
+            $object->intermediateConsignee = $this->denormalizer->denormalize($data['IntermediateConsignee'], \ShipStream\Ups\Api\Model\ContactsIntermediateConsignee::class, 'json', $context);
             unset($data['IntermediateConsignee']);
         }
         if (\array_key_exists('Producer', $data)) {
-            $object->setProducer($this->denormalizer->denormalize($data['Producer'], \ShipStream\Ups\Api\Model\ContactsProducer::class, 'json', $context));
+            $object->producer = $this->denormalizer->denormalize($data['Producer'], \ShipStream\Ups\Api\Model\ContactsProducer::class, 'json', $context);
             unset($data['Producer']);
         }
         if (\array_key_exists('SoldTo', $data)) {
-            $object->setSoldTo($this->denormalizer->denormalize($data['SoldTo'], \ShipStream\Ups\Api\Model\ContactsSoldTo::class, 'json', $context));
+            $object->soldTo = $this->denormalizer->denormalize($data['SoldTo'], \ShipStream\Ups\Api\Model\ContactsSoldTo::class, 'json', $context);
             unset($data['SoldTo']);
         }
         foreach ($data as $key => $value) {
@@ -67,22 +67,27 @@ class InternationalFormsContactsNormalizer implements DenormalizerInterface, Nor
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('forwardAgent') && null !== $data->getForwardAgent()) {
-            $dataArray['ForwardAgent'] = $this->normalizer->normalize($data->getForwardAgent(), 'json', $context);
+        if (array_key_exists('forwardAgent', get_object_vars($data)) && null !== ($data->forwardAgent ?? null)) {
+            $normalized = $this->normalizer->normalize($data->forwardAgent, 'json', $context);
+            $dataArray['ForwardAgent'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
         }
-        if ($data->isInitialized('ultimateConsignee') && null !== $data->getUltimateConsignee()) {
-            $dataArray['UltimateConsignee'] = $this->normalizer->normalize($data->getUltimateConsignee(), 'json', $context);
+        if (array_key_exists('ultimateConsignee', get_object_vars($data)) && null !== ($data->ultimateConsignee ?? null)) {
+            $normalized_1 = $this->normalizer->normalize($data->ultimateConsignee, 'json', $context);
+            $dataArray['UltimateConsignee'] = \is_iterable($normalized_1) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
-        if ($data->isInitialized('intermediateConsignee') && null !== $data->getIntermediateConsignee()) {
-            $dataArray['IntermediateConsignee'] = $this->normalizer->normalize($data->getIntermediateConsignee(), 'json', $context);
+        if (array_key_exists('intermediateConsignee', get_object_vars($data)) && null !== ($data->intermediateConsignee ?? null)) {
+            $normalized_2 = $this->normalizer->normalize($data->intermediateConsignee, 'json', $context);
+            $dataArray['IntermediateConsignee'] = \is_iterable($normalized_2) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_2) : $normalized_2;
         }
-        if ($data->isInitialized('producer') && null !== $data->getProducer()) {
-            $dataArray['Producer'] = $this->normalizer->normalize($data->getProducer(), 'json', $context);
+        if (array_key_exists('producer', get_object_vars($data)) && null !== ($data->producer ?? null)) {
+            $normalized_3 = $this->normalizer->normalize($data->producer, 'json', $context);
+            $dataArray['Producer'] = \is_iterable($normalized_3) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_3) : $normalized_3;
         }
-        if ($data->isInitialized('soldTo') && null !== $data->getSoldTo()) {
-            $dataArray['SoldTo'] = $this->normalizer->normalize($data->getSoldTo(), 'json', $context);
+        if (array_key_exists('soldTo', get_object_vars($data)) && null !== ($data->soldTo ?? null)) {
+            $normalized_4 = $this->normalizer->normalize($data->soldTo, 'json', $context);
+            $dataArray['SoldTo'] = \is_iterable($normalized_4) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_4) : $normalized_4;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

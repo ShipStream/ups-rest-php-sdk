@@ -2,22 +2,25 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class DANGEROUSGOODSUTILITYAPCRequestWrapper extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class DANGEROUSGOODSUTILITYAPCRequestWrapper implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Dangerous Goods Utility Request container for Acceptance Audit Pre-check.
      *
      * @var AcceptanceAuditPreCheckRequest
      */
-    protected $acceptanceAuditPreCheckRequest;
+    public AcceptanceAuditPreCheckRequest $acceptanceAuditPreCheckRequest;
+    public function definedProperties(): array
+    {
+        return ['acceptanceAuditPreCheckRequest' => 'AcceptanceAuditPreCheckRequest'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Dangerous Goods Utility Request container for Acceptance Audit Pre-check.
      *
@@ -36,7 +39,6 @@ class DANGEROUSGOODSUTILITYAPCRequestWrapper extends \ArrayObject
      */
     public function setAcceptanceAuditPreCheckRequest(AcceptanceAuditPreCheckRequest $acceptanceAuditPreCheckRequest): self
     {
-        $this->initialized['acceptanceAuditPreCheckRequest'] = true;
         $this->acceptanceAuditPreCheckRequest = $acceptanceAuditPreCheckRequest;
         return $this;
     }

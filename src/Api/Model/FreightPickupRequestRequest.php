@@ -2,29 +2,32 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class FreightPickupRequestRequest extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class FreightPickupRequestRequest implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Type of shipping.
      * Valid value: 1 - Ground
      *
      * @var string
      */
-    protected $requestOption;
+    public string $requestOption;
     /**
      * TransactionReference identifies transactions between client and server.
      *
      * @var RequestTransactionReference
      */
-    protected $transactionReference;
+    public RequestTransactionReference $transactionReference;
+    public function definedProperties(): array
+    {
+        return ['requestOption' => 'RequestOption', 'transactionReference' => 'TransactionReference'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Type of shipping.
      * Valid value: 1 - Ground
@@ -36,16 +39,15 @@ class FreightPickupRequestRequest extends \ArrayObject
         return $this->requestOption;
     }
     /**
-    * Type of shipping. 
-    Valid value: 1 - Ground
-    *
-    * @param string $requestOption
-    *
-    * @return self
-    */
+     * Type of shipping.
+     * Valid value: 1 - Ground
+     *
+     * @param string $requestOption
+     *
+     * @return self
+     */
     public function setRequestOption(string $requestOption): self
     {
-        $this->initialized['requestOption'] = true;
         $this->requestOption = $requestOption;
         return $this;
     }
@@ -67,7 +69,6 @@ class FreightPickupRequestRequest extends \ArrayObject
      */
     public function setTransactionReference(RequestTransactionReference $transactionReference): self
     {
-        $this->initialized['transactionReference'] = true;
         $this->transactionReference = $transactionReference;
         return $this;
     }

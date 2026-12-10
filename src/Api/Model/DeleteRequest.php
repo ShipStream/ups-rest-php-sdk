@@ -2,34 +2,37 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class DeleteRequest extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class DeleteRequest implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Contains Paperless Document API deleted request criteria components.
      *
      * @var DeleteRequestRequest
      */
-    protected $request;
+    public DeleteRequestRequest $request;
     /**
      * The Shipper's UPS Account Number.  Your UPS Account Number must have 'Upload Forms Created Offline' enabled to use this webservice.
      *
      * @var string
      */
-    protected $shipperNumber;
+    public string $shipperNumber;
     /**
      * DocumentId representing uploaded document to Forms History.  Only one DocumentID will be accepted for delete request.
      *
      * @var string
      */
-    protected $documentID;
+    public string $documentID;
+    public function definedProperties(): array
+    {
+        return ['request' => 'Request', 'shipperNumber' => 'ShipperNumber', 'documentID' => 'DocumentID'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Contains Paperless Document API deleted request criteria components.
      *
@@ -48,7 +51,6 @@ class DeleteRequest extends \ArrayObject
      */
     public function setRequest(DeleteRequestRequest $request): self
     {
-        $this->initialized['request'] = true;
         $this->request = $request;
         return $this;
     }
@@ -70,7 +72,6 @@ class DeleteRequest extends \ArrayObject
      */
     public function setShipperNumber(string $shipperNumber): self
     {
-        $this->initialized['shipperNumber'] = true;
         $this->shipperNumber = $shipperNumber;
         return $this;
     }
@@ -92,7 +93,6 @@ class DeleteRequest extends \ArrayObject
      */
     public function setDocumentID(string $documentID): self
     {
-        $this->initialized['documentID'] = true;
         $this->documentID = $documentID;
         return $this;
     }

@@ -2,16 +2,11 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class LabelRecoveryRequestRequest extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class LabelRecoveryRequestRequest implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * When UPS introduces new elements in the response that are not associated with new request elements, Subversion is used. This ensures backward compatibility.
      * 
@@ -22,24 +17,32 @@ class LabelRecoveryRequestRequest extends \ArrayObject
      *
      * @var string
      */
-    protected $subVersion;
+    public string $subVersion;
     /**
      * Request option is no longer used.
      *
      * @var string
      */
-    protected $requestOption;
+    public string $requestOption;
     /**
      * Container that identifies transactions between client and server.
      *
      * @var LRRequestTransactionReference
      */
-    protected $transactionReference;
+    public LRRequestTransactionReference $transactionReference;
+    public function definedProperties(): array
+    {
+        return ['subVersion' => 'SubVersion', 'requestOption' => 'RequestOption', 'transactionReference' => 'TransactionReference'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * When UPS introduces new elements in the response that are not associated with new request elements, Subversion is used. This ensures backward compatibility.
-     * 
+     *
      * To get such elements you need to have the right Subversion. The value of the subversion is explained in the Response element Description.
-     * 
+     *
      * Format: YYMM = Year and month of the release.
      * Example: 1701 = 2017 January  Supported values: 1701, 1707, 1903
      *
@@ -50,20 +53,19 @@ class LabelRecoveryRequestRequest extends \ArrayObject
         return $this->subVersion;
     }
     /**
-    * When UPS introduces new elements in the response that are not associated with new request elements, Subversion is used. This ensures backward compatibility.
-    
-    To get such elements you need to have the right Subversion. The value of the subversion is explained in the Response element Description.
-    
-    Format: YYMM = Year and month of the release.
-    Example: 1701 = 2017 January  Supported values: 1701, 1707, 1903
-    *
-    * @param string $subVersion
-    *
-    * @return self
-    */
+     * When UPS introduces new elements in the response that are not associated with new request elements, Subversion is used. This ensures backward compatibility.
+     *
+     * To get such elements you need to have the right Subversion. The value of the subversion is explained in the Response element Description.
+     *
+     * Format: YYMM = Year and month of the release.
+     * Example: 1701 = 2017 January  Supported values: 1701, 1707, 1903
+     *
+     * @param string $subVersion
+     *
+     * @return self
+     */
     public function setSubVersion(string $subVersion): self
     {
-        $this->initialized['subVersion'] = true;
         $this->subVersion = $subVersion;
         return $this;
     }
@@ -85,7 +87,6 @@ class LabelRecoveryRequestRequest extends \ArrayObject
      */
     public function setRequestOption(string $requestOption): self
     {
-        $this->initialized['requestOption'] = true;
         $this->requestOption = $requestOption;
         return $this;
     }
@@ -107,7 +108,6 @@ class LabelRecoveryRequestRequest extends \ArrayObject
      */
     public function setTransactionReference(LRRequestTransactionReference $transactionReference): self
     {
-        $this->initialized['transactionReference'] = true;
         $this->transactionReference = $transactionReference;
         return $this;
     }

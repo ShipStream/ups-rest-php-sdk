@@ -2,78 +2,73 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class FreightRateRequestShipmentServiceOptions extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class FreightRateRequestShipmentServiceOptions implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * PickupOptions Container.
      *
      * @var FreightShipmentServiceOptionsPickupOptions
      */
-    protected $pickupOptions;
+    public FreightShipmentServiceOptionsPickupOptions $pickupOptions;
     /**
      * DeliveryOptions Container.
      *
      * @var FreightShipmentServiceOptionsDeliveryOptions
      */
-    protected $deliveryOptions;
+    public FreightShipmentServiceOptionsDeliveryOptions $deliveryOptions;
     /**
      * OverSeasLeg Container.
      * Accessorial required when origin or destination is Hawaii, Alaska, and Puerto Rico.
      *
      * @var ShipmentServiceOptionsOverSeasLeg
      */
-    protected $overSeasLeg;
+    public ShipmentServiceOptionsOverSeasLeg $overSeasLeg;
     /**
      * COD Container.
      *
      * @var FreightShipmentServiceOptionsCOD
      */
-    protected $cOD;
+    public FreightShipmentServiceOptionsCOD $cOD;
     /**
      * DangerousGoods Container.
      *
      * @var ShipmentServiceOptionsDangerousGoods
      */
-    protected $dangerousGoods;
+    public ShipmentServiceOptionsDangerousGoods $dangerousGoods;
     /**
      * SortingAndSegregating Container.
      *
      * @var ShipmentServiceOptionsSortingAndSegregating
      */
-    protected $sortingAndSegregating;
+    public ShipmentServiceOptionsSortingAndSegregating $sortingAndSegregating;
     /**
      * ExcessDeclaredValue Container.
      *
      * @var ShipmentServiceOptionsExcessDeclaredValue
      */
-    protected $excessDeclaredValue;
+    public ShipmentServiceOptionsExcessDeclaredValue $excessDeclaredValue;
     /**
      * HandlingCharge Container.
      *
      * @var ShipmentServiceOptionsHandlingCharge
      */
-    protected $handlingCharge;
+    public ShipmentServiceOptionsHandlingCharge $handlingCharge;
     /**
      * The presence of the tag FreezableProtectionIndicator indicates that the customs clearance is required.
      *
      * @var string
      */
-    protected $freezableProtectionIndicator;
+    public string $freezableProtectionIndicator;
     /**
      * The presence of the tag ExtremeLengthIndicator indicates that the customs clearance is required.
      * It is recommended to provide 'LinearFeet' if this indicator is sent.
      *
      * @var string
      */
-    protected $extremeLengthIndicator;
+    public string $extremeLengthIndicator;
     /**
      * Dimensional length of the article(s), in 'feet'.
      * Numeric value greater than '0' (Zero) should be given in LinearFeet.
@@ -83,13 +78,21 @@ class FreightRateRequestShipmentServiceOptions extends \ArrayObject
      *
      * @var string
      */
-    protected $linearFeet;
+    public string $linearFeet;
     /**
      * Adjusted Height container.
      *
      * @var ShipmentServiceOptionsAdjustedHeight
      */
-    protected $adjustedHeight;
+    public ShipmentServiceOptionsAdjustedHeight $adjustedHeight;
+    public function definedProperties(): array
+    {
+        return ['pickupOptions' => 'PickupOptions', 'deliveryOptions' => 'DeliveryOptions', 'overSeasLeg' => 'OverSeasLeg', 'cOD' => 'COD', 'dangerousGoods' => 'DangerousGoods', 'sortingAndSegregating' => 'SortingAndSegregating', 'excessDeclaredValue' => 'ExcessDeclaredValue', 'handlingCharge' => 'HandlingCharge', 'freezableProtectionIndicator' => 'FreezableProtectionIndicator', 'extremeLengthIndicator' => 'ExtremeLengthIndicator', 'linearFeet' => 'LinearFeet', 'adjustedHeight' => 'AdjustedHeight'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * PickupOptions Container.
      *
@@ -108,7 +111,6 @@ class FreightRateRequestShipmentServiceOptions extends \ArrayObject
      */
     public function setPickupOptions(FreightShipmentServiceOptionsPickupOptions $pickupOptions): self
     {
-        $this->initialized['pickupOptions'] = true;
         $this->pickupOptions = $pickupOptions;
         return $this;
     }
@@ -130,7 +132,6 @@ class FreightRateRequestShipmentServiceOptions extends \ArrayObject
      */
     public function setDeliveryOptions(FreightShipmentServiceOptionsDeliveryOptions $deliveryOptions): self
     {
-        $this->initialized['deliveryOptions'] = true;
         $this->deliveryOptions = $deliveryOptions;
         return $this;
     }
@@ -145,16 +146,15 @@ class FreightRateRequestShipmentServiceOptions extends \ArrayObject
         return $this->overSeasLeg;
     }
     /**
-    * OverSeasLeg Container.
-    Accessorial required when origin or destination is Hawaii, Alaska, and Puerto Rico.
-    *
-    * @param ShipmentServiceOptionsOverSeasLeg $overSeasLeg
-    *
-    * @return self
-    */
+     * OverSeasLeg Container.
+     * Accessorial required when origin or destination is Hawaii, Alaska, and Puerto Rico.
+     *
+     * @param ShipmentServiceOptionsOverSeasLeg $overSeasLeg
+     *
+     * @return self
+     */
     public function setOverSeasLeg(ShipmentServiceOptionsOverSeasLeg $overSeasLeg): self
     {
-        $this->initialized['overSeasLeg'] = true;
         $this->overSeasLeg = $overSeasLeg;
         return $this;
     }
@@ -176,7 +176,6 @@ class FreightRateRequestShipmentServiceOptions extends \ArrayObject
      */
     public function setCOD(FreightShipmentServiceOptionsCOD $cOD): self
     {
-        $this->initialized['cOD'] = true;
         $this->cOD = $cOD;
         return $this;
     }
@@ -198,7 +197,6 @@ class FreightRateRequestShipmentServiceOptions extends \ArrayObject
      */
     public function setDangerousGoods(ShipmentServiceOptionsDangerousGoods $dangerousGoods): self
     {
-        $this->initialized['dangerousGoods'] = true;
         $this->dangerousGoods = $dangerousGoods;
         return $this;
     }
@@ -220,7 +218,6 @@ class FreightRateRequestShipmentServiceOptions extends \ArrayObject
      */
     public function setSortingAndSegregating(ShipmentServiceOptionsSortingAndSegregating $sortingAndSegregating): self
     {
-        $this->initialized['sortingAndSegregating'] = true;
         $this->sortingAndSegregating = $sortingAndSegregating;
         return $this;
     }
@@ -242,7 +239,6 @@ class FreightRateRequestShipmentServiceOptions extends \ArrayObject
      */
     public function setExcessDeclaredValue(ShipmentServiceOptionsExcessDeclaredValue $excessDeclaredValue): self
     {
-        $this->initialized['excessDeclaredValue'] = true;
         $this->excessDeclaredValue = $excessDeclaredValue;
         return $this;
     }
@@ -264,7 +260,6 @@ class FreightRateRequestShipmentServiceOptions extends \ArrayObject
      */
     public function setHandlingCharge(ShipmentServiceOptionsHandlingCharge $handlingCharge): self
     {
-        $this->initialized['handlingCharge'] = true;
         $this->handlingCharge = $handlingCharge;
         return $this;
     }
@@ -286,7 +281,6 @@ class FreightRateRequestShipmentServiceOptions extends \ArrayObject
      */
     public function setFreezableProtectionIndicator(string $freezableProtectionIndicator): self
     {
-        $this->initialized['freezableProtectionIndicator'] = true;
         $this->freezableProtectionIndicator = $freezableProtectionIndicator;
         return $this;
     }
@@ -301,16 +295,15 @@ class FreightRateRequestShipmentServiceOptions extends \ArrayObject
         return $this->extremeLengthIndicator;
     }
     /**
-    * The presence of the tag ExtremeLengthIndicator indicates that the customs clearance is required.
-    It is recommended to provide 'LinearFeet' if this indicator is sent.
-    *
-    * @param string $extremeLengthIndicator
-    *
-    * @return self
-    */
+     * The presence of the tag ExtremeLengthIndicator indicates that the customs clearance is required.
+     * It is recommended to provide 'LinearFeet' if this indicator is sent.
+     *
+     * @param string $extremeLengthIndicator
+     *
+     * @return self
+     */
     public function setExtremeLengthIndicator(string $extremeLengthIndicator): self
     {
-        $this->initialized['extremeLengthIndicator'] = true;
         $this->extremeLengthIndicator = $extremeLengthIndicator;
         return $this;
     }
@@ -328,19 +321,18 @@ class FreightRateRequestShipmentServiceOptions extends \ArrayObject
         return $this->linearFeet;
     }
     /**
-    * Dimensional length of the article(s), in 'feet'.
-    Numeric value greater than '0' (Zero) should be given in LinearFeet.
-    If Proper LinearFeet is not provided, accurate charge for extreme length articles might not be returned.
-    If linear feet '0' (Zero) or any non-numeric/invalid character is sent, accurate charge for extreme length articles might not be returned.
-    Ignored if ExtremeLengthIndicator is not present.
-    *
-    * @param string $linearFeet
-    *
-    * @return self
-    */
+     * Dimensional length of the article(s), in 'feet'.
+     * Numeric value greater than '0' (Zero) should be given in LinearFeet.
+     * If Proper LinearFeet is not provided, accurate charge for extreme length articles might not be returned.
+     * If linear feet '0' (Zero) or any non-numeric/invalid character is sent, accurate charge for extreme length articles might not be returned.
+     * Ignored if ExtremeLengthIndicator is not present.
+     *
+     * @param string $linearFeet
+     *
+     * @return self
+     */
     public function setLinearFeet(string $linearFeet): self
     {
-        $this->initialized['linearFeet'] = true;
         $this->linearFeet = $linearFeet;
         return $this;
     }
@@ -362,7 +354,6 @@ class FreightRateRequestShipmentServiceOptions extends \ArrayObject
      */
     public function setAdjustedHeight(ShipmentServiceOptionsAdjustedHeight $adjustedHeight): self
     {
-        $this->initialized['adjustedHeight'] = true;
         $this->adjustedHeight = $adjustedHeight;
         return $this;
     }

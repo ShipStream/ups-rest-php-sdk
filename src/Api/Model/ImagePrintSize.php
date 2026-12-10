@@ -2,28 +2,31 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class ImagePrintSize extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class ImagePrintSize implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * The lengths of the image print size.
      *
      * @var string
      */
-    protected $length;
+    public string $length;
     /**
      * The widths of the image print size.
      *
      * @var string
      */
-    protected $width;
+    public string $width;
+    public function definedProperties(): array
+    {
+        return ['length' => 'Length', 'width' => 'Width'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * The lengths of the image print size.
      *
@@ -42,7 +45,6 @@ class ImagePrintSize extends \ArrayObject
      */
     public function setLength(string $length): self
     {
-        $this->initialized['length'] = true;
         $this->length = $length;
         return $this;
     }
@@ -64,7 +66,6 @@ class ImagePrintSize extends \ArrayObject
      */
     public function setWidth(string $width): self
     {
-        $this->initialized['width'] = true;
         $this->width = $width;
         return $this;
     }

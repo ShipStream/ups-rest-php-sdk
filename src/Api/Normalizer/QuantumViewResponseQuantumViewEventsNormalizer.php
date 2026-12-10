@@ -27,18 +27,18 @@ class QuantumViewResponseQuantumViewEventsNormalizer implements DenormalizerInte
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\QuantumViewResponseQuantumViewEvents();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\QuantumViewResponseQuantumViewEvents();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('SubscriberID', $data)) {
-            $object->setSubscriberID($data['SubscriberID']);
+            $object->subscriberID = $data['SubscriberID'];
             unset($data['SubscriberID']);
         }
         if (\array_key_exists('SubscriptionEvents', $data)) {
@@ -46,7 +46,7 @@ class QuantumViewResponseQuantumViewEventsNormalizer implements DenormalizerInte
             foreach ($data['SubscriptionEvents'] as $value) {
                 $values[] = $this->denormalizer->denormalize($value, \ShipStream\Ups\Api\Model\QuantumViewEventsSubscriptionEvents::class, 'json', $context);
             }
-            $object->setSubscriptionEvents($values);
+            $object->subscriptionEvents = $values;
             unset($data['SubscriptionEvents']);
         }
         foreach ($data as $key => $value_1) {
@@ -59,13 +59,17 @@ class QuantumViewResponseQuantumViewEventsNormalizer implements DenormalizerInte
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['SubscriberID'] = $data->getSubscriberID();
-        $values = [];
-        foreach ($data->getSubscriptionEvents() as $value) {
-            $values[] = $this->normalizer->normalize($value, 'json', $context);
+        $dataArray['SubscriberID'] = $data->subscriberID;
+        $values = null;
+        if (null !== $data->subscriptionEvents) {
+            $values = [];
+            foreach ($data->subscriptionEvents as $value) {
+                $normalized = $value === null ? null : $this->normalizer->normalize($value, 'json', $context);
+                $values[] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
+            }
         }
         $dataArray['SubscriptionEvents'] = $values;
-        foreach ($data as $key => $value_1) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value_1;
             }

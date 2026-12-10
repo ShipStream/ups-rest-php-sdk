@@ -2,22 +2,25 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class IncludeCriteriaMerchantAccountNumberList extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class IncludeCriteriaMerchantAccountNumberList implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Account number to be used for a private network access point search where a UPS access point candidate list is obtained in search by address or geocode search.
      *
      * @var list<string>
      */
-    protected $merchantAccountNumber;
+    public array $merchantAccountNumber;
+    public function definedProperties(): array
+    {
+        return ['merchantAccountNumber' => 'MerchantAccountNumber'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Account number to be used for a private network access point search where a UPS access point candidate list is obtained in search by address or geocode search.
      *
@@ -36,7 +39,6 @@ class IncludeCriteriaMerchantAccountNumberList extends \ArrayObject
      */
     public function setMerchantAccountNumber(array $merchantAccountNumber): self
     {
-        $this->initialized['merchantAccountNumber'] = true;
         $this->merchantAccountNumber = $merchantAccountNumber;
         return $this;
     }

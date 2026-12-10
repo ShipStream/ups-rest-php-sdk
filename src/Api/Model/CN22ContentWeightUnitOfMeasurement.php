@@ -2,28 +2,31 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class CN22ContentWeightUnitOfMeasurement extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class CN22ContentWeightUnitOfMeasurement implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Required if weight is provided, valid values are lbs. and ozs.  Required if weight is provided.
      *
      * @var string
      */
-    protected $code;
+    public string $code;
     /**
      * Short description for UnitOfMeasurement.
      *
      * @var string
      */
-    protected $description;
+    public string $description;
+    public function definedProperties(): array
+    {
+        return ['code' => 'Code', 'description' => 'Description'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Required if weight is provided, valid values are lbs. and ozs.  Required if weight is provided.
      *
@@ -42,7 +45,6 @@ class CN22ContentWeightUnitOfMeasurement extends \ArrayObject
      */
     public function setCode(string $code): self
     {
-        $this->initialized['code'] = true;
         $this->code = $code;
         return $this;
     }
@@ -64,7 +66,6 @@ class CN22ContentWeightUnitOfMeasurement extends \ArrayObject
      */
     public function setDescription(string $description): self
     {
-        $this->initialized['description'] = true;
         $this->description = $description;
         return $this;
     }

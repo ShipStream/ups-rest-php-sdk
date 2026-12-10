@@ -27,22 +27,22 @@ class LabelRecoveryRequestUPSPremiumCareFormNormalizer implements DenormalizerIn
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\LabelRecoveryRequestUPSPremiumCareForm();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\LabelRecoveryRequestUPSPremiumCareForm();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('PageSize', $data)) {
-            $object->setPageSize($data['PageSize']);
+            $object->pageSize = $data['PageSize'];
             unset($data['PageSize']);
         }
         if (\array_key_exists('PrintType', $data)) {
-            $object->setPrintType($data['PrintType']);
+            $object->printType = $data['PrintType'];
             unset($data['PrintType']);
         }
         foreach ($data as $key => $value) {
@@ -55,9 +55,9 @@ class LabelRecoveryRequestUPSPremiumCareFormNormalizer implements DenormalizerIn
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['PageSize'] = $data->getPageSize();
-        $dataArray['PrintType'] = $data->getPrintType();
-        foreach ($data as $key => $value) {
+        $dataArray['PageSize'] = $data->pageSize;
+        $dataArray['PrintType'] = $data->printType;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

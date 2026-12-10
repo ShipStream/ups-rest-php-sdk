@@ -2,40 +2,43 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class PackageAddress extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class PackageAddress implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * The container which has the physical address.
      *
      * @var Address|null
      */
-    protected $address;
+    public ?Address $address;
     /**
      * The specific name of an individual associated with the address segment.
      *
      * @var string
      */
-    protected $attentionName;
+    public string $attentionName;
     /**
      * Ship-to name.
      *
      * @var string
      */
-    protected $name;
+    public string $name;
     /**
      * The type of address.
      *
      * @var string
      */
-    protected $type;
+    public string $type;
+    public function definedProperties(): array
+    {
+        return ['address' => 'address', 'attentionName' => 'attentionName', 'name' => 'name', 'type' => 'type'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * The container which has the physical address.
      *
@@ -43,7 +46,7 @@ class PackageAddress extends \ArrayObject
      */
     public function getAddress(): ?Address
     {
-        return $this->address;
+        return $this->address ?? null;
     }
     /**
      * The container which has the physical address.
@@ -54,7 +57,6 @@ class PackageAddress extends \ArrayObject
      */
     public function setAddress(?Address $address): self
     {
-        $this->initialized['address'] = true;
         $this->address = $address;
         return $this;
     }
@@ -76,7 +78,6 @@ class PackageAddress extends \ArrayObject
      */
     public function setAttentionName(string $attentionName): self
     {
-        $this->initialized['attentionName'] = true;
         $this->attentionName = $attentionName;
         return $this;
     }
@@ -98,7 +99,6 @@ class PackageAddress extends \ArrayObject
      */
     public function setName(string $name): self
     {
-        $this->initialized['name'] = true;
         $this->name = $name;
         return $this;
     }
@@ -120,7 +120,6 @@ class PackageAddress extends \ArrayObject
      */
     public function setType(string $type): self
     {
-        $this->initialized['type'] = true;
         $this->type = $type;
         return $this;
     }

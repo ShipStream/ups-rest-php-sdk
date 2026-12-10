@@ -27,46 +27,46 @@ class GeocodeCandidateAddressKeyFormatNormalizer implements DenormalizerInterfac
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\GeocodeCandidateAddressKeyFormat();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\GeocodeCandidateAddressKeyFormat();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('ConsigneeName', $data)) {
-            $object->setConsigneeName($data['ConsigneeName']);
+            $object->consigneeName = $data['ConsigneeName'];
             unset($data['ConsigneeName']);
         }
         if (\array_key_exists('AddressLine', $data)) {
-            $object->setAddressLine($data['AddressLine']);
+            $object->addressLine = $data['AddressLine'];
             unset($data['AddressLine']);
         }
         if (\array_key_exists('PoliticalDivision3', $data)) {
-            $object->setPoliticalDivision3($data['PoliticalDivision3']);
+            $object->politicalDivision3 = $data['PoliticalDivision3'];
             unset($data['PoliticalDivision3']);
         }
         if (\array_key_exists('PoliticalDivision2', $data)) {
-            $object->setPoliticalDivision2($data['PoliticalDivision2']);
+            $object->politicalDivision2 = $data['PoliticalDivision2'];
             unset($data['PoliticalDivision2']);
         }
         if (\array_key_exists('PoliticalDivision1', $data)) {
-            $object->setPoliticalDivision1($data['PoliticalDivision1']);
+            $object->politicalDivision1 = $data['PoliticalDivision1'];
             unset($data['PoliticalDivision1']);
         }
         if (\array_key_exists('PostcodePrimaryLow', $data)) {
-            $object->setPostcodePrimaryLow($data['PostcodePrimaryLow']);
+            $object->postcodePrimaryLow = $data['PostcodePrimaryLow'];
             unset($data['PostcodePrimaryLow']);
         }
         if (\array_key_exists('PostcodeExtendedLow', $data)) {
-            $object->setPostcodeExtendedLow($data['PostcodeExtendedLow']);
+            $object->postcodeExtendedLow = $data['PostcodeExtendedLow'];
             unset($data['PostcodeExtendedLow']);
         }
         if (\array_key_exists('CountryCode', $data)) {
-            $object->setCountryCode($data['CountryCode']);
+            $object->countryCode = $data['CountryCode'];
             unset($data['CountryCode']);
         }
         foreach ($data as $key => $value) {
@@ -79,21 +79,21 @@ class GeocodeCandidateAddressKeyFormatNormalizer implements DenormalizerInterfac
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('consigneeName') && null !== $data->getConsigneeName()) {
-            $dataArray['ConsigneeName'] = $data->getConsigneeName();
+        if (array_key_exists('consigneeName', get_object_vars($data)) && null !== ($data->consigneeName ?? null)) {
+            $dataArray['ConsigneeName'] = $data->consigneeName;
         }
-        $dataArray['AddressLine'] = $data->getAddressLine();
-        if ($data->isInitialized('politicalDivision3') && null !== $data->getPoliticalDivision3()) {
-            $dataArray['PoliticalDivision3'] = $data->getPoliticalDivision3();
+        $dataArray['AddressLine'] = $data->addressLine;
+        if (array_key_exists('politicalDivision3', get_object_vars($data)) && null !== ($data->politicalDivision3 ?? null)) {
+            $dataArray['PoliticalDivision3'] = $data->politicalDivision3;
         }
-        $dataArray['PoliticalDivision2'] = $data->getPoliticalDivision2();
-        $dataArray['PoliticalDivision1'] = $data->getPoliticalDivision1();
-        $dataArray['PostcodePrimaryLow'] = $data->getPostcodePrimaryLow();
-        if ($data->isInitialized('postcodeExtendedLow') && null !== $data->getPostcodeExtendedLow()) {
-            $dataArray['PostcodeExtendedLow'] = $data->getPostcodeExtendedLow();
+        $dataArray['PoliticalDivision2'] = $data->politicalDivision2;
+        $dataArray['PoliticalDivision1'] = $data->politicalDivision1;
+        $dataArray['PostcodePrimaryLow'] = $data->postcodePrimaryLow;
+        if (array_key_exists('postcodeExtendedLow', get_object_vars($data)) && null !== ($data->postcodeExtendedLow ?? null)) {
+            $dataArray['PostcodeExtendedLow'] = $data->postcodeExtendedLow;
         }
-        $dataArray['CountryCode'] = $data->getCountryCode();
-        foreach ($data as $key => $value) {
+        $dataArray['CountryCode'] = $data->countryCode;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

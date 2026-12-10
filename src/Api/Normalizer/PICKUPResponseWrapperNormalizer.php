@@ -27,18 +27,18 @@ class PICKUPResponseWrapperNormalizer implements DenormalizerInterface, Normaliz
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\PICKUPResponseWrapper();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\PICKUPResponseWrapper();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('PickupRateResponse', $data)) {
-            $object->setPickupRateResponse($this->denormalizer->denormalize($data['PickupRateResponse'], \ShipStream\Ups\Api\Model\PickupRateResponse::class, 'json', $context));
+            $object->pickupRateResponse = $this->denormalizer->denormalize($data['PickupRateResponse'], \ShipStream\Ups\Api\Model\PickupRateResponse::class, 'json', $context);
             unset($data['PickupRateResponse']);
         }
         foreach ($data as $key => $value) {
@@ -51,8 +51,9 @@ class PICKUPResponseWrapperNormalizer implements DenormalizerInterface, Normaliz
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['PickupRateResponse'] = $this->normalizer->normalize($data->getPickupRateResponse(), 'json', $context);
-        foreach ($data as $key => $value) {
+        $normalized = $data->pickupRateResponse === null ? null : $this->normalizer->normalize($data->pickupRateResponse, 'json', $context);
+        $dataArray['PickupRateResponse'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

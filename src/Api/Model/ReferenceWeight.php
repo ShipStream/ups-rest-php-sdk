@@ -2,22 +2,17 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class ReferenceWeight extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class ReferenceWeight implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Reference Weight UnitOfMeasurement Container.
      *
      * @var WeightUnitOfMeasurement
      */
-    protected $unitOfMeasurement;
+    public WeightUnitOfMeasurement $unitOfMeasurement;
     /**
      * The value for the total weight associated with this reference.
      * 
@@ -31,7 +26,15 @@ class ReferenceWeight extends \ArrayObject
      *
      * @var string
      */
-    protected $value;
+    public string $value;
+    public function definedProperties(): array
+    {
+        return ['unitOfMeasurement' => 'UnitOfMeasurement', 'value' => 'Value'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Reference Weight UnitOfMeasurement Container.
      *
@@ -50,13 +53,12 @@ class ReferenceWeight extends \ArrayObject
      */
     public function setUnitOfMeasurement(WeightUnitOfMeasurement $unitOfMeasurement): self
     {
-        $this->initialized['unitOfMeasurement'] = true;
         $this->unitOfMeasurement = $unitOfMeasurement;
         return $this;
     }
     /**
      * The value for the total weight associated with this reference.
-     * 
+     *
      * Valid characters: 0-9 and "." (Decimal).
      * Maximum of 2 digits after the decimal.
      * Maximum field length: 16 characters. The decimal ".", does not count as a character.
@@ -72,23 +74,22 @@ class ReferenceWeight extends \ArrayObject
         return $this->value;
     }
     /**
-    * The value for the total weight associated with this reference.
-    
-    Valid characters: 0-9 and "." (Decimal). 
-    Maximum of 2 digits after the decimal. 
-    Maximum field length: 16 characters. The decimal ".", does not count as a character.
-    Examples:
-    ##############.##
-    ###############.#
-    ################
-    *
-    * @param string $value
-    *
-    * @return self
-    */
+     * The value for the total weight associated with this reference.
+     *
+     * Valid characters: 0-9 and "." (Decimal).
+     * Maximum of 2 digits after the decimal.
+     * Maximum field length: 16 characters. The decimal ".", does not count as a character.
+     * Examples:
+     * ##############.##
+     * ###############.#
+     * ################
+     *
+     * @param string $value
+     *
+     * @return self
+     */
     public function setValue(string $value): self
     {
-        $this->initialized['value'] = true;
         $this->value = $value;
         return $this;
     }

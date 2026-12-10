@@ -27,26 +27,26 @@ class ResponseAlertDetailNormalizer implements DenormalizerInterface, Normalizer
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\ResponseAlertDetail();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\ResponseAlertDetail();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('Code', $data)) {
-            $object->setCode($data['Code']);
+            $object->code = $data['Code'];
             unset($data['Code']);
         }
         if (\array_key_exists('Description', $data)) {
-            $object->setDescription($data['Description']);
+            $object->description = $data['Description'];
             unset($data['Description']);
         }
         if (\array_key_exists('ElementLevelInformation', $data)) {
-            $object->setElementLevelInformation($this->denormalizer->denormalize($data['ElementLevelInformation'], \ShipStream\Ups\Api\Model\AlertDetailElementLevelInformation::class, 'json', $context));
+            $object->elementLevelInformation = $this->denormalizer->denormalize($data['ElementLevelInformation'], \ShipStream\Ups\Api\Model\AlertDetailElementLevelInformation::class, 'json', $context);
             unset($data['ElementLevelInformation']);
         }
         foreach ($data as $key => $value) {
@@ -59,12 +59,13 @@ class ResponseAlertDetailNormalizer implements DenormalizerInterface, Normalizer
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['Code'] = $data->getCode();
-        $dataArray['Description'] = $data->getDescription();
-        if ($data->isInitialized('elementLevelInformation') && null !== $data->getElementLevelInformation()) {
-            $dataArray['ElementLevelInformation'] = $this->normalizer->normalize($data->getElementLevelInformation(), 'json', $context);
+        $dataArray['Code'] = $data->code;
+        $dataArray['Description'] = $data->description;
+        if (array_key_exists('elementLevelInformation', get_object_vars($data)) && null !== ($data->elementLevelInformation ?? null)) {
+            $normalized = $this->normalizer->normalize($data->elementLevelInformation, 'json', $context);
+            $dataArray['ElementLevelInformation'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

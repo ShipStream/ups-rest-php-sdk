@@ -2,16 +2,11 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class LocationSearchCriteriaOpenTimeCriteria extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class LocationSearchCriteriaOpenTimeCriteria implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Day Of week Code.
      * Valid values:
@@ -25,19 +20,27 @@ class LocationSearchCriteriaOpenTimeCriteria extends \ArrayObject
      *
      * @var string
      */
-    protected $dayOfWeekCode;
+    public string $dayOfWeekCode;
     /**
      * From time. Time Format HHMM.
      *
      * @var string
      */
-    protected $fromTime;
+    public string $fromTime;
     /**
      * To Time. Time Format HHMM
      *
      * @var string
      */
-    protected $toTime;
+    public string $toTime;
+    public function definedProperties(): array
+    {
+        return ['dayOfWeekCode' => 'DayOfWeekCode', 'fromTime' => 'FromTime', 'toTime' => 'ToTime'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Day Of week Code.
      * Valid values:
@@ -56,23 +59,22 @@ class LocationSearchCriteriaOpenTimeCriteria extends \ArrayObject
         return $this->dayOfWeekCode;
     }
     /**
-    * Day Of week Code.
-    Valid values:
-    1-Sunday
-    2-Monday
-    3-Tuesday
-    4-Wednesday
-    5-Thursday
-    6-Friday
-    7-Saturday
-    *
-    * @param string $dayOfWeekCode
-    *
-    * @return self
-    */
+     * Day Of week Code.
+     * Valid values:
+     * 1-Sunday
+     * 2-Monday
+     * 3-Tuesday
+     * 4-Wednesday
+     * 5-Thursday
+     * 6-Friday
+     * 7-Saturday
+     *
+     * @param string $dayOfWeekCode
+     *
+     * @return self
+     */
     public function setDayOfWeekCode(string $dayOfWeekCode): self
     {
-        $this->initialized['dayOfWeekCode'] = true;
         $this->dayOfWeekCode = $dayOfWeekCode;
         return $this;
     }
@@ -94,7 +96,6 @@ class LocationSearchCriteriaOpenTimeCriteria extends \ArrayObject
      */
     public function setFromTime(string $fromTime): self
     {
-        $this->initialized['fromTime'] = true;
         $this->fromTime = $fromTime;
         return $this;
     }
@@ -116,7 +117,6 @@ class LocationSearchCriteriaOpenTimeCriteria extends \ArrayObject
      */
     public function setToTime(string $toTime): self
     {
-        $this->initialized['toTime'] = true;
         $this->toTime = $toTime;
         return $this;
     }

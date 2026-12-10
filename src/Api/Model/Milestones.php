@@ -2,58 +2,61 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class Milestones extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class Milestones implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * The milestone category. This will be present only when a milestone is in a COMPLETE state.
      *
      * @var string
      */
-    protected $category;
+    public string $category;
     /**
      * The milestone code.
      *
      * @var string
      */
-    protected $code;
+    public string $code;
     /**
      * The indication if the milestone represents the current state of the package. Valid values: 'true' this milestone is the current state of the package.  'false' this milestone is not current.
      *
      * @var bool
      */
-    protected $current;
+    public bool $current;
     /**
      * The milestone description. Note: this is not translated at this time and is returned in US English.
      *
      * @var string
      */
-    protected $description;
+    public string $description;
     /**
      * The 0-based index of the activity that triggered this milestone. This will be returned only when a milestone is in a COMPLETE state. For example the most recent activity on the response is index 0.
      *
      * @var string
      */
-    protected $linkedActivity;
+    public string $linkedActivity;
     /**
      * The milestone state. Valid values: 'This milestone has already occurred'/'This milestone has not yet been completed'.
      *
      * @var string
      */
-    protected $state;
+    public string $state;
     /**
      * The sub-milestone container containing information on a child milestone. Will be present only if a child milestone exists.
      *
      * @var SubMilestone
      */
-    protected $subMilestone;
+    public SubMilestone $subMilestone;
+    public function definedProperties(): array
+    {
+        return ['category' => 'category', 'code' => 'code', 'current' => 'current', 'description' => 'description', 'linkedActivity' => 'linkedActivity', 'state' => 'state', 'subMilestone' => 'subMilestone'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * The milestone category. This will be present only when a milestone is in a COMPLETE state.
      *
@@ -72,7 +75,6 @@ class Milestones extends \ArrayObject
      */
     public function setCategory(string $category): self
     {
-        $this->initialized['category'] = true;
         $this->category = $category;
         return $this;
     }
@@ -94,7 +96,6 @@ class Milestones extends \ArrayObject
      */
     public function setCode(string $code): self
     {
-        $this->initialized['code'] = true;
         $this->code = $code;
         return $this;
     }
@@ -116,7 +117,6 @@ class Milestones extends \ArrayObject
      */
     public function setCurrent(bool $current): self
     {
-        $this->initialized['current'] = true;
         $this->current = $current;
         return $this;
     }
@@ -138,7 +138,6 @@ class Milestones extends \ArrayObject
      */
     public function setDescription(string $description): self
     {
-        $this->initialized['description'] = true;
         $this->description = $description;
         return $this;
     }
@@ -160,7 +159,6 @@ class Milestones extends \ArrayObject
      */
     public function setLinkedActivity(string $linkedActivity): self
     {
-        $this->initialized['linkedActivity'] = true;
         $this->linkedActivity = $linkedActivity;
         return $this;
     }
@@ -182,7 +180,6 @@ class Milestones extends \ArrayObject
      */
     public function setState(string $state): self
     {
-        $this->initialized['state'] = true;
         $this->state = $state;
         return $this;
     }
@@ -204,7 +201,6 @@ class Milestones extends \ArrayObject
      */
     public function setSubMilestone(SubMilestone $subMilestone): self
     {
-        $this->initialized['subMilestone'] = true;
         $this->subMilestone = $subMilestone;
         return $this;
     }

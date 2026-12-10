@@ -27,22 +27,22 @@ class VoidShipmentRequestVoidShipmentNormalizer implements DenormalizerInterface
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\VoidShipmentRequestVoidShipment();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\VoidShipmentRequestVoidShipment();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('ShippingHistoryUserKey', $data)) {
-            $object->setShippingHistoryUserKey($data['ShippingHistoryUserKey']);
+            $object->shippingHistoryUserKey = $data['ShippingHistoryUserKey'];
             unset($data['ShippingHistoryUserKey']);
         }
         if (\array_key_exists('ShipmentIdentificationNumber', $data)) {
-            $object->setShipmentIdentificationNumber($data['ShipmentIdentificationNumber']);
+            $object->shipmentIdentificationNumber = $data['ShipmentIdentificationNumber'];
             unset($data['ShipmentIdentificationNumber']);
         }
         if (\array_key_exists('TrackingNumber', $data)) {
@@ -50,7 +50,7 @@ class VoidShipmentRequestVoidShipmentNormalizer implements DenormalizerInterface
             foreach ($data['TrackingNumber'] as $value) {
                 $values[] = $value;
             }
-            $object->setTrackingNumber($values);
+            $object->trackingNumber = $values;
             unset($data['TrackingNumber']);
         }
         foreach ($data as $key => $value_1) {
@@ -63,18 +63,18 @@ class VoidShipmentRequestVoidShipmentNormalizer implements DenormalizerInterface
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('shippingHistoryUserKey') && null !== $data->getShippingHistoryUserKey()) {
-            $dataArray['ShippingHistoryUserKey'] = $data->getShippingHistoryUserKey();
+        if (array_key_exists('shippingHistoryUserKey', get_object_vars($data)) && null !== ($data->shippingHistoryUserKey ?? null)) {
+            $dataArray['ShippingHistoryUserKey'] = $data->shippingHistoryUserKey;
         }
-        $dataArray['ShipmentIdentificationNumber'] = $data->getShipmentIdentificationNumber();
-        if ($data->isInitialized('trackingNumber') && null !== $data->getTrackingNumber()) {
+        $dataArray['ShipmentIdentificationNumber'] = $data->shipmentIdentificationNumber;
+        if (array_key_exists('trackingNumber', get_object_vars($data)) && null !== ($data->trackingNumber ?? null)) {
             $values = [];
-            foreach ($data->getTrackingNumber() as $value) {
+            foreach ($data->trackingNumber as $value) {
                 $values[] = $value;
             }
             $dataArray['TrackingNumber'] = $values;
         }
-        foreach ($data as $key => $value_1) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value_1;
             }

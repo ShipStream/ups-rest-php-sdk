@@ -2,28 +2,31 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class DropLocationLocalizedInstruction extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class DropLocationLocalizedInstruction implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Locale
      *
      * @var string
      */
-    protected $locale;
+    public string $locale;
     /**
      * Holds the additional instructions. Text will be displayed in English or the locale given in the request. The max length of the additional instruction text is 750 characters.
      *
      * @var string
      */
-    protected $last50ftInstruction;
+    public string $last50ftInstruction;
+    public function definedProperties(): array
+    {
+        return ['locale' => 'Locale', 'last50ftInstruction' => 'Last50ftInstruction'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Locale
      *
@@ -42,7 +45,6 @@ class DropLocationLocalizedInstruction extends \ArrayObject
      */
     public function setLocale(string $locale): self
     {
-        $this->initialized['locale'] = true;
         $this->locale = $locale;
         return $this;
     }
@@ -64,7 +66,6 @@ class DropLocationLocalizedInstruction extends \ArrayObject
      */
     public function setLast50ftInstruction(string $last50ftInstruction): self
     {
-        $this->initialized['last50ftInstruction'] = true;
         $this->last50ftInstruction = $last50ftInstruction;
         return $this;
     }

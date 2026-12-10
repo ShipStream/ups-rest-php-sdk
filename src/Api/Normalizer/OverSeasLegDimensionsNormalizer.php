@@ -27,34 +27,34 @@ class OverSeasLegDimensionsNormalizer implements DenormalizerInterface, Normaliz
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\OverSeasLegDimensions();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\OverSeasLegDimensions();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('Volume', $data)) {
-            $object->setVolume($data['Volume']);
+            $object->volume = $data['Volume'];
             unset($data['Volume']);
         }
         if (\array_key_exists('Height', $data)) {
-            $object->setHeight($data['Height']);
+            $object->height = $data['Height'];
             unset($data['Height']);
         }
         if (\array_key_exists('Length', $data)) {
-            $object->setLength($data['Length']);
+            $object->length = $data['Length'];
             unset($data['Length']);
         }
         if (\array_key_exists('Width', $data)) {
-            $object->setWidth($data['Width']);
+            $object->width = $data['Width'];
             unset($data['Width']);
         }
         if (\array_key_exists('UnitOfMeasurement', $data)) {
-            $object->setUnitOfMeasurement($this->denormalizer->denormalize($data['UnitOfMeasurement'], \ShipStream\Ups\Api\Model\DimensionsUnitOfMeasurement::class, 'json', $context));
+            $object->unitOfMeasurement = $this->denormalizer->denormalize($data['UnitOfMeasurement'], \ShipStream\Ups\Api\Model\DimensionsUnitOfMeasurement::class, 'json', $context);
             unset($data['UnitOfMeasurement']);
         }
         foreach ($data as $key => $value) {
@@ -67,14 +67,15 @@ class OverSeasLegDimensionsNormalizer implements DenormalizerInterface, Normaliz
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('volume') && null !== $data->getVolume()) {
-            $dataArray['Volume'] = $data->getVolume();
+        if (array_key_exists('volume', get_object_vars($data)) && null !== ($data->volume ?? null)) {
+            $dataArray['Volume'] = $data->volume;
         }
-        $dataArray['Height'] = $data->getHeight();
-        $dataArray['Length'] = $data->getLength();
-        $dataArray['Width'] = $data->getWidth();
-        $dataArray['UnitOfMeasurement'] = $this->normalizer->normalize($data->getUnitOfMeasurement(), 'json', $context);
-        foreach ($data as $key => $value) {
+        $dataArray['Height'] = $data->height;
+        $dataArray['Length'] = $data->length;
+        $dataArray['Width'] = $data->width;
+        $normalized = $data->unitOfMeasurement === null ? null : $this->normalizer->normalize($data->unitOfMeasurement, 'json', $context);
+        $dataArray['UnitOfMeasurement'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

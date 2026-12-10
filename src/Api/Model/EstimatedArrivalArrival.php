@@ -2,28 +2,31 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class EstimatedArrivalArrival extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class EstimatedArrivalArrival implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Scheduled Local Delivery Date. Format: YYYYMMDD
      *
      * @var string
      */
-    protected $date;
+    public string $date;
     /**
      * The time UPS will pick up the shipment. This is commit Time. Military Time Format HHMMSS or HHMM
      *
      * @var string
      */
-    protected $time;
+    public string $time;
+    public function definedProperties(): array
+    {
+        return ['date' => 'Date', 'time' => 'Time'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Scheduled Local Delivery Date. Format: YYYYMMDD
      *
@@ -42,7 +45,6 @@ class EstimatedArrivalArrival extends \ArrayObject
      */
     public function setDate(string $date): self
     {
-        $this->initialized['date'] = true;
         $this->date = $date;
         return $this;
     }
@@ -64,7 +66,6 @@ class EstimatedArrivalArrival extends \ArrayObject
      */
     public function setTime(string $time): self
     {
-        $this->initialized['time'] = true;
         $this->time = $time;
         return $this;
     }

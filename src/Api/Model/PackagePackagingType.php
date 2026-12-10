@@ -2,15 +2,45 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class PackagePackagingType extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class PackagePackagingType implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
-     * @var array
+     * The code for the UPS packaging type associated with the package.  Valid values:
+     * - 00 - UNKNOWN
+     * - 01 - UPS Letter
+     * - 02 - Package
+     * - 03 - Tube
+     * - 04 - Pak
+     * - 21 - Express Box
+     * - 24 - 25KG Box
+     * - 25 - 10KG Box
+     * - 30 - Pallet
+     * - 2a - Small Express Box
+     * - 2b - Medium Express Box
+     * - 2c - Large Express Box.
+     * 
+     * For FRS rating requests the only valid value is customer supplied packaging “02”.
+     * 
+     *
+     * @var string
      */
-    protected $initialized = [];
-    public function isInitialized($property): bool
+    public string $code;
+    /**
+     * A text description of the code for the UPS packaging type associated with the shipment.  Length is not validated.
+     *
+     * @var string
+     */
+    public string $description;
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
+        return ['code' => 'Code', 'description' => 'Description'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
     }
     /**
      * The code for the UPS packaging type associated with the package.  Valid values:
@@ -26,36 +56,8 @@ class PackagePackagingType extends \ArrayObject
      * - 2a - Small Express Box
      * - 2b - Medium Express Box
      * - 2c - Large Express Box.
-     * 
-     * For FRS rating requests the only valid value is customer supplied packaging “02”.
-     * 
      *
-     * @var string
-     */
-    protected $code;
-    /**
-     * A text description of the code for the UPS packaging type associated with the shipment.  Length is not validated.
-     *
-     * @var string
-     */
-    protected $description;
-    /**
-     * The code for the UPS packaging type associated with the package.  Valid values:
-     * - 00 - UNKNOWN
-     * - 01 - UPS Letter
-     * - 02 - Package
-     * - 03 - Tube
-     * - 04 - Pak
-     * - 21 - Express Box
-     * - 24 - 25KG Box
-     * - 25 - 10KG Box
-     * - 30 - Pallet
-     * - 2a - Small Express Box
-     * - 2b - Medium Express Box
-     * - 2c - Large Express Box.
-     * 
      * For FRS rating requests the only valid value is customer supplied packaging “02”.
-     * 
      *
      * @return string
      */
@@ -64,30 +66,28 @@ class PackagePackagingType extends \ArrayObject
         return $this->code;
     }
     /**
-    * The code for the UPS packaging type associated with the package.  Valid values:
-    - 00 - UNKNOWN
-    - 01 - UPS Letter
-    - 02 - Package
-    - 03 - Tube
-    - 04 - Pak
-    - 21 - Express Box
-    - 24 - 25KG Box
-    - 25 - 10KG Box
-    - 30 - Pallet
-    - 2a - Small Express Box
-    - 2b - Medium Express Box
-    - 2c - Large Express Box.
-    
-    For FRS rating requests the only valid value is customer supplied packaging “02”.
-    
-    *
-    * @param string $code
-    *
-    * @return self
-    */
+     * The code for the UPS packaging type associated with the package.  Valid values:
+     * - 00 - UNKNOWN
+     * - 01 - UPS Letter
+     * - 02 - Package
+     * - 03 - Tube
+     * - 04 - Pak
+     * - 21 - Express Box
+     * - 24 - 25KG Box
+     * - 25 - 10KG Box
+     * - 30 - Pallet
+     * - 2a - Small Express Box
+     * - 2b - Medium Express Box
+     * - 2c - Large Express Box.
+     *
+     * For FRS rating requests the only valid value is customer supplied packaging “02”.
+     *
+     * @param string $code
+     *
+     * @return self
+     */
     public function setCode(string $code): self
     {
-        $this->initialized['code'] = true;
         $this->code = $code;
         return $this;
     }
@@ -109,7 +109,6 @@ class PackagePackagingType extends \ArrayObject
      */
     public function setDescription(string $description): self
     {
-        $this->initialized['description'] = true;
         $this->description = $description;
         return $this;
     }

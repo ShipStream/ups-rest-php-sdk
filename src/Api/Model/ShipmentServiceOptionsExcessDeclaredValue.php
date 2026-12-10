@@ -2,29 +2,32 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class ShipmentServiceOptionsExcessDeclaredValue extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class ShipmentServiceOptionsExcessDeclaredValue implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Excess Declared value amount currency type.
      * Valid value: USD - United States Dollar
      *
      * @var string
      */
-    protected $currencyCode;
+    public string $currencyCode;
     /**
      * Excess Declared value amount.
      *
      * @var string
      */
-    protected $monetaryValue;
+    public string $monetaryValue;
+    public function definedProperties(): array
+    {
+        return ['currencyCode' => 'CurrencyCode', 'monetaryValue' => 'MonetaryValue'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Excess Declared value amount currency type.
      * Valid value: USD - United States Dollar
@@ -36,16 +39,15 @@ class ShipmentServiceOptionsExcessDeclaredValue extends \ArrayObject
         return $this->currencyCode;
     }
     /**
-    * Excess Declared value amount currency type.
-    Valid value: USD - United States Dollar
-    *
-    * @param string $currencyCode
-    *
-    * @return self
-    */
+     * Excess Declared value amount currency type.
+     * Valid value: USD - United States Dollar
+     *
+     * @param string $currencyCode
+     *
+     * @return self
+     */
     public function setCurrencyCode(string $currencyCode): self
     {
-        $this->initialized['currencyCode'] = true;
         $this->currencyCode = $currencyCode;
         return $this;
     }
@@ -67,7 +69,6 @@ class ShipmentServiceOptionsExcessDeclaredValue extends \ArrayObject
      */
     public function setMonetaryValue(string $monetaryValue): self
     {
-        $this->initialized['monetaryValue'] = true;
         $this->monetaryValue = $monetaryValue;
         return $this;
     }

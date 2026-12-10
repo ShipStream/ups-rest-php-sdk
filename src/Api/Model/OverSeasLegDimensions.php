@@ -2,16 +2,11 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class OverSeasLegDimensions extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class OverSeasLegDimensions implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Represents the size as volume.
      * 
@@ -28,37 +23,45 @@ class OverSeasLegDimensions extends \ArrayObject
      *
      * @var string
      */
-    protected $volume;
+    public string $volume;
     /**
      * The height of the line item used to determine density based rating.
      *
      * @var string
      */
-    protected $height;
+    public string $height;
     /**
      * The length of the line item used to determine density rate rating.
      *
      * @var string
      */
-    protected $length;
+    public string $length;
     /**
      * The width of the line item used to determine the density based rating.
      *
      * @var string
      */
-    protected $width;
+    public string $width;
     /**
      * UnitOfMeasurement Container.
      *
      * @var DimensionsUnitOfMeasurement
      */
-    protected $unitOfMeasurement;
+    public DimensionsUnitOfMeasurement $unitOfMeasurement;
+    public function definedProperties(): array
+    {
+        return ['volume' => 'Volume', 'height' => 'Height', 'length' => 'Length', 'width' => 'Width', 'unitOfMeasurement' => 'UnitOfMeasurement'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Represents the size as volume.
-     * 
+     *
      * Volume being required if height, length, width is not specified.
      * If volume is present then height, length, width is ignored.
-     * 
+     *
      * Valid characters: 0-9 and "." (Decimal).
      * Maximum of 2 digits after the decimal.
      * Maximum field length: 16 characters. The decimal ".", does not count as a character.
@@ -74,26 +77,25 @@ class OverSeasLegDimensions extends \ArrayObject
         return $this->volume;
     }
     /**
-    * Represents the size as volume.
-    
-    Volume being required if height, length, width is not specified. 
-    If volume is present then height, length, width is ignored.
-    
-    Valid characters: 0-9 and "." (Decimal). 
-    Maximum of 2 digits after the decimal. 
-    Maximum field length: 16 characters. The decimal ".", does not count as a character.
-    Examples:
-    ##############.##
-    ###############.#
-    ################
-    *
-    * @param string $volume
-    *
-    * @return self
-    */
+     * Represents the size as volume.
+     *
+     * Volume being required if height, length, width is not specified.
+     * If volume is present then height, length, width is ignored.
+     *
+     * Valid characters: 0-9 and "." (Decimal).
+     * Maximum of 2 digits after the decimal.
+     * Maximum field length: 16 characters. The decimal ".", does not count as a character.
+     * Examples:
+     * ##############.##
+     * ###############.#
+     * ################
+     *
+     * @param string $volume
+     *
+     * @return self
+     */
     public function setVolume(string $volume): self
     {
-        $this->initialized['volume'] = true;
         $this->volume = $volume;
         return $this;
     }
@@ -115,7 +117,6 @@ class OverSeasLegDimensions extends \ArrayObject
      */
     public function setHeight(string $height): self
     {
-        $this->initialized['height'] = true;
         $this->height = $height;
         return $this;
     }
@@ -137,7 +138,6 @@ class OverSeasLegDimensions extends \ArrayObject
      */
     public function setLength(string $length): self
     {
-        $this->initialized['length'] = true;
         $this->length = $length;
         return $this;
     }
@@ -159,7 +159,6 @@ class OverSeasLegDimensions extends \ArrayObject
      */
     public function setWidth(string $width): self
     {
-        $this->initialized['width'] = true;
         $this->width = $width;
         return $this;
     }
@@ -181,7 +180,6 @@ class OverSeasLegDimensions extends \ArrayObject
      */
     public function setUnitOfMeasurement(DimensionsUnitOfMeasurement $unitOfMeasurement): self
     {
-        $this->initialized['unitOfMeasurement'] = true;
         $this->unitOfMeasurement = $unitOfMeasurement;
         return $this;
     }

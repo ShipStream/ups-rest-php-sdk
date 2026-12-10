@@ -27,47 +27,47 @@ class LandedCostResponseShipmentNormalizer implements DenormalizerInterface, Nor
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\LandedCostResponseShipment();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\LandedCostResponseShipment();
         if (\array_key_exists('totalBrokerageFees', $data) && \is_int($data['totalBrokerageFees'])) {
-            $data['totalBrokerageFees'] = (double) $data['totalBrokerageFees'];
+            $data['totalBrokerageFees'] = (float) $data['totalBrokerageFees'];
         }
         if (\array_key_exists('totalDuties', $data) && \is_int($data['totalDuties'])) {
-            $data['totalDuties'] = (double) $data['totalDuties'];
+            $data['totalDuties'] = (float) $data['totalDuties'];
         }
         if (\array_key_exists('totalCommodityLevelTaxesAndFees', $data) && \is_int($data['totalCommodityLevelTaxesAndFees'])) {
-            $data['totalCommodityLevelTaxesAndFees'] = (double) $data['totalCommodityLevelTaxesAndFees'];
+            $data['totalCommodityLevelTaxesAndFees'] = (float) $data['totalCommodityLevelTaxesAndFees'];
         }
         if (\array_key_exists('totalShipmentLevelTaxesAndFees', $data) && \is_int($data['totalShipmentLevelTaxesAndFees'])) {
-            $data['totalShipmentLevelTaxesAndFees'] = (double) $data['totalShipmentLevelTaxesAndFees'];
+            $data['totalShipmentLevelTaxesAndFees'] = (float) $data['totalShipmentLevelTaxesAndFees'];
         }
         if (\array_key_exists('totalVAT', $data) && \is_int($data['totalVAT'])) {
-            $data['totalVAT'] = (double) $data['totalVAT'];
+            $data['totalVAT'] = (float) $data['totalVAT'];
         }
         if (\array_key_exists('totalDutyAndTax', $data) && \is_int($data['totalDutyAndTax'])) {
-            $data['totalDutyAndTax'] = (double) $data['totalDutyAndTax'];
+            $data['totalDutyAndTax'] = (float) $data['totalDutyAndTax'];
         }
         if (\array_key_exists('grandTotal', $data) && \is_int($data['grandTotal'])) {
-            $data['grandTotal'] = (double) $data['grandTotal'];
-        }
-        if (null === $data || false === \is_array($data)) {
-            return $object;
+            $data['grandTotal'] = (float) $data['grandTotal'];
         }
         if (\array_key_exists('currencyCode', $data)) {
-            $object->setCurrencyCode($data['currencyCode']);
+            $object->currencyCode = $data['currencyCode'];
             unset($data['currencyCode']);
         }
         if (\array_key_exists('importCountryCode', $data)) {
-            $object->setImportCountryCode($data['importCountryCode']);
+            $object->importCountryCode = $data['importCountryCode'];
             unset($data['importCountryCode']);
         }
         if (\array_key_exists('id', $data)) {
-            $object->setId($data['id']);
+            $object->id = $data['id'];
             unset($data['id']);
         }
         if (\array_key_exists('brokerageFeeItems', $data)) {
@@ -75,35 +75,35 @@ class LandedCostResponseShipmentNormalizer implements DenormalizerInterface, Nor
             foreach ($data['brokerageFeeItems'] as $value) {
                 $values[] = $this->denormalizer->denormalize($value, \ShipStream\Ups\Api\Model\BrokerageFeeItems::class, 'json', $context);
             }
-            $object->setBrokerageFeeItems($values);
+            $object->brokerageFeeItems = $values;
             unset($data['brokerageFeeItems']);
         }
         if (\array_key_exists('totalBrokerageFees', $data)) {
-            $object->setTotalBrokerageFees($data['totalBrokerageFees']);
+            $object->totalBrokerageFees = $data['totalBrokerageFees'];
             unset($data['totalBrokerageFees']);
         }
         if (\array_key_exists('totalDuties', $data)) {
-            $object->setTotalDuties($data['totalDuties']);
+            $object->totalDuties = $data['totalDuties'];
             unset($data['totalDuties']);
         }
         if (\array_key_exists('totalCommodityLevelTaxesAndFees', $data)) {
-            $object->setTotalCommodityLevelTaxesAndFees($data['totalCommodityLevelTaxesAndFees']);
+            $object->totalCommodityLevelTaxesAndFees = $data['totalCommodityLevelTaxesAndFees'];
             unset($data['totalCommodityLevelTaxesAndFees']);
         }
         if (\array_key_exists('totalShipmentLevelTaxesAndFees', $data)) {
-            $object->setTotalShipmentLevelTaxesAndFees($data['totalShipmentLevelTaxesAndFees']);
+            $object->totalShipmentLevelTaxesAndFees = $data['totalShipmentLevelTaxesAndFees'];
             unset($data['totalShipmentLevelTaxesAndFees']);
         }
         if (\array_key_exists('totalVAT', $data)) {
-            $object->setTotalVAT($data['totalVAT']);
+            $object->totalVAT = $data['totalVAT'];
             unset($data['totalVAT']);
         }
         if (\array_key_exists('totalDutyAndTax', $data)) {
-            $object->setTotalDutyAndTax($data['totalDutyAndTax']);
+            $object->totalDutyAndTax = $data['totalDutyAndTax'];
             unset($data['totalDutyAndTax']);
         }
         if (\array_key_exists('grandTotal', $data)) {
-            $object->setGrandTotal($data['grandTotal']);
+            $object->grandTotal = $data['grandTotal'];
             unset($data['grandTotal']);
         }
         if (\array_key_exists('shipmentItems', $data)) {
@@ -111,23 +111,23 @@ class LandedCostResponseShipmentNormalizer implements DenormalizerInterface, Nor
             foreach ($data['shipmentItems'] as $value_1) {
                 $values_1[] = $this->denormalizer->denormalize($value_1, \ShipStream\Ups\Api\Model\ResponseShipmentItems::class, 'json', $context);
             }
-            $object->setShipmentItems($values_1);
+            $object->shipmentItems = $values_1;
             unset($data['shipmentItems']);
         }
         if (\array_key_exists('transID', $data)) {
-            $object->setTransID($data['transID']);
+            $object->transID = $data['transID'];
             unset($data['transID']);
         }
         if (\array_key_exists('perfStats', $data)) {
-            $object->setPerfStats($this->denormalizer->denormalize($data['perfStats'], \ShipStream\Ups\Api\Model\LandedCostResponseShipmentPerfStats::class, 'json', $context));
+            $object->perfStats = $this->denormalizer->denormalize($data['perfStats'], \ShipStream\Ups\Api\Model\LandedCostResponseShipmentPerfStats::class, 'json', $context);
             unset($data['perfStats']);
         }
         if (\array_key_exists('alVersion', $data)) {
-            $object->setAlVersion($data['alVersion']);
+            $object->alVersion = $data['alVersion'];
             unset($data['alVersion']);
         }
         if (\array_key_exists('errors', $data)) {
-            $object->setErrors($this->denormalizer->denormalize($data['errors'], \ShipStream\Ups\Api\Model\Errors::class, 'json', $context));
+            $object->errors = $this->denormalizer->denormalize($data['errors'], \ShipStream\Ups\Api\Model\Errors::class, 'json', $context);
             unset($data['errors']);
         }
         foreach ($data as $key => $value_2) {
@@ -140,39 +140,49 @@ class LandedCostResponseShipmentNormalizer implements DenormalizerInterface, Nor
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['currencyCode'] = $data->getCurrencyCode();
-        $dataArray['importCountryCode'] = $data->getImportCountryCode();
-        $dataArray['id'] = $data->getId();
-        $values = [];
-        foreach ($data->getBrokerageFeeItems() as $value) {
-            $values[] = $this->normalizer->normalize($value, 'json', $context);
+        $dataArray['currencyCode'] = $data->currencyCode;
+        $dataArray['importCountryCode'] = $data->importCountryCode;
+        $dataArray['id'] = $data->id;
+        $values = null;
+        if (null !== $data->brokerageFeeItems) {
+            $values = [];
+            foreach ($data->brokerageFeeItems as $value) {
+                $normalized = $value === null ? null : $this->normalizer->normalize($value, 'json', $context);
+                $values[] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
+            }
         }
         $dataArray['brokerageFeeItems'] = $values;
-        $dataArray['totalBrokerageFees'] = $data->getTotalBrokerageFees();
-        $dataArray['totalDuties'] = $data->getTotalDuties();
-        $dataArray['totalCommodityLevelTaxesAndFees'] = $data->getTotalCommodityLevelTaxesAndFees();
-        $dataArray['totalShipmentLevelTaxesAndFees'] = $data->getTotalShipmentLevelTaxesAndFees();
-        $dataArray['totalVAT'] = $data->getTotalVAT();
-        $dataArray['totalDutyAndTax'] = $data->getTotalDutyAndTax();
-        $dataArray['grandTotal'] = $data->getGrandTotal();
-        $values_1 = [];
-        foreach ($data->getShipmentItems() as $value_1) {
-            $values_1[] = $this->normalizer->normalize($value_1, 'json', $context);
+        $dataArray['totalBrokerageFees'] = $data->totalBrokerageFees;
+        $dataArray['totalDuties'] = $data->totalDuties;
+        $dataArray['totalCommodityLevelTaxesAndFees'] = $data->totalCommodityLevelTaxesAndFees;
+        $dataArray['totalShipmentLevelTaxesAndFees'] = $data->totalShipmentLevelTaxesAndFees;
+        $dataArray['totalVAT'] = $data->totalVAT;
+        $dataArray['totalDutyAndTax'] = $data->totalDutyAndTax;
+        $dataArray['grandTotal'] = $data->grandTotal;
+        $values_1 = null;
+        if (null !== $data->shipmentItems) {
+            $values_1 = [];
+            foreach ($data->shipmentItems as $value_1) {
+                $normalized_1 = $value_1 === null ? null : $this->normalizer->normalize($value_1, 'json', $context);
+                $values_1[] = \is_iterable($normalized_1) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
+            }
         }
         $dataArray['shipmentItems'] = $values_1;
-        if ($data->isInitialized('transID') && null !== $data->getTransID()) {
-            $dataArray['transID'] = $data->getTransID();
+        if (array_key_exists('transID', get_object_vars($data)) && null !== ($data->transID ?? null)) {
+            $dataArray['transID'] = $data->transID;
         }
-        if ($data->isInitialized('perfStats') && null !== $data->getPerfStats()) {
-            $dataArray['perfStats'] = $this->normalizer->normalize($data->getPerfStats(), 'json', $context);
+        if (array_key_exists('perfStats', get_object_vars($data)) && null !== ($data->perfStats ?? null)) {
+            $normalized_2 = $this->normalizer->normalize($data->perfStats, 'json', $context);
+            $dataArray['perfStats'] = \is_iterable($normalized_2) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_2) : $normalized_2;
         }
-        if ($data->isInitialized('alVersion') && null !== $data->getAlVersion()) {
-            $dataArray['alVersion'] = $data->getAlVersion();
+        if (array_key_exists('alVersion', get_object_vars($data)) && null !== ($data->alVersion ?? null)) {
+            $dataArray['alVersion'] = $data->alVersion;
         }
-        if ($data->isInitialized('errors') && null !== $data->getErrors()) {
-            $dataArray['errors'] = $this->normalizer->normalize($data->getErrors(), 'json', $context);
+        if (array_key_exists('errors', get_object_vars($data)) && null !== ($data->errors ?? null)) {
+            $normalized_3 = $this->normalizer->normalize($data->errors, 'json', $context);
+            $dataArray['errors'] = \is_iterable($normalized_3) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_3) : $normalized_3;
         }
-        foreach ($data as $key => $value_2) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_2) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value_2;
             }

@@ -2,70 +2,73 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class ServiceSummaryEstimatedArrival extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class ServiceSummaryEstimatedArrival implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Container for the Time-In-Transit arrival information by service. This is the most accurate delivery information available via the Rating API and will reflect changes in delivery schedules due to peak business seasons or holidays.
      *
      * @var EstimatedArrivalArrival
      */
-    protected $arrival;
+    public EstimatedArrivalArrival $arrival;
     /**
      * Number of business days from Origin to Destination Locations.
      *
      * @var string
      */
-    protected $businessDaysInTransit;
+    public string $businessDaysInTransit;
     /**
      * The date and pick up time container.
      *
      * @var EstimatedArrivalPickup
      */
-    protected $pickup;
+    public EstimatedArrivalPickup $pickup;
     /**
      * Day of week for arrival. Valid values are: MONTUEWEDTHUFRISAT
      *
      * @var string
      */
-    protected $dayOfWeek;
+    public string $dayOfWeek;
     /**
      * Customer Service call time. Returned for domestic as well as international requests.
      *
      * @var string
      */
-    protected $customerCenterCutoff;
+    public string $customerCenterCutoff;
     /**
      * Number of days delayed at customs. Returned for International requests.
      *
      * @var string
      */
-    protected $delayCount;
+    public string $delayCount;
     /**
      * Number of National holidays during transit. Returned for International requests.
      *
      * @var string
      */
-    protected $holidayCount;
+    public string $holidayCount;
     /**
      * Number of rest days, i.e. non movement. Returned for International requests.
      *
      * @var string
      */
-    protected $restDays;
+    public string $restDays;
     /**
      * The total number of days in transit from one location to the next. Returned for International requests.
      *
      * @var string
      */
-    protected $totalTransitDays;
+    public string $totalTransitDays;
+    public function definedProperties(): array
+    {
+        return ['arrival' => 'Arrival', 'businessDaysInTransit' => 'BusinessDaysInTransit', 'pickup' => 'Pickup', 'dayOfWeek' => 'DayOfWeek', 'customerCenterCutoff' => 'CustomerCenterCutoff', 'delayCount' => 'DelayCount', 'holidayCount' => 'HolidayCount', 'restDays' => 'RestDays', 'totalTransitDays' => 'TotalTransitDays'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Container for the Time-In-Transit arrival information by service. This is the most accurate delivery information available via the Rating API and will reflect changes in delivery schedules due to peak business seasons or holidays.
      *
@@ -84,7 +87,6 @@ class ServiceSummaryEstimatedArrival extends \ArrayObject
      */
     public function setArrival(EstimatedArrivalArrival $arrival): self
     {
-        $this->initialized['arrival'] = true;
         $this->arrival = $arrival;
         return $this;
     }
@@ -106,7 +108,6 @@ class ServiceSummaryEstimatedArrival extends \ArrayObject
      */
     public function setBusinessDaysInTransit(string $businessDaysInTransit): self
     {
-        $this->initialized['businessDaysInTransit'] = true;
         $this->businessDaysInTransit = $businessDaysInTransit;
         return $this;
     }
@@ -128,7 +129,6 @@ class ServiceSummaryEstimatedArrival extends \ArrayObject
      */
     public function setPickup(EstimatedArrivalPickup $pickup): self
     {
-        $this->initialized['pickup'] = true;
         $this->pickup = $pickup;
         return $this;
     }
@@ -150,7 +150,6 @@ class ServiceSummaryEstimatedArrival extends \ArrayObject
      */
     public function setDayOfWeek(string $dayOfWeek): self
     {
-        $this->initialized['dayOfWeek'] = true;
         $this->dayOfWeek = $dayOfWeek;
         return $this;
     }
@@ -172,7 +171,6 @@ class ServiceSummaryEstimatedArrival extends \ArrayObject
      */
     public function setCustomerCenterCutoff(string $customerCenterCutoff): self
     {
-        $this->initialized['customerCenterCutoff'] = true;
         $this->customerCenterCutoff = $customerCenterCutoff;
         return $this;
     }
@@ -194,7 +192,6 @@ class ServiceSummaryEstimatedArrival extends \ArrayObject
      */
     public function setDelayCount(string $delayCount): self
     {
-        $this->initialized['delayCount'] = true;
         $this->delayCount = $delayCount;
         return $this;
     }
@@ -216,7 +213,6 @@ class ServiceSummaryEstimatedArrival extends \ArrayObject
      */
     public function setHolidayCount(string $holidayCount): self
     {
-        $this->initialized['holidayCount'] = true;
         $this->holidayCount = $holidayCount;
         return $this;
     }
@@ -238,7 +234,6 @@ class ServiceSummaryEstimatedArrival extends \ArrayObject
      */
     public function setRestDays(string $restDays): self
     {
-        $this->initialized['restDays'] = true;
         $this->restDays = $restDays;
         return $this;
     }
@@ -260,7 +255,6 @@ class ServiceSummaryEstimatedArrival extends \ArrayObject
      */
     public function setTotalTransitDays(string $totalTransitDays): self
     {
-        $this->initialized['totalTransitDays'] = true;
         $this->totalTransitDays = $totalTransitDays;
         return $this;
     }

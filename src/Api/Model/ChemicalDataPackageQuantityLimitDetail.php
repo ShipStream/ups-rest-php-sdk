@@ -2,16 +2,11 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class ChemicalDataPackageQuantityLimitDetail extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class ChemicalDataPackageQuantityLimitDetail implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * The type of package quantity limit.   It will be returned if applies for a given chemical record.
      * 
@@ -26,29 +21,37 @@ class ChemicalDataPackageQuantityLimitDetail extends \ArrayObject
      *
      * @var string
      */
-    protected $packageQuantityLimitTypeCode;
+    public string $packageQuantityLimitTypeCode;
     /**
      * The numerical value of the mass capacity of the regulated good.  It will be returned if applies for a given chemical record.
      *
      * @var string
      */
-    protected $quantity;
+    public string $quantity;
     /**
      * The unit of measure used for the mass capacity of the regulated good.
      *   It will be returned if applies for a given chemical record. Example: ml, L, g, mg, kg, cylinder, pound, pint, quart, gallon, ounce etc.
      *
      * @var string
      */
-    protected $uOM;
+    public string $uOM;
     /**
      * The packing instructions related to the chemical record.  It will be returned if applies for a given chemical record.
      *
      * @var string
      */
-    protected $packagingInstructionCode;
+    public string $packagingInstructionCode;
+    public function definedProperties(): array
+    {
+        return ['packageQuantityLimitTypeCode' => 'PackageQuantityLimitTypeCode', 'quantity' => 'Quantity', 'uOM' => 'UOM', 'packagingInstructionCode' => 'PackagingInstructionCode'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * The type of package quantity limit.   It will be returned if applies for a given chemical record.
-     * 
+     *
      * Valid values:
      * CAO - Cargo Aircraft Only
      * LTD QTY - Limited Quantity
@@ -65,24 +68,23 @@ class ChemicalDataPackageQuantityLimitDetail extends \ArrayObject
         return $this->packageQuantityLimitTypeCode;
     }
     /**
-    * The type of package quantity limit.   It will be returned if applies for a given chemical record.
-    
-    Valid values:
-    CAO - Cargo Aircraft Only
-    LTD QTY - Limited Quantity
-    GND - Ground
-    PAX - Passenger Aircraft
-    COMAT CAO - Company Material CAO
-    COMAT LTD - Company Material LTD
-    COMAT PAX - Company Material PAX
-    *
-    * @param string $packageQuantityLimitTypeCode
-    *
-    * @return self
-    */
+     * The type of package quantity limit.   It will be returned if applies for a given chemical record.
+     *
+     * Valid values:
+     * CAO - Cargo Aircraft Only
+     * LTD QTY - Limited Quantity
+     * GND - Ground
+     * PAX - Passenger Aircraft
+     * COMAT CAO - Company Material CAO
+     * COMAT LTD - Company Material LTD
+     * COMAT PAX - Company Material PAX
+     *
+     * @param string $packageQuantityLimitTypeCode
+     *
+     * @return self
+     */
     public function setPackageQuantityLimitTypeCode(string $packageQuantityLimitTypeCode): self
     {
-        $this->initialized['packageQuantityLimitTypeCode'] = true;
         $this->packageQuantityLimitTypeCode = $packageQuantityLimitTypeCode;
         return $this;
     }
@@ -104,7 +106,6 @@ class ChemicalDataPackageQuantityLimitDetail extends \ArrayObject
      */
     public function setQuantity(string $quantity): self
     {
-        $this->initialized['quantity'] = true;
         $this->quantity = $quantity;
         return $this;
     }
@@ -119,16 +120,15 @@ class ChemicalDataPackageQuantityLimitDetail extends \ArrayObject
         return $this->uOM;
     }
     /**
-    * The unit of measure used for the mass capacity of the regulated good.
-     It will be returned if applies for a given chemical record. Example: ml, L, g, mg, kg, cylinder, pound, pint, quart, gallon, ounce etc.
-    *
-    * @param string $uOM
-    *
-    * @return self
-    */
+     * The unit of measure used for the mass capacity of the regulated good.
+     *   It will be returned if applies for a given chemical record. Example: ml, L, g, mg, kg, cylinder, pound, pint, quart, gallon, ounce etc.
+     *
+     * @param string $uOM
+     *
+     * @return self
+     */
     public function setUOM(string $uOM): self
     {
-        $this->initialized['uOM'] = true;
         $this->uOM = $uOM;
         return $this;
     }
@@ -150,7 +150,6 @@ class ChemicalDataPackageQuantityLimitDetail extends \ArrayObject
      */
     public function setPackagingInstructionCode(string $packagingInstructionCode): self
     {
-        $this->initialized['packagingInstructionCode'] = true;
         $this->packagingInstructionCode = $packagingInstructionCode;
         return $this;
     }

@@ -27,34 +27,34 @@ class PackageResultsItemizedChargesNormalizer implements DenormalizerInterface, 
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\PackageResultsItemizedCharges();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\PackageResultsItemizedCharges();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('Code', $data)) {
-            $object->setCode($data['Code']);
+            $object->code = $data['Code'];
             unset($data['Code']);
         }
         if (\array_key_exists('Description', $data)) {
-            $object->setDescription($data['Description']);
+            $object->description = $data['Description'];
             unset($data['Description']);
         }
         if (\array_key_exists('CurrencyCode', $data)) {
-            $object->setCurrencyCode($data['CurrencyCode']);
+            $object->currencyCode = $data['CurrencyCode'];
             unset($data['CurrencyCode']);
         }
         if (\array_key_exists('MonetaryValue', $data)) {
-            $object->setMonetaryValue($data['MonetaryValue']);
+            $object->monetaryValue = $data['MonetaryValue'];
             unset($data['MonetaryValue']);
         }
         if (\array_key_exists('SubType', $data)) {
-            $object->setSubType($data['SubType']);
+            $object->subType = $data['SubType'];
             unset($data['SubType']);
         }
         foreach ($data as $key => $value) {
@@ -67,16 +67,16 @@ class PackageResultsItemizedChargesNormalizer implements DenormalizerInterface, 
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['Code'] = $data->getCode();
-        if ($data->isInitialized('description') && null !== $data->getDescription()) {
-            $dataArray['Description'] = $data->getDescription();
+        $dataArray['Code'] = $data->code;
+        if (array_key_exists('description', get_object_vars($data)) && null !== ($data->description ?? null)) {
+            $dataArray['Description'] = $data->description;
         }
-        $dataArray['CurrencyCode'] = $data->getCurrencyCode();
-        $dataArray['MonetaryValue'] = $data->getMonetaryValue();
-        if ($data->isInitialized('subType') && null !== $data->getSubType()) {
-            $dataArray['SubType'] = $data->getSubType();
+        $dataArray['CurrencyCode'] = $data->currencyCode;
+        $dataArray['MonetaryValue'] = $data->monetaryValue;
+        if (array_key_exists('subType', get_object_vars($data)) && null !== ($data->subType ?? null)) {
+            $dataArray['SubType'] = $data->subType;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

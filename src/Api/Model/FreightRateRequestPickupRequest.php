@@ -2,29 +2,32 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class FreightRateRequestPickupRequest extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class FreightRateRequestPickupRequest implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Date of the Pickup.
      * Format: YYYYMMDD
      *
      * @var string
      */
-    protected $pickupDate;
+    public string $pickupDate;
     /**
      * Additional Pickup comments or instructions.
      *
      * @var string
      */
-    protected $additionalComments;
+    public string $additionalComments;
+    public function definedProperties(): array
+    {
+        return ['pickupDate' => 'PickupDate', 'additionalComments' => 'AdditionalComments'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Date of the Pickup.
      * Format: YYYYMMDD
@@ -36,16 +39,15 @@ class FreightRateRequestPickupRequest extends \ArrayObject
         return $this->pickupDate;
     }
     /**
-    * Date of the Pickup.
-    Format: YYYYMMDD
-    *
-    * @param string $pickupDate
-    *
-    * @return self
-    */
+     * Date of the Pickup.
+     * Format: YYYYMMDD
+     *
+     * @param string $pickupDate
+     *
+     * @return self
+     */
     public function setPickupDate(string $pickupDate): self
     {
-        $this->initialized['pickupDate'] = true;
         $this->pickupDate = $pickupDate;
         return $this;
     }
@@ -67,7 +69,6 @@ class FreightRateRequestPickupRequest extends \ArrayObject
      */
     public function setAdditionalComments(string $additionalComments): self
     {
-        $this->initialized['additionalComments'] = true;
         $this->additionalComments = $additionalComments;
         return $this;
     }

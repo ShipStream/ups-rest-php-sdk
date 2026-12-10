@@ -2,28 +2,31 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class NotificationLocale extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class NotificationLocale implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
-     * @var array
+     * Refer to Language/Dialect Combinations in the Appendix for valid pairs.
+     *
+     * @var string
      */
-    protected $initialized = [];
-    public function isInitialized($property): bool
+    public string $language;
+    /**
+     * Refer to Language/Dialect Combinations in the Appendix for valid pairs.
+     *
+     * @var string
+     */
+    public string $dialect;
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
+        return ['language' => 'Language', 'dialect' => 'Dialect'];
     }
-    /**
-     * Refer to Language/Dialect Combinations in the Appendix for valid pairs.
-     *
-     * @var string
-     */
-    protected $language;
-    /**
-     * Refer to Language/Dialect Combinations in the Appendix for valid pairs.
-     *
-     * @var string
-     */
-    protected $dialect;
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Refer to Language/Dialect Combinations in the Appendix for valid pairs.
      *
@@ -42,7 +45,6 @@ class NotificationLocale extends \ArrayObject
      */
     public function setLanguage(string $language): self
     {
-        $this->initialized['language'] = true;
         $this->language = $language;
         return $this;
     }
@@ -64,7 +66,6 @@ class NotificationLocale extends \ArrayObject
      */
     public function setDialect(string $dialect): self
     {
-        $this->initialized['dialect'] = true;
         $this->dialect = $dialect;
         return $this;
     }

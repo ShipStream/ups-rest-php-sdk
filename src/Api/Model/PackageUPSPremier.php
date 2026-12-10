@@ -2,16 +2,11 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class PackageUPSPremier extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class PackageUPSPremier implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * UPS Premier Category.  Valid values are 01,02,03 UPS Premier Silver -01
      * UPS Premier Gold - 02
@@ -19,19 +14,27 @@ class PackageUPSPremier extends \ArrayObject
      *
      * @var string
      */
-    protected $category;
+    public string $category;
     /**
      * SensorID is RFID for UPS Premier Silver. SensorID is MeshID for UPS Premier Gold or UPS Premier Platinum Package.
      *
      * @var string
      */
-    protected $sensorID;
+    public string $sensorID;
     /**
      * Handling Instruction Container.
      *
      * @var UPSPremierHandlingInstructions
      */
-    protected $handlingInstructions;
+    public UPSPremierHandlingInstructions $handlingInstructions;
+    public function definedProperties(): array
+    {
+        return ['category' => 'Category', 'sensorID' => 'SensorID', 'handlingInstructions' => 'HandlingInstructions'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * UPS Premier Category.  Valid values are 01,02,03 UPS Premier Silver -01
      * UPS Premier Gold - 02
@@ -44,17 +47,16 @@ class PackageUPSPremier extends \ArrayObject
         return $this->category;
     }
     /**
-    * UPS Premier Category.  Valid values are 01,02,03 UPS Premier Silver -01
-    UPS Premier Gold - 02
-    UPS Premier Platinum - 03
-    *
-    * @param string $category
-    *
-    * @return self
-    */
+     * UPS Premier Category.  Valid values are 01,02,03 UPS Premier Silver -01
+     * UPS Premier Gold - 02
+     * UPS Premier Platinum - 03
+     *
+     * @param string $category
+     *
+     * @return self
+     */
     public function setCategory(string $category): self
     {
-        $this->initialized['category'] = true;
         $this->category = $category;
         return $this;
     }
@@ -76,7 +78,6 @@ class PackageUPSPremier extends \ArrayObject
      */
     public function setSensorID(string $sensorID): self
     {
-        $this->initialized['sensorID'] = true;
         $this->sensorID = $sensorID;
         return $this;
     }
@@ -98,7 +99,6 @@ class PackageUPSPremier extends \ArrayObject
      */
     public function setHandlingInstructions(UPSPremierHandlingInstructions $handlingInstructions): self
     {
-        $this->initialized['handlingInstructions'] = true;
         $this->handlingInstructions = $handlingInstructions;
         return $this;
     }

@@ -2,64 +2,67 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class ResponseShipmentItems extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class ResponseShipmentItems implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Specifies the commodity ID.
      *
      * @var string
      */
-    protected $commodityID;
+    public string $commodityID;
     /**
      * Specifies the HTS code of the commodity.
      *
      * @var string
      */
-    protected $hsCode;
+    public string $hsCode;
     /**
      * Duty amount for this commodity.
      *
      * @var float
      */
-    protected $commodityDuty;
+    public float $commodityDuty;
     /**
      * Total tax and other fees for this commodity (excluding commodity duty and VAT).
      *
      * @var float
      */
-    protected $totalCommodityTaxAndFee;
+    public float $totalCommodityTaxAndFee;
     /**
      * VAT amount for this commodity.
      *
      * @var float
      */
-    protected $commodityVAT;
+    public float $commodityVAT;
     /**
      * Sum of commodity duty, VAT, tax, and other fees for this commodity.
      *
      * @var float
      */
-    protected $totalCommodityDutyAndTax;
+    public float $totalCommodityDutyAndTax;
     /**
      * Specifies the currency code used for commodity's price.
      *
      * @var string
      */
-    protected $commodityCurrencyCode;
+    public string $commodityCurrencyCode;
     /**
      * True/False. Indicates if Landed Cost can successful calculated for this commodity.
      *
      * @var bool
      */
-    protected $isCalculable;
+    public bool $isCalculable;
+    public function definedProperties(): array
+    {
+        return ['commodityID' => 'commodityID', 'hsCode' => 'hsCode', 'commodityDuty' => 'commodityDuty', 'totalCommodityTaxAndFee' => 'totalCommodityTaxAndFee', 'commodityVAT' => 'commodityVAT', 'totalCommodityDutyAndTax' => 'totalCommodityDutyAndTax', 'commodityCurrencyCode' => 'commodityCurrencyCode', 'isCalculable' => 'isCalculable'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Specifies the commodity ID.
      *
@@ -78,7 +81,6 @@ class ResponseShipmentItems extends \ArrayObject
      */
     public function setCommodityID(string $commodityID): self
     {
-        $this->initialized['commodityID'] = true;
         $this->commodityID = $commodityID;
         return $this;
     }
@@ -100,7 +102,6 @@ class ResponseShipmentItems extends \ArrayObject
      */
     public function setHsCode(string $hsCode): self
     {
-        $this->initialized['hsCode'] = true;
         $this->hsCode = $hsCode;
         return $this;
     }
@@ -122,7 +123,6 @@ class ResponseShipmentItems extends \ArrayObject
      */
     public function setCommodityDuty(float $commodityDuty): self
     {
-        $this->initialized['commodityDuty'] = true;
         $this->commodityDuty = $commodityDuty;
         return $this;
     }
@@ -144,7 +144,6 @@ class ResponseShipmentItems extends \ArrayObject
      */
     public function setTotalCommodityTaxAndFee(float $totalCommodityTaxAndFee): self
     {
-        $this->initialized['totalCommodityTaxAndFee'] = true;
         $this->totalCommodityTaxAndFee = $totalCommodityTaxAndFee;
         return $this;
     }
@@ -166,7 +165,6 @@ class ResponseShipmentItems extends \ArrayObject
      */
     public function setCommodityVAT(float $commodityVAT): self
     {
-        $this->initialized['commodityVAT'] = true;
         $this->commodityVAT = $commodityVAT;
         return $this;
     }
@@ -188,7 +186,6 @@ class ResponseShipmentItems extends \ArrayObject
      */
     public function setTotalCommodityDutyAndTax(float $totalCommodityDutyAndTax): self
     {
-        $this->initialized['totalCommodityDutyAndTax'] = true;
         $this->totalCommodityDutyAndTax = $totalCommodityDutyAndTax;
         return $this;
     }
@@ -210,7 +207,6 @@ class ResponseShipmentItems extends \ArrayObject
      */
     public function setCommodityCurrencyCode(string $commodityCurrencyCode): self
     {
-        $this->initialized['commodityCurrencyCode'] = true;
         $this->commodityCurrencyCode = $commodityCurrencyCode;
         return $this;
     }
@@ -232,7 +228,6 @@ class ResponseShipmentItems extends \ArrayObject
      */
     public function setIsCalculable(bool $isCalculable): self
     {
-        $this->initialized['isCalculable'] = true;
         $this->isCalculable = $isCalculable;
         return $this;
     }

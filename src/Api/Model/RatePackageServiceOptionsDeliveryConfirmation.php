@@ -2,22 +2,25 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class RatePackageServiceOptionsDeliveryConfirmation extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class RatePackageServiceOptionsDeliveryConfirmation implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Type of delivery confirmation.  Valid values: 1 - Unsupported 2 - Delivery Confirmation Signature Required 3 - Delivery Confirmation Adult Signature Required
      *
      * @var string
      */
-    protected $dCISType;
+    public string $dCISType;
+    public function definedProperties(): array
+    {
+        return ['dCISType' => 'DCISType'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Type of delivery confirmation.  Valid values: 1 - Unsupported 2 - Delivery Confirmation Signature Required 3 - Delivery Confirmation Adult Signature Required
      *
@@ -36,7 +39,6 @@ class RatePackageServiceOptionsDeliveryConfirmation extends \ArrayObject
      */
     public function setDCISType(string $dCISType): self
     {
-        $this->initialized['dCISType'] = true;
         $this->dCISType = $dCISType;
         return $this;
     }

@@ -2,16 +2,11 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class RatedPackageSimpleRate extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class RatedPackageSimpleRate implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Simple Rate Code
      * - XS =  Extra Small
@@ -23,7 +18,15 @@ class RatedPackageSimpleRate extends \ArrayObject
      *
      * @var string
      */
-    protected $code;
+    public string $code;
+    public function definedProperties(): array
+    {
+        return ['code' => 'Code'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Simple Rate Code
      * - XS =  Extra Small
@@ -31,7 +34,6 @@ class RatedPackageSimpleRate extends \ArrayObject
      * - M = Medium
      * - L = Large
      * - XL = Extra Large
-     * 
      *
      * @return string
      */
@@ -40,21 +42,19 @@ class RatedPackageSimpleRate extends \ArrayObject
         return $this->code;
     }
     /**
-    * Simple Rate Code
-    - XS =  Extra Small
-    - S =  Small
-    - M = Medium
-    - L = Large
-    - XL = Extra Large
-    
-    *
-    * @param string $code
-    *
-    * @return self
-    */
+     * Simple Rate Code
+     * - XS =  Extra Small
+     * - S =  Small
+     * - M = Medium
+     * - L = Large
+     * - XL = Extra Large
+     *
+     * @param string $code
+     *
+     * @return self
+     */
     public function setCode(string $code): self
     {
-        $this->initialized['code'] = true;
         $this->code = $code;
         return $this;
     }

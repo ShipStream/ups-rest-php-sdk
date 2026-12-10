@@ -2,40 +2,43 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class FreightPickupRequestShipmentServiceOptions extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class FreightPickupRequestShipmentServiceOptions implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * FreezableProtectionIndicator Container.
      *
      * @var string
      */
-    protected $freezableProtectionIndicator;
+    public string $freezableProtectionIndicator;
     /**
      * Indicates there is limited access for pickups.
      *
      * @var string
      */
-    protected $limitedAccessPickupIndicator;
+    public string $limitedAccessPickupIndicator;
     /**
      * Indicates there is limited access for deliveries.
      *
      * @var string
      */
-    protected $limitedAccessDeliveryIndicator;
+    public string $limitedAccessDeliveryIndicator;
     /**
      * ExtremeLengthIndicator Container (greater than 15ft)
      *
      * @var string
      */
-    protected $extremeLengthIndicator;
+    public string $extremeLengthIndicator;
+    public function definedProperties(): array
+    {
+        return ['freezableProtectionIndicator' => 'FreezableProtectionIndicator', 'limitedAccessPickupIndicator' => 'LimitedAccessPickupIndicator', 'limitedAccessDeliveryIndicator' => 'LimitedAccessDeliveryIndicator', 'extremeLengthIndicator' => 'ExtremeLengthIndicator'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * FreezableProtectionIndicator Container.
      *
@@ -54,7 +57,6 @@ class FreightPickupRequestShipmentServiceOptions extends \ArrayObject
      */
     public function setFreezableProtectionIndicator(string $freezableProtectionIndicator): self
     {
-        $this->initialized['freezableProtectionIndicator'] = true;
         $this->freezableProtectionIndicator = $freezableProtectionIndicator;
         return $this;
     }
@@ -76,7 +78,6 @@ class FreightPickupRequestShipmentServiceOptions extends \ArrayObject
      */
     public function setLimitedAccessPickupIndicator(string $limitedAccessPickupIndicator): self
     {
-        $this->initialized['limitedAccessPickupIndicator'] = true;
         $this->limitedAccessPickupIndicator = $limitedAccessPickupIndicator;
         return $this;
     }
@@ -98,7 +99,6 @@ class FreightPickupRequestShipmentServiceOptions extends \ArrayObject
      */
     public function setLimitedAccessDeliveryIndicator(string $limitedAccessDeliveryIndicator): self
     {
-        $this->initialized['limitedAccessDeliveryIndicator'] = true;
         $this->limitedAccessDeliveryIndicator = $limitedAccessDeliveryIndicator;
         return $this;
     }
@@ -120,7 +120,6 @@ class FreightPickupRequestShipmentServiceOptions extends \ArrayObject
      */
     public function setExtremeLengthIndicator(string $extremeLengthIndicator): self
     {
-        $this->initialized['extremeLengthIndicator'] = true;
         $this->extremeLengthIndicator = $extremeLengthIndicator;
         return $this;
     }

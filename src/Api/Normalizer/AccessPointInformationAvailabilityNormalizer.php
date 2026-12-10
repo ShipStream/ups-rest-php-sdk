@@ -27,22 +27,22 @@ class AccessPointInformationAvailabilityNormalizer implements DenormalizerInterf
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\AccessPointInformationAvailability();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\AccessPointInformationAvailability();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('ShippingAvailability', $data)) {
-            $object->setShippingAvailability($this->denormalizer->denormalize($data['ShippingAvailability'], \ShipStream\Ups\Api\Model\AvailabilityShippingAvailability::class, 'json', $context));
+            $object->shippingAvailability = $this->denormalizer->denormalize($data['ShippingAvailability'], \ShipStream\Ups\Api\Model\AvailabilityShippingAvailability::class, 'json', $context);
             unset($data['ShippingAvailability']);
         }
         if (\array_key_exists('DCRAvailability', $data)) {
-            $object->setDCRAvailability($this->denormalizer->denormalize($data['DCRAvailability'], \ShipStream\Ups\Api\Model\AvailabilityDCRAvailability::class, 'json', $context));
+            $object->dCRAvailability = $this->denormalizer->denormalize($data['DCRAvailability'], \ShipStream\Ups\Api\Model\AvailabilityDCRAvailability::class, 'json', $context);
             unset($data['DCRAvailability']);
         }
         foreach ($data as $key => $value) {
@@ -55,13 +55,15 @@ class AccessPointInformationAvailabilityNormalizer implements DenormalizerInterf
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('shippingAvailability') && null !== $data->getShippingAvailability()) {
-            $dataArray['ShippingAvailability'] = $this->normalizer->normalize($data->getShippingAvailability(), 'json', $context);
+        if (array_key_exists('shippingAvailability', get_object_vars($data)) && null !== ($data->shippingAvailability ?? null)) {
+            $normalized = $this->normalizer->normalize($data->shippingAvailability, 'json', $context);
+            $dataArray['ShippingAvailability'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
         }
-        if ($data->isInitialized('dCRAvailability') && null !== $data->getDCRAvailability()) {
-            $dataArray['DCRAvailability'] = $this->normalizer->normalize($data->getDCRAvailability(), 'json', $context);
+        if (array_key_exists('dCRAvailability', get_object_vars($data)) && null !== ($data->dCRAvailability ?? null)) {
+            $normalized_1 = $this->normalizer->normalize($data->dCRAvailability, 'json', $context);
+            $dataArray['DCRAvailability'] = \is_iterable($normalized_1) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

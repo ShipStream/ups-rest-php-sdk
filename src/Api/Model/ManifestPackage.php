@@ -2,16 +2,11 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class ManifestPackage extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class ManifestPackage implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Information about package delivery activity.
      * 
@@ -20,32 +15,32 @@ class ManifestPackage extends \ArrayObject
      *
      * @var list<PackageActivity>
      */
-    protected $activity;
+    public array $activity;
     /**
      * Description of package merchandise.
      *
      * @var string
      */
-    protected $description;
+    public string $description;
     /**
      * Container tag for package dimension information.
      * Length + 2 * (Width + Height) must be less than or equal to 130 IN or 330 CM.
      *
      * @var ManifestPackageDimensions
      */
-    protected $dimensions;
+    public ManifestPackageDimensions $dimensions;
     /**
      * Container tag for package dimensional weight.
      *
      * @var PackageDimensionalWeight
      */
-    protected $dimensionalWeight;
+    public PackageDimensionalWeight $dimensionalWeight;
     /**
      * Container tag for package weight. Required when the package type is not UPS Letter.
      *
      * @var ManifestPackagePackageWeight
      */
-    protected $packageWeight;
+    public ManifestPackagePackageWeight $packageWeight;
     /**
      * Values for LargePackage are:
      * - 1 - Oversize 1
@@ -55,13 +50,13 @@ class ManifestPackage extends \ArrayObject
      *
      * @var string
      */
-    protected $largePackage;
+    public string $largePackage;
     /**
      * Package's tracking number.
      *
      * @var string
      */
-    protected $trackingNumber;
+    public string $trackingNumber;
     /**
      * Container tag for information about the package-level reference number.
      * 
@@ -70,24 +65,31 @@ class ManifestPackage extends \ArrayObject
      *
      * @var list<ManifestPackageReferenceNumber>
      */
-    protected $referenceNumber;
+    public array $referenceNumber;
     /**
      * Defines service options used for the package(s).
      *
      * @var ManifestPackagePackageServiceOptions
      */
-    protected $packageServiceOptions;
+    public ManifestPackagePackageServiceOptions $packageServiceOptions;
     /**
      * Presence of the tag indicates UPSPremiumCare applies to this package
      *
      * @var string
      */
-    protected $uPSPremiumCareIndicator;
+    public string $uPSPremiumCareIndicator;
+    public function definedProperties(): array
+    {
+        return ['activity' => 'Activity', 'description' => 'Description', 'dimensions' => 'Dimensions', 'dimensionalWeight' => 'DimensionalWeight', 'packageWeight' => 'PackageWeight', 'largePackage' => 'LargePackage', 'trackingNumber' => 'TrackingNumber', 'referenceNumber' => 'ReferenceNumber', 'packageServiceOptions' => 'PackageServiceOptions', 'uPSPremiumCareIndicator' => 'UPSPremiumCareIndicator'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Information about package delivery activity.
-     * 
+     *
      * **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
-     * 
      *
      * @return list<PackageActivity>
      */
@@ -97,7 +99,8 @@ class ManifestPackage extends \ArrayObject
     }
     /**
      * Information about package delivery activity.
-     **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
+     *
+     * **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
      *
      * @param list<PackageActivity> $activity
      *
@@ -105,7 +108,6 @@ class ManifestPackage extends \ArrayObject
      */
     public function setActivity(array $activity): self
     {
-        $this->initialized['activity'] = true;
         $this->activity = $activity;
         return $this;
     }
@@ -127,7 +129,6 @@ class ManifestPackage extends \ArrayObject
      */
     public function setDescription(string $description): self
     {
-        $this->initialized['description'] = true;
         $this->description = $description;
         return $this;
     }
@@ -142,16 +143,15 @@ class ManifestPackage extends \ArrayObject
         return $this->dimensions;
     }
     /**
-    * Container tag for package dimension information. 
-    Length + 2 * (Width + Height) must be less than or equal to 130 IN or 330 CM.
-    *
-    * @param ManifestPackageDimensions $dimensions
-    *
-    * @return self
-    */
+     * Container tag for package dimension information.
+     * Length + 2 * (Width + Height) must be less than or equal to 130 IN or 330 CM.
+     *
+     * @param ManifestPackageDimensions $dimensions
+     *
+     * @return self
+     */
     public function setDimensions(ManifestPackageDimensions $dimensions): self
     {
-        $this->initialized['dimensions'] = true;
         $this->dimensions = $dimensions;
         return $this;
     }
@@ -173,7 +173,6 @@ class ManifestPackage extends \ArrayObject
      */
     public function setDimensionalWeight(PackageDimensionalWeight $dimensionalWeight): self
     {
-        $this->initialized['dimensionalWeight'] = true;
         $this->dimensionalWeight = $dimensionalWeight;
         return $this;
     }
@@ -195,7 +194,6 @@ class ManifestPackage extends \ArrayObject
      */
     public function setPackageWeight(ManifestPackagePackageWeight $packageWeight): self
     {
-        $this->initialized['packageWeight'] = true;
         $this->packageWeight = $packageWeight;
         return $this;
     }
@@ -204,7 +202,6 @@ class ManifestPackage extends \ArrayObject
      * - 1 - Oversize 1
      * - 2 - Oversize 2
      * - 4 - Large package
-     * 
      *
      * @return string
      */
@@ -213,19 +210,17 @@ class ManifestPackage extends \ArrayObject
         return $this->largePackage;
     }
     /**
-    * Values for LargePackage are:
-    - 1 - Oversize 1
-    - 2 - Oversize 2
-    - 4 - Large package
-    
-    *
-    * @param string $largePackage
-    *
-    * @return self
-    */
+     * Values for LargePackage are:
+     * - 1 - Oversize 1
+     * - 2 - Oversize 2
+     * - 4 - Large package
+     *
+     * @param string $largePackage
+     *
+     * @return self
+     */
     public function setLargePackage(string $largePackage): self
     {
-        $this->initialized['largePackage'] = true;
         $this->largePackage = $largePackage;
         return $this;
     }
@@ -247,15 +242,13 @@ class ManifestPackage extends \ArrayObject
      */
     public function setTrackingNumber(string $trackingNumber): self
     {
-        $this->initialized['trackingNumber'] = true;
         $this->trackingNumber = $trackingNumber;
         return $this;
     }
     /**
      * Container tag for information about the package-level reference number.
-     * 
+     *
      * **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
-     * 
      *
      * @return list<ManifestPackageReferenceNumber>
      */
@@ -265,7 +258,8 @@ class ManifestPackage extends \ArrayObject
     }
     /**
      * Container tag for information about the package-level reference number.
-     **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
+     *
+     * **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
      *
      * @param list<ManifestPackageReferenceNumber> $referenceNumber
      *
@@ -273,7 +267,6 @@ class ManifestPackage extends \ArrayObject
      */
     public function setReferenceNumber(array $referenceNumber): self
     {
-        $this->initialized['referenceNumber'] = true;
         $this->referenceNumber = $referenceNumber;
         return $this;
     }
@@ -295,7 +288,6 @@ class ManifestPackage extends \ArrayObject
      */
     public function setPackageServiceOptions(ManifestPackagePackageServiceOptions $packageServiceOptions): self
     {
-        $this->initialized['packageServiceOptions'] = true;
         $this->packageServiceOptions = $packageServiceOptions;
         return $this;
     }
@@ -317,7 +309,6 @@ class ManifestPackage extends \ArrayObject
      */
     public function setUPSPremiumCareIndicator(string $uPSPremiumCareIndicator): self
     {
-        $this->initialized['uPSPremiumCareIndicator'] = true;
         $this->uPSPremiumCareIndicator = $uPSPremiumCareIndicator;
         return $this;
     }

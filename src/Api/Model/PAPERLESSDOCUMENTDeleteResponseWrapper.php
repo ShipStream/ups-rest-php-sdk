@@ -2,22 +2,25 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class PAPERLESSDOCUMENTDeleteResponseWrapper extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class PAPERLESSDOCUMENTDeleteResponseWrapper implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Paperless Document API response container for delete request.
      *
      * @var DeleteResponse
      */
-    protected $deleteResponse;
+    public DeleteResponse $deleteResponse;
+    public function definedProperties(): array
+    {
+        return ['deleteResponse' => 'DeleteResponse'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Paperless Document API response container for delete request.
      *
@@ -36,7 +39,6 @@ class PAPERLESSDOCUMENTDeleteResponseWrapper extends \ArrayObject
      */
     public function setDeleteResponse(DeleteResponse $deleteResponse): self
     {
-        $this->initialized['deleteResponse'] = true;
         $this->deleteResponse = $deleteResponse;
         return $this;
     }

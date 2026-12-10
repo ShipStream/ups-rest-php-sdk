@@ -27,26 +27,26 @@ class ActivityLocationAddressArtifactFormatNormalizer implements DenormalizerInt
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\ActivityLocationAddressArtifactFormat();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\ActivityLocationAddressArtifactFormat();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('PoliticalDivision2', $data)) {
-            $object->setPoliticalDivision2($data['PoliticalDivision2']);
+            $object->politicalDivision2 = $data['PoliticalDivision2'];
             unset($data['PoliticalDivision2']);
         }
         if (\array_key_exists('PoliticalDivision1', $data)) {
-            $object->setPoliticalDivision1($data['PoliticalDivision1']);
+            $object->politicalDivision1 = $data['PoliticalDivision1'];
             unset($data['PoliticalDivision1']);
         }
         if (\array_key_exists('CountryCode', $data)) {
-            $object->setCountryCode($data['CountryCode']);
+            $object->countryCode = $data['CountryCode'];
             unset($data['CountryCode']);
         }
         foreach ($data as $key => $value) {
@@ -59,16 +59,16 @@ class ActivityLocationAddressArtifactFormatNormalizer implements DenormalizerInt
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('politicalDivision2') && null !== $data->getPoliticalDivision2()) {
-            $dataArray['PoliticalDivision2'] = $data->getPoliticalDivision2();
+        if (array_key_exists('politicalDivision2', get_object_vars($data)) && null !== ($data->politicalDivision2 ?? null)) {
+            $dataArray['PoliticalDivision2'] = $data->politicalDivision2;
         }
-        if ($data->isInitialized('politicalDivision1') && null !== $data->getPoliticalDivision1()) {
-            $dataArray['PoliticalDivision1'] = $data->getPoliticalDivision1();
+        if (array_key_exists('politicalDivision1', get_object_vars($data)) && null !== ($data->politicalDivision1 ?? null)) {
+            $dataArray['PoliticalDivision1'] = $data->politicalDivision1;
         }
-        if ($data->isInitialized('countryCode') && null !== $data->getCountryCode()) {
-            $dataArray['CountryCode'] = $data->getCountryCode();
+        if (array_key_exists('countryCode', get_object_vars($data)) && null !== ($data->countryCode ?? null)) {
+            $dataArray['CountryCode'] = $data->countryCode;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

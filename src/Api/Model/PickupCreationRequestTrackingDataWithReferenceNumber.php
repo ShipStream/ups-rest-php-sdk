@@ -2,28 +2,31 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class PickupCreationRequestTrackingDataWithReferenceNumber extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class PickupCreationRequestTrackingDataWithReferenceNumber implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Tracking number for shipment packages.
      *
      * @var string
      */
-    protected $trackingNumber;
+    public string $trackingNumber;
     /**
      * The reference number associated with the tracking number.
      *
      * @var list<string>
      */
-    protected $referenceNumber;
+    public array $referenceNumber;
+    public function definedProperties(): array
+    {
+        return ['trackingNumber' => 'TrackingNumber', 'referenceNumber' => 'ReferenceNumber'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Tracking number for shipment packages.
      *
@@ -42,7 +45,6 @@ class PickupCreationRequestTrackingDataWithReferenceNumber extends \ArrayObject
      */
     public function setTrackingNumber(string $trackingNumber): self
     {
-        $this->initialized['trackingNumber'] = true;
         $this->trackingNumber = $trackingNumber;
         return $this;
     }
@@ -64,7 +66,6 @@ class PickupCreationRequestTrackingDataWithReferenceNumber extends \ArrayObject
      */
     public function setReferenceNumber(array $referenceNumber): self
     {
-        $this->initialized['referenceNumber'] = true;
         $this->referenceNumber = $referenceNumber;
         return $this;
     }

@@ -2,64 +2,59 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class ShipmentPackage extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class ShipmentPackage implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Merchandise description of package.  Required for shipment with return service.
      *
      * @var string
      */
-    protected $description;
+    public string $description;
     /**
      * Description of articles & special marks. Applicable for Air Freight only
      *
      * @var string
      */
-    protected $palletDescription;
+    public string $palletDescription;
     /**
      * Number of Pieces. Applicable for Air Freight only
      *
      * @var string
      */
-    protected $numOfPieces;
+    public string $numOfPieces;
     /**
      * Unit price of the commodity. Applicable for Air Freight only  Limit to 2 digit after the decimal. The maximum length of the field is 12 including '.' and can hold up to 2 decimal place. (e.g. 999999999.99)
      *
      * @var string
      */
-    protected $unitPrice;
+    public string $unitPrice;
     /**
      * Packaging container.  Container for Packaging Type.
      *
      * @var PackagePackaging
      */
-    protected $packaging;
+    public PackagePackaging $packaging;
     /**
      * Dimensions information container. Note: Currently dimensions are not applicable to Ground Freight Pricing.  Length + 2*(Width + Height) must be less than or equal to 165 IN or 330 CM. Required for Heavy Goods service. Package Dimension will be ignored for Simple Rate
      *
      * @var PackageDimensions
      */
-    protected $dimensions;
+    public PackageDimensions $dimensions;
     /**
      * Dimensional weight of shipment. Please visit ups.com for rules on calculating. There is one implied decimal place (e.g. 115 = 11.5).  If dimensions are provided, dimensional weight is ignored. For US/PR/CA shipments, dimensional weight is ignored
      *
      * @var PackageDimWeight
      */
-    protected $dimWeight;
+    public PackageDimWeight $dimWeight;
     /**
      * Container to hold package weight information.  Package weight is a required for Ground Freight Pricing shipments and Heavy Goods service. Package Weight will be ignored for Simple Rate.
      *
      * @var PackagePackageWeight
      */
-    protected $packageWeight;
+    public PackagePackageWeight $packageWeight;
     /**
      * Presence of the indicator mentions that the package is Large Package.
      * 
@@ -67,59 +62,67 @@ class ShipmentPackage extends \ArrayObject
      *
      * @var string
      */
-    protected $largePackageIndicator;
+    public string $largePackageIndicator;
     /**
      * Presence/Absence Indicator. Any value is ignored. If present, indicates that the package is over size.   Applicable for UPS Worldwide Economy DDU service.
      *
      * @var string
      */
-    protected $oversizeIndicator;
+    public string $oversizeIndicator;
     /**
      * Presence/Absence Indicator. Any value is ignored. If present, indicates that the package is qualified for minimum billable weight.   Applicable for UPS Worldwide Economy DDU service.
      *
      * @var string
      */
-    protected $minimumBillableWeightIndicator;
+    public string $minimumBillableWeightIndicator;
     /**
      * @var list<PackageReferenceNumber>
      */
-    protected $referenceNumber;
+    public array $referenceNumber;
     /**
      * Additional Handling Required. The presence indicates additional handling is required, the absence indicates no additional handling is required. Additional Handling indicator indicates it's a non-corrugated package.
      *
      * @var string
      */
-    protected $additionalHandlingIndicator;
+    public string $additionalHandlingIndicator;
     /**
      * SimpleRate Container
      *
      * @var PackageSimpleRate
      */
-    protected $simpleRate;
+    public PackageSimpleRate $simpleRate;
     /**
      * UPS Premier Container.
      *
      * @var PackageUPSPremier
      */
-    protected $uPSPremier;
+    public PackageUPSPremier $uPSPremier;
     /**
      * Package Service Options container.
      *
      * @var PackagePackageServiceOptions
      */
-    protected $packageServiceOptions;
+    public PackagePackageServiceOptions $packageServiceOptions;
     /**
      * Container to hold the Commodity information.  It is required if the Ground Freight Pricing Shipment indicator is present in the request.
      *
      * @var PackageCommodity
      */
-    protected $commodity;
+    public PackageCommodity $commodity;
     /**
      * Required when number of hazmat containers in a package is greater than 1. It indicates whether all the hazmat materials are kept in a single box or multiple boxes.  Required when number of hazmat container in a package is greater than 1.
      *
      * @var PackageHazMatPackageInformation
      */
-    protected $hazMatPackageInformation;
+    public PackageHazMatPackageInformation $hazMatPackageInformation;
+    public function definedProperties(): array
+    {
+        return ['description' => 'Description', 'palletDescription' => 'PalletDescription', 'numOfPieces' => 'NumOfPieces', 'unitPrice' => 'UnitPrice', 'packaging' => 'Packaging', 'dimensions' => 'Dimensions', 'dimWeight' => 'DimWeight', 'packageWeight' => 'PackageWeight', 'largePackageIndicator' => 'LargePackageIndicator', 'oversizeIndicator' => 'OversizeIndicator', 'minimumBillableWeightIndicator' => 'MinimumBillableWeightIndicator', 'referenceNumber' => 'ReferenceNumber', 'additionalHandlingIndicator' => 'AdditionalHandlingIndicator', 'simpleRate' => 'SimpleRate', 'uPSPremier' => 'UPSPremier', 'packageServiceOptions' => 'PackageServiceOptions', 'commodity' => 'Commodity', 'hazMatPackageInformation' => 'HazMatPackageInformation'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Merchandise description of package.  Required for shipment with return service.
      *
@@ -138,7 +141,6 @@ class ShipmentPackage extends \ArrayObject
      */
     public function setDescription(string $description): self
     {
-        $this->initialized['description'] = true;
         $this->description = $description;
         return $this;
     }
@@ -160,7 +162,6 @@ class ShipmentPackage extends \ArrayObject
      */
     public function setPalletDescription(string $palletDescription): self
     {
-        $this->initialized['palletDescription'] = true;
         $this->palletDescription = $palletDescription;
         return $this;
     }
@@ -182,7 +183,6 @@ class ShipmentPackage extends \ArrayObject
      */
     public function setNumOfPieces(string $numOfPieces): self
     {
-        $this->initialized['numOfPieces'] = true;
         $this->numOfPieces = $numOfPieces;
         return $this;
     }
@@ -204,7 +204,6 @@ class ShipmentPackage extends \ArrayObject
      */
     public function setUnitPrice(string $unitPrice): self
     {
-        $this->initialized['unitPrice'] = true;
         $this->unitPrice = $unitPrice;
         return $this;
     }
@@ -226,7 +225,6 @@ class ShipmentPackage extends \ArrayObject
      */
     public function setPackaging(PackagePackaging $packaging): self
     {
-        $this->initialized['packaging'] = true;
         $this->packaging = $packaging;
         return $this;
     }
@@ -248,7 +246,6 @@ class ShipmentPackage extends \ArrayObject
      */
     public function setDimensions(PackageDimensions $dimensions): self
     {
-        $this->initialized['dimensions'] = true;
         $this->dimensions = $dimensions;
         return $this;
     }
@@ -270,7 +267,6 @@ class ShipmentPackage extends \ArrayObject
      */
     public function setDimWeight(PackageDimWeight $dimWeight): self
     {
-        $this->initialized['dimWeight'] = true;
         $this->dimWeight = $dimWeight;
         return $this;
     }
@@ -292,13 +288,12 @@ class ShipmentPackage extends \ArrayObject
      */
     public function setPackageWeight(PackagePackageWeight $packageWeight): self
     {
-        $this->initialized['packageWeight'] = true;
         $this->packageWeight = $packageWeight;
         return $this;
     }
     /**
      * Presence of the indicator mentions that the package is Large Package.
-     * 
+     *
      * This is an empty tag, any value inside is ignored.
      *
      * @return string
@@ -308,17 +303,16 @@ class ShipmentPackage extends \ArrayObject
         return $this->largePackageIndicator;
     }
     /**
-    * Presence of the indicator mentions that the package is Large Package.
-    
-    This is an empty tag, any value inside is ignored.
-    *
-    * @param string $largePackageIndicator
-    *
-    * @return self
-    */
+     * Presence of the indicator mentions that the package is Large Package.
+     *
+     * This is an empty tag, any value inside is ignored.
+     *
+     * @param string $largePackageIndicator
+     *
+     * @return self
+     */
     public function setLargePackageIndicator(string $largePackageIndicator): self
     {
-        $this->initialized['largePackageIndicator'] = true;
         $this->largePackageIndicator = $largePackageIndicator;
         return $this;
     }
@@ -340,7 +334,6 @@ class ShipmentPackage extends \ArrayObject
      */
     public function setOversizeIndicator(string $oversizeIndicator): self
     {
-        $this->initialized['oversizeIndicator'] = true;
         $this->oversizeIndicator = $oversizeIndicator;
         return $this;
     }
@@ -362,7 +355,6 @@ class ShipmentPackage extends \ArrayObject
      */
     public function setMinimumBillableWeightIndicator(string $minimumBillableWeightIndicator): self
     {
-        $this->initialized['minimumBillableWeightIndicator'] = true;
         $this->minimumBillableWeightIndicator = $minimumBillableWeightIndicator;
         return $this;
     }
@@ -380,7 +372,6 @@ class ShipmentPackage extends \ArrayObject
      */
     public function setReferenceNumber(array $referenceNumber): self
     {
-        $this->initialized['referenceNumber'] = true;
         $this->referenceNumber = $referenceNumber;
         return $this;
     }
@@ -402,7 +393,6 @@ class ShipmentPackage extends \ArrayObject
      */
     public function setAdditionalHandlingIndicator(string $additionalHandlingIndicator): self
     {
-        $this->initialized['additionalHandlingIndicator'] = true;
         $this->additionalHandlingIndicator = $additionalHandlingIndicator;
         return $this;
     }
@@ -424,7 +414,6 @@ class ShipmentPackage extends \ArrayObject
      */
     public function setSimpleRate(PackageSimpleRate $simpleRate): self
     {
-        $this->initialized['simpleRate'] = true;
         $this->simpleRate = $simpleRate;
         return $this;
     }
@@ -446,7 +435,6 @@ class ShipmentPackage extends \ArrayObject
      */
     public function setUPSPremier(PackageUPSPremier $uPSPremier): self
     {
-        $this->initialized['uPSPremier'] = true;
         $this->uPSPremier = $uPSPremier;
         return $this;
     }
@@ -468,7 +456,6 @@ class ShipmentPackage extends \ArrayObject
      */
     public function setPackageServiceOptions(PackagePackageServiceOptions $packageServiceOptions): self
     {
-        $this->initialized['packageServiceOptions'] = true;
         $this->packageServiceOptions = $packageServiceOptions;
         return $this;
     }
@@ -490,7 +477,6 @@ class ShipmentPackage extends \ArrayObject
      */
     public function setCommodity(PackageCommodity $commodity): self
     {
-        $this->initialized['commodity'] = true;
         $this->commodity = $commodity;
         return $this;
     }
@@ -512,7 +498,6 @@ class ShipmentPackage extends \ArrayObject
      */
     public function setHazMatPackageInformation(PackageHazMatPackageInformation $hazMatPackageInformation): self
     {
-        $this->initialized['hazMatPackageInformation'] = true;
         $this->hazMatPackageInformation = $hazMatPackageInformation;
         return $this;
     }

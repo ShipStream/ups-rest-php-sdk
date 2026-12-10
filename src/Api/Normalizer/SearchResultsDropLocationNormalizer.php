@@ -27,34 +27,34 @@ class SearchResultsDropLocationNormalizer implements DenormalizerInterface, Norm
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\SearchResultsDropLocation();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\SearchResultsDropLocation();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('LocationID', $data)) {
-            $object->setLocationID($data['LocationID']);
+            $object->locationID = $data['LocationID'];
             unset($data['LocationID']);
         }
         if (\array_key_exists('OriginOrDestination', $data)) {
-            $object->setOriginOrDestination($data['OriginOrDestination']);
+            $object->originOrDestination = $data['OriginOrDestination'];
             unset($data['OriginOrDestination']);
         }
         if (\array_key_exists('IVR', $data)) {
-            $object->setIVR($this->denormalizer->denormalize($data['IVR'], \ShipStream\Ups\Api\Model\DropLocationIVR::class, 'json', $context));
+            $object->iVR = $this->denormalizer->denormalize($data['IVR'], \ShipStream\Ups\Api\Model\DropLocationIVR::class, 'json', $context);
             unset($data['IVR']);
         }
         if (\array_key_exists('Geocode', $data)) {
-            $object->setGeocode($this->denormalizer->denormalize($data['Geocode'], \ShipStream\Ups\Api\Model\DropLocationGeocode::class, 'json', $context));
+            $object->geocode = $this->denormalizer->denormalize($data['Geocode'], \ShipStream\Ups\Api\Model\DropLocationGeocode::class, 'json', $context);
             unset($data['Geocode']);
         }
         if (\array_key_exists('AddressKeyFormat', $data)) {
-            $object->setAddressKeyFormat($this->denormalizer->denormalize($data['AddressKeyFormat'], \ShipStream\Ups\Api\Model\DropLocationAddressKeyFormat::class, 'json', $context));
+            $object->addressKeyFormat = $this->denormalizer->denormalize($data['AddressKeyFormat'], \ShipStream\Ups\Api\Model\DropLocationAddressKeyFormat::class, 'json', $context);
             unset($data['AddressKeyFormat']);
         }
         if (\array_key_exists('PhoneNumber', $data)) {
@@ -62,15 +62,15 @@ class SearchResultsDropLocationNormalizer implements DenormalizerInterface, Norm
             foreach ($data['PhoneNumber'] as $value) {
                 $values[] = $value;
             }
-            $object->setPhoneNumber($values);
+            $object->phoneNumber = $values;
             unset($data['PhoneNumber']);
         }
         if (\array_key_exists('FaxNumber', $data)) {
-            $object->setFaxNumber($data['FaxNumber']);
+            $object->faxNumber = $data['FaxNumber'];
             unset($data['FaxNumber']);
         }
         if (\array_key_exists('EMailAddress', $data)) {
-            $object->setEMailAddress($data['EMailAddress']);
+            $object->eMailAddress = $data['EMailAddress'];
             unset($data['EMailAddress']);
         }
         if (\array_key_exists('LocationAttribute', $data)) {
@@ -78,11 +78,11 @@ class SearchResultsDropLocationNormalizer implements DenormalizerInterface, Norm
             foreach ($data['LocationAttribute'] as $value_1) {
                 $values_1[] = $this->denormalizer->denormalize($value_1, \ShipStream\Ups\Api\Model\DropLocationLocationAttribute::class, 'json', $context);
             }
-            $object->setLocationAttribute($values_1);
+            $object->locationAttribute = $values_1;
             unset($data['LocationAttribute']);
         }
         if (\array_key_exists('Distance', $data)) {
-            $object->setDistance($this->denormalizer->denormalize($data['Distance'], \ShipStream\Ups\Api\Model\DropLocationDistance::class, 'json', $context));
+            $object->distance = $this->denormalizer->denormalize($data['Distance'], \ShipStream\Ups\Api\Model\DropLocationDistance::class, 'json', $context);
             unset($data['Distance']);
         }
         if (\array_key_exists('SpecialInstructions', $data)) {
@@ -90,7 +90,7 @@ class SearchResultsDropLocationNormalizer implements DenormalizerInterface, Norm
             foreach ($data['SpecialInstructions'] as $value_2) {
                 $values_2[] = $this->denormalizer->denormalize($value_2, \ShipStream\Ups\Api\Model\DropLocationSpecialInstructions::class, 'json', $context);
             }
-            $object->setSpecialInstructions($values_2);
+            $object->specialInstructions = $values_2;
             unset($data['SpecialInstructions']);
         }
         if (\array_key_exists('LatestGroundDropOffTime', $data)) {
@@ -98,7 +98,7 @@ class SearchResultsDropLocationNormalizer implements DenormalizerInterface, Norm
             foreach ($data['LatestGroundDropOffTime'] as $value_3) {
                 $values_3[] = $value_3;
             }
-            $object->setLatestGroundDropOffTime($values_3);
+            $object->latestGroundDropOffTime = $values_3;
             unset($data['LatestGroundDropOffTime']);
         }
         if (\array_key_exists('LatestAirDropOffTime', $data)) {
@@ -106,39 +106,39 @@ class SearchResultsDropLocationNormalizer implements DenormalizerInterface, Norm
             foreach ($data['LatestAirDropOffTime'] as $value_4) {
                 $values_4[] = $value_4;
             }
-            $object->setLatestAirDropOffTime($values_4);
+            $object->latestAirDropOffTime = $values_4;
             unset($data['LatestAirDropOffTime']);
         }
         if (\array_key_exists('AdditionalChargeIndicator', $data)) {
-            $object->setAdditionalChargeIndicator($data['AdditionalChargeIndicator']);
+            $object->additionalChargeIndicator = $data['AdditionalChargeIndicator'];
             unset($data['AdditionalChargeIndicator']);
         }
         if (\array_key_exists('StandardHoursOfOperation', $data)) {
-            $object->setStandardHoursOfOperation($data['StandardHoursOfOperation']);
+            $object->standardHoursOfOperation = $data['StandardHoursOfOperation'];
             unset($data['StandardHoursOfOperation']);
         }
         if (\array_key_exists('NonStandardHoursOfOperation', $data)) {
-            $object->setNonStandardHoursOfOperation($data['NonStandardHoursOfOperation']);
+            $object->nonStandardHoursOfOperation = $data['NonStandardHoursOfOperation'];
             unset($data['NonStandardHoursOfOperation']);
         }
         if (\array_key_exists('WillCallHoursOfOperation', $data)) {
-            $object->setWillCallHoursOfOperation($data['WillCallHoursOfOperation']);
+            $object->willCallHoursOfOperation = $data['WillCallHoursOfOperation'];
             unset($data['WillCallHoursOfOperation']);
         }
         if (\array_key_exists('Number', $data)) {
-            $object->setNumber($data['Number']);
+            $object->number = $data['Number'];
             unset($data['Number']);
         }
         if (\array_key_exists('HomePageURL', $data)) {
-            $object->setHomePageURL($data['HomePageURL']);
+            $object->homePageURL = $data['HomePageURL'];
             unset($data['HomePageURL']);
         }
         if (\array_key_exists('Comments', $data)) {
-            $object->setComments($data['Comments']);
+            $object->comments = $data['Comments'];
             unset($data['Comments']);
         }
         if (\array_key_exists('AdditionalComments', $data)) {
-            $object->setAdditionalComments($this->denormalizer->denormalize($data['AdditionalComments'], \ShipStream\Ups\Api\Model\DropLocationAdditionalComments::class, 'json', $context));
+            $object->additionalComments = $this->denormalizer->denormalize($data['AdditionalComments'], \ShipStream\Ups\Api\Model\DropLocationAdditionalComments::class, 'json', $context);
             unset($data['AdditionalComments']);
         }
         if (\array_key_exists('Disclaimer', $data)) {
@@ -146,23 +146,23 @@ class SearchResultsDropLocationNormalizer implements DenormalizerInterface, Norm
             foreach ($data['Disclaimer'] as $value_5) {
                 $values_5[] = $value_5;
             }
-            $object->setDisclaimer($values_5);
+            $object->disclaimer = $values_5;
             unset($data['Disclaimer']);
         }
         if (\array_key_exists('SLIC', $data)) {
-            $object->setSLIC($data['SLIC']);
+            $object->sLIC = $data['SLIC'];
             unset($data['SLIC']);
         }
         if (\array_key_exists('Timezone', $data)) {
-            $object->setTimezone($data['Timezone']);
+            $object->timezone = $data['Timezone'];
             unset($data['Timezone']);
         }
         if (\array_key_exists('FacilityType', $data)) {
-            $object->setFacilityType($data['FacilityType']);
+            $object->facilityType = $data['FacilityType'];
             unset($data['FacilityType']);
         }
         if (\array_key_exists('OperatingHours', $data)) {
-            $object->setOperatingHours($this->denormalizer->denormalize($data['OperatingHours'], \ShipStream\Ups\Api\Model\DropLocationOperatingHours::class, 'json', $context));
+            $object->operatingHours = $this->denormalizer->denormalize($data['OperatingHours'], \ShipStream\Ups\Api\Model\DropLocationOperatingHours::class, 'json', $context);
             unset($data['OperatingHours']);
         }
         if (\array_key_exists('LocalizedInstruction', $data)) {
@@ -170,7 +170,7 @@ class SearchResultsDropLocationNormalizer implements DenormalizerInterface, Norm
             foreach ($data['LocalizedInstruction'] as $value_6) {
                 $values_6[] = $this->denormalizer->denormalize($value_6, \ShipStream\Ups\Api\Model\DropLocationLocalizedInstruction::class, 'json', $context);
             }
-            $object->setLocalizedInstruction($values_6);
+            $object->localizedInstruction = $values_6;
             unset($data['LocalizedInstruction']);
         }
         if (\array_key_exists('PromotionInformation', $data)) {
@@ -178,43 +178,43 @@ class SearchResultsDropLocationNormalizer implements DenormalizerInterface, Norm
             foreach ($data['PromotionInformation'] as $value_7) {
                 $values_7[] = $this->denormalizer->denormalize($value_7, \ShipStream\Ups\Api\Model\DropLocationPromotionInformation::class, 'json', $context);
             }
-            $object->setPromotionInformation($values_7);
+            $object->promotionInformation = $values_7;
             unset($data['PromotionInformation']);
         }
         if (\array_key_exists('SortCode', $data)) {
-            $object->setSortCode($this->denormalizer->denormalize($data['SortCode'], \ShipStream\Ups\Api\Model\DropLocationSortCode::class, 'json', $context));
+            $object->sortCode = $this->denormalizer->denormalize($data['SortCode'], \ShipStream\Ups\Api\Model\DropLocationSortCode::class, 'json', $context);
             unset($data['SortCode']);
         }
         if (\array_key_exists('ServiceOfferingList', $data)) {
-            $object->setServiceOfferingList($this->denormalizer->denormalize($data['ServiceOfferingList'], \ShipStream\Ups\Api\Model\DropLocationServiceOfferingList::class, 'json', $context));
+            $object->serviceOfferingList = $this->denormalizer->denormalize($data['ServiceOfferingList'], \ShipStream\Ups\Api\Model\DropLocationServiceOfferingList::class, 'json', $context);
             unset($data['ServiceOfferingList']);
         }
         if (\array_key_exists('DisplayPhoneNumberIndicator', $data)) {
-            $object->setDisplayPhoneNumberIndicator($data['DisplayPhoneNumberIndicator']);
+            $object->displayPhoneNumberIndicator = $data['DisplayPhoneNumberIndicator'];
             unset($data['DisplayPhoneNumberIndicator']);
         }
         if (\array_key_exists('AccessPointInformation', $data)) {
-            $object->setAccessPointInformation($this->denormalizer->denormalize($data['AccessPointInformation'], \ShipStream\Ups\Api\Model\DropLocationAccessPointInformation::class, 'json', $context));
+            $object->accessPointInformation = $this->denormalizer->denormalize($data['AccessPointInformation'], \ShipStream\Ups\Api\Model\DropLocationAccessPointInformation::class, 'json', $context);
             unset($data['AccessPointInformation']);
         }
         if (\array_key_exists('LocationImage', $data)) {
-            $object->setLocationImage($this->denormalizer->denormalize($data['LocationImage'], \ShipStream\Ups\Api\Model\DropLocationLocationImage::class, 'json', $context));
+            $object->locationImage = $this->denormalizer->denormalize($data['LocationImage'], \ShipStream\Ups\Api\Model\DropLocationLocationImage::class, 'json', $context);
             unset($data['LocationImage']);
         }
         if (\array_key_exists('LocationNewIndicator', $data)) {
-            $object->setLocationNewIndicator($data['LocationNewIndicator']);
+            $object->locationNewIndicator = $data['LocationNewIndicator'];
             unset($data['LocationNewIndicator']);
         }
         if (\array_key_exists('PromotionalLinkURL', $data)) {
-            $object->setPromotionalLinkURL($data['PromotionalLinkURL']);
+            $object->promotionalLinkURL = $data['PromotionalLinkURL'];
             unset($data['PromotionalLinkURL']);
         }
         if (\array_key_exists('FeaturedRank', $data)) {
-            $object->setFeaturedRank($data['FeaturedRank']);
+            $object->featuredRank = $data['FeaturedRank'];
             unset($data['FeaturedRank']);
         }
         if (\array_key_exists('WillCallLocationIndicator', $data)) {
-            $object->setWillCallLocationIndicator($data['WillCallLocationIndicator']);
+            $object->willCallLocationIndicator = $data['WillCallLocationIndicator'];
             unset($data['WillCallLocationIndicator']);
         }
         foreach ($data as $key => $value_8) {
@@ -227,132 +227,152 @@ class SearchResultsDropLocationNormalizer implements DenormalizerInterface, Norm
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['LocationID'] = $data->getLocationID();
-        $dataArray['OriginOrDestination'] = $data->getOriginOrDestination();
-        $dataArray['IVR'] = $this->normalizer->normalize($data->getIVR(), 'json', $context);
-        $dataArray['Geocode'] = $this->normalizer->normalize($data->getGeocode(), 'json', $context);
-        $dataArray['AddressKeyFormat'] = $this->normalizer->normalize($data->getAddressKeyFormat(), 'json', $context);
-        $values = [];
-        foreach ($data->getPhoneNumber() as $value) {
-            $values[] = $value;
+        $dataArray['LocationID'] = $data->locationID;
+        $dataArray['OriginOrDestination'] = $data->originOrDestination;
+        $normalized = $data->iVR === null ? null : $this->normalizer->normalize($data->iVR, 'json', $context);
+        $dataArray['IVR'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
+        $normalized_1 = $data->geocode === null ? null : $this->normalizer->normalize($data->geocode, 'json', $context);
+        $dataArray['Geocode'] = \is_iterable($normalized_1) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
+        $normalized_2 = $data->addressKeyFormat === null ? null : $this->normalizer->normalize($data->addressKeyFormat, 'json', $context);
+        $dataArray['AddressKeyFormat'] = \is_iterable($normalized_2) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_2) : $normalized_2;
+        $values = null;
+        if (null !== $data->phoneNumber) {
+            $values = [];
+            foreach ($data->phoneNumber as $value) {
+                $values[] = $value;
+            }
         }
         $dataArray['PhoneNumber'] = $values;
-        if ($data->isInitialized('faxNumber') && null !== $data->getFaxNumber()) {
-            $dataArray['FaxNumber'] = $data->getFaxNumber();
+        if (array_key_exists('faxNumber', get_object_vars($data)) && null !== ($data->faxNumber ?? null)) {
+            $dataArray['FaxNumber'] = $data->faxNumber;
         }
-        if ($data->isInitialized('eMailAddress') && null !== $data->getEMailAddress()) {
-            $dataArray['EMailAddress'] = $data->getEMailAddress();
+        if (array_key_exists('eMailAddress', get_object_vars($data)) && null !== ($data->eMailAddress ?? null)) {
+            $dataArray['EMailAddress'] = $data->eMailAddress;
         }
-        $values_1 = [];
-        foreach ($data->getLocationAttribute() as $value_1) {
-            $values_1[] = $this->normalizer->normalize($value_1, 'json', $context);
+        $values_1 = null;
+        if (null !== $data->locationAttribute) {
+            $values_1 = [];
+            foreach ($data->locationAttribute as $value_1) {
+                $normalized_3 = $value_1 === null ? null : $this->normalizer->normalize($value_1, 'json', $context);
+                $values_1[] = \is_iterable($normalized_3) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_3) : $normalized_3;
+            }
         }
         $dataArray['LocationAttribute'] = $values_1;
-        $dataArray['Distance'] = $this->normalizer->normalize($data->getDistance(), 'json', $context);
-        if ($data->isInitialized('specialInstructions') && null !== $data->getSpecialInstructions()) {
+        $normalized_4 = $data->distance === null ? null : $this->normalizer->normalize($data->distance, 'json', $context);
+        $dataArray['Distance'] = \is_iterable($normalized_4) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_4) : $normalized_4;
+        if (array_key_exists('specialInstructions', get_object_vars($data)) && null !== ($data->specialInstructions ?? null)) {
             $values_2 = [];
-            foreach ($data->getSpecialInstructions() as $value_2) {
-                $values_2[] = $this->normalizer->normalize($value_2, 'json', $context);
+            foreach ($data->specialInstructions as $value_2) {
+                $normalized_5 = $value_2 === null ? null : $this->normalizer->normalize($value_2, 'json', $context);
+                $values_2[] = \is_iterable($normalized_5) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_5) : $normalized_5;
             }
             $dataArray['SpecialInstructions'] = $values_2;
         }
-        if ($data->isInitialized('latestGroundDropOffTime') && null !== $data->getLatestGroundDropOffTime()) {
+        if (array_key_exists('latestGroundDropOffTime', get_object_vars($data)) && null !== ($data->latestGroundDropOffTime ?? null)) {
             $values_3 = [];
-            foreach ($data->getLatestGroundDropOffTime() as $value_3) {
+            foreach ($data->latestGroundDropOffTime as $value_3) {
                 $values_3[] = $value_3;
             }
             $dataArray['LatestGroundDropOffTime'] = $values_3;
         }
-        if ($data->isInitialized('latestAirDropOffTime') && null !== $data->getLatestAirDropOffTime()) {
+        if (array_key_exists('latestAirDropOffTime', get_object_vars($data)) && null !== ($data->latestAirDropOffTime ?? null)) {
             $values_4 = [];
-            foreach ($data->getLatestAirDropOffTime() as $value_4) {
+            foreach ($data->latestAirDropOffTime as $value_4) {
                 $values_4[] = $value_4;
             }
             $dataArray['LatestAirDropOffTime'] = $values_4;
         }
-        if ($data->isInitialized('additionalChargeIndicator') && null !== $data->getAdditionalChargeIndicator()) {
-            $dataArray['AdditionalChargeIndicator'] = $data->getAdditionalChargeIndicator();
+        if (array_key_exists('additionalChargeIndicator', get_object_vars($data)) && null !== ($data->additionalChargeIndicator ?? null)) {
+            $dataArray['AdditionalChargeIndicator'] = $data->additionalChargeIndicator;
         }
-        if ($data->isInitialized('standardHoursOfOperation') && null !== $data->getStandardHoursOfOperation()) {
-            $dataArray['StandardHoursOfOperation'] = $data->getStandardHoursOfOperation();
+        if (array_key_exists('standardHoursOfOperation', get_object_vars($data)) && null !== ($data->standardHoursOfOperation ?? null)) {
+            $dataArray['StandardHoursOfOperation'] = $data->standardHoursOfOperation;
         }
-        if ($data->isInitialized('nonStandardHoursOfOperation') && null !== $data->getNonStandardHoursOfOperation()) {
-            $dataArray['NonStandardHoursOfOperation'] = $data->getNonStandardHoursOfOperation();
+        if (array_key_exists('nonStandardHoursOfOperation', get_object_vars($data)) && null !== ($data->nonStandardHoursOfOperation ?? null)) {
+            $dataArray['NonStandardHoursOfOperation'] = $data->nonStandardHoursOfOperation;
         }
-        if ($data->isInitialized('willCallHoursOfOperation') && null !== $data->getWillCallHoursOfOperation()) {
-            $dataArray['WillCallHoursOfOperation'] = $data->getWillCallHoursOfOperation();
+        if (array_key_exists('willCallHoursOfOperation', get_object_vars($data)) && null !== ($data->willCallHoursOfOperation ?? null)) {
+            $dataArray['WillCallHoursOfOperation'] = $data->willCallHoursOfOperation;
         }
-        if ($data->isInitialized('number') && null !== $data->getNumber()) {
-            $dataArray['Number'] = $data->getNumber();
+        if (array_key_exists('number', get_object_vars($data)) && null !== ($data->number ?? null)) {
+            $dataArray['Number'] = $data->number;
         }
-        if ($data->isInitialized('homePageURL') && null !== $data->getHomePageURL()) {
-            $dataArray['HomePageURL'] = $data->getHomePageURL();
+        if (array_key_exists('homePageURL', get_object_vars($data)) && null !== ($data->homePageURL ?? null)) {
+            $dataArray['HomePageURL'] = $data->homePageURL;
         }
-        if ($data->isInitialized('comments') && null !== $data->getComments()) {
-            $dataArray['Comments'] = $data->getComments();
+        if (array_key_exists('comments', get_object_vars($data)) && null !== ($data->comments ?? null)) {
+            $dataArray['Comments'] = $data->comments;
         }
-        if ($data->isInitialized('additionalComments') && null !== $data->getAdditionalComments()) {
-            $dataArray['AdditionalComments'] = $this->normalizer->normalize($data->getAdditionalComments(), 'json', $context);
+        if (array_key_exists('additionalComments', get_object_vars($data)) && null !== ($data->additionalComments ?? null)) {
+            $normalized_6 = $this->normalizer->normalize($data->additionalComments, 'json', $context);
+            $dataArray['AdditionalComments'] = \is_iterable($normalized_6) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_6) : $normalized_6;
         }
-        if ($data->isInitialized('disclaimer') && null !== $data->getDisclaimer()) {
+        if (array_key_exists('disclaimer', get_object_vars($data)) && null !== ($data->disclaimer ?? null)) {
             $values_5 = [];
-            foreach ($data->getDisclaimer() as $value_5) {
+            foreach ($data->disclaimer as $value_5) {
                 $values_5[] = $value_5;
             }
             $dataArray['Disclaimer'] = $values_5;
         }
-        if ($data->isInitialized('sLIC') && null !== $data->getSLIC()) {
-            $dataArray['SLIC'] = $data->getSLIC();
+        if (array_key_exists('sLIC', get_object_vars($data)) && null !== ($data->sLIC ?? null)) {
+            $dataArray['SLIC'] = $data->sLIC;
         }
-        $dataArray['Timezone'] = $data->getTimezone();
-        if ($data->isInitialized('facilityType') && null !== $data->getFacilityType()) {
-            $dataArray['FacilityType'] = $data->getFacilityType();
+        $dataArray['Timezone'] = $data->timezone;
+        if (array_key_exists('facilityType', get_object_vars($data)) && null !== ($data->facilityType ?? null)) {
+            $dataArray['FacilityType'] = $data->facilityType;
         }
-        if ($data->isInitialized('operatingHours') && null !== $data->getOperatingHours()) {
-            $dataArray['OperatingHours'] = $this->normalizer->normalize($data->getOperatingHours(), 'json', $context);
+        if (array_key_exists('operatingHours', get_object_vars($data)) && null !== ($data->operatingHours ?? null)) {
+            $normalized_7 = $this->normalizer->normalize($data->operatingHours, 'json', $context);
+            $dataArray['OperatingHours'] = \is_iterable($normalized_7) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_7) : $normalized_7;
         }
-        if ($data->isInitialized('localizedInstruction') && null !== $data->getLocalizedInstruction()) {
+        if (array_key_exists('localizedInstruction', get_object_vars($data)) && null !== ($data->localizedInstruction ?? null)) {
             $values_6 = [];
-            foreach ($data->getLocalizedInstruction() as $value_6) {
-                $values_6[] = $this->normalizer->normalize($value_6, 'json', $context);
+            foreach ($data->localizedInstruction as $value_6) {
+                $normalized_8 = $value_6 === null ? null : $this->normalizer->normalize($value_6, 'json', $context);
+                $values_6[] = \is_iterable($normalized_8) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_8) : $normalized_8;
             }
             $dataArray['LocalizedInstruction'] = $values_6;
         }
-        if ($data->isInitialized('promotionInformation') && null !== $data->getPromotionInformation()) {
+        if (array_key_exists('promotionInformation', get_object_vars($data)) && null !== ($data->promotionInformation ?? null)) {
             $values_7 = [];
-            foreach ($data->getPromotionInformation() as $value_7) {
-                $values_7[] = $this->normalizer->normalize($value_7, 'json', $context);
+            foreach ($data->promotionInformation as $value_7) {
+                $normalized_9 = $value_7 === null ? null : $this->normalizer->normalize($value_7, 'json', $context);
+                $values_7[] = \is_iterable($normalized_9) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_9) : $normalized_9;
             }
             $dataArray['PromotionInformation'] = $values_7;
         }
-        if ($data->isInitialized('sortCode') && null !== $data->getSortCode()) {
-            $dataArray['SortCode'] = $this->normalizer->normalize($data->getSortCode(), 'json', $context);
+        if (array_key_exists('sortCode', get_object_vars($data)) && null !== ($data->sortCode ?? null)) {
+            $normalized_10 = $this->normalizer->normalize($data->sortCode, 'json', $context);
+            $dataArray['SortCode'] = \is_iterable($normalized_10) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_10) : $normalized_10;
         }
-        if ($data->isInitialized('serviceOfferingList') && null !== $data->getServiceOfferingList()) {
-            $dataArray['ServiceOfferingList'] = $this->normalizer->normalize($data->getServiceOfferingList(), 'json', $context);
+        if (array_key_exists('serviceOfferingList', get_object_vars($data)) && null !== ($data->serviceOfferingList ?? null)) {
+            $normalized_11 = $this->normalizer->normalize($data->serviceOfferingList, 'json', $context);
+            $dataArray['ServiceOfferingList'] = \is_iterable($normalized_11) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_11) : $normalized_11;
         }
-        if ($data->isInitialized('displayPhoneNumberIndicator') && null !== $data->getDisplayPhoneNumberIndicator()) {
-            $dataArray['DisplayPhoneNumberIndicator'] = $data->getDisplayPhoneNumberIndicator();
+        if (array_key_exists('displayPhoneNumberIndicator', get_object_vars($data)) && null !== ($data->displayPhoneNumberIndicator ?? null)) {
+            $dataArray['DisplayPhoneNumberIndicator'] = $data->displayPhoneNumberIndicator;
         }
-        if ($data->isInitialized('accessPointInformation') && null !== $data->getAccessPointInformation()) {
-            $dataArray['AccessPointInformation'] = $this->normalizer->normalize($data->getAccessPointInformation(), 'json', $context);
+        if (array_key_exists('accessPointInformation', get_object_vars($data)) && null !== ($data->accessPointInformation ?? null)) {
+            $normalized_12 = $this->normalizer->normalize($data->accessPointInformation, 'json', $context);
+            $dataArray['AccessPointInformation'] = \is_iterable($normalized_12) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_12) : $normalized_12;
         }
-        if ($data->isInitialized('locationImage') && null !== $data->getLocationImage()) {
-            $dataArray['LocationImage'] = $this->normalizer->normalize($data->getLocationImage(), 'json', $context);
+        if (array_key_exists('locationImage', get_object_vars($data)) && null !== ($data->locationImage ?? null)) {
+            $normalized_13 = $this->normalizer->normalize($data->locationImage, 'json', $context);
+            $dataArray['LocationImage'] = \is_iterable($normalized_13) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_13) : $normalized_13;
         }
-        if ($data->isInitialized('locationNewIndicator') && null !== $data->getLocationNewIndicator()) {
-            $dataArray['LocationNewIndicator'] = $data->getLocationNewIndicator();
+        if (array_key_exists('locationNewIndicator', get_object_vars($data)) && null !== ($data->locationNewIndicator ?? null)) {
+            $dataArray['LocationNewIndicator'] = $data->locationNewIndicator;
         }
-        if ($data->isInitialized('promotionalLinkURL') && null !== $data->getPromotionalLinkURL()) {
-            $dataArray['PromotionalLinkURL'] = $data->getPromotionalLinkURL();
+        if (array_key_exists('promotionalLinkURL', get_object_vars($data)) && null !== ($data->promotionalLinkURL ?? null)) {
+            $dataArray['PromotionalLinkURL'] = $data->promotionalLinkURL;
         }
-        if ($data->isInitialized('featuredRank') && null !== $data->getFeaturedRank()) {
-            $dataArray['FeaturedRank'] = $data->getFeaturedRank();
+        if (array_key_exists('featuredRank', get_object_vars($data)) && null !== ($data->featuredRank ?? null)) {
+            $dataArray['FeaturedRank'] = $data->featuredRank;
         }
-        if ($data->isInitialized('willCallLocationIndicator') && null !== $data->getWillCallLocationIndicator()) {
-            $dataArray['WillCallLocationIndicator'] = $data->getWillCallLocationIndicator();
+        if (array_key_exists('willCallLocationIndicator', get_object_vars($data)) && null !== ($data->willCallLocationIndicator ?? null)) {
+            $dataArray['WillCallLocationIndicator'] = $data->willCallLocationIndicator;
         }
-        foreach ($data as $key => $value_8) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_8) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value_8;
             }

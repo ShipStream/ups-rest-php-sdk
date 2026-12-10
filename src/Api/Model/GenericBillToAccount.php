@@ -2,16 +2,11 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class GenericBillToAccount extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class GenericBillToAccount implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Indicates how shipping charges for the package were billed.
      * Valid Values: 01, 02, 03, 04, 99
@@ -24,13 +19,21 @@ class GenericBillToAccount extends \ArrayObject
      *
      * @var string
      */
-    protected $option;
+    public string $option;
     /**
      * The UPS Account number to which the shipping charges were billed.
      *
      * @var string
      */
-    protected $number;
+    public string $number;
+    public function definedProperties(): array
+    {
+        return ['option' => 'Option', 'number' => 'Number'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Indicates how shipping charges for the package were billed.
      * Valid Values: 01, 02, 03, 04, 99
@@ -48,22 +51,21 @@ class GenericBillToAccount extends \ArrayObject
         return $this->option;
     }
     /**
-    * Indicates how shipping charges for the package were billed. 
-    Valid Values: 01, 02, 03, 04, 99 
-    Value Definitions: 
-    01 Shipper
-    02 Consignee Billing 
-    03 Third Party
-    04 Freight Collect
-    99 International Bill Option
-    *
-    * @param string $option
-    *
-    * @return self
-    */
+     * Indicates how shipping charges for the package were billed.
+     * Valid Values: 01, 02, 03, 04, 99
+     * Value Definitions:
+     * 01 Shipper
+     * 02 Consignee Billing
+     * 03 Third Party
+     * 04 Freight Collect
+     * 99 International Bill Option
+     *
+     * @param string $option
+     *
+     * @return self
+     */
     public function setOption(string $option): self
     {
-        $this->initialized['option'] = true;
         $this->option = $option;
         return $this;
     }
@@ -85,7 +87,6 @@ class GenericBillToAccount extends \ArrayObject
      */
     public function setNumber(string $number): self
     {
-        $this->initialized['number'] = true;
         $this->number = $number;
         return $this;
     }

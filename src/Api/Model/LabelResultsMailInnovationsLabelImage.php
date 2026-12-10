@@ -2,53 +2,56 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class LabelResultsMailInnovationsLabelImage extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class LabelResultsMailInnovationsLabelImage implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * The format of a label image byte stream.
      *
      * @var MailInnovationsLabelImageLabelImageFormat
      */
-    protected $labelImageFormat;
+    public MailInnovationsLabelImageLabelImageFormat $labelImageFormat;
     /**
      * Base 64 encoded graphic image.
      *
      * @var string
      */
-    protected $graphicImage;
+    public string $graphicImage;
     /**
      * Base 64 encoded html browser image rendering software. This is only returned for GIF image formats.
      *
      * @var string
      */
-    protected $hTMLImage;
+    public string $hTMLImage;
     /**
      * PDF-417 is a two-dimensional barcode, which can store up to about 1,800 printable ASCII characters or 1,100 binary characters per symbol. The symbol is rectangular. The PDF417 image will be returned when the shipment is trans-border and the service option is one of the following: Standard, Express Saver or Express Plus.  The image is Base 64 encoded and only returned for GIF image format
      *
      * @var string
      */
-    protected $pDF417;
+    public string $pDF417;
     /**
      * Base 64 encoded graphic image of the Warsaw text and signature box.  EPL2, ZPL and SPL labels. The image will be returned for non-US based shipments. One image will be given per shipment and it will be in the first PackageResults container.
      *
      * @var string
      */
-    protected $internationalSignatureGraphicImage;
+    public string $internationalSignatureGraphicImage;
     /**
      * This is only returned if the label link is requested to be returned and only at the first package result  Applicable for following types of shipments:
      * Print/Electronic Return Label
      *
      * @var string
      */
-    protected $uRL;
+    public string $uRL;
+    public function definedProperties(): array
+    {
+        return ['labelImageFormat' => 'LabelImageFormat', 'graphicImage' => 'GraphicImage', 'hTMLImage' => 'HTMLImage', 'pDF417' => 'PDF417', 'internationalSignatureGraphicImage' => 'InternationalSignatureGraphicImage', 'uRL' => 'URL'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * The format of a label image byte stream.
      *
@@ -67,7 +70,6 @@ class LabelResultsMailInnovationsLabelImage extends \ArrayObject
      */
     public function setLabelImageFormat(MailInnovationsLabelImageLabelImageFormat $labelImageFormat): self
     {
-        $this->initialized['labelImageFormat'] = true;
         $this->labelImageFormat = $labelImageFormat;
         return $this;
     }
@@ -89,7 +91,6 @@ class LabelResultsMailInnovationsLabelImage extends \ArrayObject
      */
     public function setGraphicImage(string $graphicImage): self
     {
-        $this->initialized['graphicImage'] = true;
         $this->graphicImage = $graphicImage;
         return $this;
     }
@@ -111,7 +112,6 @@ class LabelResultsMailInnovationsLabelImage extends \ArrayObject
      */
     public function setHTMLImage(string $hTMLImage): self
     {
-        $this->initialized['hTMLImage'] = true;
         $this->hTMLImage = $hTMLImage;
         return $this;
     }
@@ -133,7 +133,6 @@ class LabelResultsMailInnovationsLabelImage extends \ArrayObject
      */
     public function setPDF417(string $pDF417): self
     {
-        $this->initialized['pDF417'] = true;
         $this->pDF417 = $pDF417;
         return $this;
     }
@@ -155,7 +154,6 @@ class LabelResultsMailInnovationsLabelImage extends \ArrayObject
      */
     public function setInternationalSignatureGraphicImage(string $internationalSignatureGraphicImage): self
     {
-        $this->initialized['internationalSignatureGraphicImage'] = true;
         $this->internationalSignatureGraphicImage = $internationalSignatureGraphicImage;
         return $this;
     }
@@ -170,16 +168,15 @@ class LabelResultsMailInnovationsLabelImage extends \ArrayObject
         return $this->uRL;
     }
     /**
-    * This is only returned if the label link is requested to be returned and only at the first package result  Applicable for following types of shipments:
-    Print/Electronic Return Label
-    *
-    * @param string $uRL
-    *
-    * @return self
-    */
+     * This is only returned if the label link is requested to be returned and only at the first package result  Applicable for following types of shipments:
+     * Print/Electronic Return Label
+     *
+     * @param string $uRL
+     *
+     * @return self
+     */
     public function setURL(string $uRL): self
     {
-        $this->initialized['uRL'] = true;
         $this->uRL = $uRL;
         return $this;
     }

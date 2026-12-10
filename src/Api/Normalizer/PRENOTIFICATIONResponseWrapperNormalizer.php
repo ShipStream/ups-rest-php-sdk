@@ -27,18 +27,18 @@ class PRENOTIFICATIONResponseWrapperNormalizer implements DenormalizerInterface,
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\PRENOTIFICATIONResponseWrapper();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\PRENOTIFICATIONResponseWrapper();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('PreNotificationResponse', $data)) {
-            $object->setPreNotificationResponse($this->denormalizer->denormalize($data['PreNotificationResponse'], \ShipStream\Ups\Api\Model\PreNotificationResponse::class, 'json', $context));
+            $object->preNotificationResponse = $this->denormalizer->denormalize($data['PreNotificationResponse'], \ShipStream\Ups\Api\Model\PreNotificationResponse::class, 'json', $context);
             unset($data['PreNotificationResponse']);
         }
         foreach ($data as $key => $value) {
@@ -51,8 +51,9 @@ class PRENOTIFICATIONResponseWrapperNormalizer implements DenormalizerInterface,
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['PreNotificationResponse'] = $this->normalizer->normalize($data->getPreNotificationResponse(), 'json', $context);
-        foreach ($data as $key => $value) {
+        $normalized = $data->preNotificationResponse === null ? null : $this->normalizer->normalize($data->preNotificationResponse, 'json', $context);
+        $dataArray['PreNotificationResponse'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

@@ -2,16 +2,11 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class FailureNotificationFailureNotificationCode extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class FailureNotificationFailureNotificationCode implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Code representing type of failure email notification. Valid values:
      * - 01 – Package is ready to pickup at UPS Access Point - Original
@@ -21,13 +16,21 @@ class FailureNotificationFailureNotificationCode extends \ArrayObject
      *
      * @var string
      */
-    protected $code;
+    public string $code;
     /**
      * Not used.
      *
      * @var string
      */
-    protected $description;
+    public string $description;
+    public function definedProperties(): array
+    {
+        return ['code' => 'Code', 'description' => 'Description'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Code representing type of failure email notification. Valid values:
      * - 01 – Package is ready to pickup at UPS Access Point - Original
@@ -42,19 +45,18 @@ class FailureNotificationFailureNotificationCode extends \ArrayObject
         return $this->code;
     }
     /**
-    * Code representing type of failure email notification. Valid values:
-    - 01 – Package is ready to pickup at UPS Access Point - Original
-    - 02 – Package is ready to pickup at UPS Access Point - Reminder
-    - 03 – Package is delivery to alternate delivery location
-    - 04 – Package is returned to Sender from UPS Access Point Location
-    *
-    * @param string $code
-    *
-    * @return self
-    */
+     * Code representing type of failure email notification. Valid values:
+     * - 01 – Package is ready to pickup at UPS Access Point - Original
+     * - 02 – Package is ready to pickup at UPS Access Point - Reminder
+     * - 03 – Package is delivery to alternate delivery location
+     * - 04 – Package is returned to Sender from UPS Access Point Location
+     *
+     * @param string $code
+     *
+     * @return self
+     */
     public function setCode(string $code): self
     {
-        $this->initialized['code'] = true;
         $this->code = $code;
         return $this;
     }
@@ -76,7 +78,6 @@ class FailureNotificationFailureNotificationCode extends \ArrayObject
      */
     public function setDescription(string $description): self
     {
-        $this->initialized['description'] = true;
         $this->description = $description;
         return $this;
     }

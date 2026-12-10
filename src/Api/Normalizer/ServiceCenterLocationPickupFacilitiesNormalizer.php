@@ -27,54 +27,54 @@ class ServiceCenterLocationPickupFacilitiesNormalizer implements DenormalizerInt
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\ServiceCenterLocationPickupFacilities();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\ServiceCenterLocationPickupFacilities();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('Name', $data)) {
-            $object->setName($data['Name']);
+            $object->name = $data['Name'];
             unset($data['Name']);
         }
         if (\array_key_exists('Address', $data)) {
-            $object->setAddress($this->denormalizer->denormalize($data['Address'], \ShipStream\Ups\Api\Model\PickupFacilitiesAddress::class, 'json', $context));
+            $object->address = $this->denormalizer->denormalize($data['Address'], \ShipStream\Ups\Api\Model\PickupFacilitiesAddress::class, 'json', $context);
             unset($data['Address']);
         }
         if (\array_key_exists('SLIC', $data)) {
-            $object->setSLIC($data['SLIC']);
+            $object->sLIC = $data['SLIC'];
             unset($data['SLIC']);
         }
         if (\array_key_exists('Type', $data)) {
-            $object->setType($data['Type']);
+            $object->type = $data['Type'];
             unset($data['Type']);
         }
         if (\array_key_exists('Timezone', $data)) {
-            $object->setTimezone($data['Timezone']);
+            $object->timezone = $data['Timezone'];
             unset($data['Timezone']);
         }
         if (\array_key_exists('Phone', $data)) {
-            $object->setPhone($data['Phone']);
+            $object->phone = $data['Phone'];
             unset($data['Phone']);
         }
         if (\array_key_exists('Fax', $data)) {
-            $object->setFax($data['Fax']);
+            $object->fax = $data['Fax'];
             unset($data['Fax']);
         }
         if (\array_key_exists('FacilityTime', $data)) {
-            $object->setFacilityTime($this->denormalizer->denormalize($data['FacilityTime'], \ShipStream\Ups\Api\Model\PickupFacilitiesFacilityTime::class, 'json', $context));
+            $object->facilityTime = $this->denormalizer->denormalize($data['FacilityTime'], \ShipStream\Ups\Api\Model\PickupFacilitiesFacilityTime::class, 'json', $context);
             unset($data['FacilityTime']);
         }
         if (\array_key_exists('AirportCode', $data)) {
-            $object->setAirportCode($data['AirportCode']);
+            $object->airportCode = $data['AirportCode'];
             unset($data['AirportCode']);
         }
         if (\array_key_exists('SortCode', $data)) {
-            $object->setSortCode($data['SortCode']);
+            $object->sortCode = $data['SortCode'];
             unset($data['SortCode']);
         }
         foreach ($data as $key => $value) {
@@ -87,23 +87,25 @@ class ServiceCenterLocationPickupFacilitiesNormalizer implements DenormalizerInt
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['Name'] = $data->getName();
-        $dataArray['Address'] = $this->normalizer->normalize($data->getAddress(), 'json', $context);
-        $dataArray['SLIC'] = $data->getSLIC();
-        $dataArray['Type'] = $data->getType();
-        $dataArray['Timezone'] = $data->getTimezone();
-        $dataArray['Phone'] = $data->getPhone();
-        $dataArray['Fax'] = $data->getFax();
-        if ($data->isInitialized('facilityTime') && null !== $data->getFacilityTime()) {
-            $dataArray['FacilityTime'] = $this->normalizer->normalize($data->getFacilityTime(), 'json', $context);
+        $dataArray['Name'] = $data->name;
+        $normalized = $data->address === null ? null : $this->normalizer->normalize($data->address, 'json', $context);
+        $dataArray['Address'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
+        $dataArray['SLIC'] = $data->sLIC;
+        $dataArray['Type'] = $data->type;
+        $dataArray['Timezone'] = $data->timezone;
+        $dataArray['Phone'] = $data->phone;
+        $dataArray['Fax'] = $data->fax;
+        if (array_key_exists('facilityTime', get_object_vars($data)) && null !== ($data->facilityTime ?? null)) {
+            $normalized_1 = $this->normalizer->normalize($data->facilityTime, 'json', $context);
+            $dataArray['FacilityTime'] = \is_iterable($normalized_1) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
-        if ($data->isInitialized('airportCode') && null !== $data->getAirportCode()) {
-            $dataArray['AirportCode'] = $data->getAirportCode();
+        if (array_key_exists('airportCode', get_object_vars($data)) && null !== ($data->airportCode ?? null)) {
+            $dataArray['AirportCode'] = $data->airportCode;
         }
-        if ($data->isInitialized('sortCode') && null !== $data->getSortCode()) {
-            $dataArray['SortCode'] = $data->getSortCode();
+        if (array_key_exists('sortCode', get_object_vars($data)) && null !== ($data->sortCode ?? null)) {
+            $dataArray['SortCode'] = $data->sortCode;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

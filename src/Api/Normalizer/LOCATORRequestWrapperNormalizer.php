@@ -27,18 +27,18 @@ class LOCATORRequestWrapperNormalizer implements DenormalizerInterface, Normaliz
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\LOCATORRequestWrapper();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\LOCATORRequestWrapper();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('LocatorRequest', $data)) {
-            $object->setLocatorRequest($this->denormalizer->denormalize($data['LocatorRequest'], \ShipStream\Ups\Api\Model\LocatorRequest::class, 'json', $context));
+            $object->locatorRequest = $this->denormalizer->denormalize($data['LocatorRequest'], \ShipStream\Ups\Api\Model\LocatorRequest::class, 'json', $context);
             unset($data['LocatorRequest']);
         }
         foreach ($data as $key => $value) {
@@ -51,8 +51,9 @@ class LOCATORRequestWrapperNormalizer implements DenormalizerInterface, Normaliz
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['LocatorRequest'] = $this->normalizer->normalize($data->getLocatorRequest(), 'json', $context);
-        foreach ($data as $key => $value) {
+        $normalized = $data->locatorRequest === null ? null : $this->normalizer->normalize($data->locatorRequest, 'json', $context);
+        $dataArray['LocatorRequest'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

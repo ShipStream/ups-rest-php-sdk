@@ -27,18 +27,18 @@ class PickupGetServiceCenterFacilitiesRequestNormalizer implements DenormalizerI
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\PickupGetServiceCenterFacilitiesRequest();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\PickupGetServiceCenterFacilitiesRequest();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('Request', $data)) {
-            $object->setRequest($this->denormalizer->denormalize($data['Request'], \ShipStream\Ups\Api\Model\PickupGetServiceCenterFacilitiesRequestRequest::class, 'json', $context));
+            $object->request = $this->denormalizer->denormalize($data['Request'], \ShipStream\Ups\Api\Model\PickupGetServiceCenterFacilitiesRequestRequest::class, 'json', $context);
             unset($data['Request']);
         }
         if (\array_key_exists('PickupPiece', $data)) {
@@ -46,23 +46,23 @@ class PickupGetServiceCenterFacilitiesRequestNormalizer implements DenormalizerI
             foreach ($data['PickupPiece'] as $value) {
                 $values[] = $this->denormalizer->denormalize($value, \ShipStream\Ups\Api\Model\PickupGetServiceCenterFacilitiesRequestPickupPiece::class, 'json', $context);
             }
-            $object->setPickupPiece($values);
+            $object->pickupPiece = $values;
             unset($data['PickupPiece']);
         }
         if (\array_key_exists('OriginAddress', $data)) {
-            $object->setOriginAddress($this->denormalizer->denormalize($data['OriginAddress'], \ShipStream\Ups\Api\Model\PickupGetServiceCenterFacilitiesRequestOriginAddress::class, 'json', $context));
+            $object->originAddress = $this->denormalizer->denormalize($data['OriginAddress'], \ShipStream\Ups\Api\Model\PickupGetServiceCenterFacilitiesRequestOriginAddress::class, 'json', $context);
             unset($data['OriginAddress']);
         }
         if (\array_key_exists('DestinationAddress', $data)) {
-            $object->setDestinationAddress($this->denormalizer->denormalize($data['DestinationAddress'], \ShipStream\Ups\Api\Model\PickupGetServiceCenterFacilitiesRequestDestinationAddress::class, 'json', $context));
+            $object->destinationAddress = $this->denormalizer->denormalize($data['DestinationAddress'], \ShipStream\Ups\Api\Model\PickupGetServiceCenterFacilitiesRequestDestinationAddress::class, 'json', $context);
             unset($data['DestinationAddress']);
         }
         if (\array_key_exists('Locale', $data)) {
-            $object->setLocale($data['Locale']);
+            $object->locale = $data['Locale'];
             unset($data['Locale']);
         }
         if (\array_key_exists('ProximitySearchIndicator', $data)) {
-            $object->setProximitySearchIndicator($data['ProximitySearchIndicator']);
+            $object->proximitySearchIndicator = $data['ProximitySearchIndicator'];
             unset($data['ProximitySearchIndicator']);
         }
         foreach ($data as $key => $value_1) {
@@ -75,23 +75,30 @@ class PickupGetServiceCenterFacilitiesRequestNormalizer implements DenormalizerI
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['Request'] = $this->normalizer->normalize($data->getRequest(), 'json', $context);
-        $values = [];
-        foreach ($data->getPickupPiece() as $value) {
-            $values[] = $this->normalizer->normalize($value, 'json', $context);
+        $normalized = $data->request === null ? null : $this->normalizer->normalize($data->request, 'json', $context);
+        $dataArray['Request'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
+        $values = null;
+        if (null !== $data->pickupPiece) {
+            $values = [];
+            foreach ($data->pickupPiece as $value) {
+                $normalized_1 = $value === null ? null : $this->normalizer->normalize($value, 'json', $context);
+                $values[] = \is_iterable($normalized_1) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
+            }
         }
         $dataArray['PickupPiece'] = $values;
-        if ($data->isInitialized('originAddress') && null !== $data->getOriginAddress()) {
-            $dataArray['OriginAddress'] = $this->normalizer->normalize($data->getOriginAddress(), 'json', $context);
+        if (array_key_exists('originAddress', get_object_vars($data)) && null !== ($data->originAddress ?? null)) {
+            $normalized_2 = $this->normalizer->normalize($data->originAddress, 'json', $context);
+            $dataArray['OriginAddress'] = \is_iterable($normalized_2) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_2) : $normalized_2;
         }
-        if ($data->isInitialized('destinationAddress') && null !== $data->getDestinationAddress()) {
-            $dataArray['DestinationAddress'] = $this->normalizer->normalize($data->getDestinationAddress(), 'json', $context);
+        if (array_key_exists('destinationAddress', get_object_vars($data)) && null !== ($data->destinationAddress ?? null)) {
+            $normalized_3 = $this->normalizer->normalize($data->destinationAddress, 'json', $context);
+            $dataArray['DestinationAddress'] = \is_iterable($normalized_3) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_3) : $normalized_3;
         }
-        $dataArray['Locale'] = $data->getLocale();
-        if ($data->isInitialized('proximitySearchIndicator') && null !== $data->getProximitySearchIndicator()) {
-            $dataArray['ProximitySearchIndicator'] = $data->getProximitySearchIndicator();
+        $dataArray['Locale'] = $data->locale;
+        if (array_key_exists('proximitySearchIndicator', get_object_vars($data)) && null !== ($data->proximitySearchIndicator ?? null)) {
+            $dataArray['ProximitySearchIndicator'] = $data->proximitySearchIndicator;
         }
-        foreach ($data as $key => $value_1) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value_1;
             }

@@ -2,16 +2,11 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class AccessPointInformationBusinessClassificationList extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class AccessPointInformationBusinessClassificationList implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Container to hold Business classification of UPS access point.
      * 
@@ -20,12 +15,19 @@ class AccessPointInformationBusinessClassificationList extends \ArrayObject
      *
      * @var list<BusinessClassificationListBusinessClassification>
      */
-    protected $businessClassification;
+    public array $businessClassification;
+    public function definedProperties(): array
+    {
+        return ['businessClassification' => 'BusinessClassification'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Container to hold Business classification of UPS access point.
-     * 
+     *
      * **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
-     * 
      *
      * @return list<BusinessClassificationListBusinessClassification>
      */
@@ -35,7 +37,8 @@ class AccessPointInformationBusinessClassificationList extends \ArrayObject
     }
     /**
      * Container to hold Business classification of UPS access point.
-     **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
+     *
+     * **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
      *
      * @param list<BusinessClassificationListBusinessClassification> $businessClassification
      *
@@ -43,7 +46,6 @@ class AccessPointInformationBusinessClassificationList extends \ArrayObject
      */
     public function setBusinessClassification(array $businessClassification): self
     {
-        $this->initialized['businessClassification'] = true;
         $this->businessClassification = $businessClassification;
         return $this;
     }

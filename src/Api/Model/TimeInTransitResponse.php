@@ -2,32 +2,35 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class TimeInTransitResponse extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class TimeInTransitResponse implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * @var ValidationList
      */
-    protected $validationList;
+    public ValidationList $validationList;
     /**
      * @var list<CandidateAddress>
      */
-    protected $destinationPickList;
+    public array $destinationPickList;
     /**
      * @var list<CandidateAddress>
      */
-    protected $originPickList;
+    public array $originPickList;
     /**
      * @var EmsResponse
      */
-    protected $emsResponse;
+    public EmsResponse $emsResponse;
+    public function definedProperties(): array
+    {
+        return ['validationList' => 'validationList', 'destinationPickList' => 'destinationPickList', 'originPickList' => 'originPickList', 'emsResponse' => 'emsResponse'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * @return ValidationList
      */
@@ -42,7 +45,6 @@ class TimeInTransitResponse extends \ArrayObject
      */
     public function setValidationList(ValidationList $validationList): self
     {
-        $this->initialized['validationList'] = true;
         $this->validationList = $validationList;
         return $this;
     }
@@ -60,7 +62,6 @@ class TimeInTransitResponse extends \ArrayObject
      */
     public function setDestinationPickList(array $destinationPickList): self
     {
-        $this->initialized['destinationPickList'] = true;
         $this->destinationPickList = $destinationPickList;
         return $this;
     }
@@ -78,7 +79,6 @@ class TimeInTransitResponse extends \ArrayObject
      */
     public function setOriginPickList(array $originPickList): self
     {
-        $this->initialized['originPickList'] = true;
         $this->originPickList = $originPickList;
         return $this;
     }
@@ -96,7 +96,6 @@ class TimeInTransitResponse extends \ArrayObject
      */
     public function setEmsResponse(EmsResponse $emsResponse): self
     {
-        $this->initialized['emsResponse'] = true;
         $this->emsResponse = $emsResponse;
         return $this;
     }

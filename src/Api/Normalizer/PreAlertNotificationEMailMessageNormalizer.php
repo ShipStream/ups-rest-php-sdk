@@ -27,22 +27,22 @@ class PreAlertNotificationEMailMessageNormalizer implements DenormalizerInterfac
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\PreAlertNotificationEMailMessage();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\PreAlertNotificationEMailMessage();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('EMailAddress', $data)) {
-            $object->setEMailAddress($data['EMailAddress']);
+            $object->eMailAddress = $data['EMailAddress'];
             unset($data['EMailAddress']);
         }
         if (\array_key_exists('UndeliverableEMailAddress', $data)) {
-            $object->setUndeliverableEMailAddress($data['UndeliverableEMailAddress']);
+            $object->undeliverableEMailAddress = $data['UndeliverableEMailAddress'];
             unset($data['UndeliverableEMailAddress']);
         }
         foreach ($data as $key => $value) {
@@ -55,11 +55,11 @@ class PreAlertNotificationEMailMessageNormalizer implements DenormalizerInterfac
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['EMailAddress'] = $data->getEMailAddress();
-        if ($data->isInitialized('undeliverableEMailAddress') && null !== $data->getUndeliverableEMailAddress()) {
-            $dataArray['UndeliverableEMailAddress'] = $data->getUndeliverableEMailAddress();
+        $dataArray['EMailAddress'] = $data->eMailAddress;
+        if (array_key_exists('undeliverableEMailAddress', get_object_vars($data)) && null !== ($data->undeliverableEMailAddress ?? null)) {
+            $dataArray['UndeliverableEMailAddress'] = $data->undeliverableEMailAddress;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

@@ -27,26 +27,26 @@ class FreightShipCommodityDimensionsNormalizer implements DenormalizerInterface,
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\FreightShipCommodityDimensions();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\FreightShipCommodityDimensions();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('Length', $data)) {
-            $object->setLength($data['Length']);
+            $object->length = $data['Length'];
             unset($data['Length']);
         }
         if (\array_key_exists('Width', $data)) {
-            $object->setWidth($data['Width']);
+            $object->width = $data['Width'];
             unset($data['Width']);
         }
         if (\array_key_exists('Height', $data)) {
-            $object->setHeight($data['Height']);
+            $object->height = $data['Height'];
             unset($data['Height']);
         }
         foreach ($data as $key => $value) {
@@ -59,10 +59,10 @@ class FreightShipCommodityDimensionsNormalizer implements DenormalizerInterface,
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['Length'] = $data->getLength();
-        $dataArray['Width'] = $data->getWidth();
-        $dataArray['Height'] = $data->getHeight();
-        foreach ($data as $key => $value) {
+        $dataArray['Length'] = $data->length;
+        $dataArray['Width'] = $data->width;
+        $dataArray['Height'] = $data->height;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

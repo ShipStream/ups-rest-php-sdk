@@ -27,34 +27,34 @@ class PackageResultsChemicalRecordResultsNormalizer implements DenormalizerInter
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\PackageResultsChemicalRecordResults();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\PackageResultsChemicalRecordResults();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('ChemicalRecordIdentifier', $data)) {
-            $object->setChemicalRecordIdentifier($data['ChemicalRecordIdentifier']);
+            $object->chemicalRecordIdentifier = $data['ChemicalRecordIdentifier'];
             unset($data['ChemicalRecordIdentifier']);
         }
         if (\array_key_exists('ADRPoints', $data)) {
-            $object->setADRPoints($data['ADRPoints']);
+            $object->aDRPoints = $data['ADRPoints'];
             unset($data['ADRPoints']);
         }
         if (\array_key_exists('TransportCategory', $data)) {
-            $object->setTransportCategory($data['TransportCategory']);
+            $object->transportCategory = $data['TransportCategory'];
             unset($data['TransportCategory']);
         }
         if (\array_key_exists('TunnelRestrictionCode', $data)) {
-            $object->setTunnelRestrictionCode($data['TunnelRestrictionCode']);
+            $object->tunnelRestrictionCode = $data['TunnelRestrictionCode'];
             unset($data['TunnelRestrictionCode']);
         }
         if (\array_key_exists('ADRUnits', $data)) {
-            $object->setADRUnits($data['ADRUnits']);
+            $object->aDRUnits = $data['ADRUnits'];
             unset($data['ADRUnits']);
         }
         foreach ($data as $key => $value) {
@@ -67,20 +67,20 @@ class PackageResultsChemicalRecordResultsNormalizer implements DenormalizerInter
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['ChemicalRecordIdentifier'] = $data->getChemicalRecordIdentifier();
-        if ($data->isInitialized('aDRPoints') && null !== $data->getADRPoints()) {
-            $dataArray['ADRPoints'] = $data->getADRPoints();
+        $dataArray['ChemicalRecordIdentifier'] = $data->chemicalRecordIdentifier;
+        if (array_key_exists('aDRPoints', get_object_vars($data)) && null !== ($data->aDRPoints ?? null)) {
+            $dataArray['ADRPoints'] = $data->aDRPoints;
         }
-        if ($data->isInitialized('transportCategory') && null !== $data->getTransportCategory()) {
-            $dataArray['TransportCategory'] = $data->getTransportCategory();
+        if (array_key_exists('transportCategory', get_object_vars($data)) && null !== ($data->transportCategory ?? null)) {
+            $dataArray['TransportCategory'] = $data->transportCategory;
         }
-        if ($data->isInitialized('tunnelRestrictionCode') && null !== $data->getTunnelRestrictionCode()) {
-            $dataArray['TunnelRestrictionCode'] = $data->getTunnelRestrictionCode();
+        if (array_key_exists('tunnelRestrictionCode', get_object_vars($data)) && null !== ($data->tunnelRestrictionCode ?? null)) {
+            $dataArray['TunnelRestrictionCode'] = $data->tunnelRestrictionCode;
         }
-        if ($data->isInitialized('aDRUnits') && null !== $data->getADRUnits()) {
-            $dataArray['ADRUnits'] = $data->getADRUnits();
+        if (array_key_exists('aDRUnits', get_object_vars($data)) && null !== ($data->aDRUnits ?? null)) {
+            $dataArray['ADRUnits'] = $data->aDRUnits;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

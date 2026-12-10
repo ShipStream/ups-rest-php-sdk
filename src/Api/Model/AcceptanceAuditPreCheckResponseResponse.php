@@ -2,36 +2,39 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class AcceptanceAuditPreCheckResponseResponse extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class AcceptanceAuditPreCheckResponseResponse implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Response Status Container.
      *
      * @var ResponseResponseStatus
      */
-    protected $responseStatus;
+    public ResponseResponseStatus $responseStatus;
     /**
      * @var list<ResponseAlert>
      */
-    protected $alert;
+    public array $alert;
     /**
      * @var list<ResponseAlertDetail>
      */
-    protected $alertDetail;
+    public array $alertDetail;
     /**
      * Transaction Reference Container.
      *
      * @var ResponseTransactionReference
      */
-    protected $transactionReference;
+    public ResponseTransactionReference $transactionReference;
+    public function definedProperties(): array
+    {
+        return ['responseStatus' => 'ResponseStatus', 'alert' => 'Alert', 'alertDetail' => 'AlertDetail', 'transactionReference' => 'TransactionReference'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Response Status Container.
      *
@@ -50,7 +53,6 @@ class AcceptanceAuditPreCheckResponseResponse extends \ArrayObject
      */
     public function setResponseStatus(ResponseResponseStatus $responseStatus): self
     {
-        $this->initialized['responseStatus'] = true;
         $this->responseStatus = $responseStatus;
         return $this;
     }
@@ -68,7 +70,6 @@ class AcceptanceAuditPreCheckResponseResponse extends \ArrayObject
      */
     public function setAlert(array $alert): self
     {
-        $this->initialized['alert'] = true;
         $this->alert = $alert;
         return $this;
     }
@@ -86,7 +87,6 @@ class AcceptanceAuditPreCheckResponseResponse extends \ArrayObject
      */
     public function setAlertDetail(array $alertDetail): self
     {
-        $this->initialized['alertDetail'] = true;
         $this->alertDetail = $alertDetail;
         return $this;
     }
@@ -108,7 +108,6 @@ class AcceptanceAuditPreCheckResponseResponse extends \ArrayObject
      */
     public function setTransactionReference(ResponseTransactionReference $transactionReference): self
     {
-        $this->initialized['transactionReference'] = true;
         $this->transactionReference = $transactionReference;
         return $this;
     }

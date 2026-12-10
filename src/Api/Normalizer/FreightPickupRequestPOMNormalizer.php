@@ -27,26 +27,26 @@ class FreightPickupRequestPOMNormalizer implements DenormalizerInterface, Normal
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\FreightPickupRequestPOM();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\FreightPickupRequestPOM();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('POMNumber', $data)) {
-            $object->setPOMNumber($data['POMNumber']);
+            $object->pOMNumber = $data['POMNumber'];
             unset($data['POMNumber']);
         }
         if (\array_key_exists('POMNumberType', $data)) {
-            $object->setPOMNumberType($data['POMNumberType']);
+            $object->pOMNumberType = $data['POMNumberType'];
             unset($data['POMNumberType']);
         }
         if (\array_key_exists('PickupNotifications', $data)) {
-            $object->setPickupNotifications($this->denormalizer->denormalize($data['PickupNotifications'], \ShipStream\Ups\Api\Model\POMPickupNotifications::class, 'json', $context));
+            $object->pickupNotifications = $this->denormalizer->denormalize($data['PickupNotifications'], \ShipStream\Ups\Api\Model\POMPickupNotifications::class, 'json', $context);
             unset($data['PickupNotifications']);
         }
         foreach ($data as $key => $value) {
@@ -59,16 +59,17 @@ class FreightPickupRequestPOMNormalizer implements DenormalizerInterface, Normal
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('pOMNumber') && null !== $data->getPOMNumber()) {
-            $dataArray['POMNumber'] = $data->getPOMNumber();
+        if (array_key_exists('pOMNumber', get_object_vars($data)) && null !== ($data->pOMNumber ?? null)) {
+            $dataArray['POMNumber'] = $data->pOMNumber;
         }
-        if ($data->isInitialized('pOMNumberType') && null !== $data->getPOMNumberType()) {
-            $dataArray['POMNumberType'] = $data->getPOMNumberType();
+        if (array_key_exists('pOMNumberType', get_object_vars($data)) && null !== ($data->pOMNumberType ?? null)) {
+            $dataArray['POMNumberType'] = $data->pOMNumberType;
         }
-        if ($data->isInitialized('pickupNotifications') && null !== $data->getPickupNotifications()) {
-            $dataArray['PickupNotifications'] = $this->normalizer->normalize($data->getPickupNotifications(), 'json', $context);
+        if (array_key_exists('pickupNotifications', get_object_vars($data)) && null !== ($data->pickupNotifications ?? null)) {
+            $normalized = $this->normalizer->normalize($data->pickupNotifications, 'json', $context);
+            $dataArray['PickupNotifications'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

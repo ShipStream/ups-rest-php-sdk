@@ -2,16 +2,11 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class ServiceOfferingListServiceOffering extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class ServiceOfferingListServiceOffering implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * The valid values are:
      * 001-Direct To Retail
@@ -30,13 +25,21 @@ class ServiceOfferingListServiceOffering extends \ArrayObject
      *
      * @var string
      */
-    protected $code;
+    public string $code;
     /**
      * Description of the service offering. Text will be displayed in the locale requested.
      *
      * @var string
      */
-    protected $description;
+    public string $description;
+    public function definedProperties(): array
+    {
+        return ['code' => 'Code', 'description' => 'Description'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * The valid values are:
      * 001-Direct To Retail
@@ -60,28 +63,27 @@ class ServiceOfferingListServiceOffering extends \ArrayObject
         return $this->code;
     }
     /**
-    * The valid values are: 
-    001-Direct To Retail
-    002-Not In One ADL
-    003-Click and Collect
-    004-Retail to Retail
-    005-Pickup
-    006-Drop Off
-    007-PUDO
-    008-Early Pickup Delivery Time
-    009-Accept prepaid drop offs
-    010-DCO DCR intercept accepted 
-    011-Accepts Payments 
-    012-Pay At Store
-    013-Accepts Restricted Articles
-    *
-    * @param string $code
-    *
-    * @return self
-    */
+     * The valid values are:
+     * 001-Direct To Retail
+     * 002-Not In One ADL
+     * 003-Click and Collect
+     * 004-Retail to Retail
+     * 005-Pickup
+     * 006-Drop Off
+     * 007-PUDO
+     * 008-Early Pickup Delivery Time
+     * 009-Accept prepaid drop offs
+     * 010-DCO DCR intercept accepted
+     * 011-Accepts Payments
+     * 012-Pay At Store
+     * 013-Accepts Restricted Articles
+     *
+     * @param string $code
+     *
+     * @return self
+     */
     public function setCode(string $code): self
     {
-        $this->initialized['code'] = true;
         $this->code = $code;
         return $this;
     }
@@ -103,7 +105,6 @@ class ServiceOfferingListServiceOffering extends \ArrayObject
      */
     public function setDescription(string $description): self
     {
-        $this->initialized['description'] = true;
         $this->description = $description;
         return $this;
     }

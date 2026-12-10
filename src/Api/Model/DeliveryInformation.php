@@ -2,34 +2,37 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class DeliveryInformation extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class DeliveryInformation implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * The location where the package was dropped off. For example: 'Front Door'
      *
      * @var string
      */
-    protected $location;
+    public string $location;
     /**
      * The individual who took possession of the package at delivery.
      *
      * @var string
      */
-    protected $receivedBy;
+    public string $receivedBy;
     /**
      * Container with all the signature information associated to the package being delivered.
      *
      * @var Signature
      */
-    protected $signature;
+    public Signature $signature;
+    public function definedProperties(): array
+    {
+        return ['location' => 'location', 'receivedBy' => 'receivedBy', 'signature' => 'signature'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * The location where the package was dropped off. For example: 'Front Door'
      *
@@ -48,7 +51,6 @@ class DeliveryInformation extends \ArrayObject
      */
     public function setLocation(string $location): self
     {
-        $this->initialized['location'] = true;
         $this->location = $location;
         return $this;
     }
@@ -70,7 +72,6 @@ class DeliveryInformation extends \ArrayObject
      */
     public function setReceivedBy(string $receivedBy): self
     {
-        $this->initialized['receivedBy'] = true;
         $this->receivedBy = $receivedBy;
         return $this;
     }
@@ -92,7 +93,6 @@ class DeliveryInformation extends \ArrayObject
      */
     public function setSignature(Signature $signature): self
     {
-        $this->initialized['signature'] = true;
         $this->signature = $signature;
         return $this;
     }

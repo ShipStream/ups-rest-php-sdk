@@ -2,22 +2,17 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class SearchResultsDropLocation extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class SearchResultsDropLocation implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * The location ID that corresponds to the UPS location. Do not expose the Location ID.
      *
      * @var string
      */
-    protected $locationID;
+    public string $locationID;
     /**
      * OriginOrDestination will returned for FreightWillCallRequestType 1 Postal based and 3 City and/or State based search.
      * 
@@ -25,26 +20,26 @@ class SearchResultsDropLocation extends \ArrayObject
      *
      * @var string
      */
-    protected $originOrDestination;
+    public string $originOrDestination;
     /**
      * Integrated Voice Response information.
      * ONLY FOR IVR.
      *
      * @var DropLocationIVR
      */
-    protected $iVR;
+    public DropLocationIVR $iVR;
     /**
      * Geocode is the latitude and longitude of the location address. The Geocode for the location address will be returned when Location is requested in the Request Option.
      *
      * @var DropLocationGeocode
      */
-    protected $geocode;
+    public DropLocationGeocode $geocode;
     /**
      * Contains all of the basic information about a location, Consignee Name, Building Name, Address Lines, City, State/Province, Postal Code and Country or Terriotry Code.
      *
      * @var DropLocationAddressKeyFormat
      */
-    protected $addressKeyFormat;
+    public DropLocationAddressKeyFormat $addressKeyFormat;
     /**
      * The UPS locations Phone number. A phone number of the location will be returned.
      * 
@@ -57,7 +52,7 @@ class SearchResultsDropLocation extends \ArrayObject
      *
      * @var list<string>
      */
-    protected $phoneNumber;
+    public array $phoneNumber;
     /**
      * The UPS location's Fax number. A fax number of the location will be returned when available.
      * 10 digits allowed for US, otherwise 1..15 digits allowed.
@@ -65,13 +60,13 @@ class SearchResultsDropLocation extends \ArrayObject
      *
      * @var string
      */
-    protected $faxNumber;
+    public string $faxNumber;
     /**
      * Email address of the UPS location. Returned when available.
      *
      * @var string
      */
-    protected $eMailAddress;
+    public string $eMailAddress;
     /**
      * OptionType is a container that indicates the type of the location attribute.
      * 
@@ -84,13 +79,13 @@ class SearchResultsDropLocation extends \ArrayObject
      *
      * @var list<DropLocationLocationAttribute>
      */
-    protected $locationAttribute;
+    public array $locationAttribute;
     /**
      * Container for the straight line distance from the origin to the UPS location.
      *
      * @var DropLocationDistance
      */
-    protected $distance;
+    public DropLocationDistance $distance;
     /**
      * Walking directions.
      * 
@@ -99,7 +94,7 @@ class SearchResultsDropLocation extends \ArrayObject
      *
      * @var list<DropLocationSpecialInstructions>
      */
-    protected $specialInstructions;
+    public array $specialInstructions;
     /**
      * The latest ground time the users can Drop-off the package at the location to be picked up. The time information is based on the time at the UPS location.
      * 
@@ -110,7 +105,7 @@ class SearchResultsDropLocation extends \ArrayObject
      *
      * @var list<string>
      */
-    protected $latestGroundDropOffTime;
+    public array $latestGroundDropOffTime;
     /**
      * The latest airtime the users can Drop-off the package at the location to be picked up. The time information is based on the time at the UPS location.
      * 
@@ -121,55 +116,55 @@ class SearchResultsDropLocation extends \ArrayObject
      *
      * @var list<string>
      */
-    protected $latestAirDropOffTime;
+    public array $latestAirDropOffTime;
     /**
      * Presence or Absence Indicator. If present, Indicates if the UPS location would have an additional charge. ASO locations will require an additional charge.
      *
      * @var string
      */
-    protected $additionalChargeIndicator;
+    public string $additionalChargeIndicator;
     /**
      * The standard hours of operation of the drop location will be returned when available. The location's time may differ because of holidays.
      *
      * @var string
      */
-    protected $standardHoursOfOperation;
+    public string $standardHoursOfOperation;
     /**
      * The non-standard hours of operation of the drop location. The location's time may differ because of holidays, weekends, or other factors that are beyond the locations control. Seven days preceding a given holiday the Non Standard Hours Of Operation will be returned along with the standard hours of operation if available.
      *
      * @var string
      */
-    protected $nonStandardHoursOfOperation;
+    public string $nonStandardHoursOfOperation;
     /**
      * The will call hours of operation of the drop location will be returned when available. The location's time may differ because of holidays.
      *
      * @var string
      */
-    protected $willCallHoursOfOperation;
+    public string $willCallHoursOfOperation;
     /**
      * The center number of the drop location if it is The UPS store.
      *
      * @var string
      */
-    protected $number;
+    public string $number;
     /**
      * The home page URL of the drop location if it is The UPS store.
      *
      * @var string
      */
-    protected $homePageURL;
+    public string $homePageURL;
     /**
      * Comments returned about the location. Text will be displayed in English or the locale given in the request. If Country Code is FR, and locale passed in the request is "fr_FR" then text will be displayed in French language, else comment will be displayed in English language.
      *
      * @var string
      */
-    protected $comments;
+    public string $comments;
     /**
      * Container for Additional Comments about Location.Text will be displayed in the Locale requested.
      *
      * @var DropLocationAdditionalComments
      */
-    protected $additionalComments;
+    public DropLocationAdditionalComments $additionalComments;
     /**
      * Textual disclaimer about the drop location.
      * 
@@ -178,31 +173,31 @@ class SearchResultsDropLocation extends \ArrayObject
      *
      * @var list<string>
      */
-    protected $disclaimer;
+    public array $disclaimer;
     /**
      * SLIC.
      *
      * @var string
      */
-    protected $sLIC;
+    public string $sLIC;
     /**
      * TimeZone.
      *
      * @var string
      */
-    protected $timezone;
+    public string $timezone;
     /**
      * PKG/FRT.
      *
      * @var string
      */
-    protected $facilityType;
+    public string $facilityType;
     /**
      * Operating Hours.
      *
      * @var DropLocationOperatingHours
      */
-    protected $operatingHours;
+    public DropLocationOperatingHours $operatingHours;
     /**
      * LocalizedInstruction container. Applicable for SearchOptionCode 01, 02, 03.
      * 
@@ -211,7 +206,7 @@ class SearchResultsDropLocation extends \ArrayObject
      *
      * @var list<DropLocationLocalizedInstruction>
      */
-    protected $localizedInstruction;
+    public array $localizedInstruction;
     /**
      * Container to hold any promotion text for the location. Text will be displayed in English or the locale given in the request.
      * 
@@ -220,19 +215,19 @@ class SearchResultsDropLocation extends \ArrayObject
      *
      * @var list<DropLocationPromotionInformation>
      */
-    protected $promotionInformation;
+    public array $promotionInformation;
     /**
      * This container is only for Freight Will call Search.
      *
      * @var DropLocationSortCode
      */
-    protected $sortCode;
+    public DropLocationSortCode $sortCode;
     /**
      * Container to hold the list of service offerings at the end point.
      *
      * @var DropLocationServiceOfferingList
      */
-    protected $serviceOfferingList;
+    public DropLocationServiceOfferingList $serviceOfferingList;
     /**
      * Valid Values:
      * 0-Do not display phone number
@@ -241,31 +236,31 @@ class SearchResultsDropLocation extends \ArrayObject
      *
      * @var string
      */
-    protected $displayPhoneNumberIndicator;
+    public string $displayPhoneNumberIndicator;
     /**
      * Container for UPS Access Point specific parameters.
      *
      * @var DropLocationAccessPointInformation
      */
-    protected $accessPointInformation;
+    public DropLocationAccessPointInformation $accessPointInformation;
     /**
      * Location Image container.
      *
      * @var DropLocationLocationImage
      */
-    protected $locationImage;
+    public DropLocationLocationImage $locationImage;
     /**
      * Indicator for new location.
      *
      * @var string
      */
-    protected $locationNewIndicator;
+    public string $locationNewIndicator;
     /**
      * Promotional link URL for specific location.
      *
      * @var string
      */
-    protected $promotionalLinkURL;
+    public string $promotionalLinkURL;
     /**
      * Feature Ranking values:
      * Null or blank - Location is not featured.
@@ -274,7 +269,7 @@ class SearchResultsDropLocation extends \ArrayObject
      *
      * @var string
      */
-    protected $featuredRank;
+    public string $featuredRank;
     /**
      * Will Call Location Indicator values:
      * - Y – Signifies a Will Call location that serves the customers address.
@@ -285,7 +280,15 @@ class SearchResultsDropLocation extends \ArrayObject
      *
      * @var string
      */
-    protected $willCallLocationIndicator;
+    public string $willCallLocationIndicator;
+    public function definedProperties(): array
+    {
+        return ['locationID' => 'LocationID', 'originOrDestination' => 'OriginOrDestination', 'iVR' => 'IVR', 'geocode' => 'Geocode', 'addressKeyFormat' => 'AddressKeyFormat', 'phoneNumber' => 'PhoneNumber', 'faxNumber' => 'FaxNumber', 'eMailAddress' => 'EMailAddress', 'locationAttribute' => 'LocationAttribute', 'distance' => 'Distance', 'specialInstructions' => 'SpecialInstructions', 'latestGroundDropOffTime' => 'LatestGroundDropOffTime', 'latestAirDropOffTime' => 'LatestAirDropOffTime', 'additionalChargeIndicator' => 'AdditionalChargeIndicator', 'standardHoursOfOperation' => 'StandardHoursOfOperation', 'nonStandardHoursOfOperation' => 'NonStandardHoursOfOperation', 'willCallHoursOfOperation' => 'WillCallHoursOfOperation', 'number' => 'Number', 'homePageURL' => 'HomePageURL', 'comments' => 'Comments', 'additionalComments' => 'AdditionalComments', 'disclaimer' => 'Disclaimer', 'sLIC' => 'SLIC', 'timezone' => 'Timezone', 'facilityType' => 'FacilityType', 'operatingHours' => 'OperatingHours', 'localizedInstruction' => 'LocalizedInstruction', 'promotionInformation' => 'PromotionInformation', 'sortCode' => 'SortCode', 'serviceOfferingList' => 'ServiceOfferingList', 'displayPhoneNumberIndicator' => 'DisplayPhoneNumberIndicator', 'accessPointInformation' => 'AccessPointInformation', 'locationImage' => 'LocationImage', 'locationNewIndicator' => 'LocationNewIndicator', 'promotionalLinkURL' => 'PromotionalLinkURL', 'featuredRank' => 'FeaturedRank', 'willCallLocationIndicator' => 'WillCallLocationIndicator'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * The location ID that corresponds to the UPS location. Do not expose the Location ID.
      *
@@ -304,13 +307,12 @@ class SearchResultsDropLocation extends \ArrayObject
      */
     public function setLocationID(string $locationID): self
     {
-        $this->initialized['locationID'] = true;
         $this->locationID = $locationID;
         return $this;
     }
     /**
      * OriginOrDestination will returned for FreightWillCallRequestType 1 Postal based and 3 City and/or State based search.
-     * 
+     *
      * OriginOrDestination will be 01 for origin facilities and 02 for Destination facilities
      *
      * @return string
@@ -320,17 +322,16 @@ class SearchResultsDropLocation extends \ArrayObject
         return $this->originOrDestination;
     }
     /**
-    * OriginOrDestination will returned for FreightWillCallRequestType 1 Postal based and 3 City and/or State based search. 
-    
-    OriginOrDestination will be 01 for origin facilities and 02 for Destination facilities
-    *
-    * @param string $originOrDestination
-    *
-    * @return self
-    */
+     * OriginOrDestination will returned for FreightWillCallRequestType 1 Postal based and 3 City and/or State based search.
+     *
+     * OriginOrDestination will be 01 for origin facilities and 02 for Destination facilities
+     *
+     * @param string $originOrDestination
+     *
+     * @return self
+     */
     public function setOriginOrDestination(string $originOrDestination): self
     {
-        $this->initialized['originOrDestination'] = true;
         $this->originOrDestination = $originOrDestination;
         return $this;
     }
@@ -345,16 +346,15 @@ class SearchResultsDropLocation extends \ArrayObject
         return $this->iVR;
     }
     /**
-    * Integrated Voice Response information. 
-    ONLY FOR IVR.
-    *
-    * @param DropLocationIVR $iVR
-    *
-    * @return self
-    */
+     * Integrated Voice Response information.
+     * ONLY FOR IVR.
+     *
+     * @param DropLocationIVR $iVR
+     *
+     * @return self
+     */
     public function setIVR(DropLocationIVR $iVR): self
     {
-        $this->initialized['iVR'] = true;
         $this->iVR = $iVR;
         return $this;
     }
@@ -376,7 +376,6 @@ class SearchResultsDropLocation extends \ArrayObject
      */
     public function setGeocode(DropLocationGeocode $geocode): self
     {
-        $this->initialized['geocode'] = true;
         $this->geocode = $geocode;
         return $this;
     }
@@ -398,19 +397,17 @@ class SearchResultsDropLocation extends \ArrayObject
      */
     public function setAddressKeyFormat(DropLocationAddressKeyFormat $addressKeyFormat): self
     {
-        $this->initialized['addressKeyFormat'] = true;
         $this->addressKeyFormat = $addressKeyFormat;
         return $this;
     }
     /**
      * The UPS locations Phone number. A phone number of the location will be returned.
-     * 
+     *
      * 10 digits allowed for US, otherwise 1..15 digits allowed.
-     * 
+     *
      * The phone number will be returned as a string.
-     * 
+     *
      * **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
-     * 
      *
      * @return list<string>
      */
@@ -419,22 +416,20 @@ class SearchResultsDropLocation extends \ArrayObject
         return $this->phoneNumber;
     }
     /**
-    * The UPS locations Phone number. A phone number of the location will be returned.
-    
-    10 digits allowed for US, otherwise 1..15 digits allowed.
-    
-    The phone number will be returned as a string.
-    
-    **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
-    
-    *
-    * @param list<string> $phoneNumber
-    *
-    * @return self
-    */
+     * The UPS locations Phone number. A phone number of the location will be returned.
+     *
+     * 10 digits allowed for US, otherwise 1..15 digits allowed.
+     *
+     * The phone number will be returned as a string.
+     *
+     * **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
+     *
+     * @param list<string> $phoneNumber
+     *
+     * @return self
+     */
     public function setPhoneNumber(array $phoneNumber): self
     {
-        $this->initialized['phoneNumber'] = true;
         $this->phoneNumber = $phoneNumber;
         return $this;
     }
@@ -450,17 +445,16 @@ class SearchResultsDropLocation extends \ArrayObject
         return $this->faxNumber;
     }
     /**
-    * The UPS location's Fax number. A fax number of the location will be returned when available. 
-    10 digits allowed for US, otherwise 1..15 digits allowed.
-    The fax number will be returned as string.
-    *
-    * @param string $faxNumber
-    *
-    * @return self
-    */
+     * The UPS location's Fax number. A fax number of the location will be returned when available.
+     * 10 digits allowed for US, otherwise 1..15 digits allowed.
+     * The fax number will be returned as string.
+     *
+     * @param string $faxNumber
+     *
+     * @return self
+     */
     public function setFaxNumber(string $faxNumber): self
     {
-        $this->initialized['faxNumber'] = true;
         $this->faxNumber = $faxNumber;
         return $this;
     }
@@ -482,19 +476,17 @@ class SearchResultsDropLocation extends \ArrayObject
      */
     public function setEMailAddress(string $eMailAddress): self
     {
-        $this->initialized['eMailAddress'] = true;
         $this->eMailAddress = $eMailAddress;
         return $this;
     }
     /**
      * OptionType is a container that indicates the type of the location attribute.
-     * 
+     *
      * There are 4 types of attributes.
-     * 
+     *
      * They are: Location, Retail Location, Additional Services and Program Type.
-     * 
+     *
      * **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
-     * 
      *
      * @return list<DropLocationLocationAttribute>
      */
@@ -503,22 +495,20 @@ class SearchResultsDropLocation extends \ArrayObject
         return $this->locationAttribute;
     }
     /**
-    * OptionType is a container that indicates the type of the location attribute.
-    
-    There are 4 types of attributes.
-    
-    They are: Location, Retail Location, Additional Services and Program Type.
-    
-    **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
-    
-    *
-    * @param list<DropLocationLocationAttribute> $locationAttribute
-    *
-    * @return self
-    */
+     * OptionType is a container that indicates the type of the location attribute.
+     *
+     * There are 4 types of attributes.
+     *
+     * They are: Location, Retail Location, Additional Services and Program Type.
+     *
+     * **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
+     *
+     * @param list<DropLocationLocationAttribute> $locationAttribute
+     *
+     * @return self
+     */
     public function setLocationAttribute(array $locationAttribute): self
     {
-        $this->initialized['locationAttribute'] = true;
         $this->locationAttribute = $locationAttribute;
         return $this;
     }
@@ -540,15 +530,13 @@ class SearchResultsDropLocation extends \ArrayObject
      */
     public function setDistance(DropLocationDistance $distance): self
     {
-        $this->initialized['distance'] = true;
         $this->distance = $distance;
         return $this;
     }
     /**
      * Walking directions.
-     * 
+     *
      * **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
-     * 
      *
      * @return list<DropLocationSpecialInstructions>
      */
@@ -558,7 +546,8 @@ class SearchResultsDropLocation extends \ArrayObject
     }
     /**
      * Walking directions.
-     **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
+     *
+     * **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
      *
      * @param list<DropLocationSpecialInstructions> $specialInstructions
      *
@@ -566,17 +555,15 @@ class SearchResultsDropLocation extends \ArrayObject
      */
     public function setSpecialInstructions(array $specialInstructions): self
     {
-        $this->initialized['specialInstructions'] = true;
         $this->specialInstructions = $specialInstructions;
         return $this;
     }
     /**
      * The latest ground time the users can Drop-off the package at the location to be picked up. The time information is based on the time at the UPS location.
-     * 
+     *
      * When a user specifies a Drop-off Time and Ground as the Service Type, the locations that have latest Drop-off times equal to or later than the specified Drop-off time and service type are returned.
-     * 
+     *
      * **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
-     * 
      *
      * @return list<string>
      */
@@ -585,30 +572,27 @@ class SearchResultsDropLocation extends \ArrayObject
         return $this->latestGroundDropOffTime;
     }
     /**
-    * The latest ground time the users can Drop-off the package at the location to be picked up. The time information is based on the time at the UPS location.
-    
-    When a user specifies a Drop-off Time and Ground as the Service Type, the locations that have latest Drop-off times equal to or later than the specified Drop-off time and service type are returned.
-    
-    **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
-    
-    *
-    * @param list<string> $latestGroundDropOffTime
-    *
-    * @return self
-    */
+     * The latest ground time the users can Drop-off the package at the location to be picked up. The time information is based on the time at the UPS location.
+     *
+     * When a user specifies a Drop-off Time and Ground as the Service Type, the locations that have latest Drop-off times equal to or later than the specified Drop-off time and service type are returned.
+     *
+     * **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
+     *
+     * @param list<string> $latestGroundDropOffTime
+     *
+     * @return self
+     */
     public function setLatestGroundDropOffTime(array $latestGroundDropOffTime): self
     {
-        $this->initialized['latestGroundDropOffTime'] = true;
         $this->latestGroundDropOffTime = $latestGroundDropOffTime;
         return $this;
     }
     /**
      * The latest airtime the users can Drop-off the package at the location to be picked up. The time information is based on the time at the UPS location.
-     * 
+     *
      * When a user specifies a Drop-off Time and Air as the Service Type, the locations that have latest Drop-off times equal to or later than the specified Drop-off time and service type are returned.
-     * 
+     *
      * **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
-     * 
      *
      * @return list<string>
      */
@@ -617,20 +601,18 @@ class SearchResultsDropLocation extends \ArrayObject
         return $this->latestAirDropOffTime;
     }
     /**
-    * The latest airtime the users can Drop-off the package at the location to be picked up. The time information is based on the time at the UPS location.
-    
-    When a user specifies a Drop-off Time and Air as the Service Type, the locations that have latest Drop-off times equal to or later than the specified Drop-off time and service type are returned.
-    
-    **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
-    
-    *
-    * @param list<string> $latestAirDropOffTime
-    *
-    * @return self
-    */
+     * The latest airtime the users can Drop-off the package at the location to be picked up. The time information is based on the time at the UPS location.
+     *
+     * When a user specifies a Drop-off Time and Air as the Service Type, the locations that have latest Drop-off times equal to or later than the specified Drop-off time and service type are returned.
+     *
+     * **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
+     *
+     * @param list<string> $latestAirDropOffTime
+     *
+     * @return self
+     */
     public function setLatestAirDropOffTime(array $latestAirDropOffTime): self
     {
-        $this->initialized['latestAirDropOffTime'] = true;
         $this->latestAirDropOffTime = $latestAirDropOffTime;
         return $this;
     }
@@ -652,7 +634,6 @@ class SearchResultsDropLocation extends \ArrayObject
      */
     public function setAdditionalChargeIndicator(string $additionalChargeIndicator): self
     {
-        $this->initialized['additionalChargeIndicator'] = true;
         $this->additionalChargeIndicator = $additionalChargeIndicator;
         return $this;
     }
@@ -674,7 +655,6 @@ class SearchResultsDropLocation extends \ArrayObject
      */
     public function setStandardHoursOfOperation(string $standardHoursOfOperation): self
     {
-        $this->initialized['standardHoursOfOperation'] = true;
         $this->standardHoursOfOperation = $standardHoursOfOperation;
         return $this;
     }
@@ -696,7 +676,6 @@ class SearchResultsDropLocation extends \ArrayObject
      */
     public function setNonStandardHoursOfOperation(string $nonStandardHoursOfOperation): self
     {
-        $this->initialized['nonStandardHoursOfOperation'] = true;
         $this->nonStandardHoursOfOperation = $nonStandardHoursOfOperation;
         return $this;
     }
@@ -718,7 +697,6 @@ class SearchResultsDropLocation extends \ArrayObject
      */
     public function setWillCallHoursOfOperation(string $willCallHoursOfOperation): self
     {
-        $this->initialized['willCallHoursOfOperation'] = true;
         $this->willCallHoursOfOperation = $willCallHoursOfOperation;
         return $this;
     }
@@ -740,7 +718,6 @@ class SearchResultsDropLocation extends \ArrayObject
      */
     public function setNumber(string $number): self
     {
-        $this->initialized['number'] = true;
         $this->number = $number;
         return $this;
     }
@@ -762,7 +739,6 @@ class SearchResultsDropLocation extends \ArrayObject
      */
     public function setHomePageURL(string $homePageURL): self
     {
-        $this->initialized['homePageURL'] = true;
         $this->homePageURL = $homePageURL;
         return $this;
     }
@@ -784,7 +760,6 @@ class SearchResultsDropLocation extends \ArrayObject
      */
     public function setComments(string $comments): self
     {
-        $this->initialized['comments'] = true;
         $this->comments = $comments;
         return $this;
     }
@@ -806,15 +781,13 @@ class SearchResultsDropLocation extends \ArrayObject
      */
     public function setAdditionalComments(DropLocationAdditionalComments $additionalComments): self
     {
-        $this->initialized['additionalComments'] = true;
         $this->additionalComments = $additionalComments;
         return $this;
     }
     /**
      * Textual disclaimer about the drop location.
-     * 
+     *
      * **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
-     * 
      *
      * @return list<string>
      */
@@ -824,7 +797,8 @@ class SearchResultsDropLocation extends \ArrayObject
     }
     /**
      * Textual disclaimer about the drop location.
-     **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
+     *
+     * **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
      *
      * @param list<string> $disclaimer
      *
@@ -832,7 +806,6 @@ class SearchResultsDropLocation extends \ArrayObject
      */
     public function setDisclaimer(array $disclaimer): self
     {
-        $this->initialized['disclaimer'] = true;
         $this->disclaimer = $disclaimer;
         return $this;
     }
@@ -854,7 +827,6 @@ class SearchResultsDropLocation extends \ArrayObject
      */
     public function setSLIC(string $sLIC): self
     {
-        $this->initialized['sLIC'] = true;
         $this->sLIC = $sLIC;
         return $this;
     }
@@ -876,7 +848,6 @@ class SearchResultsDropLocation extends \ArrayObject
      */
     public function setTimezone(string $timezone): self
     {
-        $this->initialized['timezone'] = true;
         $this->timezone = $timezone;
         return $this;
     }
@@ -898,7 +869,6 @@ class SearchResultsDropLocation extends \ArrayObject
      */
     public function setFacilityType(string $facilityType): self
     {
-        $this->initialized['facilityType'] = true;
         $this->facilityType = $facilityType;
         return $this;
     }
@@ -920,15 +890,13 @@ class SearchResultsDropLocation extends \ArrayObject
      */
     public function setOperatingHours(DropLocationOperatingHours $operatingHours): self
     {
-        $this->initialized['operatingHours'] = true;
         $this->operatingHours = $operatingHours;
         return $this;
     }
     /**
      * LocalizedInstruction container. Applicable for SearchOptionCode 01, 02, 03.
-     * 
+     *
      * **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
-     * 
      *
      * @return list<DropLocationLocalizedInstruction>
      */
@@ -938,7 +906,8 @@ class SearchResultsDropLocation extends \ArrayObject
     }
     /**
      * LocalizedInstruction container. Applicable for SearchOptionCode 01, 02, 03.
-     **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
+     *
+     * **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
      *
      * @param list<DropLocationLocalizedInstruction> $localizedInstruction
      *
@@ -946,15 +915,13 @@ class SearchResultsDropLocation extends \ArrayObject
      */
     public function setLocalizedInstruction(array $localizedInstruction): self
     {
-        $this->initialized['localizedInstruction'] = true;
         $this->localizedInstruction = $localizedInstruction;
         return $this;
     }
     /**
      * Container to hold any promotion text for the location. Text will be displayed in English or the locale given in the request.
-     * 
+     *
      * **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
-     * 
      *
      * @return list<DropLocationPromotionInformation>
      */
@@ -964,7 +931,8 @@ class SearchResultsDropLocation extends \ArrayObject
     }
     /**
      * Container to hold any promotion text for the location. Text will be displayed in English or the locale given in the request.
-     **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
+     *
+     * **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
      *
      * @param list<DropLocationPromotionInformation> $promotionInformation
      *
@@ -972,7 +940,6 @@ class SearchResultsDropLocation extends \ArrayObject
      */
     public function setPromotionInformation(array $promotionInformation): self
     {
-        $this->initialized['promotionInformation'] = true;
         $this->promotionInformation = $promotionInformation;
         return $this;
     }
@@ -994,7 +961,6 @@ class SearchResultsDropLocation extends \ArrayObject
      */
     public function setSortCode(DropLocationSortCode $sortCode): self
     {
-        $this->initialized['sortCode'] = true;
         $this->sortCode = $sortCode;
         return $this;
     }
@@ -1016,7 +982,6 @@ class SearchResultsDropLocation extends \ArrayObject
      */
     public function setServiceOfferingList(DropLocationServiceOfferingList $serviceOfferingList): self
     {
-        $this->initialized['serviceOfferingList'] = true;
         $this->serviceOfferingList = $serviceOfferingList;
         return $this;
     }
@@ -1033,18 +998,17 @@ class SearchResultsDropLocation extends \ArrayObject
         return $this->displayPhoneNumberIndicator;
     }
     /**
-    * Valid Values: 
-    0-Do not display phone number
-    1-Display phone number. 
-    This indicator will be returned only for the contact type Telephone number. This indicator is used by the clients to determine whether to display the telephone number to the end user.
-    *
-    * @param string $displayPhoneNumberIndicator
-    *
-    * @return self
-    */
+     * Valid Values:
+     * 0-Do not display phone number
+     * 1-Display phone number.
+     * This indicator will be returned only for the contact type Telephone number. This indicator is used by the clients to determine whether to display the telephone number to the end user.
+     *
+     * @param string $displayPhoneNumberIndicator
+     *
+     * @return self
+     */
     public function setDisplayPhoneNumberIndicator(string $displayPhoneNumberIndicator): self
     {
-        $this->initialized['displayPhoneNumberIndicator'] = true;
         $this->displayPhoneNumberIndicator = $displayPhoneNumberIndicator;
         return $this;
     }
@@ -1066,7 +1030,6 @@ class SearchResultsDropLocation extends \ArrayObject
      */
     public function setAccessPointInformation(DropLocationAccessPointInformation $accessPointInformation): self
     {
-        $this->initialized['accessPointInformation'] = true;
         $this->accessPointInformation = $accessPointInformation;
         return $this;
     }
@@ -1088,7 +1051,6 @@ class SearchResultsDropLocation extends \ArrayObject
      */
     public function setLocationImage(DropLocationLocationImage $locationImage): self
     {
-        $this->initialized['locationImage'] = true;
         $this->locationImage = $locationImage;
         return $this;
     }
@@ -1110,7 +1072,6 @@ class SearchResultsDropLocation extends \ArrayObject
      */
     public function setLocationNewIndicator(string $locationNewIndicator): self
     {
-        $this->initialized['locationNewIndicator'] = true;
         $this->locationNewIndicator = $locationNewIndicator;
         return $this;
     }
@@ -1132,7 +1093,6 @@ class SearchResultsDropLocation extends \ArrayObject
      */
     public function setPromotionalLinkURL(string $promotionalLinkURL): self
     {
-        $this->initialized['promotionalLinkURL'] = true;
         $this->promotionalLinkURL = $promotionalLinkURL;
         return $this;
     }
@@ -1149,18 +1109,17 @@ class SearchResultsDropLocation extends \ArrayObject
         return $this->featuredRank;
     }
     /**
-    * Feature Ranking values:
-    Null or blank - Location is not featured. 
-    1 - Featured Location ranked number 1.
-    2 - Featured Location ranked number 2.
-    *
-    * @param string $featuredRank
-    *
-    * @return self
-    */
+     * Feature Ranking values:
+     * Null or blank - Location is not featured.
+     * 1 - Featured Location ranked number 1.
+     * 2 - Featured Location ranked number 2.
+     *
+     * @param string $featuredRank
+     *
+     * @return self
+     */
     public function setFeaturedRank(string $featuredRank): self
     {
-        $this->initialized['featuredRank'] = true;
         $this->featuredRank = $featuredRank;
         return $this;
     }
@@ -1168,9 +1127,8 @@ class SearchResultsDropLocation extends \ArrayObject
      * Will Call Location Indicator values:
      * - Y – Signifies a Will Call location that serves the customers address.
      * - N - Signifies it is not a Will Call location.
-     * 
+     *
      * Will Call locations are only returned with a \"Y\" indicator if the request included EnhancedSearchOption code 10.
-     * 
      *
      * @return string
      */
@@ -1179,20 +1137,18 @@ class SearchResultsDropLocation extends \ArrayObject
         return $this->willCallLocationIndicator;
     }
     /**
-    * Will Call Location Indicator values:
-    - Y – Signifies a Will Call location that serves the customers address.
-    - N - Signifies it is not a Will Call location.
-    
-    Will Call locations are only returned with a \"Y\" indicator if the request included EnhancedSearchOption code 10.
-    
-    *
-    * @param string $willCallLocationIndicator
-    *
-    * @return self
-    */
+     * Will Call Location Indicator values:
+     * - Y – Signifies a Will Call location that serves the customers address.
+     * - N - Signifies it is not a Will Call location.
+     *
+     * Will Call locations are only returned with a \"Y\" indicator if the request included EnhancedSearchOption code 10.
+     *
+     * @param string $willCallLocationIndicator
+     *
+     * @return self
+     */
     public function setWillCallLocationIndicator(string $willCallLocationIndicator): self
     {
-        $this->initialized['willCallLocationIndicator'] = true;
         $this->willCallLocationIndicator = $willCallLocationIndicator;
         return $this;
     }

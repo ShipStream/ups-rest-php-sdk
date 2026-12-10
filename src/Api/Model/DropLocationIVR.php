@@ -2,30 +2,33 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class DropLocationIVR extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class DropLocationIVR implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Contains the name of the IVR file that relates to this drop location. The file is an audio recording of information related to the location.
      * ONLY FOR IVR.
      *
      * @var string
      */
-    protected $phraseID;
+    public string $phraseID;
     /**
      * Indicates to the response recipient that the information has changed, and a new audio file should be produced.
      * ONLY FOR IVR.
      *
      * @var string
      */
-    protected $textToSpeechIndicator;
+    public string $textToSpeechIndicator;
+    public function definedProperties(): array
+    {
+        return ['phraseID' => 'PhraseID', 'textToSpeechIndicator' => 'TextToSpeechIndicator'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Contains the name of the IVR file that relates to this drop location. The file is an audio recording of information related to the location.
      * ONLY FOR IVR.
@@ -37,16 +40,15 @@ class DropLocationIVR extends \ArrayObject
         return $this->phraseID;
     }
     /**
-    * Contains the name of the IVR file that relates to this drop location. The file is an audio recording of information related to the location.
-    ONLY FOR IVR.
-    *
-    * @param string $phraseID
-    *
-    * @return self
-    */
+     * Contains the name of the IVR file that relates to this drop location. The file is an audio recording of information related to the location.
+     * ONLY FOR IVR.
+     *
+     * @param string $phraseID
+     *
+     * @return self
+     */
     public function setPhraseID(string $phraseID): self
     {
-        $this->initialized['phraseID'] = true;
         $this->phraseID = $phraseID;
         return $this;
     }
@@ -61,16 +63,15 @@ class DropLocationIVR extends \ArrayObject
         return $this->textToSpeechIndicator;
     }
     /**
-    * Indicates to the response recipient that the information has changed, and a new audio file should be produced. 
-    ONLY FOR IVR.
-    *
-    * @param string $textToSpeechIndicator
-    *
-    * @return self
-    */
+     * Indicates to the response recipient that the information has changed, and a new audio file should be produced.
+     * ONLY FOR IVR.
+     *
+     * @param string $textToSpeechIndicator
+     *
+     * @return self
+     */
     public function setTextToSpeechIndicator(string $textToSpeechIndicator): self
     {
-        $this->initialized['textToSpeechIndicator'] = true;
         $this->textToSpeechIndicator = $textToSpeechIndicator;
         return $this;
     }

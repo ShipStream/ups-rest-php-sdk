@@ -2,22 +2,25 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class QUANTUMVIEWResponseWrapper extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class QUANTUMVIEWResponseWrapper implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Container for QuantumView response information.
      *
      * @var QuantumViewResponse
      */
-    protected $quantumViewResponse;
+    public QuantumViewResponse $quantumViewResponse;
+    public function definedProperties(): array
+    {
+        return ['quantumViewResponse' => 'QuantumViewResponse'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Container for QuantumView response information.
      *
@@ -36,7 +39,6 @@ class QUANTUMVIEWResponseWrapper extends \ArrayObject
      */
     public function setQuantumViewResponse(QuantumViewResponse $quantumViewResponse): self
     {
-        $this->initialized['quantumViewResponse'] = true;
         $this->quantumViewResponse = $quantumViewResponse;
         return $this;
     }

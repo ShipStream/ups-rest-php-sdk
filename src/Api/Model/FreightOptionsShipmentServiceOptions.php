@@ -2,34 +2,37 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class FreightOptionsShipmentServiceOptions extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class FreightOptionsShipmentServiceOptions implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Presence indicates OriginLiftGateRequiredIndicator is present.  Conditionally requirements. Must not be present if DropOffAtUPSFacilityIndicator is true
      *
      * @var string
      */
-    protected $originLiftGateIndicator;
+    public string $originLiftGateIndicator;
     /**
      * Identifies service center location information for Origin List of UPS Facilities.
      *
      * @var string
      */
-    protected $dropoffAtUPSFacilityIndicator;
+    public string $dropoffAtUPSFacilityIndicator;
     /**
      * Identifies service center location information for Destination of UPS Facilities.
      *
      * @var string
      */
-    protected $holdForPickupIndicator;
+    public string $holdForPickupIndicator;
+    public function definedProperties(): array
+    {
+        return ['originLiftGateIndicator' => 'OriginLiftGateIndicator', 'dropoffAtUPSFacilityIndicator' => 'DropoffAtUPSFacilityIndicator', 'holdForPickupIndicator' => 'HoldForPickupIndicator'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Presence indicates OriginLiftGateRequiredIndicator is present.  Conditionally requirements. Must not be present if DropOffAtUPSFacilityIndicator is true
      *
@@ -48,7 +51,6 @@ class FreightOptionsShipmentServiceOptions extends \ArrayObject
      */
     public function setOriginLiftGateIndicator(string $originLiftGateIndicator): self
     {
-        $this->initialized['originLiftGateIndicator'] = true;
         $this->originLiftGateIndicator = $originLiftGateIndicator;
         return $this;
     }
@@ -70,7 +72,6 @@ class FreightOptionsShipmentServiceOptions extends \ArrayObject
      */
     public function setDropoffAtUPSFacilityIndicator(string $dropoffAtUPSFacilityIndicator): self
     {
-        $this->initialized['dropoffAtUPSFacilityIndicator'] = true;
         $this->dropoffAtUPSFacilityIndicator = $dropoffAtUPSFacilityIndicator;
         return $this;
     }
@@ -92,7 +93,6 @@ class FreightOptionsShipmentServiceOptions extends \ArrayObject
      */
     public function setHoldForPickupIndicator(string $holdForPickupIndicator): self
     {
-        $this->initialized['holdForPickupIndicator'] = true;
         $this->holdForPickupIndicator = $holdForPickupIndicator;
         return $this;
     }

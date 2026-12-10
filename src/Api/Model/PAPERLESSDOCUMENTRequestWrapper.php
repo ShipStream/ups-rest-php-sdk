@@ -2,22 +2,25 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class PAPERLESSDOCUMENTRequestWrapper extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class PAPERLESSDOCUMENTRequestWrapper implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Paperless Document API request container for push to Image Repository.
      *
      * @var PushToImageRepositoryRequest
      */
-    protected $pushToImageRepositoryRequest;
+    public PushToImageRepositoryRequest $pushToImageRepositoryRequest;
+    public function definedProperties(): array
+    {
+        return ['pushToImageRepositoryRequest' => 'PushToImageRepositoryRequest'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Paperless Document API request container for push to Image Repository.
      *
@@ -36,7 +39,6 @@ class PAPERLESSDOCUMENTRequestWrapper extends \ArrayObject
      */
     public function setPushToImageRepositoryRequest(PushToImageRepositoryRequest $pushToImageRepositoryRequest): self
     {
-        $this->initialized['pushToImageRepositoryRequest'] = true;
         $this->pushToImageRepositoryRequest = $pushToImageRepositoryRequest;
         return $this;
     }

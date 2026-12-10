@@ -2,34 +2,37 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class UpdatedAddressAddressExtendedInformation extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class UpdatedAddressAddressExtendedInformation implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Allows for secondary address information such as s suite or apartment. It will be returned if there is any update due to exception.
      *
      * @var string
      */
-    protected $type;
+    public string $type;
     /**
      * The lower limit associated with the extended address type. It will be returned if there is any update due to exception.
      *
      * @var string
      */
-    protected $low;
+    public string $low;
     /**
      * The higher limit associated with the extended address type. It will be returned if there is any update due to exception.
      *
      * @var string
      */
-    protected $high;
+    public string $high;
+    public function definedProperties(): array
+    {
+        return ['type' => 'Type', 'low' => 'Low', 'high' => 'High'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Allows for secondary address information such as s suite or apartment. It will be returned if there is any update due to exception.
      *
@@ -48,7 +51,6 @@ class UpdatedAddressAddressExtendedInformation extends \ArrayObject
      */
     public function setType(string $type): self
     {
-        $this->initialized['type'] = true;
         $this->type = $type;
         return $this;
     }
@@ -70,7 +72,6 @@ class UpdatedAddressAddressExtendedInformation extends \ArrayObject
      */
     public function setLow(string $low): self
     {
-        $this->initialized['low'] = true;
         $this->low = $low;
         return $this;
     }
@@ -92,7 +93,6 @@ class UpdatedAddressAddressExtendedInformation extends \ArrayObject
      */
     public function setHigh(string $high): self
     {
-        $this->initialized['high'] = true;
         $this->high = $high;
         return $this;
     }

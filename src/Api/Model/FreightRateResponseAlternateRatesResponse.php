@@ -2,44 +2,47 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class FreightRateResponseAlternateRatesResponse extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class FreightRateResponseAlternateRatesResponse implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Container for the type of alternate rate
      *
      * @var AlternateRatesResponseAlternateRateType
      */
-    protected $alternateRateType;
+    public AlternateRatesResponseAlternateRateType $alternateRateType;
     /**
      * @var list<AlternateRatesResponseRate>
      */
-    protected $rate;
+    public array $rate;
     /**
      * FreightDensityRate container.
      *
      * @var AlternateRatesResponseFreightDensityRate
      */
-    protected $freightDensityRate;
+    public AlternateRatesResponseFreightDensityRate $freightDensityRate;
     /**
      * BillableShipmentWeight Container.
      *
      * @var AlternateRatesResponseBillableShipmentWeight
      */
-    protected $billableShipmentWeight;
+    public AlternateRatesResponseBillableShipmentWeight $billableShipmentWeight;
     /**
      * Time In transit information.
      *
      * @var AlternateRatesResponseTimeInTransit
      */
-    protected $timeInTransit;
+    public AlternateRatesResponseTimeInTransit $timeInTransit;
+    public function definedProperties(): array
+    {
+        return ['alternateRateType' => 'AlternateRateType', 'rate' => 'Rate', 'freightDensityRate' => 'FreightDensityRate', 'billableShipmentWeight' => 'BillableShipmentWeight', 'timeInTransit' => 'TimeInTransit'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Container for the type of alternate rate
      *
@@ -58,7 +61,6 @@ class FreightRateResponseAlternateRatesResponse extends \ArrayObject
      */
     public function setAlternateRateType(AlternateRatesResponseAlternateRateType $alternateRateType): self
     {
-        $this->initialized['alternateRateType'] = true;
         $this->alternateRateType = $alternateRateType;
         return $this;
     }
@@ -76,7 +78,6 @@ class FreightRateResponseAlternateRatesResponse extends \ArrayObject
      */
     public function setRate(array $rate): self
     {
-        $this->initialized['rate'] = true;
         $this->rate = $rate;
         return $this;
     }
@@ -98,7 +99,6 @@ class FreightRateResponseAlternateRatesResponse extends \ArrayObject
      */
     public function setFreightDensityRate(AlternateRatesResponseFreightDensityRate $freightDensityRate): self
     {
-        $this->initialized['freightDensityRate'] = true;
         $this->freightDensityRate = $freightDensityRate;
         return $this;
     }
@@ -120,7 +120,6 @@ class FreightRateResponseAlternateRatesResponse extends \ArrayObject
      */
     public function setBillableShipmentWeight(AlternateRatesResponseBillableShipmentWeight $billableShipmentWeight): self
     {
-        $this->initialized['billableShipmentWeight'] = true;
         $this->billableShipmentWeight = $billableShipmentWeight;
         return $this;
     }
@@ -142,7 +141,6 @@ class FreightRateResponseAlternateRatesResponse extends \ArrayObject
      */
     public function setTimeInTransit(AlternateRatesResponseTimeInTransit $timeInTransit): self
     {
-        $this->initialized['timeInTransit'] = true;
         $this->timeInTransit = $timeInTransit;
         return $this;
     }

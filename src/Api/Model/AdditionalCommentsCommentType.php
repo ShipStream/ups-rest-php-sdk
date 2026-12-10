@@ -2,28 +2,31 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class AdditionalCommentsCommentType extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class AdditionalCommentsCommentType implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Comment code is 01 for AccessPoint LCO pickup time comment.
      *
      * @var string
      */
-    protected $code;
+    public string $code;
     /**
      * Access point LCO pickup time comment
      *
      * @var string
      */
-    protected $text;
+    public string $text;
+    public function definedProperties(): array
+    {
+        return ['code' => 'Code', 'text' => 'Text'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Comment code is 01 for AccessPoint LCO pickup time comment.
      *
@@ -42,7 +45,6 @@ class AdditionalCommentsCommentType extends \ArrayObject
      */
     public function setCode(string $code): self
     {
-        $this->initialized['code'] = true;
         $this->code = $code;
         return $this;
     }
@@ -64,7 +66,6 @@ class AdditionalCommentsCommentType extends \ArrayObject
      */
     public function setText(string $text): self
     {
-        $this->initialized['text'] = true;
         $this->text = $text;
         return $this;
     }

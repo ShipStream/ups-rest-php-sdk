@@ -2,16 +2,11 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class LabelRecoveryRequestUPSPremiumCareForm extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class LabelRecoveryRequestUPSPremiumCareForm implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Size of UPS Premium Care Form.  Valid values:
      * 01 = A4 Size
@@ -19,7 +14,7 @@ class LabelRecoveryRequestUPSPremiumCareForm extends \ArrayObject
      *
      * @var string
      */
-    protected $pageSize;
+    public string $pageSize;
     /**
      * Format of UPS Premium Care Form.  Valid values:
      * 01 = PNG
@@ -27,7 +22,15 @@ class LabelRecoveryRequestUPSPremiumCareForm extends \ArrayObject
      *
      * @var string
      */
-    protected $printType;
+    public string $printType;
+    public function definedProperties(): array
+    {
+        return ['pageSize' => 'PageSize', 'printType' => 'PrintType'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Size of UPS Premium Care Form.  Valid values:
      * 01 = A4 Size
@@ -40,17 +43,16 @@ class LabelRecoveryRequestUPSPremiumCareForm extends \ArrayObject
         return $this->pageSize;
     }
     /**
-    * Size of UPS Premium Care Form.  Valid values: 
-    01 = A4 Size
-    02 = Letter Size
-    *
-    * @param string $pageSize
-    *
-    * @return self
-    */
+     * Size of UPS Premium Care Form.  Valid values:
+     * 01 = A4 Size
+     * 02 = Letter Size
+     *
+     * @param string $pageSize
+     *
+     * @return self
+     */
     public function setPageSize(string $pageSize): self
     {
-        $this->initialized['pageSize'] = true;
         $this->pageSize = $pageSize;
         return $this;
     }
@@ -66,17 +68,16 @@ class LabelRecoveryRequestUPSPremiumCareForm extends \ArrayObject
         return $this->printType;
     }
     /**
-    * Format of UPS Premium Care Form.  Valid values: 
-    01 = PNG
-    02 = PDF
-    *
-    * @param string $printType
-    *
-    * @return self
-    */
+     * Format of UPS Premium Care Form.  Valid values:
+     * 01 = PNG
+     * 02 = PDF
+     *
+     * @param string $printType
+     *
+     * @return self
+     */
     public function setPrintType(string $printType): self
     {
-        $this->initialized['printType'] = true;
         $this->printType = $printType;
         return $this;
     }

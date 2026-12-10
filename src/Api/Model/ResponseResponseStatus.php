@@ -2,29 +2,32 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class ResponseResponseStatus extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class ResponseResponseStatus implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Identifies the success or failure of the transaction.
      * 1 = Successful
      *
      * @var string
      */
-    protected $code;
+    public string $code;
     /**
      * Describes Response Status Code.Returns text of "Success".
      *
      * @var string
      */
-    protected $description;
+    public string $description;
+    public function definedProperties(): array
+    {
+        return ['code' => 'Code', 'description' => 'Description'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Identifies the success or failure of the transaction.
      * 1 = Successful
@@ -36,16 +39,15 @@ class ResponseResponseStatus extends \ArrayObject
         return $this->code;
     }
     /**
-    * Identifies the success or failure of the transaction. 
-    1 = Successful
-    *
-    * @param string $code
-    *
-    * @return self
-    */
+     * Identifies the success or failure of the transaction.
+     * 1 = Successful
+     *
+     * @param string $code
+     *
+     * @return self
+     */
     public function setCode(string $code): self
     {
-        $this->initialized['code'] = true;
         $this->code = $code;
         return $this;
     }
@@ -67,7 +69,6 @@ class ResponseResponseStatus extends \ArrayObject
      */
     public function setDescription(string $description): self
     {
-        $this->initialized['description'] = true;
         $this->description = $description;
         return $this;
     }
