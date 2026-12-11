@@ -2,34 +2,29 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class XAVRequestAddressKeyFormat extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class XAVRequestAddressKeyFormat implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Name of business, company or person. Ignored if user selects the RegionalRequestIndicator.
      *
      * @var string
      */
-    protected $consigneeName;
+    public string $consigneeName;
     /**
      * Name of the building. Ignored if user selects the RegionalRequestIndicator.
      *
      * @var string
      */
-    protected $attentionName;
+    public string $attentionName;
     /**
      * Address line (street number, street name and street type) used for street level information. Additional secondary information (apartment, suite, floor, etc.). Applicable to US and PR only. Ignored if user selects the RegionalRequestIndicator.
      *
      * @var list<string>
      */
-    protected $addressLine;
+    public array $addressLine;
     /**
      * If this node is present the following tags will be ignored:
      * 
@@ -43,43 +38,51 @@ class XAVRequestAddressKeyFormat extends \ArrayObject
      *
      * @var string
      */
-    protected $region;
+    public string $region;
     /**
      * City or Town name.
      *
      * @var string|null
      */
-    protected $politicalDivision2;
+    public ?string $politicalDivision2;
     /**
      * State or Province/Territory name.
      *
      * @var string
      */
-    protected $politicalDivision1;
+    public string $politicalDivision1;
     /**
      * Postal Code.
      *
      * @var string
      */
-    protected $postcodePrimaryLow;
+    public string $postcodePrimaryLow;
     /**
      * 4 digit Postal Code extension. For US use only.
      *
      * @var string|null
      */
-    protected $postcodeExtendedLow;
+    public ?string $postcodeExtendedLow;
     /**
      * Puerto Rico Political Division 3. Only Valid for Puerto Rico.
      *
      * @var string
      */
-    protected $urbanization;
+    public string $urbanization;
     /**
      * Country or Territory Code. For a list of valid values, refer to the Address Validation API Supported Countries or Territories table in the Appendix.
      *
      * @var string
      */
-    protected $countryCode;
+    public string $countryCode;
+    public function definedProperties(): array
+    {
+        return ['consigneeName' => 'ConsigneeName', 'attentionName' => 'AttentionName', 'addressLine' => 'AddressLine', 'region' => 'Region', 'politicalDivision2' => 'PoliticalDivision2', 'politicalDivision1' => 'PoliticalDivision1', 'postcodePrimaryLow' => 'PostcodePrimaryLow', 'postcodeExtendedLow' => 'PostcodeExtendedLow', 'urbanization' => 'Urbanization', 'countryCode' => 'CountryCode'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Name of business, company or person. Ignored if user selects the RegionalRequestIndicator.
      *
@@ -98,7 +101,6 @@ class XAVRequestAddressKeyFormat extends \ArrayObject
      */
     public function setConsigneeName(string $consigneeName): self
     {
-        $this->initialized['consigneeName'] = true;
         $this->consigneeName = $consigneeName;
         return $this;
     }
@@ -120,7 +122,6 @@ class XAVRequestAddressKeyFormat extends \ArrayObject
      */
     public function setAttentionName(string $attentionName): self
     {
-        $this->initialized['attentionName'] = true;
         $this->attentionName = $attentionName;
         return $this;
     }
@@ -142,20 +143,18 @@ class XAVRequestAddressKeyFormat extends \ArrayObject
      */
     public function setAddressLine(array $addressLine): self
     {
-        $this->initialized['addressLine'] = true;
         $this->addressLine = $addressLine;
         return $this;
     }
     /**
      * If this node is present the following tags will be ignored:
-     * 
+     *
      * - Political Division 2
      * - Political Division 1
      * - PostcodePrimaryLow
      * - PostcodeExtendedLow
-     * 
+     *
      * Valid only for US or PR origins only.  Using this tag for non US/PR origins may cause address format errors.
-     * 
      *
      * @return string
      */
@@ -164,23 +163,21 @@ class XAVRequestAddressKeyFormat extends \ArrayObject
         return $this->region;
     }
     /**
-    * If this node is present the following tags will be ignored:
-    
-    - Political Division 2
-    - Political Division 1
-    - PostcodePrimaryLow
-    - PostcodeExtendedLow
-    
-    Valid only for US or PR origins only.  Using this tag for non US/PR origins may cause address format errors.
-    
-    *
-    * @param string $region
-    *
-    * @return self
-    */
+     * If this node is present the following tags will be ignored:
+     *
+     * - Political Division 2
+     * - Political Division 1
+     * - PostcodePrimaryLow
+     * - PostcodeExtendedLow
+     *
+     * Valid only for US or PR origins only.  Using this tag for non US/PR origins may cause address format errors.
+     *
+     * @param string $region
+     *
+     * @return self
+     */
     public function setRegion(string $region): self
     {
-        $this->initialized['region'] = true;
         $this->region = $region;
         return $this;
     }
@@ -191,7 +188,7 @@ class XAVRequestAddressKeyFormat extends \ArrayObject
      */
     public function getPoliticalDivision2(): ?string
     {
-        return $this->politicalDivision2;
+        return $this->politicalDivision2 ?? null;
     }
     /**
      * City or Town name.
@@ -202,7 +199,6 @@ class XAVRequestAddressKeyFormat extends \ArrayObject
      */
     public function setPoliticalDivision2(?string $politicalDivision2): self
     {
-        $this->initialized['politicalDivision2'] = true;
         $this->politicalDivision2 = $politicalDivision2;
         return $this;
     }
@@ -224,7 +220,6 @@ class XAVRequestAddressKeyFormat extends \ArrayObject
      */
     public function setPoliticalDivision1(string $politicalDivision1): self
     {
-        $this->initialized['politicalDivision1'] = true;
         $this->politicalDivision1 = $politicalDivision1;
         return $this;
     }
@@ -246,7 +241,6 @@ class XAVRequestAddressKeyFormat extends \ArrayObject
      */
     public function setPostcodePrimaryLow(string $postcodePrimaryLow): self
     {
-        $this->initialized['postcodePrimaryLow'] = true;
         $this->postcodePrimaryLow = $postcodePrimaryLow;
         return $this;
     }
@@ -257,7 +251,7 @@ class XAVRequestAddressKeyFormat extends \ArrayObject
      */
     public function getPostcodeExtendedLow(): ?string
     {
-        return $this->postcodeExtendedLow;
+        return $this->postcodeExtendedLow ?? null;
     }
     /**
      * 4 digit Postal Code extension. For US use only.
@@ -268,7 +262,6 @@ class XAVRequestAddressKeyFormat extends \ArrayObject
      */
     public function setPostcodeExtendedLow(?string $postcodeExtendedLow): self
     {
-        $this->initialized['postcodeExtendedLow'] = true;
         $this->postcodeExtendedLow = $postcodeExtendedLow;
         return $this;
     }
@@ -290,7 +283,6 @@ class XAVRequestAddressKeyFormat extends \ArrayObject
      */
     public function setUrbanization(string $urbanization): self
     {
-        $this->initialized['urbanization'] = true;
         $this->urbanization = $urbanization;
         return $this;
     }
@@ -312,7 +304,6 @@ class XAVRequestAddressKeyFormat extends \ArrayObject
      */
     public function setCountryCode(string $countryCode): self
     {
-        $this->initialized['countryCode'] = true;
         $this->countryCode = $countryCode;
         return $this;
     }

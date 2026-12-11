@@ -27,18 +27,18 @@ class DropLocationSpecialInstructionsNormalizer implements DenormalizerInterface
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\DropLocationSpecialInstructions();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\DropLocationSpecialInstructions();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('Segment', $data)) {
-            $object->setSegment($data['Segment']);
+            $object->segment = $data['Segment'];
             unset($data['Segment']);
         }
         foreach ($data as $key => $value) {
@@ -51,8 +51,8 @@ class DropLocationSpecialInstructionsNormalizer implements DenormalizerInterface
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['Segment'] = $data->getSegment();
-        foreach ($data as $key => $value) {
+        $dataArray['Segment'] = $data->segment;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

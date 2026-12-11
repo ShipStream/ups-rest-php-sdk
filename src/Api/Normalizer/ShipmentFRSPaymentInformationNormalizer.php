@@ -27,26 +27,26 @@ class ShipmentFRSPaymentInformationNormalizer implements DenormalizerInterface, 
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\ShipmentFRSPaymentInformation();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\ShipmentFRSPaymentInformation();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('Type', $data)) {
-            $object->setType($this->denormalizer->denormalize($data['Type'], \ShipStream\Ups\Api\Model\FRSPaymentInformationType::class, 'json', $context));
+            $object->type = $this->denormalizer->denormalize($data['Type'], \ShipStream\Ups\Api\Model\FRSPaymentInformationType::class, 'json', $context);
             unset($data['Type']);
         }
         if (\array_key_exists('AccountNumber', $data)) {
-            $object->setAccountNumber($data['AccountNumber']);
+            $object->accountNumber = $data['AccountNumber'];
             unset($data['AccountNumber']);
         }
         if (\array_key_exists('Address', $data)) {
-            $object->setAddress($this->denormalizer->denormalize($data['Address'], \ShipStream\Ups\Api\Model\FRSPaymentInformationAddress::class, 'json', $context));
+            $object->address = $this->denormalizer->denormalize($data['Address'], \ShipStream\Ups\Api\Model\FRSPaymentInformationAddress::class, 'json', $context);
             unset($data['Address']);
         }
         foreach ($data as $key => $value) {
@@ -59,12 +59,14 @@ class ShipmentFRSPaymentInformationNormalizer implements DenormalizerInterface, 
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['Type'] = $this->normalizer->normalize($data->getType(), 'json', $context);
-        $dataArray['AccountNumber'] = $data->getAccountNumber();
-        if ($data->isInitialized('address') && null !== $data->getAddress()) {
-            $dataArray['Address'] = $this->normalizer->normalize($data->getAddress(), 'json', $context);
+        $normalized = $data->type === null ? null : $this->normalizer->normalize($data->type, 'json', $context);
+        $dataArray['Type'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
+        $dataArray['AccountNumber'] = $data->accountNumber;
+        if (array_key_exists('address', get_object_vars($data)) && null !== ($data->address ?? null)) {
+            $normalized_1 = $this->normalizer->normalize($data->address, 'json', $context);
+            $dataArray['Address'] = \is_iterable($normalized_1) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

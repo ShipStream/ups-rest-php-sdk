@@ -27,30 +27,30 @@ class UploadRequestUserCreatedFormNormalizer implements DenormalizerInterface, N
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\UploadRequestUserCreatedForm();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\UploadRequestUserCreatedForm();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('UserCreatedFormFileName', $data)) {
-            $object->setUserCreatedFormFileName($data['UserCreatedFormFileName']);
+            $object->userCreatedFormFileName = $data['UserCreatedFormFileName'];
             unset($data['UserCreatedFormFileName']);
         }
         if (\array_key_exists('UserCreatedFormFile', $data)) {
-            $object->setUserCreatedFormFile($data['UserCreatedFormFile']);
+            $object->userCreatedFormFile = $data['UserCreatedFormFile'];
             unset($data['UserCreatedFormFile']);
         }
         if (\array_key_exists('UserCreatedFormFileFormat', $data)) {
-            $object->setUserCreatedFormFileFormat($data['UserCreatedFormFileFormat']);
+            $object->userCreatedFormFileFormat = $data['UserCreatedFormFileFormat'];
             unset($data['UserCreatedFormFileFormat']);
         }
         if (\array_key_exists('UserCreatedFormDocumentType', $data)) {
-            $object->setUserCreatedFormDocumentType($data['UserCreatedFormDocumentType']);
+            $object->userCreatedFormDocumentType = $data['UserCreatedFormDocumentType'];
             unset($data['UserCreatedFormDocumentType']);
         }
         foreach ($data as $key => $value) {
@@ -63,11 +63,11 @@ class UploadRequestUserCreatedFormNormalizer implements DenormalizerInterface, N
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['UserCreatedFormFileName'] = $data->getUserCreatedFormFileName();
-        $dataArray['UserCreatedFormFile'] = $data->getUserCreatedFormFile();
-        $dataArray['UserCreatedFormFileFormat'] = $data->getUserCreatedFormFileFormat();
-        $dataArray['UserCreatedFormDocumentType'] = $data->getUserCreatedFormDocumentType();
-        foreach ($data as $key => $value) {
+        $dataArray['UserCreatedFormFileName'] = $data->userCreatedFormFileName;
+        $dataArray['UserCreatedFormFile'] = $data->userCreatedFormFile;
+        $dataArray['UserCreatedFormFileFormat'] = $data->userCreatedFormFileFormat;
+        $dataArray['UserCreatedFormDocumentType'] = $data->userCreatedFormDocumentType;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

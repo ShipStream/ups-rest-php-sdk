@@ -2,41 +2,44 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class LocatorResponse extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class LocatorResponse implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Container for Response.
      *
      * @var LocatorResponseResponse
      */
-    protected $response;
+    public LocatorResponseResponse $response;
     /**
      * Geocode is the latitude and longitude of the origin address. The Geocode is provided in the first successful response. Required to be returned when the origin address or phone number is submitted in the request.Will not be returned when the  requestoption =64
      *
      * @var LocatorResponseGeocode
      */
-    protected $geocode;
+    public LocatorResponseGeocode $geocode;
     /**
      * Container for search results.
      *
      * @var LocatorResponseSearchResults
      */
-    protected $searchResults;
+    public LocatorResponseSearchResults $searchResults;
     /**
      * Confidence level.
      * Valid values: True or False
      *
      * @var string
      */
-    protected $allowAllConfidenceLevels;
+    public string $allowAllConfidenceLevels;
+    public function definedProperties(): array
+    {
+        return ['response' => 'Response', 'geocode' => 'Geocode', 'searchResults' => 'SearchResults', 'allowAllConfidenceLevels' => 'AllowAllConfidenceLevels'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Container for Response.
      *
@@ -55,7 +58,6 @@ class LocatorResponse extends \ArrayObject
      */
     public function setResponse(LocatorResponseResponse $response): self
     {
-        $this->initialized['response'] = true;
         $this->response = $response;
         return $this;
     }
@@ -77,7 +79,6 @@ class LocatorResponse extends \ArrayObject
      */
     public function setGeocode(LocatorResponseGeocode $geocode): self
     {
-        $this->initialized['geocode'] = true;
         $this->geocode = $geocode;
         return $this;
     }
@@ -99,7 +100,6 @@ class LocatorResponse extends \ArrayObject
      */
     public function setSearchResults(LocatorResponseSearchResults $searchResults): self
     {
-        $this->initialized['searchResults'] = true;
         $this->searchResults = $searchResults;
         return $this;
     }
@@ -114,16 +114,15 @@ class LocatorResponse extends \ArrayObject
         return $this->allowAllConfidenceLevels;
     }
     /**
-    * Confidence level.
-    Valid values: True or False
-    *
-    * @param string $allowAllConfidenceLevels
-    *
-    * @return self
-    */
+     * Confidence level.
+     * Valid values: True or False
+     *
+     * @param string $allowAllConfidenceLevels
+     *
+     * @return self
+     */
     public function setAllowAllConfidenceLevels(string $allowAllConfidenceLevels): self
     {
-        $this->initialized['allowAllConfidenceLevels'] = true;
         $this->allowAllConfidenceLevels = $allowAllConfidenceLevels;
         return $this;
     }

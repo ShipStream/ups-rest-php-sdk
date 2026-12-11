@@ -2,34 +2,37 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class GenericShipTo extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class GenericShipTo implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Location name that the package is shipped to.
      *
      * @var string
      */
-    protected $locationID;
+    public string $locationID;
     /**
      * Alias of the location where the package is received.
      *
      * @var string
      */
-    protected $receivingAddressName;
+    public string $receivingAddressName;
     /**
      * Bookmark of the package is shifted to.
      *
      * @var string
      */
-    protected $bookmark;
+    public string $bookmark;
+    public function definedProperties(): array
+    {
+        return ['locationID' => 'LocationID', 'receivingAddressName' => 'ReceivingAddressName', 'bookmark' => 'Bookmark'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Location name that the package is shipped to.
      *
@@ -48,7 +51,6 @@ class GenericShipTo extends \ArrayObject
      */
     public function setLocationID(string $locationID): self
     {
-        $this->initialized['locationID'] = true;
         $this->locationID = $locationID;
         return $this;
     }
@@ -70,7 +72,6 @@ class GenericShipTo extends \ArrayObject
      */
     public function setReceivingAddressName(string $receivingAddressName): self
     {
-        $this->initialized['receivingAddressName'] = true;
         $this->receivingAddressName = $receivingAddressName;
         return $this;
     }
@@ -92,7 +93,6 @@ class GenericShipTo extends \ArrayObject
      */
     public function setBookmark(string $bookmark): self
     {
-        $this->initialized['bookmark'] = true;
         $this->bookmark = $bookmark;
         return $this;
     }

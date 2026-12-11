@@ -2,28 +2,31 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class ProducerPhone extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class ProducerPhone implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * The locations phone number of the Producer. Applies to NAFTA CO.
      *
      * @var string
      */
-    protected $number;
+    public string $number;
     /**
      * The locations phone extension of the Producer. Applies to NAFTA CO.
      *
      * @var string
      */
-    protected $extension;
+    public string $extension;
+    public function definedProperties(): array
+    {
+        return ['number' => 'Number', 'extension' => 'Extension'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * The locations phone number of the Producer. Applies to NAFTA CO.
      *
@@ -42,7 +45,6 @@ class ProducerPhone extends \ArrayObject
      */
     public function setNumber(string $number): self
     {
-        $this->initialized['number'] = true;
         $this->number = $number;
         return $this;
     }
@@ -64,7 +66,6 @@ class ProducerPhone extends \ArrayObject
      */
     public function setExtension(string $extension): self
     {
-        $this->initialized['extension'] = true;
         $this->extension = $extension;
         return $this;
     }

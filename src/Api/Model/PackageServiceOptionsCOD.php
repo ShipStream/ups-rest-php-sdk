@@ -2,28 +2,31 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class PackageServiceOptionsCOD extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class PackageServiceOptionsCOD implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * For valid values refer to: Rating and Shipping COD Supported Countries or Territories in the Appendix.
      *
      * @var string
      */
-    protected $cODFundsCode;
+    public string $cODFundsCode;
     /**
      * COD Amount container.
      *
      * @var PackageServiceOptionsCODCODAmount
      */
-    protected $cODAmount;
+    public PackageServiceOptionsCODCODAmount $cODAmount;
+    public function definedProperties(): array
+    {
+        return ['cODFundsCode' => 'CODFundsCode', 'cODAmount' => 'CODAmount'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * For valid values refer to: Rating and Shipping COD Supported Countries or Territories in the Appendix.
      *
@@ -42,7 +45,6 @@ class PackageServiceOptionsCOD extends \ArrayObject
      */
     public function setCODFundsCode(string $cODFundsCode): self
     {
-        $this->initialized['cODFundsCode'] = true;
         $this->cODFundsCode = $cODFundsCode;
         return $this;
     }
@@ -64,7 +66,6 @@ class PackageServiceOptionsCOD extends \ArrayObject
      */
     public function setCODAmount(PackageServiceOptionsCODCODAmount $cODAmount): self
     {
-        $this->initialized['cODAmount'] = true;
         $this->cODAmount = $cODAmount;
         return $this;
     }

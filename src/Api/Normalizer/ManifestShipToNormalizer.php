@@ -27,54 +27,54 @@ class ManifestShipToNormalizer implements DenormalizerInterface, NormalizerInter
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\ManifestShipTo();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\ManifestShipTo();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('ShipperAssignedIdentificationNumber', $data)) {
-            $object->setShipperAssignedIdentificationNumber($data['ShipperAssignedIdentificationNumber']);
+            $object->shipperAssignedIdentificationNumber = $data['ShipperAssignedIdentificationNumber'];
             unset($data['ShipperAssignedIdentificationNumber']);
         }
         if (\array_key_exists('CompanyName', $data)) {
-            $object->setCompanyName($data['CompanyName']);
+            $object->companyName = $data['CompanyName'];
             unset($data['CompanyName']);
         }
         if (\array_key_exists('AttentionName', $data)) {
-            $object->setAttentionName($data['AttentionName']);
+            $object->attentionName = $data['AttentionName'];
             unset($data['AttentionName']);
         }
         if (\array_key_exists('PhoneNumber', $data)) {
-            $object->setPhoneNumber($data['PhoneNumber']);
+            $object->phoneNumber = $data['PhoneNumber'];
             unset($data['PhoneNumber']);
         }
         if (\array_key_exists('TaxIdentificationNumber', $data)) {
-            $object->setTaxIdentificationNumber($data['TaxIdentificationNumber']);
+            $object->taxIdentificationNumber = $data['TaxIdentificationNumber'];
             unset($data['TaxIdentificationNumber']);
         }
         if (\array_key_exists('FaxNumber', $data)) {
-            $object->setFaxNumber($data['FaxNumber']);
+            $object->faxNumber = $data['FaxNumber'];
             unset($data['FaxNumber']);
         }
         if (\array_key_exists('EMailAddress', $data)) {
-            $object->setEMailAddress($data['EMailAddress']);
+            $object->eMailAddress = $data['EMailAddress'];
             unset($data['EMailAddress']);
         }
         if (\array_key_exists('Address', $data)) {
-            $object->setAddress($this->denormalizer->denormalize($data['Address'], \ShipStream\Ups\Api\Model\ManifestShipToAddress::class, 'json', $context));
+            $object->address = $this->denormalizer->denormalize($data['Address'], \ShipStream\Ups\Api\Model\ManifestShipToAddress::class, 'json', $context);
             unset($data['Address']);
         }
         if (\array_key_exists('LocationID', $data)) {
-            $object->setLocationID($data['LocationID']);
+            $object->locationID = $data['LocationID'];
             unset($data['LocationID']);
         }
         if (\array_key_exists('ReceivingAddressName', $data)) {
-            $object->setReceivingAddressName($data['ReceivingAddressName']);
+            $object->receivingAddressName = $data['ReceivingAddressName'];
             unset($data['ReceivingAddressName']);
         }
         foreach ($data as $key => $value) {
@@ -87,37 +87,38 @@ class ManifestShipToNormalizer implements DenormalizerInterface, NormalizerInter
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('shipperAssignedIdentificationNumber') && null !== $data->getShipperAssignedIdentificationNumber()) {
-            $dataArray['ShipperAssignedIdentificationNumber'] = $data->getShipperAssignedIdentificationNumber();
+        if (array_key_exists('shipperAssignedIdentificationNumber', get_object_vars($data)) && null !== ($data->shipperAssignedIdentificationNumber ?? null)) {
+            $dataArray['ShipperAssignedIdentificationNumber'] = $data->shipperAssignedIdentificationNumber;
         }
-        if ($data->isInitialized('companyName') && null !== $data->getCompanyName()) {
-            $dataArray['CompanyName'] = $data->getCompanyName();
+        if (array_key_exists('companyName', get_object_vars($data)) && null !== ($data->companyName ?? null)) {
+            $dataArray['CompanyName'] = $data->companyName;
         }
-        if ($data->isInitialized('attentionName') && null !== $data->getAttentionName()) {
-            $dataArray['AttentionName'] = $data->getAttentionName();
+        if (array_key_exists('attentionName', get_object_vars($data)) && null !== ($data->attentionName ?? null)) {
+            $dataArray['AttentionName'] = $data->attentionName;
         }
-        if ($data->isInitialized('phoneNumber') && null !== $data->getPhoneNumber()) {
-            $dataArray['PhoneNumber'] = $data->getPhoneNumber();
+        if (array_key_exists('phoneNumber', get_object_vars($data)) && null !== ($data->phoneNumber ?? null)) {
+            $dataArray['PhoneNumber'] = $data->phoneNumber;
         }
-        if ($data->isInitialized('taxIdentificationNumber') && null !== $data->getTaxIdentificationNumber()) {
-            $dataArray['TaxIdentificationNumber'] = $data->getTaxIdentificationNumber();
+        if (array_key_exists('taxIdentificationNumber', get_object_vars($data)) && null !== ($data->taxIdentificationNumber ?? null)) {
+            $dataArray['TaxIdentificationNumber'] = $data->taxIdentificationNumber;
         }
-        if ($data->isInitialized('faxNumber') && null !== $data->getFaxNumber()) {
-            $dataArray['FaxNumber'] = $data->getFaxNumber();
+        if (array_key_exists('faxNumber', get_object_vars($data)) && null !== ($data->faxNumber ?? null)) {
+            $dataArray['FaxNumber'] = $data->faxNumber;
         }
-        if ($data->isInitialized('eMailAddress') && null !== $data->getEMailAddress()) {
-            $dataArray['EMailAddress'] = $data->getEMailAddress();
+        if (array_key_exists('eMailAddress', get_object_vars($data)) && null !== ($data->eMailAddress ?? null)) {
+            $dataArray['EMailAddress'] = $data->eMailAddress;
         }
-        if ($data->isInitialized('address') && null !== $data->getAddress()) {
-            $dataArray['Address'] = $this->normalizer->normalize($data->getAddress(), 'json', $context);
+        if (array_key_exists('address', get_object_vars($data)) && null !== ($data->address ?? null)) {
+            $normalized = $this->normalizer->normalize($data->address, 'json', $context);
+            $dataArray['Address'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
         }
-        if ($data->isInitialized('locationID') && null !== $data->getLocationID()) {
-            $dataArray['LocationID'] = $data->getLocationID();
+        if (array_key_exists('locationID', get_object_vars($data)) && null !== ($data->locationID ?? null)) {
+            $dataArray['LocationID'] = $data->locationID;
         }
-        if ($data->isInitialized('receivingAddressName') && null !== $data->getReceivingAddressName()) {
-            $dataArray['ReceivingAddressName'] = $data->getReceivingAddressName();
+        if (array_key_exists('receivingAddressName', get_object_vars($data)) && null !== ($data->receivingAddressName ?? null)) {
+            $dataArray['ReceivingAddressName'] = $data->receivingAddressName;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

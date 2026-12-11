@@ -2,20 +2,23 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class ErrorResponseWrapper extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class ErrorResponseWrapper implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * @var list<Error>
      */
-    protected $errors;
+    public array $errors;
+    public function definedProperties(): array
+    {
+        return ['errors' => 'errors'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * @return list<Error>
      */
@@ -30,7 +33,6 @@ class ErrorResponseWrapper extends \ArrayObject
      */
     public function setErrors(array $errors): self
     {
-        $this->initialized['errors'] = true;
         $this->errors = $errors;
         return $this;
     }

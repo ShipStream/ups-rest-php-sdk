@@ -27,26 +27,26 @@ class XAVRequestNormalizer implements DenormalizerInterface, NormalizerInterface
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\XAVRequest();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\XAVRequest();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('Request', $data)) {
-            $object->setRequest($this->denormalizer->denormalize($data['Request'], \ShipStream\Ups\Api\Model\XAVRequestRequest::class, 'json', $context));
+            $object->request = $this->denormalizer->denormalize($data['Request'], \ShipStream\Ups\Api\Model\XAVRequestRequest::class, 'json', $context);
             unset($data['Request']);
         }
         if (\array_key_exists('RegionalRequestIndicator', $data)) {
-            $object->setRegionalRequestIndicator($data['RegionalRequestIndicator']);
+            $object->regionalRequestIndicator = $data['RegionalRequestIndicator'];
             unset($data['RegionalRequestIndicator']);
         }
         if (\array_key_exists('MaximumCandidateListSize', $data)) {
-            $object->setMaximumCandidateListSize($data['MaximumCandidateListSize']);
+            $object->maximumCandidateListSize = $data['MaximumCandidateListSize'];
             unset($data['MaximumCandidateListSize']);
         }
         if (\array_key_exists('AddressKeyFormat', $data)) {
@@ -54,7 +54,7 @@ class XAVRequestNormalizer implements DenormalizerInterface, NormalizerInterface
             foreach ($data['AddressKeyFormat'] as $value) {
                 $values[] = $this->denormalizer->denormalize($value, \ShipStream\Ups\Api\Model\XAVRequestAddressKeyFormat::class, 'json', $context);
             }
-            $object->setAddressKeyFormat($values);
+            $object->addressKeyFormat = $values;
             unset($data['AddressKeyFormat']);
         }
         foreach ($data as $key => $value_1) {
@@ -67,19 +67,24 @@ class XAVRequestNormalizer implements DenormalizerInterface, NormalizerInterface
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['Request'] = $this->normalizer->normalize($data->getRequest(), 'json', $context);
-        if ($data->isInitialized('regionalRequestIndicator') && null !== $data->getRegionalRequestIndicator()) {
-            $dataArray['RegionalRequestIndicator'] = $data->getRegionalRequestIndicator();
+        $normalized = $data->request === null ? null : $this->normalizer->normalize($data->request, 'json', $context);
+        $dataArray['Request'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
+        if (array_key_exists('regionalRequestIndicator', get_object_vars($data)) && null !== ($data->regionalRequestIndicator ?? null)) {
+            $dataArray['RegionalRequestIndicator'] = $data->regionalRequestIndicator;
         }
-        if ($data->isInitialized('maximumCandidateListSize') && null !== $data->getMaximumCandidateListSize()) {
-            $dataArray['MaximumCandidateListSize'] = $data->getMaximumCandidateListSize();
+        if (array_key_exists('maximumCandidateListSize', get_object_vars($data)) && null !== ($data->maximumCandidateListSize ?? null)) {
+            $dataArray['MaximumCandidateListSize'] = $data->maximumCandidateListSize;
         }
-        $values = [];
-        foreach ($data->getAddressKeyFormat() as $value) {
-            $values[] = $this->normalizer->normalize($value, 'json', $context);
+        $values = null;
+        if (null !== $data->addressKeyFormat) {
+            $values = [];
+            foreach ($data->addressKeyFormat as $value) {
+                $normalized_1 = $value === null ? null : $this->normalizer->normalize($value, 'json', $context);
+                $values[] = \is_iterable($normalized_1) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
+            }
         }
         $dataArray['AddressKeyFormat'] = $values;
-        foreach ($data as $key => $value_1) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value_1;
             }

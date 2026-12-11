@@ -2,22 +2,25 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class RatePackageUPSPremier extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class RatePackageUPSPremier implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * UPS Premier Category  Valid values are 01,02,03 UPS Premier Silver - 01 UPS Premier Gold - 02 UPS Premier Platinum - 03
      *
      * @var string
      */
-    protected $category;
+    public string $category;
+    public function definedProperties(): array
+    {
+        return ['category' => 'Category'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * UPS Premier Category  Valid values are 01,02,03 UPS Premier Silver - 01 UPS Premier Gold - 02 UPS Premier Platinum - 03
      *
@@ -36,7 +39,6 @@ class RatePackageUPSPremier extends \ArrayObject
      */
     public function setCategory(string $category): self
     {
-        $this->initialized['category'] = true;
         $this->category = $category;
         return $this;
     }

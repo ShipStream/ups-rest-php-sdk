@@ -2,28 +2,31 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class ShipmentServiceOptionsLabelDelivery extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class ShipmentServiceOptionsLabelDelivery implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Container for the email message.
      *
      * @var LabelDeliveryEMail
      */
-    protected $eMail;
+    public LabelDeliveryEMail $eMail;
     /**
      * Indicates the Label and Receipt URLs are to be returned in the XML response.
      *
      * @var string
      */
-    protected $labelLinksIndicator;
+    public string $labelLinksIndicator;
+    public function definedProperties(): array
+    {
+        return ['eMail' => 'EMail', 'labelLinksIndicator' => 'LabelLinksIndicator'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Container for the email message.
      *
@@ -42,7 +45,6 @@ class ShipmentServiceOptionsLabelDelivery extends \ArrayObject
      */
     public function setEMail(LabelDeliveryEMail $eMail): self
     {
-        $this->initialized['eMail'] = true;
         $this->eMail = $eMail;
         return $this;
     }
@@ -64,7 +66,6 @@ class ShipmentServiceOptionsLabelDelivery extends \ArrayObject
      */
     public function setLabelLinksIndicator(string $labelLinksIndicator): self
     {
-        $this->initialized['labelLinksIndicator'] = true;
         $this->labelLinksIndicator = $labelLinksIndicator;
         return $this;
     }

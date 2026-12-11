@@ -27,22 +27,22 @@ class PushToImageRepositoryResponseNormalizer implements DenormalizerInterface, 
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\PushToImageRepositoryResponse();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\PushToImageRepositoryResponse();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('Response', $data)) {
-            $object->setResponse($this->denormalizer->denormalize($data['Response'], \ShipStream\Ups\Api\Model\PushToImageRepositoryResponseResponse::class, 'json', $context));
+            $object->response = $this->denormalizer->denormalize($data['Response'], \ShipStream\Ups\Api\Model\PushToImageRepositoryResponseResponse::class, 'json', $context);
             unset($data['Response']);
         }
         if (\array_key_exists('FormsGroupID', $data)) {
-            $object->setFormsGroupID($data['FormsGroupID']);
+            $object->formsGroupID = $data['FormsGroupID'];
             unset($data['FormsGroupID']);
         }
         foreach ($data as $key => $value) {
@@ -55,11 +55,12 @@ class PushToImageRepositoryResponseNormalizer implements DenormalizerInterface, 
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['Response'] = $this->normalizer->normalize($data->getResponse(), 'json', $context);
-        if ($data->isInitialized('formsGroupID') && null !== $data->getFormsGroupID()) {
-            $dataArray['FormsGroupID'] = $data->getFormsGroupID();
+        $normalized = $data->response === null ? null : $this->normalizer->normalize($data->response, 'json', $context);
+        $dataArray['Response'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
+        if (array_key_exists('formsGroupID', get_object_vars($data)) && null !== ($data->formsGroupID ?? null)) {
+            $dataArray['FormsGroupID'] = $data->formsGroupID;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

@@ -2,40 +2,35 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class AcceptanceAuditPreCheckShipmentPackage extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class AcceptanceAuditPreCheckShipmentPackage implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Identifies the package containing Dangerous Goods.
      *
      * @var string
      */
-    protected $packageIdentifier;
+    public string $packageIdentifier;
     /**
      * Container to hold package weight information.  Package weight is a required for Ground Freight Pricing shipments and Heavy Goods service. Package Weight will be ignored for Simple Rate.
      *
      * @var PackagePackageWeight
      */
-    protected $packageWeight;
+    public PackagePackageWeight $packageWeight;
     /**
      * This is required when a HazMat shipment specifies AllPackedInOneIndicator and the regulation set for that shipment is IATA.   Valid values: 0.1; 0.2; 0.3; 0.4; 0.5; 0.6; 0.7; 0.8; 0.9; 1.0
      *
      * @var string
      */
-    protected $qValue;
+    public string $qValue;
     /**
      * Presence/Absence Indicator. Any value is ignored. Presence indicates that shipment is over pack.
      *
      * @var string
      */
-    protected $overPackedIndicator;
+    public string $overPackedIndicator;
     /**
      * The method of transport by which a shipment is approved to move and the regulations associated with that method.
      * 
@@ -43,7 +38,7 @@ class AcceptanceAuditPreCheckShipmentPackage extends \ArrayObject
      *
      * @var string
      */
-    protected $transportationMode;
+    public string $transportationMode;
     /**
      * 24 Hour Emergency Phone Number of the shipper.
      * 
@@ -57,7 +52,7 @@ class AcceptanceAuditPreCheckShipmentPackage extends \ArrayObject
      *
      * @var string
      */
-    protected $emergencyPhone;
+    public string $emergencyPhone;
     /**
      * The emergency information, contact name and/or contract number, required to be communicated when a call is placed to the EmergencyPhone.
      * 
@@ -65,11 +60,19 @@ class AcceptanceAuditPreCheckShipmentPackage extends \ArrayObject
      *
      * @var string
      */
-    protected $emergencyContact;
+    public string $emergencyContact;
     /**
      * @var list<PackageChemicalRecord>
      */
-    protected $chemicalRecord;
+    public array $chemicalRecord;
+    public function definedProperties(): array
+    {
+        return ['packageIdentifier' => 'PackageIdentifier', 'packageWeight' => 'PackageWeight', 'qValue' => 'QValue', 'overPackedIndicator' => 'OverPackedIndicator', 'transportationMode' => 'TransportationMode', 'emergencyPhone' => 'EmergencyPhone', 'emergencyContact' => 'EmergencyContact', 'chemicalRecord' => 'ChemicalRecord'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Identifies the package containing Dangerous Goods.
      *
@@ -88,7 +91,6 @@ class AcceptanceAuditPreCheckShipmentPackage extends \ArrayObject
      */
     public function setPackageIdentifier(string $packageIdentifier): self
     {
-        $this->initialized['packageIdentifier'] = true;
         $this->packageIdentifier = $packageIdentifier;
         return $this;
     }
@@ -110,7 +112,6 @@ class AcceptanceAuditPreCheckShipmentPackage extends \ArrayObject
      */
     public function setPackageWeight(PackagePackageWeight $packageWeight): self
     {
-        $this->initialized['packageWeight'] = true;
         $this->packageWeight = $packageWeight;
         return $this;
     }
@@ -132,7 +133,6 @@ class AcceptanceAuditPreCheckShipmentPackage extends \ArrayObject
      */
     public function setQValue(string $qValue): self
     {
-        $this->initialized['qValue'] = true;
         $this->qValue = $qValue;
         return $this;
     }
@@ -154,13 +154,12 @@ class AcceptanceAuditPreCheckShipmentPackage extends \ArrayObject
      */
     public function setOverPackedIndicator(string $overPackedIndicator): self
     {
-        $this->initialized['overPackedIndicator'] = true;
         $this->overPackedIndicator = $overPackedIndicator;
         return $this;
     }
     /**
      * The method of transport by which a shipment is approved to move and the regulations associated with that method.
-     * 
+     *
      * Only required when the CommodityRegulatedLevelCode is FR or LQ.  Valid entries include: GND, CAO, and PAX.
      *
      * @return string
@@ -170,30 +169,28 @@ class AcceptanceAuditPreCheckShipmentPackage extends \ArrayObject
         return $this->transportationMode;
     }
     /**
-    * The method of transport by which a shipment is approved to move and the regulations associated with that method.  
-    
-    Only required when the CommodityRegulatedLevelCode is FR or LQ.  Valid entries include: GND, CAO, and PAX.
-    *
-    * @param string $transportationMode
-    *
-    * @return self
-    */
+     * The method of transport by which a shipment is approved to move and the regulations associated with that method.
+     *
+     * Only required when the CommodityRegulatedLevelCode is FR or LQ.  Valid entries include: GND, CAO, and PAX.
+     *
+     * @param string $transportationMode
+     *
+     * @return self
+     */
     public function setTransportationMode(string $transportationMode): self
     {
-        $this->initialized['transportationMode'] = true;
         $this->transportationMode = $transportationMode;
         return $this;
     }
     /**
      * 24 Hour Emergency Phone Number of the shipper.
-     * 
+     *
      * Valid values for this field are (0) through (9) with trailing blanks.
-     * 
+     *
      * For numbers within the U.S., the layout is 1, area code, 7-digit number. For all other countries or territories the layout is country or territory code, area code, number.  The Emergency Phone Number can only include the following allowable characters
      * “period “.”, dash “-“, plus sign “+” and conventional parentheses “(“ and “)”, “EXT or OPT”
-     * 
+     *
      * Required when (TDG regulation set and CommodityRegulatedLevelCode = FR)
-     * 
      *
      * @return string
      */
@@ -202,29 +199,27 @@ class AcceptanceAuditPreCheckShipmentPackage extends \ArrayObject
         return $this->emergencyPhone;
     }
     /**
-    * 24 Hour Emergency Phone Number of the shipper. 
-    
-    Valid values for this field are (0) through (9) with trailing blanks. 
-    
-    For numbers within the U.S., the layout is 1, area code, 7-digit number. For all other countries or territories the layout is country or territory code, area code, number.  The Emergency Phone Number can only include the following allowable characters  
-    “period “.”, dash “-“, plus sign “+” and conventional parentheses “(“ and “)”, “EXT or OPT”
-    
-    Required when (TDG regulation set and CommodityRegulatedLevelCode = FR)
-    
-    *
-    * @param string $emergencyPhone
-    *
-    * @return self
-    */
+     * 24 Hour Emergency Phone Number of the shipper.
+     *
+     * Valid values for this field are (0) through (9) with trailing blanks.
+     *
+     * For numbers within the U.S., the layout is 1, area code, 7-digit number. For all other countries or territories the layout is country or territory code, area code, number.  The Emergency Phone Number can only include the following allowable characters
+     * “period “.”, dash “-“, plus sign “+” and conventional parentheses “(“ and “)”, “EXT or OPT”
+     *
+     * Required when (TDG regulation set and CommodityRegulatedLevelCode = FR)
+     *
+     * @param string $emergencyPhone
+     *
+     * @return self
+     */
     public function setEmergencyPhone(string $emergencyPhone): self
     {
-        $this->initialized['emergencyPhone'] = true;
         $this->emergencyPhone = $emergencyPhone;
         return $this;
     }
     /**
      * The emergency information, contact name and/or contract number, required to be communicated when a call is placed to the EmergencyPhone.
-     * 
+     *
      * The information is required if there is a value in the EmergencyPhone field above and the shipment is with a US50 or PR origin and/or destination and the RegulationSet is IATA.
      *
      * @return string
@@ -234,17 +229,16 @@ class AcceptanceAuditPreCheckShipmentPackage extends \ArrayObject
         return $this->emergencyContact;
     }
     /**
-    * The emergency information, contact name and/or contract number, required to be communicated when a call is placed to the EmergencyPhone.
-    
-    The information is required if there is a value in the EmergencyPhone field above and the shipment is with a US50 or PR origin and/or destination and the RegulationSet is IATA.
-    *
-    * @param string $emergencyContact
-    *
-    * @return self
-    */
+     * The emergency information, contact name and/or contract number, required to be communicated when a call is placed to the EmergencyPhone.
+     *
+     * The information is required if there is a value in the EmergencyPhone field above and the shipment is with a US50 or PR origin and/or destination and the RegulationSet is IATA.
+     *
+     * @param string $emergencyContact
+     *
+     * @return self
+     */
     public function setEmergencyContact(string $emergencyContact): self
     {
-        $this->initialized['emergencyContact'] = true;
         $this->emergencyContact = $emergencyContact;
         return $this;
     }
@@ -262,7 +256,6 @@ class AcceptanceAuditPreCheckShipmentPackage extends \ArrayObject
      */
     public function setChemicalRecord(array $chemicalRecord): self
     {
-        $this->initialized['chemicalRecord'] = true;
         $this->chemicalRecord = $chemicalRecord;
         return $this;
     }

@@ -27,18 +27,18 @@ class PAPERLESSDOCUMENTDeleteResponseWrapperNormalizer implements DenormalizerIn
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\PAPERLESSDOCUMENTDeleteResponseWrapper();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\PAPERLESSDOCUMENTDeleteResponseWrapper();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('DeleteResponse', $data)) {
-            $object->setDeleteResponse($this->denormalizer->denormalize($data['DeleteResponse'], \ShipStream\Ups\Api\Model\DeleteResponse::class, 'json', $context));
+            $object->deleteResponse = $this->denormalizer->denormalize($data['DeleteResponse'], \ShipStream\Ups\Api\Model\DeleteResponse::class, 'json', $context);
             unset($data['DeleteResponse']);
         }
         foreach ($data as $key => $value) {
@@ -51,8 +51,9 @@ class PAPERLESSDOCUMENTDeleteResponseWrapperNormalizer implements DenormalizerIn
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['DeleteResponse'] = $this->normalizer->normalize($data->getDeleteResponse(), 'json', $context);
-        foreach ($data as $key => $value) {
+        $normalized = $data->deleteResponse === null ? null : $this->normalizer->normalize($data->deleteResponse, 'json', $context);
+        $dataArray['DeleteResponse'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

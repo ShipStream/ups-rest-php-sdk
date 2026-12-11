@@ -2,22 +2,25 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class OriginActivityLocation extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class OriginActivityLocation implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Information that specifies a physical location where package delivery activity occurs.
      *
      * @var ActivityLocationAddressArtifactFormat
      */
-    protected $addressArtifactFormat;
+    public ActivityLocationAddressArtifactFormat $addressArtifactFormat;
+    public function definedProperties(): array
+    {
+        return ['addressArtifactFormat' => 'AddressArtifactFormat'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Information that specifies a physical location where package delivery activity occurs.
      *
@@ -36,7 +39,6 @@ class OriginActivityLocation extends \ArrayObject
      */
     public function setAddressArtifactFormat(ActivityLocationAddressArtifactFormat $addressArtifactFormat): self
     {
-        $this->initialized['addressArtifactFormat'] = true;
         $this->addressArtifactFormat = $addressArtifactFormat;
         return $this;
     }

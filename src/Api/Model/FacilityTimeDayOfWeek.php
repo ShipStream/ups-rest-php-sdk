@@ -2,34 +2,29 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class FacilityTimeDayOfWeek extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class FacilityTimeDayOfWeek implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Day of the week. Mon-Sun
      *
      * @var string
      */
-    protected $day;
+    public string $day;
     /**
      * Earliest time that a customer can drop-off a package.
      *
      * @var string
      */
-    protected $earliestDropOfforPickup;
+    public string $earliestDropOfforPickup;
     /**
      * Latest time that a customer can drop-off a package.
      *
      * @var string
      */
-    protected $latestDropOfforPickup;
+    public string $latestDropOfforPickup;
     /**
      * Facility Open Hours. The latest local open time. Format: HHmm
      * - Hour: 0-23
@@ -37,7 +32,7 @@ class FacilityTimeDayOfWeek extends \ArrayObject
      *
      * @var string
      */
-    protected $openHours;
+    public string $openHours;
     /**
      * Facility Close Hours. The latest local close time. Format: HHmm
      * - Hour: 0-23
@@ -45,19 +40,27 @@ class FacilityTimeDayOfWeek extends \ArrayObject
      *
      * @var string
      */
-    protected $closeHours;
+    public string $closeHours;
     /**
      * Time required by the facility to prepare your shipment for movement
      *
      * @var string
      */
-    protected $prepTime;
+    public string $prepTime;
     /**
      * Cut-off time for drop off that day.
      *
      * @var string
      */
-    protected $lastDrop;
+    public string $lastDrop;
+    public function definedProperties(): array
+    {
+        return ['day' => 'Day', 'earliestDropOfforPickup' => 'EarliestDropOfforPickup', 'latestDropOfforPickup' => 'LatestDropOfforPickup', 'openHours' => 'OpenHours', 'closeHours' => 'CloseHours', 'prepTime' => 'PrepTime', 'lastDrop' => 'LastDrop'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Day of the week. Mon-Sun
      *
@@ -76,7 +79,6 @@ class FacilityTimeDayOfWeek extends \ArrayObject
      */
     public function setDay(string $day): self
     {
-        $this->initialized['day'] = true;
         $this->day = $day;
         return $this;
     }
@@ -98,7 +100,6 @@ class FacilityTimeDayOfWeek extends \ArrayObject
      */
     public function setEarliestDropOfforPickup(string $earliestDropOfforPickup): self
     {
-        $this->initialized['earliestDropOfforPickup'] = true;
         $this->earliestDropOfforPickup = $earliestDropOfforPickup;
         return $this;
     }
@@ -120,7 +121,6 @@ class FacilityTimeDayOfWeek extends \ArrayObject
      */
     public function setLatestDropOfforPickup(string $latestDropOfforPickup): self
     {
-        $this->initialized['latestDropOfforPickup'] = true;
         $this->latestDropOfforPickup = $latestDropOfforPickup;
         return $this;
     }
@@ -136,17 +136,16 @@ class FacilityTimeDayOfWeek extends \ArrayObject
         return $this->openHours;
     }
     /**
-    * Facility Open Hours. The latest local open time. Format: HHmm
-    - Hour: 0-23
-    - Minute: 0-59
-    *
-    * @param string $openHours
-    *
-    * @return self
-    */
+     * Facility Open Hours. The latest local open time. Format: HHmm
+     * - Hour: 0-23
+     * - Minute: 0-59
+     *
+     * @param string $openHours
+     *
+     * @return self
+     */
     public function setOpenHours(string $openHours): self
     {
-        $this->initialized['openHours'] = true;
         $this->openHours = $openHours;
         return $this;
     }
@@ -162,17 +161,16 @@ class FacilityTimeDayOfWeek extends \ArrayObject
         return $this->closeHours;
     }
     /**
-    * Facility Close Hours. The latest local close time. Format: HHmm
-    - Hour: 0-23
-    - Minute: 0-59
-    *
-    * @param string $closeHours
-    *
-    * @return self
-    */
+     * Facility Close Hours. The latest local close time. Format: HHmm
+     * - Hour: 0-23
+     * - Minute: 0-59
+     *
+     * @param string $closeHours
+     *
+     * @return self
+     */
     public function setCloseHours(string $closeHours): self
     {
-        $this->initialized['closeHours'] = true;
         $this->closeHours = $closeHours;
         return $this;
     }
@@ -194,7 +192,6 @@ class FacilityTimeDayOfWeek extends \ArrayObject
      */
     public function setPrepTime(string $prepTime): self
     {
-        $this->initialized['prepTime'] = true;
         $this->prepTime = $prepTime;
         return $this;
     }
@@ -216,7 +213,6 @@ class FacilityTimeDayOfWeek extends \ArrayObject
      */
     public function setLastDrop(string $lastDrop): self
     {
-        $this->initialized['lastDrop'] = true;
         $this->lastDrop = $lastDrop;
         return $this;
     }

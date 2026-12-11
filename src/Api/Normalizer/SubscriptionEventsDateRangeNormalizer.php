@@ -27,22 +27,22 @@ class SubscriptionEventsDateRangeNormalizer implements DenormalizerInterface, No
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\SubscriptionEventsDateRange();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\SubscriptionEventsDateRange();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('BeginDate', $data)) {
-            $object->setBeginDate($data['BeginDate']);
+            $object->beginDate = $data['BeginDate'];
             unset($data['BeginDate']);
         }
         if (\array_key_exists('EndDate', $data)) {
-            $object->setEndDate($data['EndDate']);
+            $object->endDate = $data['EndDate'];
             unset($data['EndDate']);
         }
         foreach ($data as $key => $value) {
@@ -55,11 +55,11 @@ class SubscriptionEventsDateRangeNormalizer implements DenormalizerInterface, No
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['BeginDate'] = $data->getBeginDate();
-        if ($data->isInitialized('endDate') && null !== $data->getEndDate()) {
-            $dataArray['EndDate'] = $data->getEndDate();
+        $dataArray['BeginDate'] = $data->beginDate;
+        if (array_key_exists('endDate', get_object_vars($data)) && null !== ($data->endDate ?? null)) {
+            $dataArray['EndDate'] = $data->endDate;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

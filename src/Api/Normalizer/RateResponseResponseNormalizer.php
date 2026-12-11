@@ -27,18 +27,18 @@ class RateResponseResponseNormalizer implements DenormalizerInterface, Normalize
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\RateResponseResponse();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\RateResponseResponse();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('ResponseStatus', $data)) {
-            $object->setResponseStatus($this->denormalizer->denormalize($data['ResponseStatus'], \ShipStream\Ups\Api\Model\ResponseResponseStatus::class, 'json', $context));
+            $object->responseStatus = $this->denormalizer->denormalize($data['ResponseStatus'], \ShipStream\Ups\Api\Model\ResponseResponseStatus::class, 'json', $context);
             unset($data['ResponseStatus']);
         }
         if (\array_key_exists('Alert', $data)) {
@@ -46,7 +46,7 @@ class RateResponseResponseNormalizer implements DenormalizerInterface, Normalize
             foreach ($data['Alert'] as $value) {
                 $values[] = $this->denormalizer->denormalize($value, \ShipStream\Ups\Api\Model\ResponseAlert::class, 'json', $context);
             }
-            $object->setAlert($values);
+            $object->alert = $values;
             unset($data['Alert']);
         }
         if (\array_key_exists('AlertDetail', $data)) {
@@ -54,11 +54,11 @@ class RateResponseResponseNormalizer implements DenormalizerInterface, Normalize
             foreach ($data['AlertDetail'] as $value_1) {
                 $values_1[] = $this->denormalizer->denormalize($value_1, \ShipStream\Ups\Api\Model\ResponseAlertDetail::class, 'json', $context);
             }
-            $object->setAlertDetail($values_1);
+            $object->alertDetail = $values_1;
             unset($data['AlertDetail']);
         }
         if (\array_key_exists('TransactionReference', $data)) {
-            $object->setTransactionReference($this->denormalizer->denormalize($data['TransactionReference'], \ShipStream\Ups\Api\Model\ResponseTransactionReference::class, 'json', $context));
+            $object->transactionReference = $this->denormalizer->denormalize($data['TransactionReference'], \ShipStream\Ups\Api\Model\ResponseTransactionReference::class, 'json', $context);
             unset($data['TransactionReference']);
         }
         foreach ($data as $key => $value_2) {
@@ -71,25 +71,29 @@ class RateResponseResponseNormalizer implements DenormalizerInterface, Normalize
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['ResponseStatus'] = $this->normalizer->normalize($data->getResponseStatus(), 'json', $context);
-        if ($data->isInitialized('alert') && null !== $data->getAlert()) {
+        $normalized = $data->responseStatus === null ? null : $this->normalizer->normalize($data->responseStatus, 'json', $context);
+        $dataArray['ResponseStatus'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
+        if (array_key_exists('alert', get_object_vars($data)) && null !== ($data->alert ?? null)) {
             $values = [];
-            foreach ($data->getAlert() as $value) {
-                $values[] = $this->normalizer->normalize($value, 'json', $context);
+            foreach ($data->alert as $value) {
+                $normalized_1 = $value === null ? null : $this->normalizer->normalize($value, 'json', $context);
+                $values[] = \is_iterable($normalized_1) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
             }
             $dataArray['Alert'] = $values;
         }
-        if ($data->isInitialized('alertDetail') && null !== $data->getAlertDetail()) {
+        if (array_key_exists('alertDetail', get_object_vars($data)) && null !== ($data->alertDetail ?? null)) {
             $values_1 = [];
-            foreach ($data->getAlertDetail() as $value_1) {
-                $values_1[] = $this->normalizer->normalize($value_1, 'json', $context);
+            foreach ($data->alertDetail as $value_1) {
+                $normalized_2 = $value_1 === null ? null : $this->normalizer->normalize($value_1, 'json', $context);
+                $values_1[] = \is_iterable($normalized_2) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_2) : $normalized_2;
             }
             $dataArray['AlertDetail'] = $values_1;
         }
-        if ($data->isInitialized('transactionReference') && null !== $data->getTransactionReference()) {
-            $dataArray['TransactionReference'] = $this->normalizer->normalize($data->getTransactionReference(), 'json', $context);
+        if (array_key_exists('transactionReference', get_object_vars($data)) && null !== ($data->transactionReference ?? null)) {
+            $normalized_3 = $this->normalizer->normalize($data->transactionReference, 'json', $context);
+            $dataArray['TransactionReference'] = \is_iterable($normalized_3) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_3) : $normalized_3;
         }
-        foreach ($data as $key => $value_2) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_2) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value_2;
             }

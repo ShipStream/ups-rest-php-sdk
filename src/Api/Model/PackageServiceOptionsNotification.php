@@ -2,16 +2,11 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class PackageServiceOptionsNotification extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class PackageServiceOptionsNotification implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Notification Code.  Valid values:
      * 3 - Receiver Return Notification
@@ -22,13 +17,21 @@ class PackageServiceOptionsNotification extends \ArrayObject
      *
      * @var string
      */
-    protected $notificationCode;
+    public string $notificationCode;
     /**
      * Container for the e-mail message.
      *
      * @var PackageServiceOptionsNotificationEMail
      */
-    protected $eMail;
+    public PackageServiceOptionsNotificationEMail $eMail;
+    public function definedProperties(): array
+    {
+        return ['notificationCode' => 'NotificationCode', 'eMail' => 'EMail'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Notification Code.  Valid values:
      * 3 - Receiver Return Notification
@@ -44,20 +47,19 @@ class PackageServiceOptionsNotification extends \ArrayObject
         return $this->notificationCode;
     }
     /**
-    * Notification Code.  Valid values:
-    3 - Receiver Return Notification
-    6 - QV Email Notification
-    7 - QV Exception Notification
-    8 - QV Delivery Notification 
-    For Mail Innovations forward shipments, QV Email Notifications are allowed for First Class, Priority Mail, and Expedited Mail Innovation services.
-    *
-    * @param string $notificationCode
-    *
-    * @return self
-    */
+     * Notification Code.  Valid values:
+     * 3 - Receiver Return Notification
+     * 6 - QV Email Notification
+     * 7 - QV Exception Notification
+     * 8 - QV Delivery Notification
+     * For Mail Innovations forward shipments, QV Email Notifications are allowed for First Class, Priority Mail, and Expedited Mail Innovation services.
+     *
+     * @param string $notificationCode
+     *
+     * @return self
+     */
     public function setNotificationCode(string $notificationCode): self
     {
-        $this->initialized['notificationCode'] = true;
         $this->notificationCode = $notificationCode;
         return $this;
     }
@@ -79,7 +81,6 @@ class PackageServiceOptionsNotification extends \ArrayObject
      */
     public function setEMail(PackageServiceOptionsNotificationEMail $eMail): self
     {
-        $this->initialized['eMail'] = true;
         $this->eMail = $eMail;
         return $this;
     }

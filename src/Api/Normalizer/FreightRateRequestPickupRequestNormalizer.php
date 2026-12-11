@@ -27,22 +27,22 @@ class FreightRateRequestPickupRequestNormalizer implements DenormalizerInterface
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\FreightRateRequestPickupRequest();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\FreightRateRequestPickupRequest();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('PickupDate', $data)) {
-            $object->setPickupDate($data['PickupDate']);
+            $object->pickupDate = $data['PickupDate'];
             unset($data['PickupDate']);
         }
         if (\array_key_exists('AdditionalComments', $data)) {
-            $object->setAdditionalComments($data['AdditionalComments']);
+            $object->additionalComments = $data['AdditionalComments'];
             unset($data['AdditionalComments']);
         }
         foreach ($data as $key => $value) {
@@ -55,11 +55,11 @@ class FreightRateRequestPickupRequestNormalizer implements DenormalizerInterface
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['PickupDate'] = $data->getPickupDate();
-        if ($data->isInitialized('additionalComments') && null !== $data->getAdditionalComments()) {
-            $dataArray['AdditionalComments'] = $data->getAdditionalComments();
+        $dataArray['PickupDate'] = $data->pickupDate;
+        if (array_key_exists('additionalComments', get_object_vars($data)) && null !== ($data->additionalComments ?? null)) {
+            $dataArray['AdditionalComments'] = $data->additionalComments;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

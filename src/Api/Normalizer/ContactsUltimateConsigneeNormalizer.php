@@ -27,26 +27,26 @@ class ContactsUltimateConsigneeNormalizer implements DenormalizerInterface, Norm
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\ContactsUltimateConsignee();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\ContactsUltimateConsignee();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('CompanyName', $data)) {
-            $object->setCompanyName($data['CompanyName']);
+            $object->companyName = $data['CompanyName'];
             unset($data['CompanyName']);
         }
         if (\array_key_exists('Address', $data)) {
-            $object->setAddress($this->denormalizer->denormalize($data['Address'], \ShipStream\Ups\Api\Model\UltimateConsigneeAddress::class, 'json', $context));
+            $object->address = $this->denormalizer->denormalize($data['Address'], \ShipStream\Ups\Api\Model\UltimateConsigneeAddress::class, 'json', $context);
             unset($data['Address']);
         }
         if (\array_key_exists('UltimateConsigneeType', $data)) {
-            $object->setUltimateConsigneeType($this->denormalizer->denormalize($data['UltimateConsigneeType'], \ShipStream\Ups\Api\Model\UltimateConsigneeUltimateConsigneeType::class, 'json', $context));
+            $object->ultimateConsigneeType = $this->denormalizer->denormalize($data['UltimateConsigneeType'], \ShipStream\Ups\Api\Model\UltimateConsigneeUltimateConsigneeType::class, 'json', $context);
             unset($data['UltimateConsigneeType']);
         }
         foreach ($data as $key => $value) {
@@ -59,12 +59,14 @@ class ContactsUltimateConsigneeNormalizer implements DenormalizerInterface, Norm
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['CompanyName'] = $data->getCompanyName();
-        $dataArray['Address'] = $this->normalizer->normalize($data->getAddress(), 'json', $context);
-        if ($data->isInitialized('ultimateConsigneeType') && null !== $data->getUltimateConsigneeType()) {
-            $dataArray['UltimateConsigneeType'] = $this->normalizer->normalize($data->getUltimateConsigneeType(), 'json', $context);
+        $dataArray['CompanyName'] = $data->companyName;
+        $normalized = $data->address === null ? null : $this->normalizer->normalize($data->address, 'json', $context);
+        $dataArray['Address'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
+        if (array_key_exists('ultimateConsigneeType', get_object_vars($data)) && null !== ($data->ultimateConsigneeType ?? null)) {
+            $normalized_1 = $this->normalizer->normalize($data->ultimateConsigneeType, 'json', $context);
+            $dataArray['UltimateConsigneeType'] = \is_iterable($normalized_1) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

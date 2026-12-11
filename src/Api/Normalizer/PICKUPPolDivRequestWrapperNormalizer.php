@@ -27,18 +27,18 @@ class PICKUPPolDivRequestWrapperNormalizer implements DenormalizerInterface, Nor
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\PICKUPPolDivRequestWrapper();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\PICKUPPolDivRequestWrapper();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('PickupGetPoliticalDivision1ListRequest', $data)) {
-            $object->setPickupGetPoliticalDivision1ListRequest($this->denormalizer->denormalize($data['PickupGetPoliticalDivision1ListRequest'], \ShipStream\Ups\Api\Model\PickupGetPoliticalDivision1ListRequest::class, 'json', $context));
+            $object->pickupGetPoliticalDivision1ListRequest = $this->denormalizer->denormalize($data['PickupGetPoliticalDivision1ListRequest'], \ShipStream\Ups\Api\Model\PickupGetPoliticalDivision1ListRequest::class, 'json', $context);
             unset($data['PickupGetPoliticalDivision1ListRequest']);
         }
         foreach ($data as $key => $value) {
@@ -51,8 +51,9 @@ class PICKUPPolDivRequestWrapperNormalizer implements DenormalizerInterface, Nor
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['PickupGetPoliticalDivision1ListRequest'] = $this->normalizer->normalize($data->getPickupGetPoliticalDivision1ListRequest(), 'json', $context);
-        foreach ($data as $key => $value) {
+        $normalized = $data->pickupGetPoliticalDivision1ListRequest === null ? null : $this->normalizer->normalize($data->pickupGetPoliticalDivision1ListRequest, 'json', $context);
+        $dataArray['PickupGetPoliticalDivision1ListRequest'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

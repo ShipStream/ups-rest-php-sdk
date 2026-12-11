@@ -2,26 +2,29 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class ChemicalReferenceDataResponse extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class ChemicalReferenceDataResponse implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Contains Dangerous Goods Utility Chemical Reference Data response components.
      *
      * @var ChemicalReferenceDataResponseResponse
      */
-    protected $response;
+    public ChemicalReferenceDataResponseResponse $response;
     /**
      * @var list<ChemicalReferenceDataResponseChemicalData>
      */
-    protected $chemicalData;
+    public array $chemicalData;
+    public function definedProperties(): array
+    {
+        return ['response' => 'Response', 'chemicalData' => 'ChemicalData'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Contains Dangerous Goods Utility Chemical Reference Data response components.
      *
@@ -40,7 +43,6 @@ class ChemicalReferenceDataResponse extends \ArrayObject
      */
     public function setResponse(ChemicalReferenceDataResponseResponse $response): self
     {
-        $this->initialized['response'] = true;
         $this->response = $response;
         return $this;
     }
@@ -58,7 +60,6 @@ class ChemicalReferenceDataResponse extends \ArrayObject
      */
     public function setChemicalData(array $chemicalData): self
     {
-        $this->initialized['chemicalData'] = true;
         $this->chemicalData = $chemicalData;
         return $this;
     }

@@ -27,58 +27,63 @@ class XAVResponseNormalizer implements DenormalizerInterface, NormalizerInterfac
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\XAVResponse();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\XAVResponse();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('Response', $data)) {
-            $object->setResponse($this->denormalizer->denormalize($data['Response'], \ShipStream\Ups\Api\Model\XAVResponseResponse::class, 'json', $context));
+            $object->response = $this->denormalizer->denormalize($data['Response'], \ShipStream\Ups\Api\Model\XAVResponseResponse::class, 'json', $context);
             unset($data['Response']);
         }
         if (\array_key_exists('ValidAddressIndicator', $data) && $data['ValidAddressIndicator'] !== null) {
-            $object->setValidAddressIndicator($data['ValidAddressIndicator']);
+            $object->validAddressIndicator = $data['ValidAddressIndicator'];
             unset($data['ValidAddressIndicator']);
         }
-        elseif (\array_key_exists('ValidAddressIndicator', $data) && $data['ValidAddressIndicator'] === null) {
-            $object->setValidAddressIndicator(null);
+        elseif (\array_key_exists('ValidAddressIndicator', $data)) {
+            $object->validAddressIndicator = null;
+            unset($data['ValidAddressIndicator']);
         }
         if (\array_key_exists('AmbiguousAddressIndicator', $data) && $data['AmbiguousAddressIndicator'] !== null) {
-            $object->setAmbiguousAddressIndicator($data['AmbiguousAddressIndicator']);
+            $object->ambiguousAddressIndicator = $data['AmbiguousAddressIndicator'];
             unset($data['AmbiguousAddressIndicator']);
         }
-        elseif (\array_key_exists('AmbiguousAddressIndicator', $data) && $data['AmbiguousAddressIndicator'] === null) {
-            $object->setAmbiguousAddressIndicator(null);
+        elseif (\array_key_exists('AmbiguousAddressIndicator', $data)) {
+            $object->ambiguousAddressIndicator = null;
+            unset($data['AmbiguousAddressIndicator']);
         }
         if (\array_key_exists('NoCandidatesIndicator', $data) && $data['NoCandidatesIndicator'] !== null) {
-            $object->setNoCandidatesIndicator($data['NoCandidatesIndicator']);
+            $object->noCandidatesIndicator = $data['NoCandidatesIndicator'];
             unset($data['NoCandidatesIndicator']);
         }
-        elseif (\array_key_exists('NoCandidatesIndicator', $data) && $data['NoCandidatesIndicator'] === null) {
-            $object->setNoCandidatesIndicator(null);
+        elseif (\array_key_exists('NoCandidatesIndicator', $data)) {
+            $object->noCandidatesIndicator = null;
+            unset($data['NoCandidatesIndicator']);
         }
         if (\array_key_exists('AddressClassification', $data) && $data['AddressClassification'] !== null) {
-            $object->setAddressClassification($this->denormalizer->denormalize($data['AddressClassification'], \ShipStream\Ups\Api\Model\XAVResponseAddressClassification::class, 'json', $context));
+            $object->addressClassification = $this->denormalizer->denormalize($data['AddressClassification'], \ShipStream\Ups\Api\Model\XAVResponseAddressClassification::class, 'json', $context);
             unset($data['AddressClassification']);
         }
-        elseif (\array_key_exists('AddressClassification', $data) && $data['AddressClassification'] === null) {
-            $object->setAddressClassification(null);
+        elseif (\array_key_exists('AddressClassification', $data)) {
+            $object->addressClassification = null;
+            unset($data['AddressClassification']);
         }
         if (\array_key_exists('Candidate', $data) && $data['Candidate'] !== null) {
             $values = [];
             foreach ($data['Candidate'] as $value) {
                 $values[] = $this->denormalizer->denormalize($value, \ShipStream\Ups\Api\Model\XAVResponseCandidate::class, 'json', $context);
             }
-            $object->setCandidate($values);
+            $object->candidate = $values;
             unset($data['Candidate']);
         }
-        elseif (\array_key_exists('Candidate', $data) && $data['Candidate'] === null) {
-            $object->setCandidate(null);
+        elseif (\array_key_exists('Candidate', $data)) {
+            $object->candidate = null;
+            unset($data['Candidate']);
         }
         foreach ($data as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
@@ -90,27 +95,30 @@ class XAVResponseNormalizer implements DenormalizerInterface, NormalizerInterfac
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['Response'] = $this->normalizer->normalize($data->getResponse(), 'json', $context);
-        if ($data->isInitialized('validAddressIndicator')) {
-            $dataArray['ValidAddressIndicator'] = $data->getValidAddressIndicator();
+        $normalized = $data->response === null ? null : $this->normalizer->normalize($data->response, 'json', $context);
+        $dataArray['Response'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
+        if (array_key_exists('validAddressIndicator', get_object_vars($data)) && null !== ($data->validAddressIndicator ?? null)) {
+            $dataArray['ValidAddressIndicator'] = $data->validAddressIndicator;
         }
-        if ($data->isInitialized('ambiguousAddressIndicator')) {
-            $dataArray['AmbiguousAddressIndicator'] = $data->getAmbiguousAddressIndicator();
+        if (array_key_exists('ambiguousAddressIndicator', get_object_vars($data)) && null !== ($data->ambiguousAddressIndicator ?? null)) {
+            $dataArray['AmbiguousAddressIndicator'] = $data->ambiguousAddressIndicator;
         }
-        if ($data->isInitialized('noCandidatesIndicator')) {
-            $dataArray['NoCandidatesIndicator'] = $data->getNoCandidatesIndicator();
+        if (array_key_exists('noCandidatesIndicator', get_object_vars($data)) && null !== ($data->noCandidatesIndicator ?? null)) {
+            $dataArray['NoCandidatesIndicator'] = $data->noCandidatesIndicator;
         }
-        if ($data->isInitialized('addressClassification')) {
-            $dataArray['AddressClassification'] = $this->normalizer->normalize($data->getAddressClassification(), 'json', $context);
+        if (array_key_exists('addressClassification', get_object_vars($data)) && null !== ($data->addressClassification ?? null)) {
+            $normalized_1 = $this->normalizer->normalize($data->addressClassification, 'json', $context);
+            $dataArray['AddressClassification'] = \is_iterable($normalized_1) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
-        if ($data->isInitialized('candidate')) {
+        if (array_key_exists('candidate', get_object_vars($data)) && null !== ($data->candidate ?? null)) {
             $values = [];
-            foreach ($data->getCandidate() as $value) {
-                $values[] = $this->normalizer->normalize($value, 'json', $context);
+            foreach ($data->candidate as $value) {
+                $normalized_2 = $value === null ? null : $this->normalizer->normalize($value, 'json', $context);
+                $values[] = \is_iterable($normalized_2) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_2) : $normalized_2;
             }
             $dataArray['Candidate'] = $values;
         }
-        foreach ($data as $key => $value_1) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value_1;
             }

@@ -2,22 +2,25 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class FREIGHTPICKUPCANCELRequestWrapper extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class FREIGHTPICKUPCANCELRequestWrapper implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * FreightCancelPickupRequest container.
      *
      * @var FreightCancelPickupRequest
      */
-    protected $freightCancelPickupRequest;
+    public FreightCancelPickupRequest $freightCancelPickupRequest;
+    public function definedProperties(): array
+    {
+        return ['freightCancelPickupRequest' => 'FreightCancelPickupRequest'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * FreightCancelPickupRequest container.
      *
@@ -36,7 +39,6 @@ class FREIGHTPICKUPCANCELRequestWrapper extends \ArrayObject
      */
     public function setFreightCancelPickupRequest(FreightCancelPickupRequest $freightCancelPickupRequest): self
     {
-        $this->initialized['freightCancelPickupRequest'] = true;
         $this->freightCancelPickupRequest = $freightCancelPickupRequest;
         return $this;
     }

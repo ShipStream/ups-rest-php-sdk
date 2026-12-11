@@ -27,90 +27,90 @@ class PackageChemicalRecordNormalizer implements DenormalizerInterface, Normaliz
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\PackageChemicalRecord();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\PackageChemicalRecord();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('ChemicalRecordIdentifier', $data)) {
-            $object->setChemicalRecordIdentifier($data['ChemicalRecordIdentifier']);
+            $object->chemicalRecordIdentifier = $data['ChemicalRecordIdentifier'];
             unset($data['ChemicalRecordIdentifier']);
         }
         if (\array_key_exists('ReportableQuantity', $data)) {
-            $object->setReportableQuantity($data['ReportableQuantity']);
+            $object->reportableQuantity = $data['ReportableQuantity'];
             unset($data['ReportableQuantity']);
         }
         if (\array_key_exists('ClassDivisionNumber', $data)) {
-            $object->setClassDivisionNumber($data['ClassDivisionNumber']);
+            $object->classDivisionNumber = $data['ClassDivisionNumber'];
             unset($data['ClassDivisionNumber']);
         }
         if (\array_key_exists('SubRiskClass', $data)) {
-            $object->setSubRiskClass($data['SubRiskClass']);
+            $object->subRiskClass = $data['SubRiskClass'];
             unset($data['SubRiskClass']);
         }
         if (\array_key_exists('IDNumber', $data)) {
-            $object->setIDNumber($data['IDNumber']);
+            $object->iDNumber = $data['IDNumber'];
             unset($data['IDNumber']);
         }
         if (\array_key_exists('PackagingGroupType', $data)) {
-            $object->setPackagingGroupType($data['PackagingGroupType']);
+            $object->packagingGroupType = $data['PackagingGroupType'];
             unset($data['PackagingGroupType']);
         }
         if (\array_key_exists('Quantity', $data)) {
-            $object->setQuantity($data['Quantity']);
+            $object->quantity = $data['Quantity'];
             unset($data['Quantity']);
         }
         if (\array_key_exists('UOM', $data)) {
-            $object->setUOM($data['UOM']);
+            $object->uOM = $data['UOM'];
             unset($data['UOM']);
         }
         if (\array_key_exists('PackagingInstructionCode', $data)) {
-            $object->setPackagingInstructionCode($data['PackagingInstructionCode']);
+            $object->packagingInstructionCode = $data['PackagingInstructionCode'];
             unset($data['PackagingInstructionCode']);
         }
         if (\array_key_exists('ProperShippingName', $data)) {
-            $object->setProperShippingName($data['ProperShippingName']);
+            $object->properShippingName = $data['ProperShippingName'];
             unset($data['ProperShippingName']);
         }
         if (\array_key_exists('TechnicalName', $data)) {
-            $object->setTechnicalName($data['TechnicalName']);
+            $object->technicalName = $data['TechnicalName'];
             unset($data['TechnicalName']);
         }
         if (\array_key_exists('AdditionalDescription', $data)) {
-            $object->setAdditionalDescription($data['AdditionalDescription']);
+            $object->additionalDescription = $data['AdditionalDescription'];
             unset($data['AdditionalDescription']);
         }
         if (\array_key_exists('PackagingType', $data)) {
-            $object->setPackagingType($data['PackagingType']);
+            $object->packagingType = $data['PackagingType'];
             unset($data['PackagingType']);
         }
         if (\array_key_exists('HazardLabelRequired', $data)) {
-            $object->setHazardLabelRequired($data['HazardLabelRequired']);
+            $object->hazardLabelRequired = $data['HazardLabelRequired'];
             unset($data['HazardLabelRequired']);
         }
         if (\array_key_exists('PackagingTypeQuantity', $data)) {
-            $object->setPackagingTypeQuantity($data['PackagingTypeQuantity']);
+            $object->packagingTypeQuantity = $data['PackagingTypeQuantity'];
             unset($data['PackagingTypeQuantity']);
         }
         if (\array_key_exists('CommodityRegulatedLevelCode', $data)) {
-            $object->setCommodityRegulatedLevelCode($data['CommodityRegulatedLevelCode']);
+            $object->commodityRegulatedLevelCode = $data['CommodityRegulatedLevelCode'];
             unset($data['CommodityRegulatedLevelCode']);
         }
         if (\array_key_exists('TransportCategory', $data)) {
-            $object->setTransportCategory($data['TransportCategory']);
+            $object->transportCategory = $data['TransportCategory'];
             unset($data['TransportCategory']);
         }
         if (\array_key_exists('TunnelRestrictionCode', $data)) {
-            $object->setTunnelRestrictionCode($data['TunnelRestrictionCode']);
+            $object->tunnelRestrictionCode = $data['TunnelRestrictionCode'];
             unset($data['TunnelRestrictionCode']);
         }
         if (\array_key_exists('AllPackedInOneIndicator', $data)) {
-            $object->setAllPackedInOneIndicator($data['AllPackedInOneIndicator']);
+            $object->allPackedInOneIndicator = $data['AllPackedInOneIndicator'];
             unset($data['AllPackedInOneIndicator']);
         }
         foreach ($data as $key => $value) {
@@ -123,60 +123,60 @@ class PackageChemicalRecordNormalizer implements DenormalizerInterface, Normaliz
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['ChemicalRecordIdentifier'] = $data->getChemicalRecordIdentifier();
-        if ($data->isInitialized('reportableQuantity') && null !== $data->getReportableQuantity()) {
-            $dataArray['ReportableQuantity'] = $data->getReportableQuantity();
+        $dataArray['ChemicalRecordIdentifier'] = $data->chemicalRecordIdentifier;
+        if (array_key_exists('reportableQuantity', get_object_vars($data)) && null !== ($data->reportableQuantity ?? null)) {
+            $dataArray['ReportableQuantity'] = $data->reportableQuantity;
         }
-        if ($data->isInitialized('classDivisionNumber') && null !== $data->getClassDivisionNumber()) {
-            $dataArray['ClassDivisionNumber'] = $data->getClassDivisionNumber();
+        if (array_key_exists('classDivisionNumber', get_object_vars($data)) && null !== ($data->classDivisionNumber ?? null)) {
+            $dataArray['ClassDivisionNumber'] = $data->classDivisionNumber;
         }
-        if ($data->isInitialized('subRiskClass') && null !== $data->getSubRiskClass()) {
-            $dataArray['SubRiskClass'] = $data->getSubRiskClass();
+        if (array_key_exists('subRiskClass', get_object_vars($data)) && null !== ($data->subRiskClass ?? null)) {
+            $dataArray['SubRiskClass'] = $data->subRiskClass;
         }
-        if ($data->isInitialized('iDNumber') && null !== $data->getIDNumber()) {
-            $dataArray['IDNumber'] = $data->getIDNumber();
+        if (array_key_exists('iDNumber', get_object_vars($data)) && null !== ($data->iDNumber ?? null)) {
+            $dataArray['IDNumber'] = $data->iDNumber;
         }
-        if ($data->isInitialized('packagingGroupType') && null !== $data->getPackagingGroupType()) {
-            $dataArray['PackagingGroupType'] = $data->getPackagingGroupType();
+        if (array_key_exists('packagingGroupType', get_object_vars($data)) && null !== ($data->packagingGroupType ?? null)) {
+            $dataArray['PackagingGroupType'] = $data->packagingGroupType;
         }
-        if ($data->isInitialized('quantity') && null !== $data->getQuantity()) {
-            $dataArray['Quantity'] = $data->getQuantity();
+        if (array_key_exists('quantity', get_object_vars($data)) && null !== ($data->quantity ?? null)) {
+            $dataArray['Quantity'] = $data->quantity;
         }
-        if ($data->isInitialized('uOM') && null !== $data->getUOM()) {
-            $dataArray['UOM'] = $data->getUOM();
+        if (array_key_exists('uOM', get_object_vars($data)) && null !== ($data->uOM ?? null)) {
+            $dataArray['UOM'] = $data->uOM;
         }
-        if ($data->isInitialized('packagingInstructionCode') && null !== $data->getPackagingInstructionCode()) {
-            $dataArray['PackagingInstructionCode'] = $data->getPackagingInstructionCode();
+        if (array_key_exists('packagingInstructionCode', get_object_vars($data)) && null !== ($data->packagingInstructionCode ?? null)) {
+            $dataArray['PackagingInstructionCode'] = $data->packagingInstructionCode;
         }
-        if ($data->isInitialized('properShippingName') && null !== $data->getProperShippingName()) {
-            $dataArray['ProperShippingName'] = $data->getProperShippingName();
+        if (array_key_exists('properShippingName', get_object_vars($data)) && null !== ($data->properShippingName ?? null)) {
+            $dataArray['ProperShippingName'] = $data->properShippingName;
         }
-        if ($data->isInitialized('technicalName') && null !== $data->getTechnicalName()) {
-            $dataArray['TechnicalName'] = $data->getTechnicalName();
+        if (array_key_exists('technicalName', get_object_vars($data)) && null !== ($data->technicalName ?? null)) {
+            $dataArray['TechnicalName'] = $data->technicalName;
         }
-        if ($data->isInitialized('additionalDescription') && null !== $data->getAdditionalDescription()) {
-            $dataArray['AdditionalDescription'] = $data->getAdditionalDescription();
+        if (array_key_exists('additionalDescription', get_object_vars($data)) && null !== ($data->additionalDescription ?? null)) {
+            $dataArray['AdditionalDescription'] = $data->additionalDescription;
         }
-        if ($data->isInitialized('packagingType') && null !== $data->getPackagingType()) {
-            $dataArray['PackagingType'] = $data->getPackagingType();
+        if (array_key_exists('packagingType', get_object_vars($data)) && null !== ($data->packagingType ?? null)) {
+            $dataArray['PackagingType'] = $data->packagingType;
         }
-        if ($data->isInitialized('hazardLabelRequired') && null !== $data->getHazardLabelRequired()) {
-            $dataArray['HazardLabelRequired'] = $data->getHazardLabelRequired();
+        if (array_key_exists('hazardLabelRequired', get_object_vars($data)) && null !== ($data->hazardLabelRequired ?? null)) {
+            $dataArray['HazardLabelRequired'] = $data->hazardLabelRequired;
         }
-        if ($data->isInitialized('packagingTypeQuantity') && null !== $data->getPackagingTypeQuantity()) {
-            $dataArray['PackagingTypeQuantity'] = $data->getPackagingTypeQuantity();
+        if (array_key_exists('packagingTypeQuantity', get_object_vars($data)) && null !== ($data->packagingTypeQuantity ?? null)) {
+            $dataArray['PackagingTypeQuantity'] = $data->packagingTypeQuantity;
         }
-        $dataArray['CommodityRegulatedLevelCode'] = $data->getCommodityRegulatedLevelCode();
-        if ($data->isInitialized('transportCategory') && null !== $data->getTransportCategory()) {
-            $dataArray['TransportCategory'] = $data->getTransportCategory();
+        $dataArray['CommodityRegulatedLevelCode'] = $data->commodityRegulatedLevelCode;
+        if (array_key_exists('transportCategory', get_object_vars($data)) && null !== ($data->transportCategory ?? null)) {
+            $dataArray['TransportCategory'] = $data->transportCategory;
         }
-        if ($data->isInitialized('tunnelRestrictionCode') && null !== $data->getTunnelRestrictionCode()) {
-            $dataArray['TunnelRestrictionCode'] = $data->getTunnelRestrictionCode();
+        if (array_key_exists('tunnelRestrictionCode', get_object_vars($data)) && null !== ($data->tunnelRestrictionCode ?? null)) {
+            $dataArray['TunnelRestrictionCode'] = $data->tunnelRestrictionCode;
         }
-        if ($data->isInitialized('allPackedInOneIndicator') && null !== $data->getAllPackedInOneIndicator()) {
-            $dataArray['AllPackedInOneIndicator'] = $data->getAllPackedInOneIndicator();
+        if (array_key_exists('allPackedInOneIndicator', get_object_vars($data)) && null !== ($data->allPackedInOneIndicator ?? null)) {
+            $dataArray['AllPackedInOneIndicator'] = $data->allPackedInOneIndicator;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

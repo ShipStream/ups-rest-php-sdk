@@ -2,58 +2,61 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class DropLocationAccessPointInformation extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class DropLocationAccessPointInformation implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * The Public Access Point ID associated with UPS access point.
      *
      * @var string
      */
-    protected $publicAccessPointID;
+    public string $publicAccessPointID;
     /**
      * Image URL associated with UPS access point.
      *
      * @var string
      */
-    protected $imageURL;
+    public string $imageURL;
     /**
      * Container to hold list for business classification.
      *
      * @var AccessPointInformationBusinessClassificationList
      */
-    protected $businessClassificationList;
+    public AccessPointInformationBusinessClassificationList $businessClassificationList;
     /**
      * Container for UPS AccessPoint status.
      *
      * @var AccessPointInformationAccessPointStatus
      */
-    protected $accessPointStatus;
+    public AccessPointInformationAccessPointStatus $accessPointStatus;
     /**
      * Holds the value of facility SLIC of Access Point Location. Not implemented currently. For future use.
      *
      * @var string
      */
-    protected $facilitySLIC;
+    public string $facilitySLIC;
     /**
      * Container to hold the list of private networks.
      *
      * @var AccessPointInformationPrivateNetworkList
      */
-    protected $privateNetworkList;
+    public AccessPointInformationPrivateNetworkList $privateNetworkList;
     /**
      * Container to hold the status of shipping or DRC/DCO availability of a UPS Access Point.
      *
      * @var AccessPointInformationAvailability
      */
-    protected $availability;
+    public AccessPointInformationAvailability $availability;
+    public function definedProperties(): array
+    {
+        return ['publicAccessPointID' => 'PublicAccessPointID', 'imageURL' => 'ImageURL', 'businessClassificationList' => 'BusinessClassificationList', 'accessPointStatus' => 'AccessPointStatus', 'facilitySLIC' => 'FacilitySLIC', 'privateNetworkList' => 'PrivateNetworkList', 'availability' => 'Availability'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * The Public Access Point ID associated with UPS access point.
      *
@@ -72,7 +75,6 @@ class DropLocationAccessPointInformation extends \ArrayObject
      */
     public function setPublicAccessPointID(string $publicAccessPointID): self
     {
-        $this->initialized['publicAccessPointID'] = true;
         $this->publicAccessPointID = $publicAccessPointID;
         return $this;
     }
@@ -94,7 +96,6 @@ class DropLocationAccessPointInformation extends \ArrayObject
      */
     public function setImageURL(string $imageURL): self
     {
-        $this->initialized['imageURL'] = true;
         $this->imageURL = $imageURL;
         return $this;
     }
@@ -116,7 +117,6 @@ class DropLocationAccessPointInformation extends \ArrayObject
      */
     public function setBusinessClassificationList(AccessPointInformationBusinessClassificationList $businessClassificationList): self
     {
-        $this->initialized['businessClassificationList'] = true;
         $this->businessClassificationList = $businessClassificationList;
         return $this;
     }
@@ -138,7 +138,6 @@ class DropLocationAccessPointInformation extends \ArrayObject
      */
     public function setAccessPointStatus(AccessPointInformationAccessPointStatus $accessPointStatus): self
     {
-        $this->initialized['accessPointStatus'] = true;
         $this->accessPointStatus = $accessPointStatus;
         return $this;
     }
@@ -160,7 +159,6 @@ class DropLocationAccessPointInformation extends \ArrayObject
      */
     public function setFacilitySLIC(string $facilitySLIC): self
     {
-        $this->initialized['facilitySLIC'] = true;
         $this->facilitySLIC = $facilitySLIC;
         return $this;
     }
@@ -182,7 +180,6 @@ class DropLocationAccessPointInformation extends \ArrayObject
      */
     public function setPrivateNetworkList(AccessPointInformationPrivateNetworkList $privateNetworkList): self
     {
-        $this->initialized['privateNetworkList'] = true;
         $this->privateNetworkList = $privateNetworkList;
         return $this;
     }
@@ -204,7 +201,6 @@ class DropLocationAccessPointInformation extends \ArrayObject
      */
     public function setAvailability(AccessPointInformationAvailability $availability): self
     {
-        $this->initialized['availability'] = true;
         $this->availability = $availability;
         return $this;
     }

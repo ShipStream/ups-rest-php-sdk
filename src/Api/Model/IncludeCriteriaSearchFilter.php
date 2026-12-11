@@ -2,40 +2,43 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class IncludeCriteriaSearchFilter extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class IncludeCriteriaSearchFilter implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * DCR/DCO Availability indicator for UPS Access Point. Either this indicator is present or not present. Presence indicates a search for access points with DCR. Any data in the element is ignored.
      *
      * @var string
      */
-    protected $dCRIndicator;
+    public string $dCRIndicator;
     /**
      * Shipping Availability indicator for UPS Access Point. Either this indicator is present or not present. Presence indicates a search of access points with shipping availability. Any data in it is ignored.
      *
      * @var string
      */
-    protected $shippingAvailabilityIndicator;
+    public string $shippingAvailabilityIndicator;
     /**
      * Value for the number of days to check for shipping availability from the current day. When this value is present, ShippingAvailabilityIndicator is implied implicitly.
      *
      * @var string
      */
-    protected $shipperPreparationDelay;
+    public string $shipperPreparationDelay;
     /**
      * This contains the distance (in given UnitOfMeasurement) wherin to sort the click and collect access point locations above other access point locations when a UPS Access Point candidate list is obtained in search by address or geocode search.
      *
      * @var string
      */
-    protected $clickAndCollectSortWithDistance;
+    public string $clickAndCollectSortWithDistance;
+    public function definedProperties(): array
+    {
+        return ['dCRIndicator' => 'DCRIndicator', 'shippingAvailabilityIndicator' => 'ShippingAvailabilityIndicator', 'shipperPreparationDelay' => 'ShipperPreparationDelay', 'clickAndCollectSortWithDistance' => 'ClickAndCollectSortWithDistance'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * DCR/DCO Availability indicator for UPS Access Point. Either this indicator is present or not present. Presence indicates a search for access points with DCR. Any data in the element is ignored.
      *
@@ -54,7 +57,6 @@ class IncludeCriteriaSearchFilter extends \ArrayObject
      */
     public function setDCRIndicator(string $dCRIndicator): self
     {
-        $this->initialized['dCRIndicator'] = true;
         $this->dCRIndicator = $dCRIndicator;
         return $this;
     }
@@ -76,7 +78,6 @@ class IncludeCriteriaSearchFilter extends \ArrayObject
      */
     public function setShippingAvailabilityIndicator(string $shippingAvailabilityIndicator): self
     {
-        $this->initialized['shippingAvailabilityIndicator'] = true;
         $this->shippingAvailabilityIndicator = $shippingAvailabilityIndicator;
         return $this;
     }
@@ -98,7 +99,6 @@ class IncludeCriteriaSearchFilter extends \ArrayObject
      */
     public function setShipperPreparationDelay(string $shipperPreparationDelay): self
     {
-        $this->initialized['shipperPreparationDelay'] = true;
         $this->shipperPreparationDelay = $shipperPreparationDelay;
         return $this;
     }
@@ -120,7 +120,6 @@ class IncludeCriteriaSearchFilter extends \ArrayObject
      */
     public function setClickAndCollectSortWithDistance(string $clickAndCollectSortWithDistance): self
     {
-        $this->initialized['clickAndCollectSortWithDistance'] = true;
         $this->clickAndCollectSortWithDistance = $clickAndCollectSortWithDistance;
         return $this;
     }

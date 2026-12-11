@@ -2,28 +2,31 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class ShipmentServiceOptionsAdjustedHeight extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class ShipmentServiceOptionsAdjustedHeight implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Adjusted Height value for the handling unit.
      *
      * @var string
      */
-    protected $value;
+    public string $value;
     /**
      * Unit of Measurement container for the Adjusted height.
      *
      * @var AdjustedHeightUnitOfMeasurement
      */
-    protected $unitOfMeasurement;
+    public AdjustedHeightUnitOfMeasurement $unitOfMeasurement;
+    public function definedProperties(): array
+    {
+        return ['value' => 'Value', 'unitOfMeasurement' => 'UnitOfMeasurement'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Adjusted Height value for the handling unit.
      *
@@ -42,7 +45,6 @@ class ShipmentServiceOptionsAdjustedHeight extends \ArrayObject
      */
     public function setValue(string $value): self
     {
-        $this->initialized['value'] = true;
         $this->value = $value;
         return $this;
     }
@@ -64,7 +66,6 @@ class ShipmentServiceOptionsAdjustedHeight extends \ArrayObject
      */
     public function setUnitOfMeasurement(AdjustedHeightUnitOfMeasurement $unitOfMeasurement): self
     {
-        $this->initialized['unitOfMeasurement'] = true;
         $this->unitOfMeasurement = $unitOfMeasurement;
         return $this;
     }

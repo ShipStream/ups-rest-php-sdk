@@ -2,40 +2,35 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class LandedCostRequestShipment extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class LandedCostRequestShipment implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Specifies the Shipment ID in the Landed Cost quote. It is an arbitrary string provided by the user of the API and will be  returned with the Landed Cost Quote to indicate which shipment the tariffs apply to. There are similar IDs associated with the Product and Order objects.
      *
      * @var string
      */
-    protected $id;
+    public string $id;
     /**
      * Specifies the Import/Ship-To/Destination/Final country of the shipment. Please check country list in the Appendix.
      *
      * @var string
      */
-    protected $importCountryCode;
+    public string $importCountryCode;
     /**
      * Province/State is supported only for a few countries such as Mexico, Canada, etc. Please check Province list in the Appendix
      *
      * @var string
      */
-    protected $importProvince;
+    public string $importProvince;
     /**
      * Defaults to current date if not provided. Date format: YYYY-MM-DD.
      *
      * @var string
      */
-    protected $shipDate;
+    public string $shipDate;
     /**
      * Supported Incoterm Values:
      * 1. CFR - Cost & Freight
@@ -53,7 +48,7 @@ class LandedCostRequestShipment extends \ArrayObject
      *
      * @var string
      */
-    protected $incoterms = 'FOB';
+    public string $incoterms = 'FOB';
     /**
      * Specifies the export/ship-from/origin country of the shipment. Please check country List in the Appendix section.
      * 
@@ -61,7 +56,7 @@ class LandedCostRequestShipment extends \ArrayObject
      *
      * @var string
      */
-    protected $exportCountryCode;
+    public string $exportCountryCode;
     /**
      * The modes of transportation (in upper case).
      * Supported Values:
@@ -78,7 +73,7 @@ class LandedCostRequestShipment extends \ArrayObject
      *
      * @var string
      */
-    protected $transModes;
+    public string $transModes;
     /**
      * Specifies the Freight charge or transport costs, which are used for tariff calculations. Landed cost result might have some dependency on the freight charges in some countries. Therefore, freight amount should be always provided for accurate Landed Cost result.
      * 
@@ -88,7 +83,7 @@ class LandedCostRequestShipment extends \ArrayObject
      *
      * @var float
      */
-    protected $transportCost;
+    public float $transportCost;
     /**
      * Specifies the shipment type such as Gift, Document, Commercial (Sale), etc.
      * 
@@ -105,13 +100,21 @@ class LandedCostRequestShipment extends \ArrayObject
      *
      * @var string
      */
-    protected $shipmentType;
+    public string $shipmentType;
     /**
      * Array of shipment item objects (commodities), that are in a shipment.
      *
      * @var list<RequestShipmentItems>
      */
-    protected $shipmentItems;
+    public array $shipmentItems;
+    public function definedProperties(): array
+    {
+        return ['id' => 'id', 'importCountryCode' => 'importCountryCode', 'importProvince' => 'importProvince', 'shipDate' => 'shipDate', 'incoterms' => 'incoterms', 'exportCountryCode' => 'exportCountryCode', 'transModes' => 'transModes', 'transportCost' => 'transportCost', 'shipmentType' => 'shipmentType', 'shipmentItems' => 'shipmentItems'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Specifies the Shipment ID in the Landed Cost quote. It is an arbitrary string provided by the user of the API and will be  returned with the Landed Cost Quote to indicate which shipment the tariffs apply to. There are similar IDs associated with the Product and Order objects.
      *
@@ -130,7 +133,6 @@ class LandedCostRequestShipment extends \ArrayObject
      */
     public function setId(string $id): self
     {
-        $this->initialized['id'] = true;
         $this->id = $id;
         return $this;
     }
@@ -152,7 +154,6 @@ class LandedCostRequestShipment extends \ArrayObject
      */
     public function setImportCountryCode(string $importCountryCode): self
     {
-        $this->initialized['importCountryCode'] = true;
         $this->importCountryCode = $importCountryCode;
         return $this;
     }
@@ -174,7 +175,6 @@ class LandedCostRequestShipment extends \ArrayObject
      */
     public function setImportProvince(string $importProvince): self
     {
-        $this->initialized['importProvince'] = true;
         $this->importProvince = $importProvince;
         return $this;
     }
@@ -196,7 +196,6 @@ class LandedCostRequestShipment extends \ArrayObject
      */
     public function setShipDate(string $shipDate): self
     {
-        $this->initialized['shipDate'] = true;
         $this->shipDate = $shipDate;
         return $this;
     }
@@ -222,33 +221,32 @@ class LandedCostRequestShipment extends \ArrayObject
         return $this->incoterms;
     }
     /**
-    * Supported Incoterm Values:
-    1. CFR - Cost & Freight 
-    2. CIF - Cost, Insurance & Freight 
-    3. CIP - Carriage and Insurance Paid-To 
-    4. CPT - Carriage Paid-To 
-    5. DAP - Delivered At Place 
-    6. DAT - Delivered At Terminal 
-    7. DDP - Delivered Duty Paid 
-    8. DPU - Delivered at Place Unloaded 
-    9. EXW - Ex Works 
-    10. FAS - Free Alongside Ship 
-    11. FCA - Free Carrier 
-    12. FOB - Free On Board (Default)
-    *
-    * @param string $incoterms
-    *
-    * @return self
-    */
+     * Supported Incoterm Values:
+     * 1. CFR - Cost & Freight
+     * 2. CIF - Cost, Insurance & Freight
+     * 3. CIP - Carriage and Insurance Paid-To
+     * 4. CPT - Carriage Paid-To
+     * 5. DAP - Delivered At Place
+     * 6. DAT - Delivered At Terminal
+     * 7. DDP - Delivered Duty Paid
+     * 8. DPU - Delivered at Place Unloaded
+     * 9. EXW - Ex Works
+     * 10. FAS - Free Alongside Ship
+     * 11. FCA - Free Carrier
+     * 12. FOB - Free On Board (Default)
+     *
+     * @param string $incoterms
+     *
+     * @return self
+     */
     public function setIncoterms(string $incoterms): self
     {
-        $this->initialized['incoterms'] = true;
         $this->incoterms = $incoterms;
         return $this;
     }
     /**
      * Specifies the export/ship-from/origin country of the shipment. Please check country List in the Appendix section.
-     * 
+     *
      * **Note:** Export country code must be different from the import country code.
      *
      * @return string
@@ -259,7 +257,8 @@ class LandedCostRequestShipment extends \ArrayObject
     }
     /**
      * Specifies the export/ship-from/origin country of the shipment. Please check country List in the Appendix section.
-     **Note:** Export country code must be different from the import country code.
+     *
+     * **Note:** Export country code must be different from the import country code.
      *
      * @param string $exportCountryCode
      *
@@ -267,7 +266,6 @@ class LandedCostRequestShipment extends \ArrayObject
      */
     public function setExportCountryCode(string $exportCountryCode): self
     {
-        $this->initialized['exportCountryCode'] = true;
         $this->exportCountryCode = $exportCountryCode;
         return $this;
     }
@@ -282,7 +280,7 @@ class LandedCostRequestShipment extends \ArrayObject
      * 6. DOM_OCEAN
      * 7. DOM_RAIL
      * 8. DOM_TRUCK
-     * 
+     *
      * Default value will vary based on the import country.
      *
      * @return string
@@ -292,32 +290,31 @@ class LandedCostRequestShipment extends \ArrayObject
         return $this->transModes;
     }
     /**
-    * The modes of transportation (in upper case).
-    Supported Values: 
-    1. INT_AIR 2. 
-    INT_OCEAN 
-    3. INT_RAIL 
-    4. INT_TRUCK 
-    5. DOM_AIR 
-    6. DOM_OCEAN 
-    7. DOM_RAIL 
-    8. DOM_TRUCK 
-    
-    Default value will vary based on the import country.
-    *
-    * @param string $transModes
-    *
-    * @return self
-    */
+     * The modes of transportation (in upper case).
+     * Supported Values:
+     * 1. INT_AIR 2.
+     * INT_OCEAN
+     * 3. INT_RAIL
+     * 4. INT_TRUCK
+     * 5. DOM_AIR
+     * 6. DOM_OCEAN
+     * 7. DOM_RAIL
+     * 8. DOM_TRUCK
+     *
+     * Default value will vary based on the import country.
+     *
+     * @param string $transModes
+     *
+     * @return self
+     */
     public function setTransModes(string $transModes): self
     {
-        $this->initialized['transModes'] = true;
         $this->transModes = $transModes;
         return $this;
     }
     /**
      * Specifies the Freight charge or transport costs, which are used for tariff calculations. Landed cost result might have some dependency on the freight charges in some countries. Therefore, freight amount should be always provided for accurate Landed Cost result.
-     * 
+     *
      * Allowed values:
      *  1. Any non-negative floating-point number.
      * 2. Numeric value with optional decimal value.
@@ -329,25 +326,24 @@ class LandedCostRequestShipment extends \ArrayObject
         return $this->transportCost;
     }
     /**
-    * Specifies the Freight charge or transport costs, which are used for tariff calculations. Landed cost result might have some dependency on the freight charges in some countries. Therefore, freight amount should be always provided for accurate Landed Cost result. 
-    
-    Allowed values:
-    1. Any non-negative floating-point number. 
-    2. Numeric value with optional decimal value.
-    *
-    * @param float $transportCost
-    *
-    * @return self
-    */
+     * Specifies the Freight charge or transport costs, which are used for tariff calculations. Landed cost result might have some dependency on the freight charges in some countries. Therefore, freight amount should be always provided for accurate Landed Cost result.
+     *
+     * Allowed values:
+     *  1. Any non-negative floating-point number.
+     * 2. Numeric value with optional decimal value.
+     *
+     * @param float $transportCost
+     *
+     * @return self
+     */
     public function setTransportCost(float $transportCost): self
     {
-        $this->initialized['transportCost'] = true;
         $this->transportCost = $transportCost;
         return $this;
     }
     /**
      * Specifies the shipment type such as Gift, Document, Commercial (Sale), etc.
-     * 
+     *
      * Supported Shipment Types:
      * 1. GIFT
      * 2. COMMERCIAL
@@ -356,7 +352,7 @@ class LandedCostRequestShipment extends \ArrayObject
      * 5. REPAIR
      * 6. RETURN
      * 7. OTHER
-     * 
+     *
      * Default value will vary and based on import country.
      *
      * @return string
@@ -366,26 +362,25 @@ class LandedCostRequestShipment extends \ArrayObject
         return $this->shipmentType;
     }
     /**
-    * Specifies the shipment type such as Gift, Document, Commercial (Sale), etc.
-    
-    Supported Shipment Types: 
-    1. GIFT 
-    2. COMMERCIAL 
-    3. SALE 
-    4. SAMPLE 
-    5. REPAIR 
-    6. RETURN 
-    7. OTHER 
-    
-    Default value will vary and based on import country.
-    *
-    * @param string $shipmentType
-    *
-    * @return self
-    */
+     * Specifies the shipment type such as Gift, Document, Commercial (Sale), etc.
+     *
+     * Supported Shipment Types:
+     * 1. GIFT
+     * 2. COMMERCIAL
+     * 3. SALE
+     * 4. SAMPLE
+     * 5. REPAIR
+     * 6. RETURN
+     * 7. OTHER
+     *
+     * Default value will vary and based on import country.
+     *
+     * @param string $shipmentType
+     *
+     * @return self
+     */
     public function setShipmentType(string $shipmentType): self
     {
-        $this->initialized['shipmentType'] = true;
         $this->shipmentType = $shipmentType;
         return $this;
     }
@@ -407,7 +402,6 @@ class LandedCostRequestShipment extends \ArrayObject
      */
     public function setShipmentItems(array $shipmentItems): self
     {
-        $this->initialized['shipmentItems'] = true;
         $this->shipmentItems = $shipmentItems;
         return $this;
     }

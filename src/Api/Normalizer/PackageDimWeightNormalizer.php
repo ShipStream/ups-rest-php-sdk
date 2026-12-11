@@ -27,22 +27,22 @@ class PackageDimWeightNormalizer implements DenormalizerInterface, NormalizerInt
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\PackageDimWeight();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\PackageDimWeight();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('UnitOfMeasurement', $data)) {
-            $object->setUnitOfMeasurement($this->denormalizer->denormalize($data['UnitOfMeasurement'], \ShipStream\Ups\Api\Model\DimWeightUnitOfMeasurement::class, 'json', $context));
+            $object->unitOfMeasurement = $this->denormalizer->denormalize($data['UnitOfMeasurement'], \ShipStream\Ups\Api\Model\DimWeightUnitOfMeasurement::class, 'json', $context);
             unset($data['UnitOfMeasurement']);
         }
         if (\array_key_exists('Weight', $data)) {
-            $object->setWeight($data['Weight']);
+            $object->weight = $data['Weight'];
             unset($data['Weight']);
         }
         foreach ($data as $key => $value) {
@@ -55,13 +55,14 @@ class PackageDimWeightNormalizer implements DenormalizerInterface, NormalizerInt
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('unitOfMeasurement') && null !== $data->getUnitOfMeasurement()) {
-            $dataArray['UnitOfMeasurement'] = $this->normalizer->normalize($data->getUnitOfMeasurement(), 'json', $context);
+        if (array_key_exists('unitOfMeasurement', get_object_vars($data)) && null !== ($data->unitOfMeasurement ?? null)) {
+            $normalized = $this->normalizer->normalize($data->unitOfMeasurement, 'json', $context);
+            $dataArray['UnitOfMeasurement'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
         }
-        if ($data->isInitialized('weight') && null !== $data->getWeight()) {
-            $dataArray['Weight'] = $data->getWeight();
+        if (array_key_exists('weight', get_object_vars($data)) && null !== ($data->weight ?? null)) {
+            $dataArray['Weight'] = $data->weight;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

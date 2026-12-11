@@ -2,20 +2,23 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class InquireNumbers extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class InquireNumbers implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * @var list<string>
      */
-    protected $inquiryNumbers;
+    public array $inquiryNumbers;
+    public function definedProperties(): array
+    {
+        return ['inquiryNumbers' => 'inquiryNumbers'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * @return list<string>
      */
@@ -30,7 +33,6 @@ class InquireNumbers extends \ArrayObject
      */
     public function setInquiryNumbers(array $inquiryNumbers): self
     {
-        $this->initialized['inquiryNumbers'] = true;
         $this->inquiryNumbers = $inquiryNumbers;
         return $this;
     }

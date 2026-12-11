@@ -27,22 +27,22 @@ class FreightShipPickupNotificationsEMailNotificationNormalizer implements Denor
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\FreightShipPickupNotificationsEMailNotification();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\FreightShipPickupNotificationsEMailNotification();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('EMailAddress', $data)) {
-            $object->setEMailAddress($data['EMailAddress']);
+            $object->eMailAddress = $data['EMailAddress'];
             unset($data['EMailAddress']);
         }
         if (\array_key_exists('EventType', $data)) {
-            $object->setEventType($data['EventType']);
+            $object->eventType = $data['EventType'];
             unset($data['EventType']);
         }
         foreach ($data as $key => $value) {
@@ -55,9 +55,9 @@ class FreightShipPickupNotificationsEMailNotificationNormalizer implements Denor
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['EMailAddress'] = $data->getEMailAddress();
-        $dataArray['EventType'] = $data->getEventType();
-        foreach ($data as $key => $value) {
+        $dataArray['EMailAddress'] = $data->eMailAddress;
+        $dataArray['EventType'] = $data->eventType;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

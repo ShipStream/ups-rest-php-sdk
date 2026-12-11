@@ -2,22 +2,25 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class DropLocationSpecialInstructions extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class DropLocationSpecialInstructions implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Walking directions, last 50 feet.
      *
      * @var string
      */
-    protected $segment;
+    public string $segment;
+    public function definedProperties(): array
+    {
+        return ['segment' => 'Segment'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Walking directions, last 50 feet.
      *
@@ -36,7 +39,6 @@ class DropLocationSpecialInstructions extends \ArrayObject
      */
     public function setSegment(string $segment): self
     {
-        $this->initialized['segment'] = true;
         $this->segment = $segment;
         return $this;
     }

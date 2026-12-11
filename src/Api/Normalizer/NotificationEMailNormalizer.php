@@ -27,38 +27,38 @@ class NotificationEMailNormalizer implements DenormalizerInterface, NormalizerIn
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\NotificationEMail();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
-        }
-        $object = new \ShipStream\Ups\Api\Model\NotificationEMail();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
         }
         if (\array_key_exists('EMailAddress', $data)) {
             $values = [];
             foreach ($data['EMailAddress'] as $value) {
                 $values[] = $value;
             }
-            $object->setEMailAddress($values);
+            $object->eMailAddress = $values;
             unset($data['EMailAddress']);
         }
         if (\array_key_exists('UndeliverableEMailAddress', $data)) {
-            $object->setUndeliverableEMailAddress($data['UndeliverableEMailAddress']);
+            $object->undeliverableEMailAddress = $data['UndeliverableEMailAddress'];
             unset($data['UndeliverableEMailAddress']);
         }
         if (\array_key_exists('FromEMailAddress', $data)) {
-            $object->setFromEMailAddress($data['FromEMailAddress']);
+            $object->fromEMailAddress = $data['FromEMailAddress'];
             unset($data['FromEMailAddress']);
         }
         if (\array_key_exists('FromName', $data)) {
-            $object->setFromName($data['FromName']);
+            $object->fromName = $data['FromName'];
             unset($data['FromName']);
         }
         if (\array_key_exists('Memo', $data)) {
-            $object->setMemo($data['Memo']);
+            $object->memo = $data['Memo'];
             unset($data['Memo']);
         }
         foreach ($data as $key => $value_1) {
@@ -71,24 +71,27 @@ class NotificationEMailNormalizer implements DenormalizerInterface, NormalizerIn
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $values = [];
-        foreach ($data->getEMailAddress() as $value) {
-            $values[] = $value;
+        $values = null;
+        if (null !== $data->eMailAddress) {
+            $values = [];
+            foreach ($data->eMailAddress as $value) {
+                $values[] = $value;
+            }
         }
         $dataArray['EMailAddress'] = $values;
-        if ($data->isInitialized('undeliverableEMailAddress') && null !== $data->getUndeliverableEMailAddress()) {
-            $dataArray['UndeliverableEMailAddress'] = $data->getUndeliverableEMailAddress();
+        if (array_key_exists('undeliverableEMailAddress', get_object_vars($data)) && null !== ($data->undeliverableEMailAddress ?? null)) {
+            $dataArray['UndeliverableEMailAddress'] = $data->undeliverableEMailAddress;
         }
-        if ($data->isInitialized('fromEMailAddress') && null !== $data->getFromEMailAddress()) {
-            $dataArray['FromEMailAddress'] = $data->getFromEMailAddress();
+        if (array_key_exists('fromEMailAddress', get_object_vars($data)) && null !== ($data->fromEMailAddress ?? null)) {
+            $dataArray['FromEMailAddress'] = $data->fromEMailAddress;
         }
-        if ($data->isInitialized('fromName') && null !== $data->getFromName()) {
-            $dataArray['FromName'] = $data->getFromName();
+        if (array_key_exists('fromName', get_object_vars($data)) && null !== ($data->fromName ?? null)) {
+            $dataArray['FromName'] = $data->fromName;
         }
-        if ($data->isInitialized('memo') && null !== $data->getMemo()) {
-            $dataArray['Memo'] = $data->getMemo();
+        if (array_key_exists('memo', get_object_vars($data)) && null !== ($data->memo ?? null)) {
+            $dataArray['Memo'] = $data->memo;
         }
-        foreach ($data as $key => $value_1) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value_1;
             }

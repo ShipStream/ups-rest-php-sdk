@@ -27,26 +27,26 @@ class SubscriptionFileGenericNormalizer implements DenormalizerInterface, Normal
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\SubscriptionFileGeneric();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\SubscriptionFileGeneric();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('ActivityType', $data)) {
-            $object->setActivityType($data['ActivityType']);
+            $object->activityType = $data['ActivityType'];
             unset($data['ActivityType']);
         }
         if (\array_key_exists('TrackingNumber', $data)) {
-            $object->setTrackingNumber($data['TrackingNumber']);
+            $object->trackingNumber = $data['TrackingNumber'];
             unset($data['TrackingNumber']);
         }
         if (\array_key_exists('ShipperNumber', $data)) {
-            $object->setShipperNumber($data['ShipperNumber']);
+            $object->shipperNumber = $data['ShipperNumber'];
             unset($data['ShipperNumber']);
         }
         if (\array_key_exists('ShipmentReferenceNumber', $data)) {
@@ -54,7 +54,7 @@ class SubscriptionFileGenericNormalizer implements DenormalizerInterface, Normal
             foreach ($data['ShipmentReferenceNumber'] as $value) {
                 $values[] = $this->denormalizer->denormalize($value, \ShipStream\Ups\Api\Model\GenericShipmentReferenceNumber::class, 'json', $context);
             }
-            $object->setShipmentReferenceNumber($values);
+            $object->shipmentReferenceNumber = $values;
             unset($data['ShipmentReferenceNumber']);
         }
         if (\array_key_exists('PackageReferenceNumber', $data)) {
@@ -62,31 +62,31 @@ class SubscriptionFileGenericNormalizer implements DenormalizerInterface, Normal
             foreach ($data['PackageReferenceNumber'] as $value_1) {
                 $values_1[] = $this->denormalizer->denormalize($value_1, \ShipStream\Ups\Api\Model\GenericPackageReferenceNumber::class, 'json', $context);
             }
-            $object->setPackageReferenceNumber($values_1);
+            $object->packageReferenceNumber = $values_1;
             unset($data['PackageReferenceNumber']);
         }
         if (\array_key_exists('Service', $data)) {
-            $object->setService($this->denormalizer->denormalize($data['Service'], \ShipStream\Ups\Api\Model\GenericService::class, 'json', $context));
+            $object->service = $this->denormalizer->denormalize($data['Service'], \ShipStream\Ups\Api\Model\GenericService::class, 'json', $context);
             unset($data['Service']);
         }
         if (\array_key_exists('Activity', $data)) {
-            $object->setActivity($this->denormalizer->denormalize($data['Activity'], \ShipStream\Ups\Api\Model\GenericActivity::class, 'json', $context));
+            $object->activity = $this->denormalizer->denormalize($data['Activity'], \ShipStream\Ups\Api\Model\GenericActivity::class, 'json', $context);
             unset($data['Activity']);
         }
         if (\array_key_exists('BillToAccount', $data)) {
-            $object->setBillToAccount($this->denormalizer->denormalize($data['BillToAccount'], \ShipStream\Ups\Api\Model\GenericBillToAccount::class, 'json', $context));
+            $object->billToAccount = $this->denormalizer->denormalize($data['BillToAccount'], \ShipStream\Ups\Api\Model\GenericBillToAccount::class, 'json', $context);
             unset($data['BillToAccount']);
         }
         if (\array_key_exists('ShipTo', $data)) {
-            $object->setShipTo($this->denormalizer->denormalize($data['ShipTo'], \ShipStream\Ups\Api\Model\GenericShipTo::class, 'json', $context));
+            $object->shipTo = $this->denormalizer->denormalize($data['ShipTo'], \ShipStream\Ups\Api\Model\GenericShipTo::class, 'json', $context);
             unset($data['ShipTo']);
         }
         if (\array_key_exists('RescheduledDeliveryDate', $data)) {
-            $object->setRescheduledDeliveryDate($data['RescheduledDeliveryDate']);
+            $object->rescheduledDeliveryDate = $data['RescheduledDeliveryDate'];
             unset($data['RescheduledDeliveryDate']);
         }
         if (\array_key_exists('FailureNotification', $data)) {
-            $object->setFailureNotification($this->denormalizer->denormalize($data['FailureNotification'], \ShipStream\Ups\Api\Model\GenericFailureNotification::class, 'json', $context));
+            $object->failureNotification = $this->denormalizer->denormalize($data['FailureNotification'], \ShipStream\Ups\Api\Model\GenericFailureNotification::class, 'json', $context);
             unset($data['FailureNotification']);
         }
         foreach ($data as $key => $value_2) {
@@ -99,44 +99,51 @@ class SubscriptionFileGenericNormalizer implements DenormalizerInterface, Normal
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['ActivityType'] = $data->getActivityType();
-        $dataArray['TrackingNumber'] = $data->getTrackingNumber();
-        if ($data->isInitialized('shipperNumber') && null !== $data->getShipperNumber()) {
-            $dataArray['ShipperNumber'] = $data->getShipperNumber();
+        $dataArray['ActivityType'] = $data->activityType;
+        $dataArray['TrackingNumber'] = $data->trackingNumber;
+        if (array_key_exists('shipperNumber', get_object_vars($data)) && null !== ($data->shipperNumber ?? null)) {
+            $dataArray['ShipperNumber'] = $data->shipperNumber;
         }
-        if ($data->isInitialized('shipmentReferenceNumber') && null !== $data->getShipmentReferenceNumber()) {
+        if (array_key_exists('shipmentReferenceNumber', get_object_vars($data)) && null !== ($data->shipmentReferenceNumber ?? null)) {
             $values = [];
-            foreach ($data->getShipmentReferenceNumber() as $value) {
-                $values[] = $this->normalizer->normalize($value, 'json', $context);
+            foreach ($data->shipmentReferenceNumber as $value) {
+                $normalized = $value === null ? null : $this->normalizer->normalize($value, 'json', $context);
+                $values[] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
             }
             $dataArray['ShipmentReferenceNumber'] = $values;
         }
-        if ($data->isInitialized('packageReferenceNumber') && null !== $data->getPackageReferenceNumber()) {
+        if (array_key_exists('packageReferenceNumber', get_object_vars($data)) && null !== ($data->packageReferenceNumber ?? null)) {
             $values_1 = [];
-            foreach ($data->getPackageReferenceNumber() as $value_1) {
-                $values_1[] = $this->normalizer->normalize($value_1, 'json', $context);
+            foreach ($data->packageReferenceNumber as $value_1) {
+                $normalized_1 = $value_1 === null ? null : $this->normalizer->normalize($value_1, 'json', $context);
+                $values_1[] = \is_iterable($normalized_1) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
             }
             $dataArray['PackageReferenceNumber'] = $values_1;
         }
-        if ($data->isInitialized('service') && null !== $data->getService()) {
-            $dataArray['Service'] = $this->normalizer->normalize($data->getService(), 'json', $context);
+        if (array_key_exists('service', get_object_vars($data)) && null !== ($data->service ?? null)) {
+            $normalized_2 = $this->normalizer->normalize($data->service, 'json', $context);
+            $dataArray['Service'] = \is_iterable($normalized_2) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_2) : $normalized_2;
         }
-        if ($data->isInitialized('activity') && null !== $data->getActivity()) {
-            $dataArray['Activity'] = $this->normalizer->normalize($data->getActivity(), 'json', $context);
+        if (array_key_exists('activity', get_object_vars($data)) && null !== ($data->activity ?? null)) {
+            $normalized_3 = $this->normalizer->normalize($data->activity, 'json', $context);
+            $dataArray['Activity'] = \is_iterable($normalized_3) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_3) : $normalized_3;
         }
-        if ($data->isInitialized('billToAccount') && null !== $data->getBillToAccount()) {
-            $dataArray['BillToAccount'] = $this->normalizer->normalize($data->getBillToAccount(), 'json', $context);
+        if (array_key_exists('billToAccount', get_object_vars($data)) && null !== ($data->billToAccount ?? null)) {
+            $normalized_4 = $this->normalizer->normalize($data->billToAccount, 'json', $context);
+            $dataArray['BillToAccount'] = \is_iterable($normalized_4) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_4) : $normalized_4;
         }
-        if ($data->isInitialized('shipTo') && null !== $data->getShipTo()) {
-            $dataArray['ShipTo'] = $this->normalizer->normalize($data->getShipTo(), 'json', $context);
+        if (array_key_exists('shipTo', get_object_vars($data)) && null !== ($data->shipTo ?? null)) {
+            $normalized_5 = $this->normalizer->normalize($data->shipTo, 'json', $context);
+            $dataArray['ShipTo'] = \is_iterable($normalized_5) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_5) : $normalized_5;
         }
-        if ($data->isInitialized('rescheduledDeliveryDate') && null !== $data->getRescheduledDeliveryDate()) {
-            $dataArray['RescheduledDeliveryDate'] = $data->getRescheduledDeliveryDate();
+        if (array_key_exists('rescheduledDeliveryDate', get_object_vars($data)) && null !== ($data->rescheduledDeliveryDate ?? null)) {
+            $dataArray['RescheduledDeliveryDate'] = $data->rescheduledDeliveryDate;
         }
-        if ($data->isInitialized('failureNotification') && null !== $data->getFailureNotification()) {
-            $dataArray['FailureNotification'] = $this->normalizer->normalize($data->getFailureNotification(), 'json', $context);
+        if (array_key_exists('failureNotification', get_object_vars($data)) && null !== ($data->failureNotification ?? null)) {
+            $normalized_6 = $this->normalizer->normalize($data->failureNotification, 'json', $context);
+            $dataArray['FailureNotification'] = \is_iterable($normalized_6) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_6) : $normalized_6;
         }
-        foreach ($data as $key => $value_2) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_2) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value_2;
             }

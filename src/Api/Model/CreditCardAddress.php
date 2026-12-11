@@ -2,46 +2,49 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class CreditCardAddress extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class CreditCardAddress implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Address Line 1 of the credit card billing address. Usually Street address information.
      *
      * @var list<string>
      */
-    protected $addressLine;
+    public array $addressLine;
     /**
      * City of the credit card billing address.
      *
      * @var string
      */
-    protected $city;
+    public string $city;
     /**
      * State or province code of the credit card billing address.
      *
      * @var string
      */
-    protected $stateProvinceCode;
+    public string $stateProvinceCode;
     /**
      * Credit card billing addressee postal code.
      *
      * @var string
      */
-    protected $postalCode;
+    public string $postalCode;
     /**
      * Credit card billing address country or territory code. Must be a valid UPS Billing country or territory code.
      *
      * @var string
      */
-    protected $countryCode;
+    public string $countryCode;
+    public function definedProperties(): array
+    {
+        return ['addressLine' => 'AddressLine', 'city' => 'City', 'stateProvinceCode' => 'StateProvinceCode', 'postalCode' => 'PostalCode', 'countryCode' => 'CountryCode'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Address Line 1 of the credit card billing address. Usually Street address information.
      *
@@ -60,7 +63,6 @@ class CreditCardAddress extends \ArrayObject
      */
     public function setAddressLine(array $addressLine): self
     {
-        $this->initialized['addressLine'] = true;
         $this->addressLine = $addressLine;
         return $this;
     }
@@ -82,7 +84,6 @@ class CreditCardAddress extends \ArrayObject
      */
     public function setCity(string $city): self
     {
-        $this->initialized['city'] = true;
         $this->city = $city;
         return $this;
     }
@@ -104,7 +105,6 @@ class CreditCardAddress extends \ArrayObject
      */
     public function setStateProvinceCode(string $stateProvinceCode): self
     {
-        $this->initialized['stateProvinceCode'] = true;
         $this->stateProvinceCode = $stateProvinceCode;
         return $this;
     }
@@ -126,7 +126,6 @@ class CreditCardAddress extends \ArrayObject
      */
     public function setPostalCode(string $postalCode): self
     {
-        $this->initialized['postalCode'] = true;
         $this->postalCode = $postalCode;
         return $this;
     }
@@ -148,7 +147,6 @@ class CreditCardAddress extends \ArrayObject
      */
     public function setCountryCode(string $countryCode): self
     {
-        $this->initialized['countryCode'] = true;
         $this->countryCode = $countryCode;
         return $this;
     }

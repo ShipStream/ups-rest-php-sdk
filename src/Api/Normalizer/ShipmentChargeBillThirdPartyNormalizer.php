@@ -27,30 +27,30 @@ class ShipmentChargeBillThirdPartyNormalizer implements DenormalizerInterface, N
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\ShipmentChargeBillThirdParty();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\ShipmentChargeBillThirdParty();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('AccountNumber', $data)) {
-            $object->setAccountNumber($data['AccountNumber']);
+            $object->accountNumber = $data['AccountNumber'];
             unset($data['AccountNumber']);
         }
         if (\array_key_exists('CertifiedElectronicMail', $data)) {
-            $object->setCertifiedElectronicMail($data['CertifiedElectronicMail']);
+            $object->certifiedElectronicMail = $data['CertifiedElectronicMail'];
             unset($data['CertifiedElectronicMail']);
         }
         if (\array_key_exists('InterchangeSystemCode', $data)) {
-            $object->setInterchangeSystemCode($data['InterchangeSystemCode']);
+            $object->interchangeSystemCode = $data['InterchangeSystemCode'];
             unset($data['InterchangeSystemCode']);
         }
         if (\array_key_exists('Address', $data)) {
-            $object->setAddress($this->denormalizer->denormalize($data['Address'], \ShipStream\Ups\Api\Model\BillThirdPartyAddress::class, 'json', $context));
+            $object->address = $this->denormalizer->denormalize($data['Address'], \ShipStream\Ups\Api\Model\BillThirdPartyAddress::class, 'json', $context);
             unset($data['Address']);
         }
         foreach ($data as $key => $value) {
@@ -63,17 +63,18 @@ class ShipmentChargeBillThirdPartyNormalizer implements DenormalizerInterface, N
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('accountNumber') && null !== $data->getAccountNumber()) {
-            $dataArray['AccountNumber'] = $data->getAccountNumber();
+        if (array_key_exists('accountNumber', get_object_vars($data)) && null !== ($data->accountNumber ?? null)) {
+            $dataArray['AccountNumber'] = $data->accountNumber;
         }
-        if ($data->isInitialized('certifiedElectronicMail') && null !== $data->getCertifiedElectronicMail()) {
-            $dataArray['CertifiedElectronicMail'] = $data->getCertifiedElectronicMail();
+        if (array_key_exists('certifiedElectronicMail', get_object_vars($data)) && null !== ($data->certifiedElectronicMail ?? null)) {
+            $dataArray['CertifiedElectronicMail'] = $data->certifiedElectronicMail;
         }
-        if ($data->isInitialized('interchangeSystemCode') && null !== $data->getInterchangeSystemCode()) {
-            $dataArray['InterchangeSystemCode'] = $data->getInterchangeSystemCode();
+        if (array_key_exists('interchangeSystemCode', get_object_vars($data)) && null !== ($data->interchangeSystemCode ?? null)) {
+            $dataArray['InterchangeSystemCode'] = $data->interchangeSystemCode;
         }
-        $dataArray['Address'] = $this->normalizer->normalize($data->getAddress(), 'json', $context);
-        foreach ($data as $key => $value) {
+        $normalized = $data->address === null ? null : $this->normalizer->normalize($data->address, 'json', $context);
+        $dataArray['Address'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

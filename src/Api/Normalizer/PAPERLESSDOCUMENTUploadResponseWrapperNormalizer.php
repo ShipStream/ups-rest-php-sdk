@@ -27,18 +27,18 @@ class PAPERLESSDOCUMENTUploadResponseWrapperNormalizer implements DenormalizerIn
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\PAPERLESSDOCUMENTUploadResponseWrapper();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\PAPERLESSDOCUMENTUploadResponseWrapper();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('UploadResponse', $data)) {
-            $object->setUploadResponse($this->denormalizer->denormalize($data['UploadResponse'], \ShipStream\Ups\Api\Model\UploadResponse::class, 'json', $context));
+            $object->uploadResponse = $this->denormalizer->denormalize($data['UploadResponse'], \ShipStream\Ups\Api\Model\UploadResponse::class, 'json', $context);
             unset($data['UploadResponse']);
         }
         foreach ($data as $key => $value) {
@@ -51,8 +51,9 @@ class PAPERLESSDOCUMENTUploadResponseWrapperNormalizer implements DenormalizerIn
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['UploadResponse'] = $this->normalizer->normalize($data->getUploadResponse(), 'json', $context);
-        foreach ($data as $key => $value) {
+        $normalized = $data->uploadResponse === null ? null : $this->normalizer->normalize($data->uploadResponse, 'json', $context);
+        $dataArray['UploadResponse'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

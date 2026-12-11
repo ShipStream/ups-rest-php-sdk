@@ -2,22 +2,25 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class PICKUPRequestWrapper extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class PICKUPRequestWrapper implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * This request is used to rate an on-callpickup.
      *
      * @var PickupRateRequest
      */
-    protected $pickupRateRequest;
+    public PickupRateRequest $pickupRateRequest;
+    public function definedProperties(): array
+    {
+        return ['pickupRateRequest' => 'PickupRateRequest'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * This request is used to rate an on-callpickup.
      *
@@ -36,7 +39,6 @@ class PICKUPRequestWrapper extends \ArrayObject
      */
     public function setPickupRateRequest(PickupRateRequest $pickupRateRequest): self
     {
-        $this->initialized['pickupRateRequest'] = true;
         $this->pickupRateRequest = $pickupRateRequest;
         return $this;
     }

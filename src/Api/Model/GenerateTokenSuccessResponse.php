@@ -2,88 +2,91 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class GenerateTokenSuccessResponse extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class GenerateTokenSuccessResponse implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Expiration time for requested refresh token in seconds.
      *
      * @var string|null
      */
-    protected $refreshTokenExpiresIn;
+    public ?string $refreshTokenExpiresIn;
     /**
      * Status for requested refresh token.
      *
      * @var string|null
      */
-    protected $refreshTokenStatus;
+    public ?string $refreshTokenStatus;
     /**
      * Type of requested access token
      *
      * @var string
      */
-    protected $tokenType;
+    public string $tokenType;
     /**
      * Issue time of requested token in milliseconds.
      *
      * @var string
      */
-    protected $issuedAt;
+    public string $issuedAt;
     /**
      * Client id for requested token.
      *
      * @var string
      */
-    protected $clientId;
+    public string $clientId;
     /**
      * Token to be used in API requests.
      *
      * @var string
      */
-    protected $accessToken;
+    public string $accessToken;
     /**
      * Refresh token to be used in refresh requests when obtaining new access token.
      *
      * @var string|null
      */
-    protected $refreshToken;
+    public ?string $refreshToken;
     /**
      * Scope for requested token.
      *
      * @var string
      */
-    protected $scope;
+    public string $scope;
     /**
      * Time that refresh token was issued in milliseconds.
      *
      * @var string|null
      */
-    protected $refreshTokenIssuedAt;
+    public ?string $refreshTokenIssuedAt;
     /**
      * Expire time for requested token in seconds.
      *
      * @var string
      */
-    protected $expiresIn;
+    public string $expiresIn;
     /**
      * Number of refreshes for requested token.
      *
      * @var string
      */
-    protected $refreshCount;
+    public string $refreshCount;
     /**
      * Status for requested token.
      *
      * @var string
      */
-    protected $status;
+    public string $status;
+    public function definedProperties(): array
+    {
+        return ['refreshTokenExpiresIn' => 'refresh_token_expires_in', 'refreshTokenStatus' => 'refresh_token_status', 'tokenType' => 'token_type', 'issuedAt' => 'issued_at', 'clientId' => 'client_id', 'accessToken' => 'access_token', 'refreshToken' => 'refresh_token', 'scope' => 'scope', 'refreshTokenIssuedAt' => 'refresh_token_issued_at', 'expiresIn' => 'expires_in', 'refreshCount' => 'refresh_count', 'status' => 'status'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Expiration time for requested refresh token in seconds.
      *
@@ -91,7 +94,7 @@ class GenerateTokenSuccessResponse extends \ArrayObject
      */
     public function getRefreshTokenExpiresIn(): ?string
     {
-        return $this->refreshTokenExpiresIn;
+        return $this->refreshTokenExpiresIn ?? null;
     }
     /**
      * Expiration time for requested refresh token in seconds.
@@ -102,7 +105,6 @@ class GenerateTokenSuccessResponse extends \ArrayObject
      */
     public function setRefreshTokenExpiresIn(?string $refreshTokenExpiresIn): self
     {
-        $this->initialized['refreshTokenExpiresIn'] = true;
         $this->refreshTokenExpiresIn = $refreshTokenExpiresIn;
         return $this;
     }
@@ -113,7 +115,7 @@ class GenerateTokenSuccessResponse extends \ArrayObject
      */
     public function getRefreshTokenStatus(): ?string
     {
-        return $this->refreshTokenStatus;
+        return $this->refreshTokenStatus ?? null;
     }
     /**
      * Status for requested refresh token.
@@ -124,7 +126,6 @@ class GenerateTokenSuccessResponse extends \ArrayObject
      */
     public function setRefreshTokenStatus(?string $refreshTokenStatus): self
     {
-        $this->initialized['refreshTokenStatus'] = true;
         $this->refreshTokenStatus = $refreshTokenStatus;
         return $this;
     }
@@ -146,7 +147,6 @@ class GenerateTokenSuccessResponse extends \ArrayObject
      */
     public function setTokenType(string $tokenType): self
     {
-        $this->initialized['tokenType'] = true;
         $this->tokenType = $tokenType;
         return $this;
     }
@@ -168,7 +168,6 @@ class GenerateTokenSuccessResponse extends \ArrayObject
      */
     public function setIssuedAt(string $issuedAt): self
     {
-        $this->initialized['issuedAt'] = true;
         $this->issuedAt = $issuedAt;
         return $this;
     }
@@ -190,7 +189,6 @@ class GenerateTokenSuccessResponse extends \ArrayObject
      */
     public function setClientId(string $clientId): self
     {
-        $this->initialized['clientId'] = true;
         $this->clientId = $clientId;
         return $this;
     }
@@ -212,7 +210,6 @@ class GenerateTokenSuccessResponse extends \ArrayObject
      */
     public function setAccessToken(string $accessToken): self
     {
-        $this->initialized['accessToken'] = true;
         $this->accessToken = $accessToken;
         return $this;
     }
@@ -223,7 +220,7 @@ class GenerateTokenSuccessResponse extends \ArrayObject
      */
     public function getRefreshToken(): ?string
     {
-        return $this->refreshToken;
+        return $this->refreshToken ?? null;
     }
     /**
      * Refresh token to be used in refresh requests when obtaining new access token.
@@ -234,7 +231,6 @@ class GenerateTokenSuccessResponse extends \ArrayObject
      */
     public function setRefreshToken(?string $refreshToken): self
     {
-        $this->initialized['refreshToken'] = true;
         $this->refreshToken = $refreshToken;
         return $this;
     }
@@ -256,7 +252,6 @@ class GenerateTokenSuccessResponse extends \ArrayObject
      */
     public function setScope(string $scope): self
     {
-        $this->initialized['scope'] = true;
         $this->scope = $scope;
         return $this;
     }
@@ -267,7 +262,7 @@ class GenerateTokenSuccessResponse extends \ArrayObject
      */
     public function getRefreshTokenIssuedAt(): ?string
     {
-        return $this->refreshTokenIssuedAt;
+        return $this->refreshTokenIssuedAt ?? null;
     }
     /**
      * Time that refresh token was issued in milliseconds.
@@ -278,7 +273,6 @@ class GenerateTokenSuccessResponse extends \ArrayObject
      */
     public function setRefreshTokenIssuedAt(?string $refreshTokenIssuedAt): self
     {
-        $this->initialized['refreshTokenIssuedAt'] = true;
         $this->refreshTokenIssuedAt = $refreshTokenIssuedAt;
         return $this;
     }
@@ -300,7 +294,6 @@ class GenerateTokenSuccessResponse extends \ArrayObject
      */
     public function setExpiresIn(string $expiresIn): self
     {
-        $this->initialized['expiresIn'] = true;
         $this->expiresIn = $expiresIn;
         return $this;
     }
@@ -322,7 +315,6 @@ class GenerateTokenSuccessResponse extends \ArrayObject
      */
     public function setRefreshCount(string $refreshCount): self
     {
-        $this->initialized['refreshCount'] = true;
         $this->refreshCount = $refreshCount;
         return $this;
     }
@@ -344,7 +336,6 @@ class GenerateTokenSuccessResponse extends \ArrayObject
      */
     public function setStatus(string $status): self
     {
-        $this->initialized['status'] = true;
         $this->status = $status;
         return $this;
     }

@@ -27,50 +27,50 @@ class PickupRateRequestNormalizer implements DenormalizerInterface, NormalizerIn
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\PickupRateRequest();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\PickupRateRequest();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('Request', $data)) {
-            $object->setRequest($this->denormalizer->denormalize($data['Request'], \ShipStream\Ups\Api\Model\PickupRateRequestRequest::class, 'json', $context));
+            $object->request = $this->denormalizer->denormalize($data['Request'], \ShipStream\Ups\Api\Model\PickupRateRequestRequest::class, 'json', $context);
             unset($data['Request']);
         }
         if (\array_key_exists('ShipperAccount', $data)) {
-            $object->setShipperAccount($this->denormalizer->denormalize($data['ShipperAccount'], \ShipStream\Ups\Api\Model\PickupRateRequestShipperAccount::class, 'json', $context));
+            $object->shipperAccount = $this->denormalizer->denormalize($data['ShipperAccount'], \ShipStream\Ups\Api\Model\PickupRateRequestShipperAccount::class, 'json', $context);
             unset($data['ShipperAccount']);
         }
         if (\array_key_exists('PickupAddress', $data)) {
-            $object->setPickupAddress($this->denormalizer->denormalize($data['PickupAddress'], \ShipStream\Ups\Api\Model\PickupRateRequestPickupAddress::class, 'json', $context));
+            $object->pickupAddress = $this->denormalizer->denormalize($data['PickupAddress'], \ShipStream\Ups\Api\Model\PickupRateRequestPickupAddress::class, 'json', $context);
             unset($data['PickupAddress']);
         }
         if (\array_key_exists('AlternateAddressIndicator', $data)) {
-            $object->setAlternateAddressIndicator($data['AlternateAddressIndicator']);
+            $object->alternateAddressIndicator = $data['AlternateAddressIndicator'];
             unset($data['AlternateAddressIndicator']);
         }
         if (\array_key_exists('ServiceDateOption', $data)) {
-            $object->setServiceDateOption($data['ServiceDateOption']);
+            $object->serviceDateOption = $data['ServiceDateOption'];
             unset($data['ServiceDateOption']);
         }
         if (\array_key_exists('PickupDateInfo', $data)) {
-            $object->setPickupDateInfo($this->denormalizer->denormalize($data['PickupDateInfo'], \ShipStream\Ups\Api\Model\PickupRateRequestPickupDateInfo::class, 'json', $context));
+            $object->pickupDateInfo = $this->denormalizer->denormalize($data['PickupDateInfo'], \ShipStream\Ups\Api\Model\PickupRateRequestPickupDateInfo::class, 'json', $context);
             unset($data['PickupDateInfo']);
         }
         if (\array_key_exists('RateChartType', $data)) {
-            $object->setRateChartType($data['RateChartType']);
+            $object->rateChartType = $data['RateChartType'];
             unset($data['RateChartType']);
         }
         if (\array_key_exists('TaxInformationIndicator', $data)) {
-            $object->setTaxInformationIndicator($data['TaxInformationIndicator']);
+            $object->taxInformationIndicator = $data['TaxInformationIndicator'];
             unset($data['TaxInformationIndicator']);
         }
         if (\array_key_exists('UserLevelDiscountIndicator', $data)) {
-            $object->setUserLevelDiscountIndicator($data['UserLevelDiscountIndicator']);
+            $object->userLevelDiscountIndicator = $data['UserLevelDiscountIndicator'];
             unset($data['UserLevelDiscountIndicator']);
         }
         foreach ($data as $key => $value) {
@@ -83,26 +83,30 @@ class PickupRateRequestNormalizer implements DenormalizerInterface, NormalizerIn
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['Request'] = $this->normalizer->normalize($data->getRequest(), 'json', $context);
-        if ($data->isInitialized('shipperAccount') && null !== $data->getShipperAccount()) {
-            $dataArray['ShipperAccount'] = $this->normalizer->normalize($data->getShipperAccount(), 'json', $context);
+        $normalized = $data->request === null ? null : $this->normalizer->normalize($data->request, 'json', $context);
+        $dataArray['Request'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
+        if (array_key_exists('shipperAccount', get_object_vars($data)) && null !== ($data->shipperAccount ?? null)) {
+            $normalized_1 = $this->normalizer->normalize($data->shipperAccount, 'json', $context);
+            $dataArray['ShipperAccount'] = \is_iterable($normalized_1) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
-        $dataArray['PickupAddress'] = $this->normalizer->normalize($data->getPickupAddress(), 'json', $context);
-        $dataArray['AlternateAddressIndicator'] = $data->getAlternateAddressIndicator();
-        $dataArray['ServiceDateOption'] = $data->getServiceDateOption();
-        if ($data->isInitialized('pickupDateInfo') && null !== $data->getPickupDateInfo()) {
-            $dataArray['PickupDateInfo'] = $this->normalizer->normalize($data->getPickupDateInfo(), 'json', $context);
+        $normalized_2 = $data->pickupAddress === null ? null : $this->normalizer->normalize($data->pickupAddress, 'json', $context);
+        $dataArray['PickupAddress'] = \is_iterable($normalized_2) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_2) : $normalized_2;
+        $dataArray['AlternateAddressIndicator'] = $data->alternateAddressIndicator;
+        $dataArray['ServiceDateOption'] = $data->serviceDateOption;
+        if (array_key_exists('pickupDateInfo', get_object_vars($data)) && null !== ($data->pickupDateInfo ?? null)) {
+            $normalized_3 = $this->normalizer->normalize($data->pickupDateInfo, 'json', $context);
+            $dataArray['PickupDateInfo'] = \is_iterable($normalized_3) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_3) : $normalized_3;
         }
-        if ($data->isInitialized('rateChartType') && null !== $data->getRateChartType()) {
-            $dataArray['RateChartType'] = $data->getRateChartType();
+        if (array_key_exists('rateChartType', get_object_vars($data)) && null !== ($data->rateChartType ?? null)) {
+            $dataArray['RateChartType'] = $data->rateChartType;
         }
-        if ($data->isInitialized('taxInformationIndicator') && null !== $data->getTaxInformationIndicator()) {
-            $dataArray['TaxInformationIndicator'] = $data->getTaxInformationIndicator();
+        if (array_key_exists('taxInformationIndicator', get_object_vars($data)) && null !== ($data->taxInformationIndicator ?? null)) {
+            $dataArray['TaxInformationIndicator'] = $data->taxInformationIndicator;
         }
-        if ($data->isInitialized('userLevelDiscountIndicator') && null !== $data->getUserLevelDiscountIndicator()) {
-            $dataArray['UserLevelDiscountIndicator'] = $data->getUserLevelDiscountIndicator();
+        if (array_key_exists('userLevelDiscountIndicator', get_object_vars($data)) && null !== ($data->userLevelDiscountIndicator ?? null)) {
+            $dataArray['UserLevelDiscountIndicator'] = $data->userLevelDiscountIndicator;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

@@ -2,16 +2,11 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class DropLocationAdditionalComments extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class DropLocationAdditionalComments implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Container for CommentType Code and Text.
      * 
@@ -20,12 +15,19 @@ class DropLocationAdditionalComments extends \ArrayObject
      *
      * @var list<AdditionalCommentsCommentType>
      */
-    protected $commentType;
+    public array $commentType;
+    public function definedProperties(): array
+    {
+        return ['commentType' => 'CommentType'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Container for CommentType Code and Text.
-     * 
+     *
      * **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
-     * 
      *
      * @return list<AdditionalCommentsCommentType>
      */
@@ -35,7 +37,8 @@ class DropLocationAdditionalComments extends \ArrayObject
     }
     /**
      * Container for CommentType Code and Text.
-     **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
+     *
+     * **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
      *
      * @param list<AdditionalCommentsCommentType> $commentType
      *
@@ -43,7 +46,6 @@ class DropLocationAdditionalComments extends \ArrayObject
      */
     public function setCommentType(array $commentType): self
     {
-        $this->initialized['commentType'] = true;
         $this->commentType = $commentType;
         return $this;
     }

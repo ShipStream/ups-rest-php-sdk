@@ -2,16 +2,11 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class OperatingHoursStandardHours extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class OperatingHoursStandardHours implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Hours Type.
      * 
@@ -25,7 +20,7 @@ class OperatingHoursStandardHours extends \ArrayObject
      *
      * @var string
      */
-    protected $hoursType;
+    public string $hoursType;
     /**
      * Container for the Day of Week.
      * 
@@ -34,10 +29,18 @@ class OperatingHoursStandardHours extends \ArrayObject
      *
      * @var list<StandardHoursDayOfWeek>
      */
-    protected $dayOfWeek;
+    public array $dayOfWeek;
+    public function definedProperties(): array
+    {
+        return ['hoursType' => 'HoursType', 'dayOfWeek' => 'DayOfWeek'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Hours Type.
-     * 
+     *
      * Valid values:
      * 10-Regular Operating Hours
      * 11-Will Call Hours
@@ -53,31 +56,29 @@ class OperatingHoursStandardHours extends \ArrayObject
         return $this->hoursType;
     }
     /**
-    * Hours Type. 
-    
-    Valid values: 
-    10-Regular Operating Hours 
-    11-Will Call Hours
-    12-Same Day Will Call Hours
-    14-Customer PickUp
-    50-Drop Off Hours 
-    51-Prep Hours
-    *
-    * @param string $hoursType
-    *
-    * @return self
-    */
+     * Hours Type.
+     *
+     * Valid values:
+     * 10-Regular Operating Hours
+     * 11-Will Call Hours
+     * 12-Same Day Will Call Hours
+     * 14-Customer PickUp
+     * 50-Drop Off Hours
+     * 51-Prep Hours
+     *
+     * @param string $hoursType
+     *
+     * @return self
+     */
     public function setHoursType(string $hoursType): self
     {
-        $this->initialized['hoursType'] = true;
         $this->hoursType = $hoursType;
         return $this;
     }
     /**
      * Container for the Day of Week.
-     * 
+     *
      * **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
-     * 
      *
      * @return list<StandardHoursDayOfWeek>
      */
@@ -87,7 +88,8 @@ class OperatingHoursStandardHours extends \ArrayObject
     }
     /**
      * Container for the Day of Week.
-     **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
+     *
+     * **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
      *
      * @param list<StandardHoursDayOfWeek> $dayOfWeek
      *
@@ -95,7 +97,6 @@ class OperatingHoursStandardHours extends \ArrayObject
      */
     public function setDayOfWeek(array $dayOfWeek): self
     {
-        $this->initialized['dayOfWeek'] = true;
         $this->dayOfWeek = $dayOfWeek;
         return $this;
     }

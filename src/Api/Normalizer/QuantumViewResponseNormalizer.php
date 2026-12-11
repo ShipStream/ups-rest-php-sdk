@@ -27,26 +27,26 @@ class QuantumViewResponseNormalizer implements DenormalizerInterface, Normalizer
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\QuantumViewResponse();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\QuantumViewResponse();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('Response', $data)) {
-            $object->setResponse($this->denormalizer->denormalize($data['Response'], \ShipStream\Ups\Api\Model\QuantumViewResponseResponse::class, 'json', $context));
+            $object->response = $this->denormalizer->denormalize($data['Response'], \ShipStream\Ups\Api\Model\QuantumViewResponseResponse::class, 'json', $context);
             unset($data['Response']);
         }
         if (\array_key_exists('QuantumViewEvents', $data)) {
-            $object->setQuantumViewEvents($this->denormalizer->denormalize($data['QuantumViewEvents'], \ShipStream\Ups\Api\Model\QuantumViewResponseQuantumViewEvents::class, 'json', $context));
+            $object->quantumViewEvents = $this->denormalizer->denormalize($data['QuantumViewEvents'], \ShipStream\Ups\Api\Model\QuantumViewResponseQuantumViewEvents::class, 'json', $context);
             unset($data['QuantumViewEvents']);
         }
         if (\array_key_exists('Bookmark', $data)) {
-            $object->setBookmark($data['Bookmark']);
+            $object->bookmark = $data['Bookmark'];
             unset($data['Bookmark']);
         }
         foreach ($data as $key => $value) {
@@ -59,12 +59,14 @@ class QuantumViewResponseNormalizer implements DenormalizerInterface, Normalizer
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['Response'] = $this->normalizer->normalize($data->getResponse(), 'json', $context);
-        $dataArray['QuantumViewEvents'] = $this->normalizer->normalize($data->getQuantumViewEvents(), 'json', $context);
-        if ($data->isInitialized('bookmark') && null !== $data->getBookmark()) {
-            $dataArray['Bookmark'] = $data->getBookmark();
+        $normalized = $data->response === null ? null : $this->normalizer->normalize($data->response, 'json', $context);
+        $dataArray['Response'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
+        $normalized_1 = $data->quantumViewEvents === null ? null : $this->normalizer->normalize($data->quantumViewEvents, 'json', $context);
+        $dataArray['QuantumViewEvents'] = \is_iterable($normalized_1) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
+        if (array_key_exists('bookmark', get_object_vars($data)) && null !== ($data->bookmark ?? null)) {
+            $dataArray['Bookmark'] = $data->bookmark;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

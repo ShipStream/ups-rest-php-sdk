@@ -2,28 +2,31 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class QuantumViewRequestRequest extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class QuantumViewRequestRequest implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * TransactionReference identifies transactions between client and server.
      *
      * @var RequestTransactionReference
      */
-    protected $transactionReference;
+    public RequestTransactionReference $transactionReference;
     /**
      * Indicates the action to be taken by the XML service. The only valid value is  'QVEvents'
      *
      * @var string
      */
-    protected $requestAction;
+    public string $requestAction;
+    public function definedProperties(): array
+    {
+        return ['transactionReference' => 'TransactionReference', 'requestAction' => 'RequestAction'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * TransactionReference identifies transactions between client and server.
      *
@@ -42,7 +45,6 @@ class QuantumViewRequestRequest extends \ArrayObject
      */
     public function setTransactionReference(RequestTransactionReference $transactionReference): self
     {
-        $this->initialized['transactionReference'] = true;
         $this->transactionReference = $transactionReference;
         return $this;
     }
@@ -64,7 +66,6 @@ class QuantumViewRequestRequest extends \ArrayObject
      */
     public function setRequestAction(string $requestAction): self
     {
-        $this->initialized['requestAction'] = true;
         $this->requestAction = $requestAction;
         return $this;
     }

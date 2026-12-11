@@ -2,22 +2,17 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class PackageServiceOptionsNotificationEMail extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class PackageServiceOptionsNotificationEMail implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * The eMails subject. Defaults to the UPS Receiver Return Notification plus the shipment ID.  Only allowed at the first package.
      *
      * @var string
      */
-    protected $subject;
+    public string $subject;
     /**
      * Specifies a reference code and reference number to display in the subject of the Receiver Return Notification.
      * 
@@ -44,37 +39,45 @@ class PackageServiceOptionsNotificationEMail extends \ArrayObject
      *
      * @var string
      */
-    protected $subjectCode;
+    public string $subjectCode;
     /**
      * The destination email address of the receiver returns notification email.
      *
      * @var list<string>
      */
-    protected $eMailAddress;
+    public array $eMailAddress;
     /**
      * The e-mail address where an undeliverable email message is sent if the Receiver Return Notification email is undeliverable. Defaults to FromEMailAddress. Only allowed at the first package.
      *
      * @var string
      */
-    protected $undeliverableEMailAddress;
+    public string $undeliverableEMailAddress;
     /**
      * The email address listed in the Reply To field of the message header, includes name and e-mail address of sender. The "From" field of the message header contains pkginfo@ups.com.  Only allowed at the first package.
      *
      * @var string
      */
-    protected $fromEMailAddress;
+    public string $fromEMailAddress;
     /**
      * The name the receiver return notification will appear to be from. Defaults to the Shipper Name. Only allowed at the first package.
      *
      * @var string
      */
-    protected $fromName;
+    public string $fromName;
     /**
      * User defined text that will be included in the email. Only allowed at the first package.
      *
      * @var string
      */
-    protected $memo;
+    public string $memo;
+    public function definedProperties(): array
+    {
+        return ['subject' => 'Subject', 'subjectCode' => 'SubjectCode', 'eMailAddress' => 'EMailAddress', 'undeliverableEMailAddress' => 'UndeliverableEMailAddress', 'fromEMailAddress' => 'FromEMailAddress', 'fromName' => 'FromName', 'memo' => 'Memo'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * The eMails subject. Defaults to the UPS Receiver Return Notification plus the shipment ID.  Only allowed at the first package.
      *
@@ -93,17 +96,16 @@ class PackageServiceOptionsNotificationEMail extends \ArrayObject
      */
     public function setSubject(string $subject): self
     {
-        $this->initialized['subject'] = true;
         $this->subject = $subject;
         return $this;
     }
     /**
      * Specifies a reference code and reference number to display in the subject of the Receiver Return Notification.
-     * 
+     *
      * When the subject code is provided, the subject will contain the following: UPS Receiver Return Notification.
-     * 
+     *
      * The reference code (the reference code will be mapped to the corresponding ANSI value) Plus the reference number.
-     * 
+     *
      * The valid subject codes are:
      * - 01 - Shipment Reference Number 1,
      * - 02 - Shipment Reference Number 2,
@@ -113,13 +115,12 @@ class PackageServiceOptionsNotificationEMail extends \ArrayObject
      * - 06 - package Reference Number 4,
      * - 07 - package Reference Number 5,
      * - 08 - Subject Text (Return Notification only).
-     * 
+     *
      * If the subject code tag is not provided and the subject text is provided, the subject of the notification will be the subject text.
-     * 
+     *
      * If the subject text is provided, and subject code tag exists, then the subject code value must be 08.
-     * 
+     *
      * If the subject code is 08, the subject text must exist. If a subject code is provided that refers to a nonexistent reference number, the subject will default to the tracking number. Only allowed at the first package.
-     * 
      *
      * @return string
      */
@@ -128,36 +129,34 @@ class PackageServiceOptionsNotificationEMail extends \ArrayObject
         return $this->subjectCode;
     }
     /**
-    * Specifies a reference code and reference number to display in the subject of the Receiver Return Notification.
-    
-    When the subject code is provided, the subject will contain the following: UPS Receiver Return Notification.
-    
-    The reference code (the reference code will be mapped to the corresponding ANSI value) Plus the reference number.
-    
-    The valid subject codes are:
-    - 01 - Shipment Reference Number 1,
-    - 02 - Shipment Reference Number 2,
-    - 03 - package Reference Number 1,
-    - 04 - package Reference Number 2,
-    - 05 - package Reference Number 3,
-    - 06 - package Reference Number 4,
-    - 07 - package Reference Number 5,
-    - 08 - Subject Text (Return Notification only).
-    
-    If the subject code tag is not provided and the subject text is provided, the subject of the notification will be the subject text.
-    
-    If the subject text is provided, and subject code tag exists, then the subject code value must be 08.
-    
-    If the subject code is 08, the subject text must exist. If a subject code is provided that refers to a nonexistent reference number, the subject will default to the tracking number. Only allowed at the first package.
-    
-    *
-    * @param string $subjectCode
-    *
-    * @return self
-    */
+     * Specifies a reference code and reference number to display in the subject of the Receiver Return Notification.
+     *
+     * When the subject code is provided, the subject will contain the following: UPS Receiver Return Notification.
+     *
+     * The reference code (the reference code will be mapped to the corresponding ANSI value) Plus the reference number.
+     *
+     * The valid subject codes are:
+     * - 01 - Shipment Reference Number 1,
+     * - 02 - Shipment Reference Number 2,
+     * - 03 - package Reference Number 1,
+     * - 04 - package Reference Number 2,
+     * - 05 - package Reference Number 3,
+     * - 06 - package Reference Number 4,
+     * - 07 - package Reference Number 5,
+     * - 08 - Subject Text (Return Notification only).
+     *
+     * If the subject code tag is not provided and the subject text is provided, the subject of the notification will be the subject text.
+     *
+     * If the subject text is provided, and subject code tag exists, then the subject code value must be 08.
+     *
+     * If the subject code is 08, the subject text must exist. If a subject code is provided that refers to a nonexistent reference number, the subject will default to the tracking number. Only allowed at the first package.
+     *
+     * @param string $subjectCode
+     *
+     * @return self
+     */
     public function setSubjectCode(string $subjectCode): self
     {
-        $this->initialized['subjectCode'] = true;
         $this->subjectCode = $subjectCode;
         return $this;
     }
@@ -179,7 +178,6 @@ class PackageServiceOptionsNotificationEMail extends \ArrayObject
      */
     public function setEMailAddress(array $eMailAddress): self
     {
-        $this->initialized['eMailAddress'] = true;
         $this->eMailAddress = $eMailAddress;
         return $this;
     }
@@ -201,7 +199,6 @@ class PackageServiceOptionsNotificationEMail extends \ArrayObject
      */
     public function setUndeliverableEMailAddress(string $undeliverableEMailAddress): self
     {
-        $this->initialized['undeliverableEMailAddress'] = true;
         $this->undeliverableEMailAddress = $undeliverableEMailAddress;
         return $this;
     }
@@ -223,7 +220,6 @@ class PackageServiceOptionsNotificationEMail extends \ArrayObject
      */
     public function setFromEMailAddress(string $fromEMailAddress): self
     {
-        $this->initialized['fromEMailAddress'] = true;
         $this->fromEMailAddress = $fromEMailAddress;
         return $this;
     }
@@ -245,7 +241,6 @@ class PackageServiceOptionsNotificationEMail extends \ArrayObject
      */
     public function setFromName(string $fromName): self
     {
-        $this->initialized['fromName'] = true;
         $this->fromName = $fromName;
         return $this;
     }
@@ -267,7 +262,6 @@ class PackageServiceOptionsNotificationEMail extends \ArrayObject
      */
     public function setMemo(string $memo): self
     {
-        $this->initialized['memo'] = true;
         $this->memo = $memo;
         return $this;
     }

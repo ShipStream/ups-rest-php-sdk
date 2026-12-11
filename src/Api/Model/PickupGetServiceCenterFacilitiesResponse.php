@@ -2,28 +2,31 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class PickupGetServiceCenterFacilitiesResponse extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class PickupGetServiceCenterFacilitiesResponse implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Container for response.
      *
      * @var PickupGetServiceCenterFacilitiesResponseResponse
      */
-    protected $response;
+    public PickupGetServiceCenterFacilitiesResponseResponse $response;
     /**
      * Locations of the nearest Service Center for Dropoff and Pickup
      *
      * @var PickupGetServiceCenterFacilitiesResponseServiceCenterLocation
      */
-    protected $serviceCenterLocation;
+    public PickupGetServiceCenterFacilitiesResponseServiceCenterLocation $serviceCenterLocation;
+    public function definedProperties(): array
+    {
+        return ['response' => 'Response', 'serviceCenterLocation' => 'ServiceCenterLocation'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Container for response.
      *
@@ -42,7 +45,6 @@ class PickupGetServiceCenterFacilitiesResponse extends \ArrayObject
      */
     public function setResponse(PickupGetServiceCenterFacilitiesResponseResponse $response): self
     {
-        $this->initialized['response'] = true;
         $this->response = $response;
         return $this;
     }
@@ -64,7 +66,6 @@ class PickupGetServiceCenterFacilitiesResponse extends \ArrayObject
      */
     public function setServiceCenterLocation(PickupGetServiceCenterFacilitiesResponseServiceCenterLocation $serviceCenterLocation): self
     {
-        $this->initialized['serviceCenterLocation'] = true;
         $this->serviceCenterLocation = $serviceCenterLocation;
         return $this;
     }

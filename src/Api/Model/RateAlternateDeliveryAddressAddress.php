@@ -2,52 +2,47 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class RateAlternateDeliveryAddressAddress extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class RateAlternateDeliveryAddressAddress implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * The UPS Access Point's street address, including name and number (when applicable).  Length is not validated.
      *
      * @var list<string>
      */
-    protected $addressLine;
+    public array $addressLine;
     /**
      * UPS Access Point city.
      *
      * @var string
      */
-    protected $city;
+    public string $city;
     /**
      * UPS Access Point State or Province code.
      *
      * @var string
      */
-    protected $stateProvinceCode;
+    public string $stateProvinceCode;
     /**
      * UPS Access Point Postal code.
      *
      * @var string
      */
-    protected $postalCode;
+    public string $postalCode;
     /**
      * UPS Access Point country or territory code.
      *
      * @var string
      */
-    protected $countryCode;
+    public string $countryCode;
     /**
      * Presence/Absence Indicator. Any value inside is ignored.This field is a flag to indicate if the Alternate Delivery location is a residential location. True if ResidentialAddressIndicator tag exists.  For future use.
      *
      * @var string
      */
-    protected $residentialAddressIndicator;
+    public string $residentialAddressIndicator;
     /**
      * Presence/Absence Indicator. Any value inside is ignored.
      * 
@@ -60,7 +55,15 @@ class RateAlternateDeliveryAddressAddress extends \ArrayObject
      *
      * @var string
      */
-    protected $pOBoxIndicator;
+    public string $pOBoxIndicator;
+    public function definedProperties(): array
+    {
+        return ['addressLine' => 'AddressLine', 'city' => 'City', 'stateProvinceCode' => 'StateProvinceCode', 'postalCode' => 'PostalCode', 'countryCode' => 'CountryCode', 'residentialAddressIndicator' => 'ResidentialAddressIndicator', 'pOBoxIndicator' => 'POBoxIndicator'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * The UPS Access Point's street address, including name and number (when applicable).  Length is not validated.
      *
@@ -79,7 +82,6 @@ class RateAlternateDeliveryAddressAddress extends \ArrayObject
      */
     public function setAddressLine(array $addressLine): self
     {
-        $this->initialized['addressLine'] = true;
         $this->addressLine = $addressLine;
         return $this;
     }
@@ -101,7 +103,6 @@ class RateAlternateDeliveryAddressAddress extends \ArrayObject
      */
     public function setCity(string $city): self
     {
-        $this->initialized['city'] = true;
         $this->city = $city;
         return $this;
     }
@@ -123,7 +124,6 @@ class RateAlternateDeliveryAddressAddress extends \ArrayObject
      */
     public function setStateProvinceCode(string $stateProvinceCode): self
     {
-        $this->initialized['stateProvinceCode'] = true;
         $this->stateProvinceCode = $stateProvinceCode;
         return $this;
     }
@@ -145,7 +145,6 @@ class RateAlternateDeliveryAddressAddress extends \ArrayObject
      */
     public function setPostalCode(string $postalCode): self
     {
-        $this->initialized['postalCode'] = true;
         $this->postalCode = $postalCode;
         return $this;
     }
@@ -167,7 +166,6 @@ class RateAlternateDeliveryAddressAddress extends \ArrayObject
      */
     public function setCountryCode(string $countryCode): self
     {
-        $this->initialized['countryCode'] = true;
         $this->countryCode = $countryCode;
         return $this;
     }
@@ -189,19 +187,17 @@ class RateAlternateDeliveryAddressAddress extends \ArrayObject
      */
     public function setResidentialAddressIndicator(string $residentialAddressIndicator): self
     {
-        $this->initialized['residentialAddressIndicator'] = true;
         $this->residentialAddressIndicator = $residentialAddressIndicator;
         return $this;
     }
     /**
      * Presence/Absence Indicator. Any value inside is ignored.
-     * 
+     *
      * This field is a flag to indicate if the Alternate Delivery location is a PO box location.
-     * 
+     *
      * True if POBoxIndicator tag exists; false otherwise.  Not valid with Shipment Indication Types:
      * - 01 - Hold for Pickup at UPS Access Point
      * - 02 - UPS Access Point™ Delivery
-     * 
      *
      * @return string
      */
@@ -210,22 +206,20 @@ class RateAlternateDeliveryAddressAddress extends \ArrayObject
         return $this->pOBoxIndicator;
     }
     /**
-    * Presence/Absence Indicator. Any value inside is ignored.
-    
-    This field is a flag to indicate if the Alternate Delivery location is a PO box location.
-    
-    True if POBoxIndicator tag exists; false otherwise.  Not valid with Shipment Indication Types:
-    - 01 - Hold for Pickup at UPS Access Point
-    - 02 - UPS Access Point™ Delivery
-    
-    *
-    * @param string $pOBoxIndicator
-    *
-    * @return self
-    */
+     * Presence/Absence Indicator. Any value inside is ignored.
+     *
+     * This field is a flag to indicate if the Alternate Delivery location is a PO box location.
+     *
+     * True if POBoxIndicator tag exists; false otherwise.  Not valid with Shipment Indication Types:
+     * - 01 - Hold for Pickup at UPS Access Point
+     * - 02 - UPS Access Point™ Delivery
+     *
+     * @param string $pOBoxIndicator
+     *
+     * @return self
+     */
     public function setPOBoxIndicator(string $pOBoxIndicator): self
     {
-        $this->initialized['pOBoxIndicator'] = true;
         $this->pOBoxIndicator = $pOBoxIndicator;
         return $this;
     }

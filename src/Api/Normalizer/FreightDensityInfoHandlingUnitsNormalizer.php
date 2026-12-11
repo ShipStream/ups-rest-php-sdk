@@ -27,26 +27,26 @@ class FreightDensityInfoHandlingUnitsNormalizer implements DenormalizerInterface
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\FreightDensityInfoHandlingUnits();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\FreightDensityInfoHandlingUnits();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('Quantity', $data)) {
-            $object->setQuantity($data['Quantity']);
+            $object->quantity = $data['Quantity'];
             unset($data['Quantity']);
         }
         if (\array_key_exists('Type', $data)) {
-            $object->setType($this->denormalizer->denormalize($data['Type'], \ShipStream\Ups\Api\Model\HandlingUnitsType::class, 'json', $context));
+            $object->type = $this->denormalizer->denormalize($data['Type'], \ShipStream\Ups\Api\Model\HandlingUnitsType::class, 'json', $context);
             unset($data['Type']);
         }
         if (\array_key_exists('Dimensions', $data)) {
-            $object->setDimensions($this->denormalizer->denormalize($data['Dimensions'], \ShipStream\Ups\Api\Model\HandlingUnitsDimensions::class, 'json', $context));
+            $object->dimensions = $this->denormalizer->denormalize($data['Dimensions'], \ShipStream\Ups\Api\Model\HandlingUnitsDimensions::class, 'json', $context);
             unset($data['Dimensions']);
         }
         foreach ($data as $key => $value) {
@@ -59,10 +59,12 @@ class FreightDensityInfoHandlingUnitsNormalizer implements DenormalizerInterface
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['Quantity'] = $data->getQuantity();
-        $dataArray['Type'] = $this->normalizer->normalize($data->getType(), 'json', $context);
-        $dataArray['Dimensions'] = $this->normalizer->normalize($data->getDimensions(), 'json', $context);
-        foreach ($data as $key => $value) {
+        $dataArray['Quantity'] = $data->quantity;
+        $normalized = $data->type === null ? null : $this->normalizer->normalize($data->type, 'json', $context);
+        $dataArray['Type'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
+        $normalized_1 = $data->dimensions === null ? null : $this->normalizer->normalize($data->dimensions, 'json', $context);
+        $dataArray['Dimensions'] = \is_iterable($normalized_1) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

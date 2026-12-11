@@ -27,46 +27,46 @@ class ContactsSoldToNormalizer implements DenormalizerInterface, NormalizerInter
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\ContactsSoldTo();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\ContactsSoldTo();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('Name', $data)) {
-            $object->setName($data['Name']);
+            $object->name = $data['Name'];
             unset($data['Name']);
         }
         if (\array_key_exists('AttentionName', $data)) {
-            $object->setAttentionName($data['AttentionName']);
+            $object->attentionName = $data['AttentionName'];
             unset($data['AttentionName']);
         }
         if (\array_key_exists('TaxIdentificationNumber', $data)) {
-            $object->setTaxIdentificationNumber($data['TaxIdentificationNumber']);
+            $object->taxIdentificationNumber = $data['TaxIdentificationNumber'];
             unset($data['TaxIdentificationNumber']);
         }
         if (\array_key_exists('Phone', $data)) {
-            $object->setPhone($this->denormalizer->denormalize($data['Phone'], \ShipStream\Ups\Api\Model\SoldToPhone::class, 'json', $context));
+            $object->phone = $this->denormalizer->denormalize($data['Phone'], \ShipStream\Ups\Api\Model\SoldToPhone::class, 'json', $context);
             unset($data['Phone']);
         }
         if (\array_key_exists('Option', $data)) {
-            $object->setOption($data['Option']);
+            $object->option = $data['Option'];
             unset($data['Option']);
         }
         if (\array_key_exists('Address', $data)) {
-            $object->setAddress($this->denormalizer->denormalize($data['Address'], \ShipStream\Ups\Api\Model\SoldToAddress::class, 'json', $context));
+            $object->address = $this->denormalizer->denormalize($data['Address'], \ShipStream\Ups\Api\Model\SoldToAddress::class, 'json', $context);
             unset($data['Address']);
         }
         if (\array_key_exists('EMailAddress', $data)) {
-            $object->setEMailAddress($data['EMailAddress']);
+            $object->eMailAddress = $data['EMailAddress'];
             unset($data['EMailAddress']);
         }
         if (\array_key_exists('AccountNumber', $data)) {
-            $object->setAccountNumber($data['AccountNumber']);
+            $object->accountNumber = $data['AccountNumber'];
             unset($data['AccountNumber']);
         }
         foreach ($data as $key => $value) {
@@ -79,25 +79,27 @@ class ContactsSoldToNormalizer implements DenormalizerInterface, NormalizerInter
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['Name'] = $data->getName();
-        $dataArray['AttentionName'] = $data->getAttentionName();
-        if ($data->isInitialized('taxIdentificationNumber') && null !== $data->getTaxIdentificationNumber()) {
-            $dataArray['TaxIdentificationNumber'] = $data->getTaxIdentificationNumber();
+        $dataArray['Name'] = $data->name;
+        $dataArray['AttentionName'] = $data->attentionName;
+        if (array_key_exists('taxIdentificationNumber', get_object_vars($data)) && null !== ($data->taxIdentificationNumber ?? null)) {
+            $dataArray['TaxIdentificationNumber'] = $data->taxIdentificationNumber;
         }
-        if ($data->isInitialized('phone') && null !== $data->getPhone()) {
-            $dataArray['Phone'] = $this->normalizer->normalize($data->getPhone(), 'json', $context);
+        if (array_key_exists('phone', get_object_vars($data)) && null !== ($data->phone ?? null)) {
+            $normalized = $this->normalizer->normalize($data->phone, 'json', $context);
+            $dataArray['Phone'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
         }
-        if ($data->isInitialized('option') && null !== $data->getOption()) {
-            $dataArray['Option'] = $data->getOption();
+        if (array_key_exists('option', get_object_vars($data)) && null !== ($data->option ?? null)) {
+            $dataArray['Option'] = $data->option;
         }
-        $dataArray['Address'] = $this->normalizer->normalize($data->getAddress(), 'json', $context);
-        if ($data->isInitialized('eMailAddress') && null !== $data->getEMailAddress()) {
-            $dataArray['EMailAddress'] = $data->getEMailAddress();
+        $normalized_1 = $data->address === null ? null : $this->normalizer->normalize($data->address, 'json', $context);
+        $dataArray['Address'] = \is_iterable($normalized_1) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
+        if (array_key_exists('eMailAddress', get_object_vars($data)) && null !== ($data->eMailAddress ?? null)) {
+            $dataArray['EMailAddress'] = $data->eMailAddress;
         }
-        if ($data->isInitialized('accountNumber') && null !== $data->getAccountNumber()) {
-            $dataArray['AccountNumber'] = $data->getAccountNumber();
+        if (array_key_exists('accountNumber', get_object_vars($data)) && null !== ($data->accountNumber ?? null)) {
+            $dataArray['AccountNumber'] = $data->accountNumber;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

@@ -27,33 +27,34 @@ class PackageAddressNormalizer implements DenormalizerInterface, NormalizerInter
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\PackageAddress();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\PackageAddress();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('address', $data) && $data['address'] !== null) {
-            $object->setAddress($this->denormalizer->denormalize($data['address'], \ShipStream\Ups\Api\Model\Address::class, 'json', $context));
+            $object->address = $this->denormalizer->denormalize($data['address'], \ShipStream\Ups\Api\Model\Address::class, 'json', $context);
             unset($data['address']);
         }
-        elseif (\array_key_exists('address', $data) && $data['address'] === null) {
-            $object->setAddress(null);
+        elseif (\array_key_exists('address', $data)) {
+            $object->address = null;
+            unset($data['address']);
         }
         if (\array_key_exists('attentionName', $data)) {
-            $object->setAttentionName($data['attentionName']);
+            $object->attentionName = $data['attentionName'];
             unset($data['attentionName']);
         }
         if (\array_key_exists('name', $data)) {
-            $object->setName($data['name']);
+            $object->name = $data['name'];
             unset($data['name']);
         }
         if (\array_key_exists('type', $data)) {
-            $object->setType($data['type']);
+            $object->type = $data['type'];
             unset($data['type']);
         }
         foreach ($data as $key => $value) {
@@ -66,19 +67,20 @@ class PackageAddressNormalizer implements DenormalizerInterface, NormalizerInter
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('address')) {
-            $dataArray['address'] = $this->normalizer->normalize($data->getAddress(), 'json', $context);
+        if (array_key_exists('address', get_object_vars($data)) && null !== ($data->address ?? null)) {
+            $normalized = $this->normalizer->normalize($data->address, 'json', $context);
+            $dataArray['address'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
         }
-        if ($data->isInitialized('attentionName') && null !== $data->getAttentionName()) {
-            $dataArray['attentionName'] = $data->getAttentionName();
+        if (array_key_exists('attentionName', get_object_vars($data)) && null !== ($data->attentionName ?? null)) {
+            $dataArray['attentionName'] = $data->attentionName;
         }
-        if ($data->isInitialized('name') && null !== $data->getName()) {
-            $dataArray['name'] = $data->getName();
+        if (array_key_exists('name', get_object_vars($data)) && null !== ($data->name ?? null)) {
+            $dataArray['name'] = $data->name;
         }
-        if ($data->isInitialized('type') && null !== $data->getType()) {
-            $dataArray['type'] = $data->getType();
+        if (array_key_exists('type', get_object_vars($data)) && null !== ($data->type ?? null)) {
+            $dataArray['type'] = $data->type;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

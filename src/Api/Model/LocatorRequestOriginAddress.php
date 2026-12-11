@@ -2,29 +2,24 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class LocatorRequestOriginAddress extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class LocatorRequestOriginAddress implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Geocode is the latitude and longitude of the origin address.
      *
      * @var OriginAddressGeocode
      */
-    protected $geocode;
+    public OriginAddressGeocode $geocode;
     /**
      * Contains all of the basic information about the origin such as: Address Lines, City, State/Province, Postal Code and Country or Territory Code.
      * The element CountryCode is required.
      *
      * @var OriginAddressAddressKeyFormat
      */
-    protected $addressKeyFormat;
+    public OriginAddressAddressKeyFormat $addressKeyFormat;
     /**
      * If present, indicates the maximum number of locations the client wishes to receive in an address candidate response where the provided origin information is insufficient to accurately establish location.
      * 
@@ -32,7 +27,15 @@ class LocatorRequestOriginAddress extends \ArrayObject
      *
      * @var string
      */
-    protected $maximumListSize;
+    public string $maximumListSize;
+    public function definedProperties(): array
+    {
+        return ['geocode' => 'Geocode', 'addressKeyFormat' => 'AddressKeyFormat', 'maximumListSize' => 'MaximumListSize'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Geocode is the latitude and longitude of the origin address.
      *
@@ -51,7 +54,6 @@ class LocatorRequestOriginAddress extends \ArrayObject
      */
     public function setGeocode(OriginAddressGeocode $geocode): self
     {
-        $this->initialized['geocode'] = true;
         $this->geocode = $geocode;
         return $this;
     }
@@ -66,22 +68,21 @@ class LocatorRequestOriginAddress extends \ArrayObject
         return $this->addressKeyFormat;
     }
     /**
-    * Contains all of the basic information about the origin such as: Address Lines, City, State/Province, Postal Code and Country or Territory Code. 
-    The element CountryCode is required.
-    *
-    * @param OriginAddressAddressKeyFormat $addressKeyFormat
-    *
-    * @return self
-    */
+     * Contains all of the basic information about the origin such as: Address Lines, City, State/Province, Postal Code and Country or Territory Code.
+     * The element CountryCode is required.
+     *
+     * @param OriginAddressAddressKeyFormat $addressKeyFormat
+     *
+     * @return self
+     */
     public function setAddressKeyFormat(OriginAddressAddressKeyFormat $addressKeyFormat): self
     {
-        $this->initialized['addressKeyFormat'] = true;
         $this->addressKeyFormat = $addressKeyFormat;
         return $this;
     }
     /**
      * If present, indicates the maximum number of locations the client wishes to receive in an address candidate response where the provided origin information is insufficient to accurately establish location.
-     * 
+     *
      * Valid values: 1-50, default 10
      *
      * @return string
@@ -91,17 +92,16 @@ class LocatorRequestOriginAddress extends \ArrayObject
         return $this->maximumListSize;
     }
     /**
-    * If present, indicates the maximum number of locations the client wishes to receive in an address candidate response where the provided origin information is insufficient to accurately establish location. 
-    
-    Valid values: 1-50, default 10
-    *
-    * @param string $maximumListSize
-    *
-    * @return self
-    */
+     * If present, indicates the maximum number of locations the client wishes to receive in an address candidate response where the provided origin information is insufficient to accurately establish location.
+     *
+     * Valid values: 1-50, default 10
+     *
+     * @param string $maximumListSize
+     *
+     * @return self
+     */
     public function setMaximumListSize(string $maximumListSize): self
     {
-        $this->initialized['maximumListSize'] = true;
         $this->maximumListSize = $maximumListSize;
         return $this;
     }

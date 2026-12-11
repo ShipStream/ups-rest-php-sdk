@@ -2,46 +2,49 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class FreightPickupRequestRequester extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class FreightPickupRequestRequester implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Indicates whether the requester is Consignee, Third Party, Shipper, other.
      *
      * @var string
      */
-    protected $thirdPartyIndicator;
+    public string $thirdPartyIndicator;
     /**
      * Requesters name.
      *
      * @var string
      */
-    protected $attentionName;
+    public string $attentionName;
     /**
      * Requesters email address.
      *
      * @var string
      */
-    protected $eMailAddress;
+    public string $eMailAddress;
     /**
      * Requesters company name.
      *
      * @var string
      */
-    protected $name;
+    public string $name;
     /**
      * Phone Container
      *
      * @var RequesterPhone
      */
-    protected $phone;
+    public RequesterPhone $phone;
+    public function definedProperties(): array
+    {
+        return ['thirdPartyIndicator' => 'ThirdPartyIndicator', 'attentionName' => 'AttentionName', 'eMailAddress' => 'EMailAddress', 'name' => 'Name', 'phone' => 'Phone'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Indicates whether the requester is Consignee, Third Party, Shipper, other.
      *
@@ -60,7 +63,6 @@ class FreightPickupRequestRequester extends \ArrayObject
      */
     public function setThirdPartyIndicator(string $thirdPartyIndicator): self
     {
-        $this->initialized['thirdPartyIndicator'] = true;
         $this->thirdPartyIndicator = $thirdPartyIndicator;
         return $this;
     }
@@ -82,7 +84,6 @@ class FreightPickupRequestRequester extends \ArrayObject
      */
     public function setAttentionName(string $attentionName): self
     {
-        $this->initialized['attentionName'] = true;
         $this->attentionName = $attentionName;
         return $this;
     }
@@ -104,7 +105,6 @@ class FreightPickupRequestRequester extends \ArrayObject
      */
     public function setEMailAddress(string $eMailAddress): self
     {
-        $this->initialized['eMailAddress'] = true;
         $this->eMailAddress = $eMailAddress;
         return $this;
     }
@@ -126,7 +126,6 @@ class FreightPickupRequestRequester extends \ArrayObject
      */
     public function setName(string $name): self
     {
-        $this->initialized['name'] = true;
         $this->name = $name;
         return $this;
     }
@@ -148,7 +147,6 @@ class FreightPickupRequestRequester extends \ArrayObject
      */
     public function setPhone(RequesterPhone $phone): self
     {
-        $this->initialized['phone'] = true;
         $this->phone = $phone;
         return $this;
     }

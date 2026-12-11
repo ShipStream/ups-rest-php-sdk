@@ -2,28 +2,31 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class LabelRecoveryRequestReferenceValues extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class LabelRecoveryRequestReferenceValues implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Container for reference number
      *
      * @var ReferenceValuesReferenceNumber
      */
-    protected $referenceNumber;
+    public ReferenceValuesReferenceNumber $referenceNumber;
     /**
      * Required if ReferenceNumber/Value is populated. Shipper's six digit account number. Must be six alphanumeric characters. Must be associated with the Internet account used to login.
      *
      * @var string
      */
-    protected $shipperNumber;
+    public string $shipperNumber;
+    public function definedProperties(): array
+    {
+        return ['referenceNumber' => 'ReferenceNumber', 'shipperNumber' => 'ShipperNumber'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Container for reference number
      *
@@ -42,7 +45,6 @@ class LabelRecoveryRequestReferenceValues extends \ArrayObject
      */
     public function setReferenceNumber(ReferenceValuesReferenceNumber $referenceNumber): self
     {
-        $this->initialized['referenceNumber'] = true;
         $this->referenceNumber = $referenceNumber;
         return $this;
     }
@@ -64,7 +66,6 @@ class LabelRecoveryRequestReferenceValues extends \ArrayObject
      */
     public function setShipperNumber(string $shipperNumber): self
     {
-        $this->initialized['shipperNumber'] = true;
         $this->shipperNumber = $shipperNumber;
         return $this;
     }

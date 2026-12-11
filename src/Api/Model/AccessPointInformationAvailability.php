@@ -2,28 +2,31 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class AccessPointInformationAvailability extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class AccessPointInformationAvailability implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Holds status of shipping availability.
      *
      * @var AvailabilityShippingAvailability
      */
-    protected $shippingAvailability;
+    public AvailabilityShippingAvailability $shippingAvailability;
     /**
      * Holds status of DCR/DCO availability.
      *
      * @var AvailabilityDCRAvailability
      */
-    protected $dCRAvailability;
+    public AvailabilityDCRAvailability $dCRAvailability;
+    public function definedProperties(): array
+    {
+        return ['shippingAvailability' => 'ShippingAvailability', 'dCRAvailability' => 'DCRAvailability'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Holds status of shipping availability.
      *
@@ -42,7 +45,6 @@ class AccessPointInformationAvailability extends \ArrayObject
      */
     public function setShippingAvailability(AvailabilityShippingAvailability $shippingAvailability): self
     {
-        $this->initialized['shippingAvailability'] = true;
         $this->shippingAvailability = $shippingAvailability;
         return $this;
     }
@@ -64,7 +66,6 @@ class AccessPointInformationAvailability extends \ArrayObject
      */
     public function setDCRAvailability(AvailabilityDCRAvailability $dCRAvailability): self
     {
-        $this->initialized['dCRAvailability'] = true;
         $this->dCRAvailability = $dCRAvailability;
         return $this;
     }

@@ -2,34 +2,37 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class LandedCostResponseShipmentPerfStats extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class LandedCostResponseShipmentPerfStats implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Time taken through the abstraction layer in milliseconds.
      *
      * @var string
      */
-    protected $absLayerTime;
+    public string $absLayerTime;
     /**
      * Time taken to complete the request.
      *
      * @var string
      */
-    protected $fulfillTime;
+    public string $fulfillTime;
     /**
      * Time taken to receive the request.
      *
      * @var string
      */
-    protected $receiptTime;
+    public string $receiptTime;
+    public function definedProperties(): array
+    {
+        return ['absLayerTime' => 'absLayerTime', 'fulfillTime' => 'fulfillTime', 'receiptTime' => 'receiptTime'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Time taken through the abstraction layer in milliseconds.
      *
@@ -48,7 +51,6 @@ class LandedCostResponseShipmentPerfStats extends \ArrayObject
      */
     public function setAbsLayerTime(string $absLayerTime): self
     {
-        $this->initialized['absLayerTime'] = true;
         $this->absLayerTime = $absLayerTime;
         return $this;
     }
@@ -70,7 +72,6 @@ class LandedCostResponseShipmentPerfStats extends \ArrayObject
      */
     public function setFulfillTime(string $fulfillTime): self
     {
-        $this->initialized['fulfillTime'] = true;
         $this->fulfillTime = $fulfillTime;
         return $this;
     }
@@ -92,7 +93,6 @@ class LandedCostResponseShipmentPerfStats extends \ArrayObject
      */
     public function setReceiptTime(string $receiptTime): self
     {
-        $this->initialized['receiptTime'] = true;
         $this->receiptTime = $receiptTime;
         return $this;
     }

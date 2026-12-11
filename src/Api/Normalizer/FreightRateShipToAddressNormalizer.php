@@ -27,46 +27,46 @@ class FreightRateShipToAddressNormalizer implements DenormalizerInterface, Norma
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\FreightRateShipToAddress();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
-        }
-        $object = new \ShipStream\Ups\Api\Model\FreightRateShipToAddress();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
         }
         if (\array_key_exists('AddressLine', $data)) {
             $values = [];
             foreach ($data['AddressLine'] as $value) {
                 $values[] = $value;
             }
-            $object->setAddressLine($values);
+            $object->addressLine = $values;
             unset($data['AddressLine']);
         }
         if (\array_key_exists('City', $data)) {
-            $object->setCity($data['City']);
+            $object->city = $data['City'];
             unset($data['City']);
         }
         if (\array_key_exists('StateProvinceCode', $data)) {
-            $object->setStateProvinceCode($data['StateProvinceCode']);
+            $object->stateProvinceCode = $data['StateProvinceCode'];
             unset($data['StateProvinceCode']);
         }
         if (\array_key_exists('Town', $data)) {
-            $object->setTown($data['Town']);
+            $object->town = $data['Town'];
             unset($data['Town']);
         }
         if (\array_key_exists('PostalCode', $data)) {
-            $object->setPostalCode($data['PostalCode']);
+            $object->postalCode = $data['PostalCode'];
             unset($data['PostalCode']);
         }
         if (\array_key_exists('CountryCode', $data)) {
-            $object->setCountryCode($data['CountryCode']);
+            $object->countryCode = $data['CountryCode'];
             unset($data['CountryCode']);
         }
         if (\array_key_exists('ResidentialAddressIndicator', $data)) {
-            $object->setResidentialAddressIndicator($data['ResidentialAddressIndicator']);
+            $object->residentialAddressIndicator = $data['ResidentialAddressIndicator'];
             unset($data['ResidentialAddressIndicator']);
         }
         foreach ($data as $key => $value_1) {
@@ -79,26 +79,29 @@ class FreightRateShipToAddressNormalizer implements DenormalizerInterface, Norma
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $values = [];
-        foreach ($data->getAddressLine() as $value) {
-            $values[] = $value;
+        $values = null;
+        if (null !== $data->addressLine) {
+            $values = [];
+            foreach ($data->addressLine as $value) {
+                $values[] = $value;
+            }
         }
         $dataArray['AddressLine'] = $values;
-        $dataArray['City'] = $data->getCity();
-        if ($data->isInitialized('stateProvinceCode') && null !== $data->getStateProvinceCode()) {
-            $dataArray['StateProvinceCode'] = $data->getStateProvinceCode();
+        $dataArray['City'] = $data->city;
+        if (array_key_exists('stateProvinceCode', get_object_vars($data)) && null !== ($data->stateProvinceCode ?? null)) {
+            $dataArray['StateProvinceCode'] = $data->stateProvinceCode;
         }
-        if ($data->isInitialized('town') && null !== $data->getTown()) {
-            $dataArray['Town'] = $data->getTown();
+        if (array_key_exists('town', get_object_vars($data)) && null !== ($data->town ?? null)) {
+            $dataArray['Town'] = $data->town;
         }
-        if ($data->isInitialized('postalCode') && null !== $data->getPostalCode()) {
-            $dataArray['PostalCode'] = $data->getPostalCode();
+        if (array_key_exists('postalCode', get_object_vars($data)) && null !== ($data->postalCode ?? null)) {
+            $dataArray['PostalCode'] = $data->postalCode;
         }
-        $dataArray['CountryCode'] = $data->getCountryCode();
-        if ($data->isInitialized('residentialAddressIndicator') && null !== $data->getResidentialAddressIndicator()) {
-            $dataArray['ResidentialAddressIndicator'] = $data->getResidentialAddressIndicator();
+        $dataArray['CountryCode'] = $data->countryCode;
+        if (array_key_exists('residentialAddressIndicator', get_object_vars($data)) && null !== ($data->residentialAddressIndicator ?? null)) {
+            $dataArray['ResidentialAddressIndicator'] = $data->residentialAddressIndicator;
         }
-        foreach ($data as $key => $value_1) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value_1;
             }

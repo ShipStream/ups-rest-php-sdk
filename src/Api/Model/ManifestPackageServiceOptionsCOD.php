@@ -2,16 +2,11 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class ManifestPackageServiceOptionsCOD extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class ManifestPackageServiceOptionsCOD implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * The code associated with the type of COD. Valid values:
      * 1 - Regular COD
@@ -20,13 +15,21 @@ class ManifestPackageServiceOptionsCOD extends \ArrayObject
      *
      * @var string
      */
-    protected $cODCode;
+    public string $cODCode;
     /**
      * COD Amount container.
      *
      * @var CODCODAmount
      */
-    protected $cODAmount;
+    public CODCODAmount $cODAmount;
+    public function definedProperties(): array
+    {
+        return ['cODCode' => 'CODCode', 'cODAmount' => 'CODAmount'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * The code associated with the type of COD. Valid values:
      * 1 - Regular COD
@@ -40,18 +43,17 @@ class ManifestPackageServiceOptionsCOD extends \ArrayObject
         return $this->cODCode;
     }
     /**
-    * The code associated with the type of COD. Valid values:
-    1 - Regular COD
-    2 - Express COD
-    3 - Tagless COD
-    *
-    * @param string $cODCode
-    *
-    * @return self
-    */
+     * The code associated with the type of COD. Valid values:
+     * 1 - Regular COD
+     * 2 - Express COD
+     * 3 - Tagless COD
+     *
+     * @param string $cODCode
+     *
+     * @return self
+     */
     public function setCODCode(string $cODCode): self
     {
-        $this->initialized['cODCode'] = true;
         $this->cODCode = $cODCode;
         return $this;
     }
@@ -73,7 +75,6 @@ class ManifestPackageServiceOptionsCOD extends \ArrayObject
      */
     public function setCODAmount(CODCODAmount $cODAmount): self
     {
-        $this->initialized['cODAmount'] = true;
         $this->cODAmount = $cODAmount;
         return $this;
     }

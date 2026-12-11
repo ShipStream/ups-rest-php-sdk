@@ -2,120 +2,123 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class Package extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class Package implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * The container that has all the information related to the access point where the package is destined for/delivered to.
      *
      * @var AccessPointInformation
      */
-    protected $accessPointInformation;
+    public AccessPointInformation $accessPointInformation;
     /**
      * @var list<Activity>
      */
-    protected $activity;
+    public array $activity;
     /**
      * The list of additional attributes that may be associated with the package. Presence of any element indicates the package has that attribute.
      *
      * @var list<string>
      */
-    protected $additionalAttributes;
+    public array $additionalAttributes;
     /**
      * The list of additional services that may be associated with the package. Presence of any element indicates that the package has that service.
      *
      * @var list<string>
      */
-    protected $additionalServices;
+    public array $additionalServices;
     /**
      * @var list<AlternateTrackingNumber>
      */
-    protected $alternateTrackingNumber;
+    public array $alternateTrackingNumber;
     /**
      * The container which has the current package status
      *
      * @var Status
      */
-    protected $currentStatus;
+    public Status $currentStatus;
     /**
      * @var list<DeliveryDate>
      */
-    protected $deliveryDate;
+    public array $deliveryDate;
     /**
      * Container with all information related to the delivery of the package. Populated only when the package is delivered.
      *
      * @var DeliveryInformation
      */
-    protected $deliveryInformation;
+    public DeliveryInformation $deliveryInformation;
     /**
      * The container which has all delivery times associated with the package.
      *
      * @var DeliveryTime
      */
-    protected $deliveryTime;
+    public DeliveryTime $deliveryTime;
     /**
      * milestones
      *
      * @var list<Milestones>
      */
-    protected $milestones;
+    public array $milestones;
     /**
      * @var list<PackageAddress>
      */
-    protected $packageAddress;
+    public array $packageAddress;
     /**
      * The total number of packages in the shipment. Note that this number may be greater than the number of returned packages in the response. In such cases subsequent calls are needed to get additional packages.
      *
      * @var int
      */
-    protected $packageCount;
+    public int $packageCount;
     /**
      * @var list<PaymentInformation>
      */
-    protected $paymentInformation;
+    public array $paymentInformation;
     /**
      * @var list<ReferenceNumber>
      */
-    protected $referenceNumber;
+    public array $referenceNumber;
     /**
      * The container which has the package service information.
      *
      * @var Service
      */
-    protected $service;
+    public Service $service;
     /**
      * @var string
      */
-    protected $statusCode;
+    public string $statusCode;
     /**
      * The activity status description. Note: this field will be translated based on the locale provided in the request.
      *
      * @var string
      */
-    protected $statusDescription;
+    public string $statusDescription;
     /**
      * Contains values which signify that certain data should be suppressed or hidden. Valid values: Tracking activity details should be hidden. Note: this is mainly intended for use by UPS.com applications.
      *
      * @var list<string>
      */
-    protected $suppressionIndicators;
+    public array $suppressionIndicators;
     /**
      * @var string
      */
-    protected $trackingNumber;
+    public string $trackingNumber;
     /**
      * The weight container for the package.
      *
      * @var Weight|null
      */
-    protected $weight;
+    public ?Weight $weight;
+    public function definedProperties(): array
+    {
+        return ['accessPointInformation' => 'accessPointInformation', 'activity' => 'activity', 'additionalAttributes' => 'additionalAttributes', 'additionalServices' => 'additionalServices', 'alternateTrackingNumber' => 'alternateTrackingNumber', 'currentStatus' => 'currentStatus', 'deliveryDate' => 'deliveryDate', 'deliveryInformation' => 'deliveryInformation', 'deliveryTime' => 'deliveryTime', 'milestones' => 'milestones', 'packageAddress' => 'packageAddress', 'packageCount' => 'packageCount', 'paymentInformation' => 'paymentInformation', 'referenceNumber' => 'referenceNumber', 'service' => 'service', 'statusCode' => 'statusCode', 'statusDescription' => 'statusDescription', 'suppressionIndicators' => 'suppressionIndicators', 'trackingNumber' => 'trackingNumber', 'weight' => 'weight'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * The container that has all the information related to the access point where the package is destined for/delivered to.
      *
@@ -134,7 +137,6 @@ class Package extends \ArrayObject
      */
     public function setAccessPointInformation(AccessPointInformation $accessPointInformation): self
     {
-        $this->initialized['accessPointInformation'] = true;
         $this->accessPointInformation = $accessPointInformation;
         return $this;
     }
@@ -152,7 +154,6 @@ class Package extends \ArrayObject
      */
     public function setActivity(array $activity): self
     {
-        $this->initialized['activity'] = true;
         $this->activity = $activity;
         return $this;
     }
@@ -174,7 +175,6 @@ class Package extends \ArrayObject
      */
     public function setAdditionalAttributes(array $additionalAttributes): self
     {
-        $this->initialized['additionalAttributes'] = true;
         $this->additionalAttributes = $additionalAttributes;
         return $this;
     }
@@ -196,7 +196,6 @@ class Package extends \ArrayObject
      */
     public function setAdditionalServices(array $additionalServices): self
     {
-        $this->initialized['additionalServices'] = true;
         $this->additionalServices = $additionalServices;
         return $this;
     }
@@ -214,7 +213,6 @@ class Package extends \ArrayObject
      */
     public function setAlternateTrackingNumber(array $alternateTrackingNumber): self
     {
-        $this->initialized['alternateTrackingNumber'] = true;
         $this->alternateTrackingNumber = $alternateTrackingNumber;
         return $this;
     }
@@ -236,7 +234,6 @@ class Package extends \ArrayObject
      */
     public function setCurrentStatus(Status $currentStatus): self
     {
-        $this->initialized['currentStatus'] = true;
         $this->currentStatus = $currentStatus;
         return $this;
     }
@@ -254,7 +251,6 @@ class Package extends \ArrayObject
      */
     public function setDeliveryDate(array $deliveryDate): self
     {
-        $this->initialized['deliveryDate'] = true;
         $this->deliveryDate = $deliveryDate;
         return $this;
     }
@@ -276,7 +272,6 @@ class Package extends \ArrayObject
      */
     public function setDeliveryInformation(DeliveryInformation $deliveryInformation): self
     {
-        $this->initialized['deliveryInformation'] = true;
         $this->deliveryInformation = $deliveryInformation;
         return $this;
     }
@@ -298,7 +293,6 @@ class Package extends \ArrayObject
      */
     public function setDeliveryTime(DeliveryTime $deliveryTime): self
     {
-        $this->initialized['deliveryTime'] = true;
         $this->deliveryTime = $deliveryTime;
         return $this;
     }
@@ -320,7 +314,6 @@ class Package extends \ArrayObject
      */
     public function setMilestones(array $milestones): self
     {
-        $this->initialized['milestones'] = true;
         $this->milestones = $milestones;
         return $this;
     }
@@ -338,7 +331,6 @@ class Package extends \ArrayObject
      */
     public function setPackageAddress(array $packageAddress): self
     {
-        $this->initialized['packageAddress'] = true;
         $this->packageAddress = $packageAddress;
         return $this;
     }
@@ -360,7 +352,6 @@ class Package extends \ArrayObject
      */
     public function setPackageCount(int $packageCount): self
     {
-        $this->initialized['packageCount'] = true;
         $this->packageCount = $packageCount;
         return $this;
     }
@@ -378,7 +369,6 @@ class Package extends \ArrayObject
      */
     public function setPaymentInformation(array $paymentInformation): self
     {
-        $this->initialized['paymentInformation'] = true;
         $this->paymentInformation = $paymentInformation;
         return $this;
     }
@@ -396,7 +386,6 @@ class Package extends \ArrayObject
      */
     public function setReferenceNumber(array $referenceNumber): self
     {
-        $this->initialized['referenceNumber'] = true;
         $this->referenceNumber = $referenceNumber;
         return $this;
     }
@@ -418,7 +407,6 @@ class Package extends \ArrayObject
      */
     public function setService(Service $service): self
     {
-        $this->initialized['service'] = true;
         $this->service = $service;
         return $this;
     }
@@ -436,7 +424,6 @@ class Package extends \ArrayObject
      */
     public function setStatusCode(string $statusCode): self
     {
-        $this->initialized['statusCode'] = true;
         $this->statusCode = $statusCode;
         return $this;
     }
@@ -458,7 +445,6 @@ class Package extends \ArrayObject
      */
     public function setStatusDescription(string $statusDescription): self
     {
-        $this->initialized['statusDescription'] = true;
         $this->statusDescription = $statusDescription;
         return $this;
     }
@@ -480,7 +466,6 @@ class Package extends \ArrayObject
      */
     public function setSuppressionIndicators(array $suppressionIndicators): self
     {
-        $this->initialized['suppressionIndicators'] = true;
         $this->suppressionIndicators = $suppressionIndicators;
         return $this;
     }
@@ -498,7 +483,6 @@ class Package extends \ArrayObject
      */
     public function setTrackingNumber(string $trackingNumber): self
     {
-        $this->initialized['trackingNumber'] = true;
         $this->trackingNumber = $trackingNumber;
         return $this;
     }
@@ -509,7 +493,7 @@ class Package extends \ArrayObject
      */
     public function getWeight(): ?Weight
     {
-        return $this->weight;
+        return $this->weight ?? null;
     }
     /**
      * The weight container for the package.
@@ -520,7 +504,6 @@ class Package extends \ArrayObject
      */
     public function setWeight(?Weight $weight): self
     {
-        $this->initialized['weight'] = true;
         $this->weight = $weight;
         return $this;
     }

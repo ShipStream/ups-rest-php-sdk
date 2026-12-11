@@ -2,30 +2,33 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class LocationSearchCriteriaServiceSearch extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class LocationSearchCriteriaServiceSearch implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Scheduled Local Drop-off Time. Format: HHMM
      *
      * @var string
      */
-    protected $time;
+    public string $time;
     /**
      * @var list<ServiceSearchServiceCode>
      */
-    protected $serviceCode;
+    public array $serviceCode;
     /**
      * @var list<ServiceSearchServiceOptionCode>
      */
-    protected $serviceOptionCode;
+    public array $serviceOptionCode;
+    public function definedProperties(): array
+    {
+        return ['time' => 'Time', 'serviceCode' => 'ServiceCode', 'serviceOptionCode' => 'ServiceOptionCode'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Scheduled Local Drop-off Time. Format: HHMM
      *
@@ -44,7 +47,6 @@ class LocationSearchCriteriaServiceSearch extends \ArrayObject
      */
     public function setTime(string $time): self
     {
-        $this->initialized['time'] = true;
         $this->time = $time;
         return $this;
     }
@@ -62,7 +64,6 @@ class LocationSearchCriteriaServiceSearch extends \ArrayObject
      */
     public function setServiceCode(array $serviceCode): self
     {
-        $this->initialized['serviceCode'] = true;
         $this->serviceCode = $serviceCode;
         return $this;
     }
@@ -80,7 +81,6 @@ class LocationSearchCriteriaServiceSearch extends \ArrayObject
      */
     public function setServiceOptionCode(array $serviceOptionCode): self
     {
-        $this->initialized['serviceOptionCode'] = true;
         $this->serviceOptionCode = $serviceOptionCode;
         return $this;
     }

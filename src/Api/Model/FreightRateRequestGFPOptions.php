@@ -2,28 +2,31 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class FreightRateRequestGFPOptions extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class FreightRateRequestGFPOptions implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Indicator for GFP accessorial rate indicator.
      *
      * @var string
      */
-    protected $gPFAccesorialRateIndicator;
+    public string $gPFAccesorialRateIndicator;
     /**
      * Container for On-Call related elements
      *
      * @var GFPOptionsOnCallInformation
      */
-    protected $onCallInformation;
+    public GFPOptionsOnCallInformation $onCallInformation;
+    public function definedProperties(): array
+    {
+        return ['gPFAccesorialRateIndicator' => 'GPFAccesorialRateIndicator', 'onCallInformation' => 'OnCallInformation'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Indicator for GFP accessorial rate indicator.
      *
@@ -42,7 +45,6 @@ class FreightRateRequestGFPOptions extends \ArrayObject
      */
     public function setGPFAccesorialRateIndicator(string $gPFAccesorialRateIndicator): self
     {
-        $this->initialized['gPFAccesorialRateIndicator'] = true;
         $this->gPFAccesorialRateIndicator = $gPFAccesorialRateIndicator;
         return $this;
     }
@@ -64,7 +66,6 @@ class FreightRateRequestGFPOptions extends \ArrayObject
      */
     public function setOnCallInformation(GFPOptionsOnCallInformation $onCallInformation): self
     {
-        $this->initialized['onCallInformation'] = true;
         $this->onCallInformation = $onCallInformation;
         return $this;
     }

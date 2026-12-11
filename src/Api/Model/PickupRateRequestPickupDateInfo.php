@@ -2,16 +2,11 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class PickupRateRequestPickupDateInfo extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class PickupRateRequestPickupDateInfo implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * The latest local close time. Format: HHmm
      * - Hour: 0-23
@@ -19,7 +14,7 @@ class PickupRateRequestPickupDateInfo extends \ArrayObject
      *
      * @var string
      */
-    protected $closeTime;
+    public string $closeTime;
     /**
      * The earliest local ready Time. Format: HHmm
      * - Hour: 0-23
@@ -27,7 +22,7 @@ class PickupRateRequestPickupDateInfo extends \ArrayObject
      *
      * @var string
      */
-    protected $readyTime;
+    public string $readyTime;
     /**
      * The specific local pickup date. Format: yyyyMMdd
      * - yyyy = Year Applicable
@@ -36,7 +31,15 @@ class PickupRateRequestPickupDateInfo extends \ArrayObject
      *
      * @var string
      */
-    protected $pickupDate;
+    public string $pickupDate;
+    public function definedProperties(): array
+    {
+        return ['closeTime' => 'CloseTime', 'readyTime' => 'ReadyTime', 'pickupDate' => 'PickupDate'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * The latest local close time. Format: HHmm
      * - Hour: 0-23
@@ -49,17 +52,16 @@ class PickupRateRequestPickupDateInfo extends \ArrayObject
         return $this->closeTime;
     }
     /**
-    * The latest local close time. Format: HHmm
-    - Hour: 0-23
-    - Minute: 0-59
-    *
-    * @param string $closeTime
-    *
-    * @return self
-    */
+     * The latest local close time. Format: HHmm
+     * - Hour: 0-23
+     * - Minute: 0-59
+     *
+     * @param string $closeTime
+     *
+     * @return self
+     */
     public function setCloseTime(string $closeTime): self
     {
-        $this->initialized['closeTime'] = true;
         $this->closeTime = $closeTime;
         return $this;
     }
@@ -75,17 +77,16 @@ class PickupRateRequestPickupDateInfo extends \ArrayObject
         return $this->readyTime;
     }
     /**
-    * The earliest local ready Time. Format: HHmm
-    - Hour: 0-23
-    - Minute: 0-59
-    *
-    * @param string $readyTime
-    *
-    * @return self
-    */
+     * The earliest local ready Time. Format: HHmm
+     * - Hour: 0-23
+     * - Minute: 0-59
+     *
+     * @param string $readyTime
+     *
+     * @return self
+     */
     public function setReadyTime(string $readyTime): self
     {
-        $this->initialized['readyTime'] = true;
         $this->readyTime = $readyTime;
         return $this;
     }
@@ -102,18 +103,17 @@ class PickupRateRequestPickupDateInfo extends \ArrayObject
         return $this->pickupDate;
     }
     /**
-    * The specific local pickup date. Format: yyyyMMdd
-    - yyyy = Year Applicable
-    - MM = 01-12
-    - dd = 01-31
-    *
-    * @param string $pickupDate
-    *
-    * @return self
-    */
+     * The specific local pickup date. Format: yyyyMMdd
+     * - yyyy = Year Applicable
+     * - MM = 01-12
+     * - dd = 01-31
+     *
+     * @param string $pickupDate
+     *
+     * @return self
+     */
     public function setPickupDate(string $pickupDate): self
     {
-        $this->initialized['pickupDate'] = true;
         $this->pickupDate = $pickupDate;
         return $this;
     }

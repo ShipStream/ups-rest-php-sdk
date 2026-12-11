@@ -2,15 +2,35 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class LocationAttributeOptionType extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class LocationAttributeOptionType implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
-     * @var array
+     * Code for Option type. Valid values:
+     * - 01 - Location
+     * - 02 - Retail Location
+     * - 03 - Additional Services
+     * - 04 - Program Type
+     * 
+     *
+     * @var string
      */
-    protected $initialized = [];
-    public function isInitialized($property): bool
+    public string $code;
+    /**
+     * Description for Option type such as Location, RetailLocation, AdditionalServices and ProgramType.
+     *
+     * @var string
+     */
+    public string $description;
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
+        return ['code' => 'Code', 'description' => 'Description'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
     }
     /**
      * Code for Option type. Valid values:
@@ -18,24 +38,6 @@ class LocationAttributeOptionType extends \ArrayObject
      * - 02 - Retail Location
      * - 03 - Additional Services
      * - 04 - Program Type
-     * 
-     *
-     * @var string
-     */
-    protected $code;
-    /**
-     * Description for Option type such as Location, RetailLocation, AdditionalServices and ProgramType.
-     *
-     * @var string
-     */
-    protected $description;
-    /**
-     * Code for Option type. Valid values:
-     * - 01 - Location
-     * - 02 - Retail Location
-     * - 03 - Additional Services
-     * - 04 - Program Type
-     * 
      *
      * @return string
      */
@@ -44,20 +46,18 @@ class LocationAttributeOptionType extends \ArrayObject
         return $this->code;
     }
     /**
-    * Code for Option type. Valid values:
-    - 01 - Location
-    - 02 - Retail Location
-    - 03 - Additional Services
-    - 04 - Program Type
-    
-    *
-    * @param string $code
-    *
-    * @return self
-    */
+     * Code for Option type. Valid values:
+     * - 01 - Location
+     * - 02 - Retail Location
+     * - 03 - Additional Services
+     * - 04 - Program Type
+     *
+     * @param string $code
+     *
+     * @return self
+     */
     public function setCode(string $code): self
     {
-        $this->initialized['code'] = true;
         $this->code = $code;
         return $this;
     }
@@ -79,7 +79,6 @@ class LocationAttributeOptionType extends \ArrayObject
      */
     public function setDescription(string $description): self
     {
-        $this->initialized['description'] = true;
         $this->description = $description;
         return $this;
     }

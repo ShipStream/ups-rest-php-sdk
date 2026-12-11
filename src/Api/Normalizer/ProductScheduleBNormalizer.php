@@ -27,18 +27,18 @@ class ProductScheduleBNormalizer implements DenormalizerInterface, NormalizerInt
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\ProductScheduleB();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\ProductScheduleB();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('Number', $data)) {
-            $object->setNumber($data['Number']);
+            $object->number = $data['Number'];
             unset($data['Number']);
         }
         if (\array_key_exists('Quantity', $data)) {
@@ -46,7 +46,7 @@ class ProductScheduleBNormalizer implements DenormalizerInterface, NormalizerInt
             foreach ($data['Quantity'] as $value) {
                 $values[] = $value;
             }
-            $object->setQuantity($values);
+            $object->quantity = $values;
             unset($data['Quantity']);
         }
         if (\array_key_exists('UnitOfMeasurement', $data)) {
@@ -54,7 +54,7 @@ class ProductScheduleBNormalizer implements DenormalizerInterface, NormalizerInt
             foreach ($data['UnitOfMeasurement'] as $value_1) {
                 $values_1[] = $this->denormalizer->denormalize($value_1, \ShipStream\Ups\Api\Model\ScheduleBUnitOfMeasurement::class, 'json', $context);
             }
-            $object->setUnitOfMeasurement($values_1);
+            $object->unitOfMeasurement = $values_1;
             unset($data['UnitOfMeasurement']);
         }
         foreach ($data as $key => $value_2) {
@@ -67,20 +67,24 @@ class ProductScheduleBNormalizer implements DenormalizerInterface, NormalizerInt
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['Number'] = $data->getNumber();
-        if ($data->isInitialized('quantity') && null !== $data->getQuantity()) {
+        $dataArray['Number'] = $data->number;
+        if (array_key_exists('quantity', get_object_vars($data)) && null !== ($data->quantity ?? null)) {
             $values = [];
-            foreach ($data->getQuantity() as $value) {
+            foreach ($data->quantity as $value) {
                 $values[] = $value;
             }
             $dataArray['Quantity'] = $values;
         }
-        $values_1 = [];
-        foreach ($data->getUnitOfMeasurement() as $value_1) {
-            $values_1[] = $this->normalizer->normalize($value_1, 'json', $context);
+        $values_1 = null;
+        if (null !== $data->unitOfMeasurement) {
+            $values_1 = [];
+            foreach ($data->unitOfMeasurement as $value_1) {
+                $normalized = $value_1 === null ? null : $this->normalizer->normalize($value_1, 'json', $context);
+                $values_1[] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
+            }
         }
         $dataArray['UnitOfMeasurement'] = $values_1;
-        foreach ($data as $key => $value_2) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_2) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value_2;
             }

@@ -27,30 +27,30 @@ class PackageHazMatPackageInformationNormalizer implements DenormalizerInterface
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\PackageHazMatPackageInformation();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\PackageHazMatPackageInformation();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('AllPackedInOneIndicator', $data)) {
-            $object->setAllPackedInOneIndicator($data['AllPackedInOneIndicator']);
+            $object->allPackedInOneIndicator = $data['AllPackedInOneIndicator'];
             unset($data['AllPackedInOneIndicator']);
         }
         if (\array_key_exists('OverPackedIndicator', $data)) {
-            $object->setOverPackedIndicator($data['OverPackedIndicator']);
+            $object->overPackedIndicator = $data['OverPackedIndicator'];
             unset($data['OverPackedIndicator']);
         }
         if (\array_key_exists('QValue', $data)) {
-            $object->setQValue($data['QValue']);
+            $object->qValue = $data['QValue'];
             unset($data['QValue']);
         }
         if (\array_key_exists('OuterPackagingType', $data)) {
-            $object->setOuterPackagingType($data['OuterPackagingType']);
+            $object->outerPackagingType = $data['OuterPackagingType'];
             unset($data['OuterPackagingType']);
         }
         foreach ($data as $key => $value) {
@@ -63,19 +63,19 @@ class PackageHazMatPackageInformationNormalizer implements DenormalizerInterface
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('allPackedInOneIndicator') && null !== $data->getAllPackedInOneIndicator()) {
-            $dataArray['AllPackedInOneIndicator'] = $data->getAllPackedInOneIndicator();
+        if (array_key_exists('allPackedInOneIndicator', get_object_vars($data)) && null !== ($data->allPackedInOneIndicator ?? null)) {
+            $dataArray['AllPackedInOneIndicator'] = $data->allPackedInOneIndicator;
         }
-        if ($data->isInitialized('overPackedIndicator') && null !== $data->getOverPackedIndicator()) {
-            $dataArray['OverPackedIndicator'] = $data->getOverPackedIndicator();
+        if (array_key_exists('overPackedIndicator', get_object_vars($data)) && null !== ($data->overPackedIndicator ?? null)) {
+            $dataArray['OverPackedIndicator'] = $data->overPackedIndicator;
         }
-        if ($data->isInitialized('qValue') && null !== $data->getQValue()) {
-            $dataArray['QValue'] = $data->getQValue();
+        if (array_key_exists('qValue', get_object_vars($data)) && null !== ($data->qValue ?? null)) {
+            $dataArray['QValue'] = $data->qValue;
         }
-        if ($data->isInitialized('outerPackagingType') && null !== $data->getOuterPackagingType()) {
-            $dataArray['OuterPackagingType'] = $data->getOuterPackagingType();
+        if (array_key_exists('outerPackagingType', get_object_vars($data)) && null !== ($data->outerPackagingType ?? null)) {
+            $dataArray['OuterPackagingType'] = $data->outerPackagingType;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

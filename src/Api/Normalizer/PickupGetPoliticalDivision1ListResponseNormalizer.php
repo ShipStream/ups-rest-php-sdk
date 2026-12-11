@@ -27,18 +27,18 @@ class PickupGetPoliticalDivision1ListResponseNormalizer implements DenormalizerI
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\PickupGetPoliticalDivision1ListResponse();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\PickupGetPoliticalDivision1ListResponse();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('Response', $data)) {
-            $object->setResponse($this->denormalizer->denormalize($data['Response'], \ShipStream\Ups\Api\Model\PickupGetPoliticalDivision1ListResponseResponse::class, 'json', $context));
+            $object->response = $this->denormalizer->denormalize($data['Response'], \ShipStream\Ups\Api\Model\PickupGetPoliticalDivision1ListResponseResponse::class, 'json', $context);
             unset($data['Response']);
         }
         if (\array_key_exists('PoliticalDivision1', $data)) {
@@ -46,7 +46,7 @@ class PickupGetPoliticalDivision1ListResponseNormalizer implements DenormalizerI
             foreach ($data['PoliticalDivision1'] as $value) {
                 $values[] = $value;
             }
-            $object->setPoliticalDivision1($values);
+            $object->politicalDivision1 = $values;
             unset($data['PoliticalDivision1']);
         }
         foreach ($data as $key => $value_1) {
@@ -59,15 +59,16 @@ class PickupGetPoliticalDivision1ListResponseNormalizer implements DenormalizerI
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['Response'] = $this->normalizer->normalize($data->getResponse(), 'json', $context);
-        if ($data->isInitialized('politicalDivision1') && null !== $data->getPoliticalDivision1()) {
+        $normalized = $data->response === null ? null : $this->normalizer->normalize($data->response, 'json', $context);
+        $dataArray['Response'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
+        if (array_key_exists('politicalDivision1', get_object_vars($data)) && null !== ($data->politicalDivision1 ?? null)) {
             $values = [];
-            foreach ($data->getPoliticalDivision1() as $value) {
+            foreach ($data->politicalDivision1 as $value) {
                 $values[] = $value;
             }
             $dataArray['PoliticalDivision1'] = $values;
         }
-        foreach ($data as $key => $value_1) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value_1;
             }

@@ -2,46 +2,49 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class TrackSubsServiceRequest extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class TrackSubsServiceRequest implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Locale setting is composed of language code and country code, separated by an underscore. This field is reserved for future use.
      *
      * @var string
      */
-    protected $locale;
+    public string $locale;
     /**
      * Represents the country code. This field is reserved for future use.
      *
      * @var string
      */
-    protected $countryCode;
+    public string $countryCode;
     /**
      * Represents list of tracking numbers in request.
      *
      * @var list<string>
      */
-    protected $trackingNumberList;
+    public array $trackingNumberList;
     /**
      * Represents scan/event preferences for the subscription endpoint, Place holder for Future use.
      *
      * @var list<string>
      */
-    protected $scanPreference;
+    public array $scanPreference;
     /**
      * The destination container related to the clients endpoint API. To which messages would be sent on an event on the package.
      *
      * @var Destination
      */
-    protected $destination;
+    public Destination $destination;
+    public function definedProperties(): array
+    {
+        return ['locale' => 'locale', 'countryCode' => 'countryCode', 'trackingNumberList' => 'trackingNumberList', 'scanPreference' => 'scanPreference', 'destination' => 'destination'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Locale setting is composed of language code and country code, separated by an underscore. This field is reserved for future use.
      *
@@ -60,7 +63,6 @@ class TrackSubsServiceRequest extends \ArrayObject
      */
     public function setLocale(string $locale): self
     {
-        $this->initialized['locale'] = true;
         $this->locale = $locale;
         return $this;
     }
@@ -82,7 +84,6 @@ class TrackSubsServiceRequest extends \ArrayObject
      */
     public function setCountryCode(string $countryCode): self
     {
-        $this->initialized['countryCode'] = true;
         $this->countryCode = $countryCode;
         return $this;
     }
@@ -104,7 +105,6 @@ class TrackSubsServiceRequest extends \ArrayObject
      */
     public function setTrackingNumberList(array $trackingNumberList): self
     {
-        $this->initialized['trackingNumberList'] = true;
         $this->trackingNumberList = $trackingNumberList;
         return $this;
     }
@@ -126,7 +126,6 @@ class TrackSubsServiceRequest extends \ArrayObject
      */
     public function setScanPreference(array $scanPreference): self
     {
-        $this->initialized['scanPreference'] = true;
         $this->scanPreference = $scanPreference;
         return $this;
     }
@@ -148,7 +147,6 @@ class TrackSubsServiceRequest extends \ArrayObject
      */
     public function setDestination(Destination $destination): self
     {
-        $this->initialized['destination'] = true;
         $this->destination = $destination;
         return $this;
     }

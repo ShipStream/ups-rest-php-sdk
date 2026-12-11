@@ -2,22 +2,25 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class PICKUPServCenterRequestWrapper extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class PICKUPServCenterRequestWrapper implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * This request is to retrieve UPS Facility location information including location address, phone number, SLIC, and hours of operation for pick-up and drop-off requests
      *
      * @var PickupGetServiceCenterFacilitiesRequest
      */
-    protected $pickupGetServiceCenterFacilitiesRequest;
+    public PickupGetServiceCenterFacilitiesRequest $pickupGetServiceCenterFacilitiesRequest;
+    public function definedProperties(): array
+    {
+        return ['pickupGetServiceCenterFacilitiesRequest' => 'PickupGetServiceCenterFacilitiesRequest'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * This request is to retrieve UPS Facility location information including location address, phone number, SLIC, and hours of operation for pick-up and drop-off requests
      *
@@ -36,7 +39,6 @@ class PICKUPServCenterRequestWrapper extends \ArrayObject
      */
     public function setPickupGetServiceCenterFacilitiesRequest(PickupGetServiceCenterFacilitiesRequest $pickupGetServiceCenterFacilitiesRequest): self
     {
-        $this->initialized['pickupGetServiceCenterFacilitiesRequest'] = true;
         $this->pickupGetServiceCenterFacilitiesRequest = $pickupGetServiceCenterFacilitiesRequest;
         return $this;
     }

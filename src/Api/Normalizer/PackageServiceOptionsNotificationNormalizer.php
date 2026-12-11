@@ -27,22 +27,22 @@ class PackageServiceOptionsNotificationNormalizer implements DenormalizerInterfa
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\PackageServiceOptionsNotification();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\PackageServiceOptionsNotification();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('NotificationCode', $data)) {
-            $object->setNotificationCode($data['NotificationCode']);
+            $object->notificationCode = $data['NotificationCode'];
             unset($data['NotificationCode']);
         }
         if (\array_key_exists('EMail', $data)) {
-            $object->setEMail($this->denormalizer->denormalize($data['EMail'], \ShipStream\Ups\Api\Model\PackageServiceOptionsNotificationEMail::class, 'json', $context));
+            $object->eMail = $this->denormalizer->denormalize($data['EMail'], \ShipStream\Ups\Api\Model\PackageServiceOptionsNotificationEMail::class, 'json', $context);
             unset($data['EMail']);
         }
         foreach ($data as $key => $value) {
@@ -55,9 +55,10 @@ class PackageServiceOptionsNotificationNormalizer implements DenormalizerInterfa
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['NotificationCode'] = $data->getNotificationCode();
-        $dataArray['EMail'] = $this->normalizer->normalize($data->getEMail(), 'json', $context);
-        foreach ($data as $key => $value) {
+        $dataArray['NotificationCode'] = $data->notificationCode;
+        $normalized = $data->eMail === null ? null : $this->normalizer->normalize($data->eMail, 'json', $context);
+        $dataArray['EMail'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

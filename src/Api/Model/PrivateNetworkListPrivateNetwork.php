@@ -2,28 +2,31 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class PrivateNetworkListPrivateNetwork extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class PrivateNetworkListPrivateNetwork implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Value of networkID.
      *
      * @var string
      */
-    protected $networkID;
+    public string $networkID;
     /**
      * Description of the Network.
      *
      * @var string
      */
-    protected $networkDescription;
+    public string $networkDescription;
+    public function definedProperties(): array
+    {
+        return ['networkID' => 'NetworkID', 'networkDescription' => 'NetworkDescription'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Value of networkID.
      *
@@ -42,7 +45,6 @@ class PrivateNetworkListPrivateNetwork extends \ArrayObject
      */
     public function setNetworkID(string $networkID): self
     {
-        $this->initialized['networkID'] = true;
         $this->networkID = $networkID;
         return $this;
     }
@@ -64,7 +66,6 @@ class PrivateNetworkListPrivateNetwork extends \ArrayObject
      */
     public function setNetworkDescription(string $networkDescription): self
     {
-        $this->initialized['networkDescription'] = true;
         $this->networkDescription = $networkDescription;
         return $this;
     }

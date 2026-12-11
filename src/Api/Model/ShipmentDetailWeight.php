@@ -2,22 +2,17 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class ShipmentDetailWeight extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class ShipmentDetailWeight implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Reference Weight UnitOfMeasurement Container.
      *
      * @var WeightUnitOfMeasurement
      */
-    protected $unitOfMeasurement;
+    public WeightUnitOfMeasurement $unitOfMeasurement;
     /**
      * The value for the weight associated with the shipment.
      * Valid characters: 0-9 and "." (Decimal).
@@ -25,7 +20,15 @@ class ShipmentDetailWeight extends \ArrayObject
      *
      * @var string
      */
-    protected $value;
+    public string $value;
+    public function definedProperties(): array
+    {
+        return ['unitOfMeasurement' => 'UnitOfMeasurement', 'value' => 'Value'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Reference Weight UnitOfMeasurement Container.
      *
@@ -44,7 +47,6 @@ class ShipmentDetailWeight extends \ArrayObject
      */
     public function setUnitOfMeasurement(WeightUnitOfMeasurement $unitOfMeasurement): self
     {
-        $this->initialized['unitOfMeasurement'] = true;
         $this->unitOfMeasurement = $unitOfMeasurement;
         return $this;
     }
@@ -60,17 +62,16 @@ class ShipmentDetailWeight extends \ArrayObject
         return $this->value;
     }
     /**
-    * The value for the weight associated with the shipment.
-    Valid characters: 0-9 and "." (Decimal).
-    Maximum of 2 digits after the decimal.
-    *
-    * @param string $value
-    *
-    * @return self
-    */
+     * The value for the weight associated with the shipment.
+     * Valid characters: 0-9 and "." (Decimal).
+     * Maximum of 2 digits after the decimal.
+     *
+     * @param string $value
+     *
+     * @return self
+     */
     public function setValue(string $value): self
     {
-        $this->initialized['value'] = true;
         $this->value = $value;
         return $this;
     }

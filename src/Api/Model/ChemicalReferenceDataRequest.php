@@ -2,40 +2,43 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class ChemicalReferenceDataRequest extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class ChemicalReferenceDataRequest implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Contains Chemical Reference Data request criteria components.
      *
      * @var ChemicalReferenceDataRequestRequest
      */
-    protected $request;
+    public ChemicalReferenceDataRequestRequest $request;
     /**
      * This is the ID number (UN/NA/ID) for the specified commodity. UN/NA/ID Identification Number assigned to the specified regulated good. (Include the UN/NA/ID as part of the entry).  At least one of the information - IDNumber or ProperShippingName should be provided to retrieve Chemical Reference Data.
      *
      * @var string
      */
-    protected $iDNumber;
+    public string $iDNumber;
     /**
      * The Proper Shipping Name assigned by ADR, CFR or IATA.   At least one of the information - IDNumber or ProperShippingName should be provided to retrieve Chemical Reference Data.
      *
      * @var string
      */
-    protected $properShippingName;
+    public string $properShippingName;
     /**
      * Shipper's six digit account number.  Your UPS Account Number must have correct Dangerous goods contract to successfully use this Webservice.
      *
      * @var string
      */
-    protected $shipperNumber;
+    public string $shipperNumber;
+    public function definedProperties(): array
+    {
+        return ['request' => 'Request', 'iDNumber' => 'IDNumber', 'properShippingName' => 'ProperShippingName', 'shipperNumber' => 'ShipperNumber'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Contains Chemical Reference Data request criteria components.
      *
@@ -54,7 +57,6 @@ class ChemicalReferenceDataRequest extends \ArrayObject
      */
     public function setRequest(ChemicalReferenceDataRequestRequest $request): self
     {
-        $this->initialized['request'] = true;
         $this->request = $request;
         return $this;
     }
@@ -76,7 +78,6 @@ class ChemicalReferenceDataRequest extends \ArrayObject
      */
     public function setIDNumber(string $iDNumber): self
     {
-        $this->initialized['iDNumber'] = true;
         $this->iDNumber = $iDNumber;
         return $this;
     }
@@ -98,7 +99,6 @@ class ChemicalReferenceDataRequest extends \ArrayObject
      */
     public function setProperShippingName(string $properShippingName): self
     {
-        $this->initialized['properShippingName'] = true;
         $this->properShippingName = $properShippingName;
         return $this;
     }
@@ -120,7 +120,6 @@ class ChemicalReferenceDataRequest extends \ArrayObject
      */
     public function setShipperNumber(string $shipperNumber): self
     {
-        $this->initialized['shipperNumber'] = true;
         $this->shipperNumber = $shipperNumber;
         return $this;
     }

@@ -2,91 +2,94 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class FreightRateRequestCommodity extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class FreightRateRequestCommodity implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Unique identifier for the commodity.
      *
      * @var string
      */
-    protected $commodityID;
+    public string $commodityID;
     /**
      * Description of the line item.
      *
      * @var string
      */
-    protected $description;
+    public string $description;
     /**
      * Commodity Weight Container.
      *
      * @var CommodityWeight
      */
-    protected $weight;
+    public CommodityWeight $weight;
     /**
      * Adjusted Weight Container.
      *
      * @var CommodityAdjustedWeight
      */
-    protected $adjustedWeight;
+    public CommodityAdjustedWeight $adjustedWeight;
     /**
      * Dimensions Container.
      *
      * @var CommodityDimensions
      */
-    protected $dimensions;
+    public CommodityDimensions $dimensions;
     /**
      * Number of piece of the commodity in the handling unit.
      *
      * @var string
      */
-    protected $numberOfPieces;
+    public string $numberOfPieces;
     /**
      * PackagingType Container.
      *
      * @var CommodityPackagingType
      */
-    protected $packagingType;
+    public CommodityPackagingType $packagingType;
     /**
      * The presence of the tag DangerousGoodsIndicator indicates that the commodity is of type dangerous goods.
      * Required for at least one commodity when the dangerous goods accessorial is passed.
      *
      * @var string
      */
-    protected $dangerousGoodsIndicator;
+    public string $dangerousGoodsIndicator;
     /**
      * CommodityValue Container.
      *
      * @var CommodityCommodityValue
      */
-    protected $commodityValue;
+    public CommodityCommodityValue $commodityValue;
     /**
      * Freight Classification.
      * Refer to Ground Freight Classes in the Appendix for valid values.
      *
      * @var string
      */
-    protected $freightClass;
+    public string $freightClass;
     /**
      * National Motor Freight Classification Commodity code.
      *
      * @var string
      */
-    protected $nMFCCommodityCode;
+    public string $nMFCCommodityCode;
     /**
      * Container for National Motor Freight Classification Commodity.  This Container is for customers who choose to send the NMFC Prime and sub code as two different fields.
      * This container is mutually exclusive with NMFCCommodityCode element above.
      *
      * @var CommodityNMFCCommodity
      */
-    protected $nMFCCommodity;
+    public CommodityNMFCCommodity $nMFCCommodity;
+    public function definedProperties(): array
+    {
+        return ['commodityID' => 'CommodityID', 'description' => 'Description', 'weight' => 'Weight', 'adjustedWeight' => 'AdjustedWeight', 'dimensions' => 'Dimensions', 'numberOfPieces' => 'NumberOfPieces', 'packagingType' => 'PackagingType', 'dangerousGoodsIndicator' => 'DangerousGoodsIndicator', 'commodityValue' => 'CommodityValue', 'freightClass' => 'FreightClass', 'nMFCCommodityCode' => 'NMFCCommodityCode', 'nMFCCommodity' => 'NMFCCommodity'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Unique identifier for the commodity.
      *
@@ -105,7 +108,6 @@ class FreightRateRequestCommodity extends \ArrayObject
      */
     public function setCommodityID(string $commodityID): self
     {
-        $this->initialized['commodityID'] = true;
         $this->commodityID = $commodityID;
         return $this;
     }
@@ -127,7 +129,6 @@ class FreightRateRequestCommodity extends \ArrayObject
      */
     public function setDescription(string $description): self
     {
-        $this->initialized['description'] = true;
         $this->description = $description;
         return $this;
     }
@@ -149,7 +150,6 @@ class FreightRateRequestCommodity extends \ArrayObject
      */
     public function setWeight(CommodityWeight $weight): self
     {
-        $this->initialized['weight'] = true;
         $this->weight = $weight;
         return $this;
     }
@@ -171,7 +171,6 @@ class FreightRateRequestCommodity extends \ArrayObject
      */
     public function setAdjustedWeight(CommodityAdjustedWeight $adjustedWeight): self
     {
-        $this->initialized['adjustedWeight'] = true;
         $this->adjustedWeight = $adjustedWeight;
         return $this;
     }
@@ -193,7 +192,6 @@ class FreightRateRequestCommodity extends \ArrayObject
      */
     public function setDimensions(CommodityDimensions $dimensions): self
     {
-        $this->initialized['dimensions'] = true;
         $this->dimensions = $dimensions;
         return $this;
     }
@@ -215,7 +213,6 @@ class FreightRateRequestCommodity extends \ArrayObject
      */
     public function setNumberOfPieces(string $numberOfPieces): self
     {
-        $this->initialized['numberOfPieces'] = true;
         $this->numberOfPieces = $numberOfPieces;
         return $this;
     }
@@ -237,7 +234,6 @@ class FreightRateRequestCommodity extends \ArrayObject
      */
     public function setPackagingType(CommodityPackagingType $packagingType): self
     {
-        $this->initialized['packagingType'] = true;
         $this->packagingType = $packagingType;
         return $this;
     }
@@ -252,16 +248,15 @@ class FreightRateRequestCommodity extends \ArrayObject
         return $this->dangerousGoodsIndicator;
     }
     /**
-    * The presence of the tag DangerousGoodsIndicator indicates that the commodity is of type dangerous goods.
-    Required for at least one commodity when the dangerous goods accessorial is passed.
-    *
-    * @param string $dangerousGoodsIndicator
-    *
-    * @return self
-    */
+     * The presence of the tag DangerousGoodsIndicator indicates that the commodity is of type dangerous goods.
+     * Required for at least one commodity when the dangerous goods accessorial is passed.
+     *
+     * @param string $dangerousGoodsIndicator
+     *
+     * @return self
+     */
     public function setDangerousGoodsIndicator(string $dangerousGoodsIndicator): self
     {
-        $this->initialized['dangerousGoodsIndicator'] = true;
         $this->dangerousGoodsIndicator = $dangerousGoodsIndicator;
         return $this;
     }
@@ -283,7 +278,6 @@ class FreightRateRequestCommodity extends \ArrayObject
      */
     public function setCommodityValue(CommodityCommodityValue $commodityValue): self
     {
-        $this->initialized['commodityValue'] = true;
         $this->commodityValue = $commodityValue;
         return $this;
     }
@@ -298,16 +292,15 @@ class FreightRateRequestCommodity extends \ArrayObject
         return $this->freightClass;
     }
     /**
-    * Freight Classification. 
-    Refer to Ground Freight Classes in the Appendix for valid values.
-    *
-    * @param string $freightClass
-    *
-    * @return self
-    */
+     * Freight Classification.
+     * Refer to Ground Freight Classes in the Appendix for valid values.
+     *
+     * @param string $freightClass
+     *
+     * @return self
+     */
     public function setFreightClass(string $freightClass): self
     {
-        $this->initialized['freightClass'] = true;
         $this->freightClass = $freightClass;
         return $this;
     }
@@ -329,7 +322,6 @@ class FreightRateRequestCommodity extends \ArrayObject
      */
     public function setNMFCCommodityCode(string $nMFCCommodityCode): self
     {
-        $this->initialized['nMFCCommodityCode'] = true;
         $this->nMFCCommodityCode = $nMFCCommodityCode;
         return $this;
     }
@@ -344,16 +336,15 @@ class FreightRateRequestCommodity extends \ArrayObject
         return $this->nMFCCommodity;
     }
     /**
-    * Container for National Motor Freight Classification Commodity.  This Container is for customers who choose to send the NMFC Prime and sub code as two different fields.
-    This container is mutually exclusive with NMFCCommodityCode element above.
-    *
-    * @param CommodityNMFCCommodity $nMFCCommodity
-    *
-    * @return self
-    */
+     * Container for National Motor Freight Classification Commodity.  This Container is for customers who choose to send the NMFC Prime and sub code as two different fields.
+     * This container is mutually exclusive with NMFCCommodityCode element above.
+     *
+     * @param CommodityNMFCCommodity $nMFCCommodity
+     *
+     * @return self
+     */
     public function setNMFCCommodity(CommodityNMFCCommodity $nMFCCommodity): self
     {
-        $this->initialized['nMFCCommodity'] = true;
         $this->nMFCCommodity = $nMFCCommodity;
         return $this;
     }

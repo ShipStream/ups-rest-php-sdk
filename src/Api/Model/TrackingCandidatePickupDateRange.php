@@ -2,28 +2,31 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class TrackingCandidatePickupDateRange extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class TrackingCandidatePickupDateRange implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * The beginning of the date range for the candidate. Format: YYYYMMDD  Service is only supported for 30 days
      *
      * @var string
      */
-    protected $beginDate;
+    public string $beginDate;
     /**
      * The end of the date range for the candidate. Format: YYYYMMDD
      *
      * @var string
      */
-    protected $endDate;
+    public string $endDate;
+    public function definedProperties(): array
+    {
+        return ['beginDate' => 'BeginDate', 'endDate' => 'EndDate'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * The beginning of the date range for the candidate. Format: YYYYMMDD  Service is only supported for 30 days
      *
@@ -42,7 +45,6 @@ class TrackingCandidatePickupDateRange extends \ArrayObject
      */
     public function setBeginDate(string $beginDate): self
     {
-        $this->initialized['beginDate'] = true;
         $this->beginDate = $beginDate;
         return $this;
     }
@@ -64,7 +66,6 @@ class TrackingCandidatePickupDateRange extends \ArrayObject
      */
     public function setEndDate(string $endDate): self
     {
-        $this->initialized['endDate'] = true;
         $this->endDate = $endDate;
         return $this;
     }

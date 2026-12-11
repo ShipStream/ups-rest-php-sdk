@@ -2,28 +2,31 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class ShipmentChargesBaseServiceCharge extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class ShipmentChargesBaseServiceCharge implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * BaseServiceCharge currency code type. The currency code used in the Shipment request is returned.
      *
      * @var string
      */
-    protected $currencyCode;
+    public string $currencyCode;
     /**
      * Base Service Charge value amount.  Valid values are from 0 to 99999999999999.99
      *
      * @var string
      */
-    protected $monetaryValue;
+    public string $monetaryValue;
+    public function definedProperties(): array
+    {
+        return ['currencyCode' => 'CurrencyCode', 'monetaryValue' => 'MonetaryValue'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * BaseServiceCharge currency code type. The currency code used in the Shipment request is returned.
      *
@@ -42,7 +45,6 @@ class ShipmentChargesBaseServiceCharge extends \ArrayObject
      */
     public function setCurrencyCode(string $currencyCode): self
     {
-        $this->initialized['currencyCode'] = true;
         $this->currencyCode = $currencyCode;
         return $this;
     }
@@ -64,7 +66,6 @@ class ShipmentChargesBaseServiceCharge extends \ArrayObject
      */
     public function setMonetaryValue(string $monetaryValue): self
     {
-        $this->initialized['monetaryValue'] = true;
         $this->monetaryValue = $monetaryValue;
         return $this;
     }

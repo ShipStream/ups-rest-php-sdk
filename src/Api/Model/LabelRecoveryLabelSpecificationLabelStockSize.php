@@ -2,16 +2,11 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class LabelRecoveryLabelSpecificationLabelStockSize extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class LabelRecoveryLabelSpecificationLabelStockSize implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Height of the Label.  Only valid values are 6 or 8.
      * 
@@ -20,7 +15,7 @@ class LabelRecoveryLabelSpecificationLabelStockSize extends \ArrayObject
      *
      * @var string
      */
-    protected $height;
+    public string $height;
     /**
      * Width of the Label.  Valid value is 4.
      * 
@@ -29,12 +24,19 @@ class LabelRecoveryLabelSpecificationLabelStockSize extends \ArrayObject
      *
      * @var string
      */
-    protected $width;
+    public string $width;
+    public function definedProperties(): array
+    {
+        return ['height' => 'Height', 'width' => 'Width'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Height of the Label.  Only valid values are 6 or 8.
-     * 
+     *
      * Note: Label Image will only scale up to 4 X 6, even when requesting 4 X 8.
-     * 
      *
      * @return string
      */
@@ -43,26 +45,23 @@ class LabelRecoveryLabelSpecificationLabelStockSize extends \ArrayObject
         return $this->height;
     }
     /**
-    * Height of the Label.  Only valid values are 6 or 8.
-    
-    Note: Label Image will only scale up to 4 X 6, even when requesting 4 X 8.
-    
-    *
-    * @param string $height
-    *
-    * @return self
-    */
+     * Height of the Label.  Only valid values are 6 or 8.
+     *
+     * Note: Label Image will only scale up to 4 X 6, even when requesting 4 X 8.
+     *
+     * @param string $height
+     *
+     * @return self
+     */
     public function setHeight(string $height): self
     {
-        $this->initialized['height'] = true;
         $this->height = $height;
         return $this;
     }
     /**
      * Width of the Label.  Valid value is 4.
-     * 
+     *
      * Note: Label Image will only scale up to 4 X 6, even when requesting 4 X 8.
-     * 
      *
      * @return string
      */
@@ -71,18 +70,16 @@ class LabelRecoveryLabelSpecificationLabelStockSize extends \ArrayObject
         return $this->width;
     }
     /**
-    * Width of the Label.  Valid value is 4.
-    
-    Note: Label Image will only scale up to 4 X 6, even when requesting 4 X 8.
-    
-    *
-    * @param string $width
-    *
-    * @return self
-    */
+     * Width of the Label.  Valid value is 4.
+     *
+     * Note: Label Image will only scale up to 4 X 6, even when requesting 4 X 8.
+     *
+     * @param string $width
+     *
+     * @return self
+     */
     public function setWidth(string $width): self
     {
-        $this->initialized['width'] = true;
         $this->width = $width;
         return $this;
     }

@@ -2,7 +2,7 @@
 
 namespace ShipStream\Ups\Api\Exception;
 
-class NotFoundException extends \RuntimeException implements ClientException
+abstract class NotFoundException extends \RuntimeException implements ClientException, WithResponseInterface
 {
     public function __construct(string $message)
     {

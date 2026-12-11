@@ -27,50 +27,50 @@ class ShipmentServiceOptionsInternationalFormsNormalizer implements Denormalizer
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\ShipmentServiceOptionsInternationalForms();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
-        }
-        $object = new \ShipStream\Ups\Api\Model\ShipmentServiceOptionsInternationalForms();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
         }
         if (\array_key_exists('FormType', $data)) {
             $values = [];
             foreach ($data['FormType'] as $value) {
                 $values[] = $value;
             }
-            $object->setFormType($values);
+            $object->formType = $values;
             unset($data['FormType']);
         }
         if (\array_key_exists('UserCreatedForm', $data)) {
-            $object->setUserCreatedForm($this->denormalizer->denormalize($data['UserCreatedForm'], \ShipStream\Ups\Api\Model\InternationalFormsUserCreatedForm::class, 'json', $context));
+            $object->userCreatedForm = $this->denormalizer->denormalize($data['UserCreatedForm'], \ShipStream\Ups\Api\Model\InternationalFormsUserCreatedForm::class, 'json', $context);
             unset($data['UserCreatedForm']);
         }
         if (\array_key_exists('UPSPremiumCareForm', $data)) {
-            $object->setUPSPremiumCareForm($this->denormalizer->denormalize($data['UPSPremiumCareForm'], \ShipStream\Ups\Api\Model\InternationalFormsUPSPremiumCareForm::class, 'json', $context));
+            $object->uPSPremiumCareForm = $this->denormalizer->denormalize($data['UPSPremiumCareForm'], \ShipStream\Ups\Api\Model\InternationalFormsUPSPremiumCareForm::class, 'json', $context);
             unset($data['UPSPremiumCareForm']);
         }
         if (\array_key_exists('CN22Form', $data)) {
-            $object->setCN22Form($this->denormalizer->denormalize($data['CN22Form'], \ShipStream\Ups\Api\Model\InternationalFormsCN22Form::class, 'json', $context));
+            $object->cN22Form = $this->denormalizer->denormalize($data['CN22Form'], \ShipStream\Ups\Api\Model\InternationalFormsCN22Form::class, 'json', $context);
             unset($data['CN22Form']);
         }
         if (\array_key_exists('AdditionalDocumentIndicator', $data)) {
-            $object->setAdditionalDocumentIndicator($data['AdditionalDocumentIndicator']);
+            $object->additionalDocumentIndicator = $data['AdditionalDocumentIndicator'];
             unset($data['AdditionalDocumentIndicator']);
         }
         if (\array_key_exists('FormGroupIdName', $data)) {
-            $object->setFormGroupIdName($data['FormGroupIdName']);
+            $object->formGroupIdName = $data['FormGroupIdName'];
             unset($data['FormGroupIdName']);
         }
         if (\array_key_exists('EEIFilingOption', $data)) {
-            $object->setEEIFilingOption($this->denormalizer->denormalize($data['EEIFilingOption'], \ShipStream\Ups\Api\Model\InternationalFormsEEIFilingOption::class, 'json', $context));
+            $object->eEIFilingOption = $this->denormalizer->denormalize($data['EEIFilingOption'], \ShipStream\Ups\Api\Model\InternationalFormsEEIFilingOption::class, 'json', $context);
             unset($data['EEIFilingOption']);
         }
         if (\array_key_exists('Contacts', $data)) {
-            $object->setContacts($this->denormalizer->denormalize($data['Contacts'], \ShipStream\Ups\Api\Model\InternationalFormsContacts::class, 'json', $context));
+            $object->contacts = $this->denormalizer->denormalize($data['Contacts'], \ShipStream\Ups\Api\Model\InternationalFormsContacts::class, 'json', $context);
             unset($data['Contacts']);
         }
         if (\array_key_exists('Product', $data) && $data['Product'] !== null) {
@@ -78,130 +78,131 @@ class ShipmentServiceOptionsInternationalFormsNormalizer implements Denormalizer
             foreach ($data['Product'] as $value_1) {
                 $values_1[] = $this->denormalizer->denormalize($value_1, \ShipStream\Ups\Api\Model\InternationalFormsProduct::class, 'json', $context);
             }
-            $object->setProduct($values_1);
+            $object->product = $values_1;
             unset($data['Product']);
         }
-        elseif (\array_key_exists('Product', $data) && $data['Product'] === null) {
-            $object->setProduct(null);
+        elseif (\array_key_exists('Product', $data)) {
+            $object->product = null;
+            unset($data['Product']);
         }
         if (\array_key_exists('InvoiceNumber', $data)) {
-            $object->setInvoiceNumber($data['InvoiceNumber']);
+            $object->invoiceNumber = $data['InvoiceNumber'];
             unset($data['InvoiceNumber']);
         }
         if (\array_key_exists('InvoiceDate', $data)) {
-            $object->setInvoiceDate($data['InvoiceDate']);
+            $object->invoiceDate = $data['InvoiceDate'];
             unset($data['InvoiceDate']);
         }
         if (\array_key_exists('PurchaseOrderNumber', $data)) {
-            $object->setPurchaseOrderNumber($data['PurchaseOrderNumber']);
+            $object->purchaseOrderNumber = $data['PurchaseOrderNumber'];
             unset($data['PurchaseOrderNumber']);
         }
         if (\array_key_exists('TermsOfShipment', $data)) {
-            $object->setTermsOfShipment($data['TermsOfShipment']);
+            $object->termsOfShipment = $data['TermsOfShipment'];
             unset($data['TermsOfShipment']);
         }
         if (\array_key_exists('ReasonForExport', $data)) {
-            $object->setReasonForExport($data['ReasonForExport']);
+            $object->reasonForExport = $data['ReasonForExport'];
             unset($data['ReasonForExport']);
         }
         if (\array_key_exists('Comments', $data)) {
-            $object->setComments($data['Comments']);
+            $object->comments = $data['Comments'];
             unset($data['Comments']);
         }
         if (\array_key_exists('DeclarationStatement', $data)) {
-            $object->setDeclarationStatement($data['DeclarationStatement']);
+            $object->declarationStatement = $data['DeclarationStatement'];
             unset($data['DeclarationStatement']);
         }
         if (\array_key_exists('Discount', $data)) {
-            $object->setDiscount($this->denormalizer->denormalize($data['Discount'], \ShipStream\Ups\Api\Model\InternationalFormsDiscount::class, 'json', $context));
+            $object->discount = $this->denormalizer->denormalize($data['Discount'], \ShipStream\Ups\Api\Model\InternationalFormsDiscount::class, 'json', $context);
             unset($data['Discount']);
         }
         if (\array_key_exists('FreightCharges', $data)) {
-            $object->setFreightCharges($this->denormalizer->denormalize($data['FreightCharges'], \ShipStream\Ups\Api\Model\InternationalFormsFreightCharges::class, 'json', $context));
+            $object->freightCharges = $this->denormalizer->denormalize($data['FreightCharges'], \ShipStream\Ups\Api\Model\InternationalFormsFreightCharges::class, 'json', $context);
             unset($data['FreightCharges']);
         }
         if (\array_key_exists('InsuranceCharges', $data)) {
-            $object->setInsuranceCharges($this->denormalizer->denormalize($data['InsuranceCharges'], \ShipStream\Ups\Api\Model\InternationalFormsInsuranceCharges::class, 'json', $context));
+            $object->insuranceCharges = $this->denormalizer->denormalize($data['InsuranceCharges'], \ShipStream\Ups\Api\Model\InternationalFormsInsuranceCharges::class, 'json', $context);
             unset($data['InsuranceCharges']);
         }
         if (\array_key_exists('OtherCharges', $data)) {
-            $object->setOtherCharges($this->denormalizer->denormalize($data['OtherCharges'], \ShipStream\Ups\Api\Model\InternationalFormsOtherCharges::class, 'json', $context));
+            $object->otherCharges = $this->denormalizer->denormalize($data['OtherCharges'], \ShipStream\Ups\Api\Model\InternationalFormsOtherCharges::class, 'json', $context);
             unset($data['OtherCharges']);
         }
         if (\array_key_exists('CurrencyCode', $data)) {
-            $object->setCurrencyCode($data['CurrencyCode']);
+            $object->currencyCode = $data['CurrencyCode'];
             unset($data['CurrencyCode']);
         }
         if (\array_key_exists('BlanketPeriod', $data)) {
-            $object->setBlanketPeriod($this->denormalizer->denormalize($data['BlanketPeriod'], \ShipStream\Ups\Api\Model\InternationalFormsBlanketPeriod::class, 'json', $context));
+            $object->blanketPeriod = $this->denormalizer->denormalize($data['BlanketPeriod'], \ShipStream\Ups\Api\Model\InternationalFormsBlanketPeriod::class, 'json', $context);
             unset($data['BlanketPeriod']);
         }
         if (\array_key_exists('ExportDate', $data)) {
-            $object->setExportDate($data['ExportDate']);
+            $object->exportDate = $data['ExportDate'];
             unset($data['ExportDate']);
         }
         if (\array_key_exists('ExportingCarrier', $data)) {
-            $object->setExportingCarrier($data['ExportingCarrier']);
+            $object->exportingCarrier = $data['ExportingCarrier'];
             unset($data['ExportingCarrier']);
         }
         if (\array_key_exists('CarrierID', $data)) {
-            $object->setCarrierID($data['CarrierID']);
+            $object->carrierID = $data['CarrierID'];
             unset($data['CarrierID']);
         }
         if (\array_key_exists('InBondCode', $data)) {
-            $object->setInBondCode($data['InBondCode']);
+            $object->inBondCode = $data['InBondCode'];
             unset($data['InBondCode']);
         }
         if (\array_key_exists('EntryNumber', $data)) {
-            $object->setEntryNumber($data['EntryNumber']);
+            $object->entryNumber = $data['EntryNumber'];
             unset($data['EntryNumber']);
         }
         if (\array_key_exists('PointOfOrigin', $data)) {
-            $object->setPointOfOrigin($data['PointOfOrigin']);
+            $object->pointOfOrigin = $data['PointOfOrigin'];
             unset($data['PointOfOrigin']);
         }
         if (\array_key_exists('PointOfOriginType', $data)) {
-            $object->setPointOfOriginType($data['PointOfOriginType']);
+            $object->pointOfOriginType = $data['PointOfOriginType'];
             unset($data['PointOfOriginType']);
         }
         if (\array_key_exists('ModeOfTransport', $data)) {
-            $object->setModeOfTransport($data['ModeOfTransport']);
+            $object->modeOfTransport = $data['ModeOfTransport'];
             unset($data['ModeOfTransport']);
         }
         if (\array_key_exists('PortOfExport', $data)) {
-            $object->setPortOfExport($data['PortOfExport']);
+            $object->portOfExport = $data['PortOfExport'];
             unset($data['PortOfExport']);
         }
         if (\array_key_exists('PortOfUnloading', $data)) {
-            $object->setPortOfUnloading($data['PortOfUnloading']);
+            $object->portOfUnloading = $data['PortOfUnloading'];
             unset($data['PortOfUnloading']);
         }
         if (\array_key_exists('LoadingPier', $data)) {
-            $object->setLoadingPier($data['LoadingPier']);
+            $object->loadingPier = $data['LoadingPier'];
             unset($data['LoadingPier']);
         }
         if (\array_key_exists('PartiesToTransaction', $data)) {
-            $object->setPartiesToTransaction($data['PartiesToTransaction']);
+            $object->partiesToTransaction = $data['PartiesToTransaction'];
             unset($data['PartiesToTransaction']);
         }
         if (\array_key_exists('RoutedExportTransactionIndicator', $data)) {
-            $object->setRoutedExportTransactionIndicator($data['RoutedExportTransactionIndicator']);
+            $object->routedExportTransactionIndicator = $data['RoutedExportTransactionIndicator'];
             unset($data['RoutedExportTransactionIndicator']);
         }
         if (\array_key_exists('ContainerizedIndicator', $data)) {
-            $object->setContainerizedIndicator($data['ContainerizedIndicator']);
+            $object->containerizedIndicator = $data['ContainerizedIndicator'];
             unset($data['ContainerizedIndicator']);
         }
         if (\array_key_exists('OverridePaperlessIndicator', $data)) {
-            $object->setOverridePaperlessIndicator($data['OverridePaperlessIndicator']);
+            $object->overridePaperlessIndicator = $data['OverridePaperlessIndicator'];
             unset($data['OverridePaperlessIndicator']);
         }
         if (\array_key_exists('ShipperMemo', $data)) {
-            $object->setShipperMemo($data['ShipperMemo']);
+            $object->shipperMemo = $data['ShipperMemo'];
             unset($data['ShipperMemo']);
         }
         if (\array_key_exists('HazardousMaterialsIndicator', $data)) {
-            $object->setHazardousMaterialsIndicator($data['HazardousMaterialsIndicator']);
+            $object->hazardousMaterialsIndicator = $data['HazardousMaterialsIndicator'];
             unset($data['HazardousMaterialsIndicator']);
         }
         foreach ($data as $key => $value_2) {
@@ -214,128 +215,145 @@ class ShipmentServiceOptionsInternationalFormsNormalizer implements Denormalizer
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $values = [];
-        foreach ($data->getFormType() as $value) {
-            $values[] = $value;
+        $values = null;
+        if (null !== $data->formType) {
+            $values = [];
+            foreach ($data->formType as $value) {
+                $values[] = $value;
+            }
         }
         $dataArray['FormType'] = $values;
-        if ($data->isInitialized('userCreatedForm') && null !== $data->getUserCreatedForm()) {
-            $dataArray['UserCreatedForm'] = $this->normalizer->normalize($data->getUserCreatedForm(), 'json', $context);
+        if (array_key_exists('userCreatedForm', get_object_vars($data)) && null !== ($data->userCreatedForm ?? null)) {
+            $normalized = $this->normalizer->normalize($data->userCreatedForm, 'json', $context);
+            $dataArray['UserCreatedForm'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
         }
-        if ($data->isInitialized('uPSPremiumCareForm') && null !== $data->getUPSPremiumCareForm()) {
-            $dataArray['UPSPremiumCareForm'] = $this->normalizer->normalize($data->getUPSPremiumCareForm(), 'json', $context);
+        if (array_key_exists('uPSPremiumCareForm', get_object_vars($data)) && null !== ($data->uPSPremiumCareForm ?? null)) {
+            $normalized_1 = $this->normalizer->normalize($data->uPSPremiumCareForm, 'json', $context);
+            $dataArray['UPSPremiumCareForm'] = \is_iterable($normalized_1) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
-        if ($data->isInitialized('cN22Form') && null !== $data->getCN22Form()) {
-            $dataArray['CN22Form'] = $this->normalizer->normalize($data->getCN22Form(), 'json', $context);
+        if (array_key_exists('cN22Form', get_object_vars($data)) && null !== ($data->cN22Form ?? null)) {
+            $normalized_2 = $this->normalizer->normalize($data->cN22Form, 'json', $context);
+            $dataArray['CN22Form'] = \is_iterable($normalized_2) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_2) : $normalized_2;
         }
-        if ($data->isInitialized('additionalDocumentIndicator') && null !== $data->getAdditionalDocumentIndicator()) {
-            $dataArray['AdditionalDocumentIndicator'] = $data->getAdditionalDocumentIndicator();
+        if (array_key_exists('additionalDocumentIndicator', get_object_vars($data)) && null !== ($data->additionalDocumentIndicator ?? null)) {
+            $dataArray['AdditionalDocumentIndicator'] = $data->additionalDocumentIndicator;
         }
-        if ($data->isInitialized('formGroupIdName') && null !== $data->getFormGroupIdName()) {
-            $dataArray['FormGroupIdName'] = $data->getFormGroupIdName();
+        if (array_key_exists('formGroupIdName', get_object_vars($data)) && null !== ($data->formGroupIdName ?? null)) {
+            $dataArray['FormGroupIdName'] = $data->formGroupIdName;
         }
-        if ($data->isInitialized('eEIFilingOption') && null !== $data->getEEIFilingOption()) {
-            $dataArray['EEIFilingOption'] = $this->normalizer->normalize($data->getEEIFilingOption(), 'json', $context);
+        if (array_key_exists('eEIFilingOption', get_object_vars($data)) && null !== ($data->eEIFilingOption ?? null)) {
+            $normalized_3 = $this->normalizer->normalize($data->eEIFilingOption, 'json', $context);
+            $dataArray['EEIFilingOption'] = \is_iterable($normalized_3) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_3) : $normalized_3;
         }
-        if ($data->isInitialized('contacts') && null !== $data->getContacts()) {
-            $dataArray['Contacts'] = $this->normalizer->normalize($data->getContacts(), 'json', $context);
+        if (array_key_exists('contacts', get_object_vars($data)) && null !== ($data->contacts ?? null)) {
+            $normalized_4 = $this->normalizer->normalize($data->contacts, 'json', $context);
+            $dataArray['Contacts'] = \is_iterable($normalized_4) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_4) : $normalized_4;
         }
-        $values_1 = [];
-        foreach ($data->getProduct() as $value_1) {
-            $values_1[] = $this->normalizer->normalize($value_1, 'json', $context);
+        $values_1 = null;
+        if (null !== $data->product) {
+            $values_1 = [];
+            foreach ($data->product as $value_1) {
+                $normalized_5 = $value_1 === null ? null : $this->normalizer->normalize($value_1, 'json', $context);
+                $values_1[] = \is_iterable($normalized_5) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_5) : $normalized_5;
+            }
         }
         $dataArray['Product'] = $values_1;
-        if ($data->isInitialized('invoiceNumber') && null !== $data->getInvoiceNumber()) {
-            $dataArray['InvoiceNumber'] = $data->getInvoiceNumber();
+        if (array_key_exists('invoiceNumber', get_object_vars($data)) && null !== ($data->invoiceNumber ?? null)) {
+            $dataArray['InvoiceNumber'] = $data->invoiceNumber;
         }
-        if ($data->isInitialized('invoiceDate') && null !== $data->getInvoiceDate()) {
-            $dataArray['InvoiceDate'] = $data->getInvoiceDate();
+        if (array_key_exists('invoiceDate', get_object_vars($data)) && null !== ($data->invoiceDate ?? null)) {
+            $dataArray['InvoiceDate'] = $data->invoiceDate;
         }
-        if ($data->isInitialized('purchaseOrderNumber') && null !== $data->getPurchaseOrderNumber()) {
-            $dataArray['PurchaseOrderNumber'] = $data->getPurchaseOrderNumber();
+        if (array_key_exists('purchaseOrderNumber', get_object_vars($data)) && null !== ($data->purchaseOrderNumber ?? null)) {
+            $dataArray['PurchaseOrderNumber'] = $data->purchaseOrderNumber;
         }
-        if ($data->isInitialized('termsOfShipment') && null !== $data->getTermsOfShipment()) {
-            $dataArray['TermsOfShipment'] = $data->getTermsOfShipment();
+        if (array_key_exists('termsOfShipment', get_object_vars($data)) && null !== ($data->termsOfShipment ?? null)) {
+            $dataArray['TermsOfShipment'] = $data->termsOfShipment;
         }
-        if ($data->isInitialized('reasonForExport') && null !== $data->getReasonForExport()) {
-            $dataArray['ReasonForExport'] = $data->getReasonForExport();
+        if (array_key_exists('reasonForExport', get_object_vars($data)) && null !== ($data->reasonForExport ?? null)) {
+            $dataArray['ReasonForExport'] = $data->reasonForExport;
         }
-        if ($data->isInitialized('comments') && null !== $data->getComments()) {
-            $dataArray['Comments'] = $data->getComments();
+        if (array_key_exists('comments', get_object_vars($data)) && null !== ($data->comments ?? null)) {
+            $dataArray['Comments'] = $data->comments;
         }
-        if ($data->isInitialized('declarationStatement') && null !== $data->getDeclarationStatement()) {
-            $dataArray['DeclarationStatement'] = $data->getDeclarationStatement();
+        if (array_key_exists('declarationStatement', get_object_vars($data)) && null !== ($data->declarationStatement ?? null)) {
+            $dataArray['DeclarationStatement'] = $data->declarationStatement;
         }
-        if ($data->isInitialized('discount') && null !== $data->getDiscount()) {
-            $dataArray['Discount'] = $this->normalizer->normalize($data->getDiscount(), 'json', $context);
+        if (array_key_exists('discount', get_object_vars($data)) && null !== ($data->discount ?? null)) {
+            $normalized_6 = $this->normalizer->normalize($data->discount, 'json', $context);
+            $dataArray['Discount'] = \is_iterable($normalized_6) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_6) : $normalized_6;
         }
-        if ($data->isInitialized('freightCharges') && null !== $data->getFreightCharges()) {
-            $dataArray['FreightCharges'] = $this->normalizer->normalize($data->getFreightCharges(), 'json', $context);
+        if (array_key_exists('freightCharges', get_object_vars($data)) && null !== ($data->freightCharges ?? null)) {
+            $normalized_7 = $this->normalizer->normalize($data->freightCharges, 'json', $context);
+            $dataArray['FreightCharges'] = \is_iterable($normalized_7) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_7) : $normalized_7;
         }
-        if ($data->isInitialized('insuranceCharges') && null !== $data->getInsuranceCharges()) {
-            $dataArray['InsuranceCharges'] = $this->normalizer->normalize($data->getInsuranceCharges(), 'json', $context);
+        if (array_key_exists('insuranceCharges', get_object_vars($data)) && null !== ($data->insuranceCharges ?? null)) {
+            $normalized_8 = $this->normalizer->normalize($data->insuranceCharges, 'json', $context);
+            $dataArray['InsuranceCharges'] = \is_iterable($normalized_8) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_8) : $normalized_8;
         }
-        if ($data->isInitialized('otherCharges') && null !== $data->getOtherCharges()) {
-            $dataArray['OtherCharges'] = $this->normalizer->normalize($data->getOtherCharges(), 'json', $context);
+        if (array_key_exists('otherCharges', get_object_vars($data)) && null !== ($data->otherCharges ?? null)) {
+            $normalized_9 = $this->normalizer->normalize($data->otherCharges, 'json', $context);
+            $dataArray['OtherCharges'] = \is_iterable($normalized_9) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_9) : $normalized_9;
         }
-        if ($data->isInitialized('currencyCode') && null !== $data->getCurrencyCode()) {
-            $dataArray['CurrencyCode'] = $data->getCurrencyCode();
+        if (array_key_exists('currencyCode', get_object_vars($data)) && null !== ($data->currencyCode ?? null)) {
+            $dataArray['CurrencyCode'] = $data->currencyCode;
         }
-        if ($data->isInitialized('blanketPeriod') && null !== $data->getBlanketPeriod()) {
-            $dataArray['BlanketPeriod'] = $this->normalizer->normalize($data->getBlanketPeriod(), 'json', $context);
+        if (array_key_exists('blanketPeriod', get_object_vars($data)) && null !== ($data->blanketPeriod ?? null)) {
+            $normalized_10 = $this->normalizer->normalize($data->blanketPeriod, 'json', $context);
+            $dataArray['BlanketPeriod'] = \is_iterable($normalized_10) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_10) : $normalized_10;
         }
-        if ($data->isInitialized('exportDate') && null !== $data->getExportDate()) {
-            $dataArray['ExportDate'] = $data->getExportDate();
+        if (array_key_exists('exportDate', get_object_vars($data)) && null !== ($data->exportDate ?? null)) {
+            $dataArray['ExportDate'] = $data->exportDate;
         }
-        if ($data->isInitialized('exportingCarrier') && null !== $data->getExportingCarrier()) {
-            $dataArray['ExportingCarrier'] = $data->getExportingCarrier();
+        if (array_key_exists('exportingCarrier', get_object_vars($data)) && null !== ($data->exportingCarrier ?? null)) {
+            $dataArray['ExportingCarrier'] = $data->exportingCarrier;
         }
-        if ($data->isInitialized('carrierID') && null !== $data->getCarrierID()) {
-            $dataArray['CarrierID'] = $data->getCarrierID();
+        if (array_key_exists('carrierID', get_object_vars($data)) && null !== ($data->carrierID ?? null)) {
+            $dataArray['CarrierID'] = $data->carrierID;
         }
-        if ($data->isInitialized('inBondCode') && null !== $data->getInBondCode()) {
-            $dataArray['InBondCode'] = $data->getInBondCode();
+        if (array_key_exists('inBondCode', get_object_vars($data)) && null !== ($data->inBondCode ?? null)) {
+            $dataArray['InBondCode'] = $data->inBondCode;
         }
-        if ($data->isInitialized('entryNumber') && null !== $data->getEntryNumber()) {
-            $dataArray['EntryNumber'] = $data->getEntryNumber();
+        if (array_key_exists('entryNumber', get_object_vars($data)) && null !== ($data->entryNumber ?? null)) {
+            $dataArray['EntryNumber'] = $data->entryNumber;
         }
-        if ($data->isInitialized('pointOfOrigin') && null !== $data->getPointOfOrigin()) {
-            $dataArray['PointOfOrigin'] = $data->getPointOfOrigin();
+        if (array_key_exists('pointOfOrigin', get_object_vars($data)) && null !== ($data->pointOfOrigin ?? null)) {
+            $dataArray['PointOfOrigin'] = $data->pointOfOrigin;
         }
-        if ($data->isInitialized('pointOfOriginType') && null !== $data->getPointOfOriginType()) {
-            $dataArray['PointOfOriginType'] = $data->getPointOfOriginType();
+        if (array_key_exists('pointOfOriginType', get_object_vars($data)) && null !== ($data->pointOfOriginType ?? null)) {
+            $dataArray['PointOfOriginType'] = $data->pointOfOriginType;
         }
-        if ($data->isInitialized('modeOfTransport') && null !== $data->getModeOfTransport()) {
-            $dataArray['ModeOfTransport'] = $data->getModeOfTransport();
+        if (array_key_exists('modeOfTransport', get_object_vars($data)) && null !== ($data->modeOfTransport ?? null)) {
+            $dataArray['ModeOfTransport'] = $data->modeOfTransport;
         }
-        if ($data->isInitialized('portOfExport') && null !== $data->getPortOfExport()) {
-            $dataArray['PortOfExport'] = $data->getPortOfExport();
+        if (array_key_exists('portOfExport', get_object_vars($data)) && null !== ($data->portOfExport ?? null)) {
+            $dataArray['PortOfExport'] = $data->portOfExport;
         }
-        if ($data->isInitialized('portOfUnloading') && null !== $data->getPortOfUnloading()) {
-            $dataArray['PortOfUnloading'] = $data->getPortOfUnloading();
+        if (array_key_exists('portOfUnloading', get_object_vars($data)) && null !== ($data->portOfUnloading ?? null)) {
+            $dataArray['PortOfUnloading'] = $data->portOfUnloading;
         }
-        if ($data->isInitialized('loadingPier') && null !== $data->getLoadingPier()) {
-            $dataArray['LoadingPier'] = $data->getLoadingPier();
+        if (array_key_exists('loadingPier', get_object_vars($data)) && null !== ($data->loadingPier ?? null)) {
+            $dataArray['LoadingPier'] = $data->loadingPier;
         }
-        if ($data->isInitialized('partiesToTransaction') && null !== $data->getPartiesToTransaction()) {
-            $dataArray['PartiesToTransaction'] = $data->getPartiesToTransaction();
+        if (array_key_exists('partiesToTransaction', get_object_vars($data)) && null !== ($data->partiesToTransaction ?? null)) {
+            $dataArray['PartiesToTransaction'] = $data->partiesToTransaction;
         }
-        if ($data->isInitialized('routedExportTransactionIndicator') && null !== $data->getRoutedExportTransactionIndicator()) {
-            $dataArray['RoutedExportTransactionIndicator'] = $data->getRoutedExportTransactionIndicator();
+        if (array_key_exists('routedExportTransactionIndicator', get_object_vars($data)) && null !== ($data->routedExportTransactionIndicator ?? null)) {
+            $dataArray['RoutedExportTransactionIndicator'] = $data->routedExportTransactionIndicator;
         }
-        if ($data->isInitialized('containerizedIndicator') && null !== $data->getContainerizedIndicator()) {
-            $dataArray['ContainerizedIndicator'] = $data->getContainerizedIndicator();
+        if (array_key_exists('containerizedIndicator', get_object_vars($data)) && null !== ($data->containerizedIndicator ?? null)) {
+            $dataArray['ContainerizedIndicator'] = $data->containerizedIndicator;
         }
-        if ($data->isInitialized('overridePaperlessIndicator') && null !== $data->getOverridePaperlessIndicator()) {
-            $dataArray['OverridePaperlessIndicator'] = $data->getOverridePaperlessIndicator();
+        if (array_key_exists('overridePaperlessIndicator', get_object_vars($data)) && null !== ($data->overridePaperlessIndicator ?? null)) {
+            $dataArray['OverridePaperlessIndicator'] = $data->overridePaperlessIndicator;
         }
-        if ($data->isInitialized('shipperMemo') && null !== $data->getShipperMemo()) {
-            $dataArray['ShipperMemo'] = $data->getShipperMemo();
+        if (array_key_exists('shipperMemo', get_object_vars($data)) && null !== ($data->shipperMemo ?? null)) {
+            $dataArray['ShipperMemo'] = $data->shipperMemo;
         }
-        if ($data->isInitialized('hazardousMaterialsIndicator') && null !== $data->getHazardousMaterialsIndicator()) {
-            $dataArray['HazardousMaterialsIndicator'] = $data->getHazardousMaterialsIndicator();
+        if (array_key_exists('hazardousMaterialsIndicator', get_object_vars($data)) && null !== ($data->hazardousMaterialsIndicator ?? null)) {
+            $dataArray['HazardousMaterialsIndicator'] = $data->hazardousMaterialsIndicator;
         }
-        foreach ($data as $key => $value_2) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_2) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value_2;
             }

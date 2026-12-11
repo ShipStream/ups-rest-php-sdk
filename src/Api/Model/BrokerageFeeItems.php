@@ -2,16 +2,11 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class BrokerageFeeItems extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class BrokerageFeeItems implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Brokerage charge name for this shipment. Possible Values:
      * 1. Entry Preparation Fee
@@ -20,13 +15,21 @@ class BrokerageFeeItems extends \ArrayObject
      *
      * @var string
      */
-    protected $chargeName;
+    public string $chargeName;
     /**
      * Fee amount for the brokerage charges.
      *
      * @var float
      */
-    protected $chargeAmount;
+    public float $chargeAmount;
+    public function definedProperties(): array
+    {
+        return ['chargeName' => 'chargeName', 'chargeAmount' => 'chargeAmount'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Brokerage charge name for this shipment. Possible Values:
      * 1. Entry Preparation Fee
@@ -40,18 +43,17 @@ class BrokerageFeeItems extends \ArrayObject
         return $this->chargeName;
     }
     /**
-    * Brokerage charge name for this shipment. Possible Values:
-    1. Entry Preparation Fee 
-    2. Disbursement Fee 
-    3. Additional Line Fee
-    *
-    * @param string $chargeName
-    *
-    * @return self
-    */
+     * Brokerage charge name for this shipment. Possible Values:
+     * 1. Entry Preparation Fee
+     * 2. Disbursement Fee
+     * 3. Additional Line Fee
+     *
+     * @param string $chargeName
+     *
+     * @return self
+     */
     public function setChargeName(string $chargeName): self
     {
-        $this->initialized['chargeName'] = true;
         $this->chargeName = $chargeName;
         return $this;
     }
@@ -73,7 +75,6 @@ class BrokerageFeeItems extends \ArrayObject
      */
     public function setChargeAmount(float $chargeAmount): self
     {
-        $this->initialized['chargeAmount'] = true;
         $this->chargeAmount = $chargeAmount;
         return $this;
     }

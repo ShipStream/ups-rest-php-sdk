@@ -2,93 +2,88 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class FreightRateRequest extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class FreightRateRequest implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Request Container.
      *
      * @var FreightRateRequestRequest
      */
-    protected $request;
+    public FreightRateRequestRequest $request;
     /**
      * ShipFrom Container.
      *
      * @var FreightRateRequestShipFrom
      */
-    protected $shipFrom;
+    public FreightRateRequestShipFrom $shipFrom;
     /**
      * ShipTo Container.
      *
      * @var FreightRateRequestShipTo
      */
-    protected $shipTo;
+    public FreightRateRequestShipTo $shipTo;
     /**
      * Payment Information Container.
      *
      * @var FreightRateRequestPaymentInformation
      */
-    protected $paymentInformation;
+    public FreightRateRequestPaymentInformation $paymentInformation;
     /**
      * Service Container.
      *
      * @var FreightRateRequestService
      */
-    protected $service;
+    public FreightRateRequestService $service;
     /**
      * HandlingUnitOne Container.
      * Required, unless HandlingUnitTwo is present with a value of LOO -LOOSE.
      *
      * @var FreightRateRequestHandlingUnitOne
      */
-    protected $handlingUnitOne;
+    public FreightRateRequestHandlingUnitOne $handlingUnitOne;
     /**
      * HandlingUnit Container.
      *
      * @var FreightRateRequestHandlingUnitTwo
      */
-    protected $handlingUnitTwo;
+    public FreightRateRequestHandlingUnitTwo $handlingUnitTwo;
     /**
      * @var list<FreightRateRequestCommodity>
      */
-    protected $commodity;
+    public array $commodity;
     /**
      * ShipmentServiceOptions Container.
      *
      * @var FreightRateRequestShipmentServiceOptions
      */
-    protected $shipmentServiceOptions;
+    public FreightRateRequestShipmentServiceOptions $shipmentServiceOptions;
     /**
      * Container for PickupRequest
      *
      * @var FreightRateRequestPickupRequest
      */
-    protected $pickupRequest;
+    public FreightRateRequestPickupRequest $pickupRequest;
     /**
      * Container to indicate that alternate rates are requested.
      *
      * @var FreightRateRequestAlternateRateOptions
      */
-    protected $alternateRateOptions;
+    public FreightRateRequestAlternateRateOptions $alternateRateOptions;
     /**
      * GFP Options container.
      *
      * @var FreightRateRequestGFPOptions
      */
-    protected $gFPOptions;
+    public FreightRateRequestGFPOptions $gFPOptions;
     /**
      * Handling unit weight container.
      *
      * @var FreightRateRequestHandlingUnitWeight
      */
-    protected $handlingUnitWeight;
+    public FreightRateRequestHandlingUnitWeight $handlingUnitWeight;
     /**
      * Indicator used to specify if the user wants to subtract the handling unit weight.
      * Defaults to false.
@@ -103,36 +98,44 @@ class FreightRateRequest extends \ArrayObject
      *
      * @var string
      */
-    protected $adjustedWeightIndicator;
+    public string $adjustedWeightIndicator;
     /**
      * Presence of the tag indicates Time in Transit information is requested and will be returned.
      *
      * @var string
      */
-    protected $timeInTransitIndicator;
+    public string $timeInTransitIndicator;
     /**
      * @var list<FreightRateRequestHandlingUnits>
      */
-    protected $handlingUnits;
+    public array $handlingUnits;
     /**
      * The presence of the AdjustedHeightIndicator indicates that allow the height reduction adjustment for density based rate request.
      *
      * @var string
      */
-    protected $adjustedHeightIndicator;
+    public string $adjustedHeightIndicator;
     /**
      * The presence of the tag indicates that the rate request is density based.
      * For Density Based Rating (DBR), the customer must have DBR Contract Service.
      *
      * @var string
      */
-    protected $densityEligibleIndicator;
+    public string $densityEligibleIndicator;
     /**
      * The presence of this indicator means a Quote Number will be returned for this LTL Freight Rate quote request.
      *
      * @var string
      */
-    protected $quoteNumberIndicator;
+    public string $quoteNumberIndicator;
+    public function definedProperties(): array
+    {
+        return ['request' => 'Request', 'shipFrom' => 'ShipFrom', 'shipTo' => 'ShipTo', 'paymentInformation' => 'PaymentInformation', 'service' => 'Service', 'handlingUnitOne' => 'HandlingUnitOne', 'handlingUnitTwo' => 'HandlingUnitTwo', 'commodity' => 'Commodity', 'shipmentServiceOptions' => 'ShipmentServiceOptions', 'pickupRequest' => 'PickupRequest', 'alternateRateOptions' => 'AlternateRateOptions', 'gFPOptions' => 'GFPOptions', 'handlingUnitWeight' => 'HandlingUnitWeight', 'adjustedWeightIndicator' => 'AdjustedWeightIndicator', 'timeInTransitIndicator' => 'TimeInTransitIndicator', 'handlingUnits' => 'HandlingUnits', 'adjustedHeightIndicator' => 'AdjustedHeightIndicator', 'densityEligibleIndicator' => 'DensityEligibleIndicator', 'quoteNumberIndicator' => 'QuoteNumberIndicator'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Request Container.
      *
@@ -151,7 +154,6 @@ class FreightRateRequest extends \ArrayObject
      */
     public function setRequest(FreightRateRequestRequest $request): self
     {
-        $this->initialized['request'] = true;
         $this->request = $request;
         return $this;
     }
@@ -173,7 +175,6 @@ class FreightRateRequest extends \ArrayObject
      */
     public function setShipFrom(FreightRateRequestShipFrom $shipFrom): self
     {
-        $this->initialized['shipFrom'] = true;
         $this->shipFrom = $shipFrom;
         return $this;
     }
@@ -195,7 +196,6 @@ class FreightRateRequest extends \ArrayObject
      */
     public function setShipTo(FreightRateRequestShipTo $shipTo): self
     {
-        $this->initialized['shipTo'] = true;
         $this->shipTo = $shipTo;
         return $this;
     }
@@ -217,7 +217,6 @@ class FreightRateRequest extends \ArrayObject
      */
     public function setPaymentInformation(FreightRateRequestPaymentInformation $paymentInformation): self
     {
-        $this->initialized['paymentInformation'] = true;
         $this->paymentInformation = $paymentInformation;
         return $this;
     }
@@ -239,7 +238,6 @@ class FreightRateRequest extends \ArrayObject
      */
     public function setService(FreightRateRequestService $service): self
     {
-        $this->initialized['service'] = true;
         $this->service = $service;
         return $this;
     }
@@ -254,16 +252,15 @@ class FreightRateRequest extends \ArrayObject
         return $this->handlingUnitOne;
     }
     /**
-    * HandlingUnitOne Container.
-    Required, unless HandlingUnitTwo is present with a value of LOO -LOOSE.
-    *
-    * @param FreightRateRequestHandlingUnitOne $handlingUnitOne
-    *
-    * @return self
-    */
+     * HandlingUnitOne Container.
+     * Required, unless HandlingUnitTwo is present with a value of LOO -LOOSE.
+     *
+     * @param FreightRateRequestHandlingUnitOne $handlingUnitOne
+     *
+     * @return self
+     */
     public function setHandlingUnitOne(FreightRateRequestHandlingUnitOne $handlingUnitOne): self
     {
-        $this->initialized['handlingUnitOne'] = true;
         $this->handlingUnitOne = $handlingUnitOne;
         return $this;
     }
@@ -285,7 +282,6 @@ class FreightRateRequest extends \ArrayObject
      */
     public function setHandlingUnitTwo(FreightRateRequestHandlingUnitTwo $handlingUnitTwo): self
     {
-        $this->initialized['handlingUnitTwo'] = true;
         $this->handlingUnitTwo = $handlingUnitTwo;
         return $this;
     }
@@ -303,7 +299,6 @@ class FreightRateRequest extends \ArrayObject
      */
     public function setCommodity(array $commodity): self
     {
-        $this->initialized['commodity'] = true;
         $this->commodity = $commodity;
         return $this;
     }
@@ -325,7 +320,6 @@ class FreightRateRequest extends \ArrayObject
      */
     public function setShipmentServiceOptions(FreightRateRequestShipmentServiceOptions $shipmentServiceOptions): self
     {
-        $this->initialized['shipmentServiceOptions'] = true;
         $this->shipmentServiceOptions = $shipmentServiceOptions;
         return $this;
     }
@@ -347,7 +341,6 @@ class FreightRateRequest extends \ArrayObject
      */
     public function setPickupRequest(FreightRateRequestPickupRequest $pickupRequest): self
     {
-        $this->initialized['pickupRequest'] = true;
         $this->pickupRequest = $pickupRequest;
         return $this;
     }
@@ -369,7 +362,6 @@ class FreightRateRequest extends \ArrayObject
      */
     public function setAlternateRateOptions(FreightRateRequestAlternateRateOptions $alternateRateOptions): self
     {
-        $this->initialized['alternateRateOptions'] = true;
         $this->alternateRateOptions = $alternateRateOptions;
         return $this;
     }
@@ -391,7 +383,6 @@ class FreightRateRequest extends \ArrayObject
      */
     public function setGFPOptions(FreightRateRequestGFPOptions $gFPOptions): self
     {
-        $this->initialized['gFPOptions'] = true;
         $this->gFPOptions = $gFPOptions;
         return $this;
     }
@@ -413,19 +404,18 @@ class FreightRateRequest extends \ArrayObject
      */
     public function setHandlingUnitWeight(FreightRateRequestHandlingUnitWeight $handlingUnitWeight): self
     {
-        $this->initialized['handlingUnitWeight'] = true;
         $this->handlingUnitWeight = $handlingUnitWeight;
         return $this;
     }
     /**
      * Indicator used to specify if the user wants to subtract the handling unit weight.
      * Defaults to false.
-     * 
+     *
      * When AdjustedWeightIndicator is set to "true":
      * - If HandlingUnitWeight is present, the HandlingUnitWeight Value will be subtracted and prorated from the FreightLineItem Weight Value. The subtracted/prorated FreightLineItem Weight will be used for GFP rating.
      * - If HandlingUnitWeight is not present and the AdjustedWeightValue is present, the adjusted weight value from the FreightLineItem object will be used to do a GFP rating request to UPGF.
      * - If HandlingUnitWeight is not present and the AdjustedWeightValue is not present, the original weight from the FreightLineItem object will be used to do a GFP rating request to UPGF.In this case, the HandlingUnitWeight value  is assume to be zero.
-     * 
+     *
      * AdjustedWeightIndicator set to "false":
      * - The FreightLineItem.Weight will be used for both LTL and GFP rating requests (current functionality). The HandlingUnitWeight or the FreightLineItem.AdjustedWeight will not be used.
      *
@@ -436,24 +426,23 @@ class FreightRateRequest extends \ArrayObject
         return $this->adjustedWeightIndicator;
     }
     /**
-    * Indicator used to specify if the user wants to subtract the handling unit weight.
-    Defaults to false. 
-    
-    When AdjustedWeightIndicator is set to "true":
-    - If HandlingUnitWeight is present, the HandlingUnitWeight Value will be subtracted and prorated from the FreightLineItem Weight Value. The subtracted/prorated FreightLineItem Weight will be used for GFP rating.
-    - If HandlingUnitWeight is not present and the AdjustedWeightValue is present, the adjusted weight value from the FreightLineItem object will be used to do a GFP rating request to UPGF.
-    - If HandlingUnitWeight is not present and the AdjustedWeightValue is not present, the original weight from the FreightLineItem object will be used to do a GFP rating request to UPGF.In this case, the HandlingUnitWeight value  is assume to be zero.
-    
-    AdjustedWeightIndicator set to "false":
-    - The FreightLineItem.Weight will be used for both LTL and GFP rating requests (current functionality). The HandlingUnitWeight or the FreightLineItem.AdjustedWeight will not be used.
-    *
-    * @param string $adjustedWeightIndicator
-    *
-    * @return self
-    */
+     * Indicator used to specify if the user wants to subtract the handling unit weight.
+     * Defaults to false.
+     *
+     * When AdjustedWeightIndicator is set to "true":
+     * - If HandlingUnitWeight is present, the HandlingUnitWeight Value will be subtracted and prorated from the FreightLineItem Weight Value. The subtracted/prorated FreightLineItem Weight will be used for GFP rating.
+     * - If HandlingUnitWeight is not present and the AdjustedWeightValue is present, the adjusted weight value from the FreightLineItem object will be used to do a GFP rating request to UPGF.
+     * - If HandlingUnitWeight is not present and the AdjustedWeightValue is not present, the original weight from the FreightLineItem object will be used to do a GFP rating request to UPGF.In this case, the HandlingUnitWeight value  is assume to be zero.
+     *
+     * AdjustedWeightIndicator set to "false":
+     * - The FreightLineItem.Weight will be used for both LTL and GFP rating requests (current functionality). The HandlingUnitWeight or the FreightLineItem.AdjustedWeight will not be used.
+     *
+     * @param string $adjustedWeightIndicator
+     *
+     * @return self
+     */
     public function setAdjustedWeightIndicator(string $adjustedWeightIndicator): self
     {
-        $this->initialized['adjustedWeightIndicator'] = true;
         $this->adjustedWeightIndicator = $adjustedWeightIndicator;
         return $this;
     }
@@ -475,7 +464,6 @@ class FreightRateRequest extends \ArrayObject
      */
     public function setTimeInTransitIndicator(string $timeInTransitIndicator): self
     {
-        $this->initialized['timeInTransitIndicator'] = true;
         $this->timeInTransitIndicator = $timeInTransitIndicator;
         return $this;
     }
@@ -493,7 +481,6 @@ class FreightRateRequest extends \ArrayObject
      */
     public function setHandlingUnits(array $handlingUnits): self
     {
-        $this->initialized['handlingUnits'] = true;
         $this->handlingUnits = $handlingUnits;
         return $this;
     }
@@ -515,7 +502,6 @@ class FreightRateRequest extends \ArrayObject
      */
     public function setAdjustedHeightIndicator(string $adjustedHeightIndicator): self
     {
-        $this->initialized['adjustedHeightIndicator'] = true;
         $this->adjustedHeightIndicator = $adjustedHeightIndicator;
         return $this;
     }
@@ -530,16 +516,15 @@ class FreightRateRequest extends \ArrayObject
         return $this->densityEligibleIndicator;
     }
     /**
-    * The presence of the tag indicates that the rate request is density based.
-    For Density Based Rating (DBR), the customer must have DBR Contract Service.
-    *
-    * @param string $densityEligibleIndicator
-    *
-    * @return self
-    */
+     * The presence of the tag indicates that the rate request is density based.
+     * For Density Based Rating (DBR), the customer must have DBR Contract Service.
+     *
+     * @param string $densityEligibleIndicator
+     *
+     * @return self
+     */
     public function setDensityEligibleIndicator(string $densityEligibleIndicator): self
     {
-        $this->initialized['densityEligibleIndicator'] = true;
         $this->densityEligibleIndicator = $densityEligibleIndicator;
         return $this;
     }
@@ -561,7 +546,6 @@ class FreightRateRequest extends \ArrayObject
      */
     public function setQuoteNumberIndicator(string $quoteNumberIndicator): self
     {
-        $this->initialized['quoteNumberIndicator'] = true;
         $this->quoteNumberIndicator = $quoteNumberIndicator;
         return $this;
     }

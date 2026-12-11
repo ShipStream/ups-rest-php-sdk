@@ -27,26 +27,26 @@ class FreightShipPOMPickupNotificationsNormalizer implements DenormalizerInterfa
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\FreightShipPOMPickupNotifications();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\FreightShipPOMPickupNotifications();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('CompanyName', $data)) {
-            $object->setCompanyName($data['CompanyName']);
+            $object->companyName = $data['CompanyName'];
             unset($data['CompanyName']);
         }
         if (\array_key_exists('EMailNotification', $data)) {
-            $object->setEMailNotification($this->denormalizer->denormalize($data['EMailNotification'], \ShipStream\Ups\Api\Model\FreightShipPickupNotificationsEMailNotification::class, 'json', $context));
+            $object->eMailNotification = $this->denormalizer->denormalize($data['EMailNotification'], \ShipStream\Ups\Api\Model\FreightShipPickupNotificationsEMailNotification::class, 'json', $context);
             unset($data['EMailNotification']);
         }
         if (\array_key_exists('FailedEMail', $data)) {
-            $object->setFailedEMail($data['FailedEMail']);
+            $object->failedEMail = $data['FailedEMail'];
             unset($data['FailedEMail']);
         }
         foreach ($data as $key => $value) {
@@ -59,12 +59,13 @@ class FreightShipPOMPickupNotificationsNormalizer implements DenormalizerInterfa
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('companyName') && null !== $data->getCompanyName()) {
-            $dataArray['CompanyName'] = $data->getCompanyName();
+        if (array_key_exists('companyName', get_object_vars($data)) && null !== ($data->companyName ?? null)) {
+            $dataArray['CompanyName'] = $data->companyName;
         }
-        $dataArray['EMailNotification'] = $this->normalizer->normalize($data->getEMailNotification(), 'json', $context);
-        $dataArray['FailedEMail'] = $data->getFailedEMail();
-        foreach ($data as $key => $value) {
+        $normalized = $data->eMailNotification === null ? null : $this->normalizer->normalize($data->eMailNotification, 'json', $context);
+        $dataArray['EMailNotification'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
+        $dataArray['FailedEMail'] = $data->failedEMail;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

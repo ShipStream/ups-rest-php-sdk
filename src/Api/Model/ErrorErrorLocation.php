@@ -2,28 +2,31 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class ErrorErrorLocation extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class ErrorErrorLocation implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * The Xpath name of the element in error. This is a valid Xpath pointing to an element in the request document.
      *
      * @var string
      */
-    protected $errorLocationElementName;
+    public string $errorLocationElementName;
     /**
      * The name of the attribute in error. This is the name of the attribute contained by the Error Location element.
      *
      * @var string
      */
-    protected $errorLocationAttributeName;
+    public string $errorLocationAttributeName;
+    public function definedProperties(): array
+    {
+        return ['errorLocationElementName' => 'ErrorLocationElementName', 'errorLocationAttributeName' => 'ErrorLocationAttributeName'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * The Xpath name of the element in error. This is a valid Xpath pointing to an element in the request document.
      *
@@ -42,7 +45,6 @@ class ErrorErrorLocation extends \ArrayObject
      */
     public function setErrorLocationElementName(string $errorLocationElementName): self
     {
-        $this->initialized['errorLocationElementName'] = true;
         $this->errorLocationElementName = $errorLocationElementName;
         return $this;
     }
@@ -64,7 +66,6 @@ class ErrorErrorLocation extends \ArrayObject
      */
     public function setErrorLocationAttributeName(string $errorLocationAttributeName): self
     {
-        $this->initialized['errorLocationAttributeName'] = true;
         $this->errorLocationAttributeName = $errorLocationAttributeName;
         return $this;
     }

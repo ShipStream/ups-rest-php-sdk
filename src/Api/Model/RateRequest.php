@@ -2,40 +2,43 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class RateRequest extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class RateRequest implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Request container.  N/A
      *
      * @var RateRequestRequest
      */
-    protected $request;
+    public RateRequestRequest $request;
     /**
      * Pickup Type container tag.
      *
      * @var RateRequestPickupType
      */
-    protected $pickupType;
+    public RateRequestPickupType $pickupType;
     /**
      * Customer classification container. Valid if ShipFrom country or territory  is "US"
      *
      * @var RateRequestCustomerClassification
      */
-    protected $customerClassification;
+    public RateRequestCustomerClassification $customerClassification;
     /**
      * Container for Shipment Information.
      *
      * @var RateRequestShipment
      */
-    protected $shipment;
+    public RateRequestShipment $shipment;
+    public function definedProperties(): array
+    {
+        return ['request' => 'Request', 'pickupType' => 'PickupType', 'customerClassification' => 'CustomerClassification', 'shipment' => 'Shipment'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Request container.  N/A
      *
@@ -54,7 +57,6 @@ class RateRequest extends \ArrayObject
      */
     public function setRequest(RateRequestRequest $request): self
     {
-        $this->initialized['request'] = true;
         $this->request = $request;
         return $this;
     }
@@ -76,7 +78,6 @@ class RateRequest extends \ArrayObject
      */
     public function setPickupType(RateRequestPickupType $pickupType): self
     {
-        $this->initialized['pickupType'] = true;
         $this->pickupType = $pickupType;
         return $this;
     }
@@ -98,7 +99,6 @@ class RateRequest extends \ArrayObject
      */
     public function setCustomerClassification(RateRequestCustomerClassification $customerClassification): self
     {
-        $this->initialized['customerClassification'] = true;
         $this->customerClassification = $customerClassification;
         return $this;
     }
@@ -120,7 +120,6 @@ class RateRequest extends \ArrayObject
      */
     public function setShipment(RateRequestShipment $shipment): self
     {
-        $this->initialized['shipment'] = true;
         $this->shipment = $shipment;
         return $this;
     }

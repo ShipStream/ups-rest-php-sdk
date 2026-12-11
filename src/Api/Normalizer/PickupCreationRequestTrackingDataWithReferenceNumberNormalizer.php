@@ -27,18 +27,18 @@ class PickupCreationRequestTrackingDataWithReferenceNumberNormalizer implements 
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\PickupCreationRequestTrackingDataWithReferenceNumber();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\PickupCreationRequestTrackingDataWithReferenceNumber();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('TrackingNumber', $data)) {
-            $object->setTrackingNumber($data['TrackingNumber']);
+            $object->trackingNumber = $data['TrackingNumber'];
             unset($data['TrackingNumber']);
         }
         if (\array_key_exists('ReferenceNumber', $data)) {
@@ -46,7 +46,7 @@ class PickupCreationRequestTrackingDataWithReferenceNumberNormalizer implements 
             foreach ($data['ReferenceNumber'] as $value) {
                 $values[] = $value;
             }
-            $object->setReferenceNumber($values);
+            $object->referenceNumber = $values;
             unset($data['ReferenceNumber']);
         }
         foreach ($data as $key => $value_1) {
@@ -59,15 +59,15 @@ class PickupCreationRequestTrackingDataWithReferenceNumberNormalizer implements 
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['TrackingNumber'] = $data->getTrackingNumber();
-        if ($data->isInitialized('referenceNumber') && null !== $data->getReferenceNumber()) {
+        $dataArray['TrackingNumber'] = $data->trackingNumber;
+        if (array_key_exists('referenceNumber', get_object_vars($data)) && null !== ($data->referenceNumber ?? null)) {
             $values = [];
-            foreach ($data->getReferenceNumber() as $value) {
+            foreach ($data->referenceNumber as $value) {
                 $values[] = $value;
             }
             $dataArray['ReferenceNumber'] = $values;
         }
-        foreach ($data as $key => $value_1) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value_1;
             }

@@ -27,22 +27,22 @@ class ShipmentPromotionalDiscountInformationNormalizer implements DenormalizerIn
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\ShipmentPromotionalDiscountInformation();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\ShipmentPromotionalDiscountInformation();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('PromoCode', $data)) {
-            $object->setPromoCode($data['PromoCode']);
+            $object->promoCode = $data['PromoCode'];
             unset($data['PromoCode']);
         }
         if (\array_key_exists('PromoAliasCode', $data)) {
-            $object->setPromoAliasCode($data['PromoAliasCode']);
+            $object->promoAliasCode = $data['PromoAliasCode'];
             unset($data['PromoAliasCode']);
         }
         foreach ($data as $key => $value) {
@@ -55,9 +55,9 @@ class ShipmentPromotionalDiscountInformationNormalizer implements DenormalizerIn
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['PromoCode'] = $data->getPromoCode();
-        $dataArray['PromoAliasCode'] = $data->getPromoAliasCode();
-        foreach ($data as $key => $value) {
+        $dataArray['PromoCode'] = $data->promoCode;
+        $dataArray['PromoAliasCode'] = $data->promoAliasCode;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

@@ -27,18 +27,18 @@ class LocationSearchCriteriaSearchOptionNormalizer implements DenormalizerInterf
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\LocationSearchCriteriaSearchOption();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\LocationSearchCriteriaSearchOption();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('OptionType', $data)) {
-            $object->setOptionType($this->denormalizer->denormalize($data['OptionType'], \ShipStream\Ups\Api\Model\SearchOptionOptionType::class, 'json', $context));
+            $object->optionType = $this->denormalizer->denormalize($data['OptionType'], \ShipStream\Ups\Api\Model\SearchOptionOptionType::class, 'json', $context);
             unset($data['OptionType']);
         }
         if (\array_key_exists('OptionCode', $data)) {
@@ -46,11 +46,11 @@ class LocationSearchCriteriaSearchOptionNormalizer implements DenormalizerInterf
             foreach ($data['OptionCode'] as $value) {
                 $values[] = $this->denormalizer->denormalize($value, \ShipStream\Ups\Api\Model\SearchOptionOptionCode::class, 'json', $context);
             }
-            $object->setOptionCode($values);
+            $object->optionCode = $values;
             unset($data['OptionCode']);
         }
         if (\array_key_exists('Relation', $data)) {
-            $object->setRelation($this->denormalizer->denormalize($data['Relation'], \ShipStream\Ups\Api\Model\SearchOptionRelation::class, 'json', $context));
+            $object->relation = $this->denormalizer->denormalize($data['Relation'], \ShipStream\Ups\Api\Model\SearchOptionRelation::class, 'json', $context);
             unset($data['Relation']);
         }
         foreach ($data as $key => $value_1) {
@@ -63,16 +63,22 @@ class LocationSearchCriteriaSearchOptionNormalizer implements DenormalizerInterf
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['OptionType'] = $this->normalizer->normalize($data->getOptionType(), 'json', $context);
-        $values = [];
-        foreach ($data->getOptionCode() as $value) {
-            $values[] = $this->normalizer->normalize($value, 'json', $context);
+        $normalized = $data->optionType === null ? null : $this->normalizer->normalize($data->optionType, 'json', $context);
+        $dataArray['OptionType'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
+        $values = null;
+        if (null !== $data->optionCode) {
+            $values = [];
+            foreach ($data->optionCode as $value) {
+                $normalized_1 = $value === null ? null : $this->normalizer->normalize($value, 'json', $context);
+                $values[] = \is_iterable($normalized_1) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
+            }
         }
         $dataArray['OptionCode'] = $values;
-        if ($data->isInitialized('relation') && null !== $data->getRelation()) {
-            $dataArray['Relation'] = $this->normalizer->normalize($data->getRelation(), 'json', $context);
+        if (array_key_exists('relation', get_object_vars($data)) && null !== ($data->relation ?? null)) {
+            $normalized_2 = $this->normalizer->normalize($data->relation, 'json', $context);
+            $dataArray['Relation'] = \is_iterable($normalized_2) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_2) : $normalized_2;
         }
-        foreach ($data as $key => $value_1) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value_1;
             }

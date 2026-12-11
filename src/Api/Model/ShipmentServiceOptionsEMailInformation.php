@@ -2,26 +2,29 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class ShipmentServiceOptionsEMailInformation extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class ShipmentServiceOptionsEMailInformation implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * @var list<EMailInformationEMailType>
      */
-    protected $eMailType;
+    public array $eMailType;
     /**
      * Email Container.
      *
      * @var EMailInformationEMail
      */
-    protected $eMail;
+    public EMailInformationEMail $eMail;
+    public function definedProperties(): array
+    {
+        return ['eMailType' => 'EMailType', 'eMail' => 'EMail'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * @return list<EMailInformationEMailType>
      */
@@ -36,7 +39,6 @@ class ShipmentServiceOptionsEMailInformation extends \ArrayObject
      */
     public function setEMailType(array $eMailType): self
     {
-        $this->initialized['eMailType'] = true;
         $this->eMailType = $eMailType;
         return $this;
     }
@@ -58,7 +60,6 @@ class ShipmentServiceOptionsEMailInformation extends \ArrayObject
      */
     public function setEMail(EMailInformationEMail $eMail): self
     {
-        $this->initialized['eMail'] = true;
         $this->eMail = $eMail;
         return $this;
     }

@@ -2,22 +2,25 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class UPSPremierHandlingInstructions extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class UPSPremierHandlingInstructions implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Handling Instruction for UPS Premier package.  Please refer Apendix UPS Premier Handling Instructions.
      *
      * @var string
      */
-    protected $instruction;
+    public string $instruction;
+    public function definedProperties(): array
+    {
+        return ['instruction' => 'Instruction'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Handling Instruction for UPS Premier package.  Please refer Apendix UPS Premier Handling Instructions.
      *
@@ -36,7 +39,6 @@ class UPSPremierHandlingInstructions extends \ArrayObject
      */
     public function setInstruction(string $instruction): self
     {
-        $this->initialized['instruction'] = true;
         $this->instruction = $instruction;
         return $this;
     }

@@ -2,20 +2,23 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class XAVRequestWrapper extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class XAVRequestWrapper implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * @var XAVRequest
      */
-    protected $xAVRequest;
+    public XAVRequest $xAVRequest;
+    public function definedProperties(): array
+    {
+        return ['xAVRequest' => 'XAVRequest'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * @return XAVRequest
      */
@@ -30,7 +33,6 @@ class XAVRequestWrapper extends \ArrayObject
      */
     public function setXAVRequest(XAVRequest $xAVRequest): self
     {
-        $this->initialized['xAVRequest'] = true;
         $this->xAVRequest = $xAVRequest;
         return $this;
     }

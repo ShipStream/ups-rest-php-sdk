@@ -27,18 +27,18 @@ class PICKUPCreationResponseWrapperNormalizer implements DenormalizerInterface, 
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\PICKUPCreationResponseWrapper();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\PICKUPCreationResponseWrapper();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('PickupCreationResponse', $data)) {
-            $object->setPickupCreationResponse($this->denormalizer->denormalize($data['PickupCreationResponse'], \ShipStream\Ups\Api\Model\PickupCreationResponse::class, 'json', $context));
+            $object->pickupCreationResponse = $this->denormalizer->denormalize($data['PickupCreationResponse'], \ShipStream\Ups\Api\Model\PickupCreationResponse::class, 'json', $context);
             unset($data['PickupCreationResponse']);
         }
         foreach ($data as $key => $value) {
@@ -51,8 +51,9 @@ class PICKUPCreationResponseWrapperNormalizer implements DenormalizerInterface, 
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['PickupCreationResponse'] = $this->normalizer->normalize($data->getPickupCreationResponse(), 'json', $context);
-        foreach ($data as $key => $value) {
+        $normalized = $data->pickupCreationResponse === null ? null : $this->normalizer->normalize($data->pickupCreationResponse, 'json', $context);
+        $dataArray['PickupCreationResponse'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

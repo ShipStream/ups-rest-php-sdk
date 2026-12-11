@@ -2,22 +2,25 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class ChemicalDataProperShippingNameDetail extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class ChemicalDataProperShippingNameDetail implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * The Proper Shipping Name assigned by ADR, CFR or IATA.
      *
      * @var string
      */
-    protected $properShippingName;
+    public string $properShippingName;
+    public function definedProperties(): array
+    {
+        return ['properShippingName' => 'ProperShippingName'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * The Proper Shipping Name assigned by ADR, CFR or IATA.
      *
@@ -36,7 +39,6 @@ class ChemicalDataProperShippingNameDetail extends \ArrayObject
      */
     public function setProperShippingName(string $properShippingName): self
     {
-        $this->initialized['properShippingName'] = true;
         $this->properShippingName = $properShippingName;
         return $this;
     }

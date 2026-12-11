@@ -2,52 +2,47 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class ExceptionUpdatedAddress extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class ExceptionUpdatedAddress implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Consignee's name for package shipping address. It will be returned if there is any update due to exception.
      *
      * @var string
      */
-    protected $consigneeName;
+    public string $consigneeName;
     /**
      * Street number of updated shipping address. It will be returned if there is any update due to exception.
      *
      * @var string
      */
-    protected $streetNumberLow;
+    public string $streetNumberLow;
     /**
      * Street prefix of updated shipping address, e.g. N, SE. It will be returned if there is any update due to exception.
      *
      * @var string
      */
-    protected $streetPrefix;
+    public string $streetPrefix;
     /**
      * Street name of updated shipping address. It will be returned if there is any update due to exception.
      *
      * @var string
      */
-    protected $streetName;
+    public string $streetName;
     /**
      * Street type of updated shipping address, e.g. ST. It will be returned if there is any update due to exception.
      *
      * @var string
      */
-    protected $streetType;
+    public string $streetType;
     /**
      * Street suffix of updated shipping address, e.g. N, SE. It will be returned if there is any update due to exception.
      *
      * @var string
      */
-    protected $streetSuffix;
+    public string $streetSuffix;
     /**
      * Container for information about updated shipping address. It will be returned if there is any update due to exception.
      * 
@@ -56,37 +51,45 @@ class ExceptionUpdatedAddress extends \ArrayObject
      *
      * @var list<UpdatedAddressAddressExtendedInformation>
      */
-    protected $addressExtendedInformation;
+    public array $addressExtendedInformation;
     /**
      * The neighborhood, town, barrio etc. It will be returned if there is any update due to exception.
      *
      * @var string
      */
-    protected $politicalDivision3;
+    public string $politicalDivision3;
     /**
      * City name of updated shipping address. It will be returned if there is any update due to exception.
      *
      * @var string
      */
-    protected $politicalDivision2;
+    public string $politicalDivision2;
     /**
      * Abbreviated state or province name of updated shipping address. It will be returned if there is any update due to exception.
      *
      * @var string
      */
-    protected $politicalDivision1;
+    public string $politicalDivision1;
     /**
      * Abbreviated country or territory name of updated shipping address. It will be returned if there is any update due to exception.
      *
      * @var string
      */
-    protected $countryCode;
+    public string $countryCode;
     /**
      * Postal Code of updated shipping address. It will be returned if there is any update due to exception.
      *
      * @var string
      */
-    protected $postcodePrimaryLow;
+    public string $postcodePrimaryLow;
+    public function definedProperties(): array
+    {
+        return ['consigneeName' => 'ConsigneeName', 'streetNumberLow' => 'StreetNumberLow', 'streetPrefix' => 'StreetPrefix', 'streetName' => 'StreetName', 'streetType' => 'StreetType', 'streetSuffix' => 'StreetSuffix', 'addressExtendedInformation' => 'AddressExtendedInformation', 'politicalDivision3' => 'PoliticalDivision3', 'politicalDivision2' => 'PoliticalDivision2', 'politicalDivision1' => 'PoliticalDivision1', 'countryCode' => 'CountryCode', 'postcodePrimaryLow' => 'PostcodePrimaryLow'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Consignee's name for package shipping address. It will be returned if there is any update due to exception.
      *
@@ -105,7 +108,6 @@ class ExceptionUpdatedAddress extends \ArrayObject
      */
     public function setConsigneeName(string $consigneeName): self
     {
-        $this->initialized['consigneeName'] = true;
         $this->consigneeName = $consigneeName;
         return $this;
     }
@@ -127,7 +129,6 @@ class ExceptionUpdatedAddress extends \ArrayObject
      */
     public function setStreetNumberLow(string $streetNumberLow): self
     {
-        $this->initialized['streetNumberLow'] = true;
         $this->streetNumberLow = $streetNumberLow;
         return $this;
     }
@@ -149,7 +150,6 @@ class ExceptionUpdatedAddress extends \ArrayObject
      */
     public function setStreetPrefix(string $streetPrefix): self
     {
-        $this->initialized['streetPrefix'] = true;
         $this->streetPrefix = $streetPrefix;
         return $this;
     }
@@ -171,7 +171,6 @@ class ExceptionUpdatedAddress extends \ArrayObject
      */
     public function setStreetName(string $streetName): self
     {
-        $this->initialized['streetName'] = true;
         $this->streetName = $streetName;
         return $this;
     }
@@ -193,7 +192,6 @@ class ExceptionUpdatedAddress extends \ArrayObject
      */
     public function setStreetType(string $streetType): self
     {
-        $this->initialized['streetType'] = true;
         $this->streetType = $streetType;
         return $this;
     }
@@ -215,15 +213,13 @@ class ExceptionUpdatedAddress extends \ArrayObject
      */
     public function setStreetSuffix(string $streetSuffix): self
     {
-        $this->initialized['streetSuffix'] = true;
         $this->streetSuffix = $streetSuffix;
         return $this;
     }
     /**
      * Container for information about updated shipping address. It will be returned if there is any update due to exception.
-     * 
+     *
      * **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
-     * 
      *
      * @return list<UpdatedAddressAddressExtendedInformation>
      */
@@ -233,7 +229,8 @@ class ExceptionUpdatedAddress extends \ArrayObject
     }
     /**
      * Container for information about updated shipping address. It will be returned if there is any update due to exception.
-     **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
+     *
+     * **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
      *
      * @param list<UpdatedAddressAddressExtendedInformation> $addressExtendedInformation
      *
@@ -241,7 +238,6 @@ class ExceptionUpdatedAddress extends \ArrayObject
      */
     public function setAddressExtendedInformation(array $addressExtendedInformation): self
     {
-        $this->initialized['addressExtendedInformation'] = true;
         $this->addressExtendedInformation = $addressExtendedInformation;
         return $this;
     }
@@ -263,7 +259,6 @@ class ExceptionUpdatedAddress extends \ArrayObject
      */
     public function setPoliticalDivision3(string $politicalDivision3): self
     {
-        $this->initialized['politicalDivision3'] = true;
         $this->politicalDivision3 = $politicalDivision3;
         return $this;
     }
@@ -285,7 +280,6 @@ class ExceptionUpdatedAddress extends \ArrayObject
      */
     public function setPoliticalDivision2(string $politicalDivision2): self
     {
-        $this->initialized['politicalDivision2'] = true;
         $this->politicalDivision2 = $politicalDivision2;
         return $this;
     }
@@ -307,7 +301,6 @@ class ExceptionUpdatedAddress extends \ArrayObject
      */
     public function setPoliticalDivision1(string $politicalDivision1): self
     {
-        $this->initialized['politicalDivision1'] = true;
         $this->politicalDivision1 = $politicalDivision1;
         return $this;
     }
@@ -329,7 +322,6 @@ class ExceptionUpdatedAddress extends \ArrayObject
      */
     public function setCountryCode(string $countryCode): self
     {
-        $this->initialized['countryCode'] = true;
         $this->countryCode = $countryCode;
         return $this;
     }
@@ -351,7 +343,6 @@ class ExceptionUpdatedAddress extends \ArrayObject
      */
     public function setPostcodePrimaryLow(string $postcodePrimaryLow): self
     {
-        $this->initialized['postcodePrimaryLow'] = true;
         $this->postcodePrimaryLow = $postcodePrimaryLow;
         return $this;
     }

@@ -27,26 +27,26 @@ class PackageServiceOptionsDeclaredValueNormalizer implements DenormalizerInterf
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\PackageServiceOptionsDeclaredValue();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\PackageServiceOptionsDeclaredValue();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('Type', $data)) {
-            $object->setType($this->denormalizer->denormalize($data['Type'], \ShipStream\Ups\Api\Model\DeclaredValueType::class, 'json', $context));
+            $object->type = $this->denormalizer->denormalize($data['Type'], \ShipStream\Ups\Api\Model\DeclaredValueType::class, 'json', $context);
             unset($data['Type']);
         }
         if (\array_key_exists('CurrencyCode', $data)) {
-            $object->setCurrencyCode($data['CurrencyCode']);
+            $object->currencyCode = $data['CurrencyCode'];
             unset($data['CurrencyCode']);
         }
         if (\array_key_exists('MonetaryValue', $data)) {
-            $object->setMonetaryValue($data['MonetaryValue']);
+            $object->monetaryValue = $data['MonetaryValue'];
             unset($data['MonetaryValue']);
         }
         foreach ($data as $key => $value) {
@@ -59,12 +59,13 @@ class PackageServiceOptionsDeclaredValueNormalizer implements DenormalizerInterf
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('type') && null !== $data->getType()) {
-            $dataArray['Type'] = $this->normalizer->normalize($data->getType(), 'json', $context);
+        if (array_key_exists('type', get_object_vars($data)) && null !== ($data->type ?? null)) {
+            $normalized = $this->normalizer->normalize($data->type, 'json', $context);
+            $dataArray['Type'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
         }
-        $dataArray['CurrencyCode'] = $data->getCurrencyCode();
-        $dataArray['MonetaryValue'] = $data->getMonetaryValue();
-        foreach ($data as $key => $value) {
+        $dataArray['CurrencyCode'] = $data->currencyCode;
+        $dataArray['MonetaryValue'] = $data->monetaryValue;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

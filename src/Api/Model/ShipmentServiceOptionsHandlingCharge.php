@@ -2,16 +2,11 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class ShipmentServiceOptionsHandlingCharge extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class ShipmentServiceOptionsHandlingCharge implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Percentage amount consistent with the handling charge.
      * Either Percentage or Amount needs to be present, not both.
@@ -22,14 +17,22 @@ class ShipmentServiceOptionsHandlingCharge extends \ArrayObject
      *
      * @var string
      */
-    protected $percentage;
+    public string $percentage;
     /**
      * HandlingCharge Amount Container.
      * Either Percentage or Amount needs to be present, not both.
      *
      * @var HandlingChargeAmount
      */
-    protected $amount;
+    public HandlingChargeAmount $amount;
+    public function definedProperties(): array
+    {
+        return ['percentage' => 'Percentage', 'amount' => 'Amount'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Percentage amount consistent with the handling charge.
      * Either Percentage or Amount needs to be present, not both.
@@ -45,20 +48,19 @@ class ShipmentServiceOptionsHandlingCharge extends \ArrayObject
         return $this->percentage;
     }
     /**
-    * Percentage amount consistent with the handling charge.
-    Either Percentage or Amount needs to be present, not both.
-    Negative value allowed.
-    Valid characters: 0-9 and "." (Decimal). 
-    Maximum of 2 digits after the decimal. 
-    Maximum field length: 7 characters. The decimal ".", does not count as a character.
-    *
-    * @param string $percentage
-    *
-    * @return self
-    */
+     * Percentage amount consistent with the handling charge.
+     * Either Percentage or Amount needs to be present, not both.
+     * Negative value allowed.
+     * Valid characters: 0-9 and "." (Decimal).
+     * Maximum of 2 digits after the decimal.
+     * Maximum field length: 7 characters. The decimal ".", does not count as a character.
+     *
+     * @param string $percentage
+     *
+     * @return self
+     */
     public function setPercentage(string $percentage): self
     {
-        $this->initialized['percentage'] = true;
         $this->percentage = $percentage;
         return $this;
     }
@@ -73,16 +75,15 @@ class ShipmentServiceOptionsHandlingCharge extends \ArrayObject
         return $this->amount;
     }
     /**
-    * HandlingCharge Amount Container.
-    Either Percentage or Amount needs to be present, not both.
-    *
-    * @param HandlingChargeAmount $amount
-    *
-    * @return self
-    */
+     * HandlingCharge Amount Container.
+     * Either Percentage or Amount needs to be present, not both.
+     *
+     * @param HandlingChargeAmount $amount
+     *
+     * @return self
+     */
     public function setAmount(HandlingChargeAmount $amount): self
     {
-        $this->initialized['amount'] = true;
         $this->amount = $amount;
         return $this;
     }

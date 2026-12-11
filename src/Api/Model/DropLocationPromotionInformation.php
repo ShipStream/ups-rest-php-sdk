@@ -2,28 +2,31 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class DropLocationPromotionInformation extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class DropLocationPromotionInformation implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Locale (language/ dialect) for the promotion code.
      *
      * @var string
      */
-    protected $locale;
+    public string $locale;
     /**
      * Promotion text for the given location.
      *
      * @var string
      */
-    protected $promotion;
+    public string $promotion;
+    public function definedProperties(): array
+    {
+        return ['locale' => 'Locale', 'promotion' => 'Promotion'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Locale (language/ dialect) for the promotion code.
      *
@@ -42,7 +45,6 @@ class DropLocationPromotionInformation extends \ArrayObject
      */
     public function setLocale(string $locale): self
     {
-        $this->initialized['locale'] = true;
         $this->locale = $locale;
         return $this;
     }
@@ -64,7 +66,6 @@ class DropLocationPromotionInformation extends \ArrayObject
      */
     public function setPromotion(string $promotion): self
     {
-        $this->initialized['promotion'] = true;
         $this->promotion = $promotion;
         return $this;
     }

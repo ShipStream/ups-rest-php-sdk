@@ -27,30 +27,30 @@ class RatePackageServiceOptionsHazMatNormalizer implements DenormalizerInterface
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\RatePackageServiceOptionsHazMat();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\RatePackageServiceOptionsHazMat();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('PackageIdentifier', $data)) {
-            $object->setPackageIdentifier($data['PackageIdentifier']);
+            $object->packageIdentifier = $data['PackageIdentifier'];
             unset($data['PackageIdentifier']);
         }
         if (\array_key_exists('QValue', $data)) {
-            $object->setQValue($data['QValue']);
+            $object->qValue = $data['QValue'];
             unset($data['QValue']);
         }
         if (\array_key_exists('OverPackedIndicator', $data)) {
-            $object->setOverPackedIndicator($data['OverPackedIndicator']);
+            $object->overPackedIndicator = $data['OverPackedIndicator'];
             unset($data['OverPackedIndicator']);
         }
         if (\array_key_exists('AllPackedInOneIndicator', $data)) {
-            $object->setAllPackedInOneIndicator($data['AllPackedInOneIndicator']);
+            $object->allPackedInOneIndicator = $data['AllPackedInOneIndicator'];
             unset($data['AllPackedInOneIndicator']);
         }
         if (\array_key_exists('HazMatChemicalRecord', $data)) {
@@ -58,7 +58,7 @@ class RatePackageServiceOptionsHazMatNormalizer implements DenormalizerInterface
             foreach ($data['HazMatChemicalRecord'] as $value) {
                 $values[] = $this->denormalizer->denormalize($value, \ShipStream\Ups\Api\Model\HazMatHazMatChemicalRecord::class, 'json', $context);
             }
-            $object->setHazMatChemicalRecord($values);
+            $object->hazMatChemicalRecord = $values;
             unset($data['HazMatChemicalRecord']);
         }
         foreach ($data as $key => $value_1) {
@@ -71,24 +71,28 @@ class RatePackageServiceOptionsHazMatNormalizer implements DenormalizerInterface
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('packageIdentifier') && null !== $data->getPackageIdentifier()) {
-            $dataArray['PackageIdentifier'] = $data->getPackageIdentifier();
+        if (array_key_exists('packageIdentifier', get_object_vars($data)) && null !== ($data->packageIdentifier ?? null)) {
+            $dataArray['PackageIdentifier'] = $data->packageIdentifier;
         }
-        if ($data->isInitialized('qValue') && null !== $data->getQValue()) {
-            $dataArray['QValue'] = $data->getQValue();
+        if (array_key_exists('qValue', get_object_vars($data)) && null !== ($data->qValue ?? null)) {
+            $dataArray['QValue'] = $data->qValue;
         }
-        if ($data->isInitialized('overPackedIndicator') && null !== $data->getOverPackedIndicator()) {
-            $dataArray['OverPackedIndicator'] = $data->getOverPackedIndicator();
+        if (array_key_exists('overPackedIndicator', get_object_vars($data)) && null !== ($data->overPackedIndicator ?? null)) {
+            $dataArray['OverPackedIndicator'] = $data->overPackedIndicator;
         }
-        if ($data->isInitialized('allPackedInOneIndicator') && null !== $data->getAllPackedInOneIndicator()) {
-            $dataArray['AllPackedInOneIndicator'] = $data->getAllPackedInOneIndicator();
+        if (array_key_exists('allPackedInOneIndicator', get_object_vars($data)) && null !== ($data->allPackedInOneIndicator ?? null)) {
+            $dataArray['AllPackedInOneIndicator'] = $data->allPackedInOneIndicator;
         }
-        $values = [];
-        foreach ($data->getHazMatChemicalRecord() as $value) {
-            $values[] = $this->normalizer->normalize($value, 'json', $context);
+        $values = null;
+        if (null !== $data->hazMatChemicalRecord) {
+            $values = [];
+            foreach ($data->hazMatChemicalRecord as $value) {
+                $normalized = $value === null ? null : $this->normalizer->normalize($value, 'json', $context);
+                $values[] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
+            }
         }
         $dataArray['HazMatChemicalRecord'] = $values;
-        foreach ($data as $key => $value_1) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value_1;
             }

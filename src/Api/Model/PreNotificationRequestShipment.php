@@ -2,52 +2,47 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class PreNotificationRequestShipment extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class PreNotificationRequestShipment implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Shipper's six digit account number.
      *
      * @var string
      */
-    protected $shipperNumber;
+    public string $shipperNumber;
     /**
      * 1Z Number of the first package in the shipment.
      *
      * @var string
      */
-    protected $shipmentIdentificationNumber;
+    public string $shipmentIdentificationNumber;
     /**
      * Ship To address container.
      *
      * @var PreNotificationShipmentShipToAddress
      */
-    protected $shipToAddress;
+    public PreNotificationShipmentShipToAddress $shipToAddress;
     /**
      * Ship From address container.
      *
      * @var PreNotificationShipmentShipFromAddress
      */
-    protected $shipFromAddress;
+    public PreNotificationShipmentShipFromAddress $shipFromAddress;
     /**
      * Date of the On Call Air Pickup. Format is YYYYMMDD
      *
      * @var string
      */
-    protected $pickupDate;
+    public string $pickupDate;
     /**
      * Service Container.
      *
      * @var ShipmentService
      */
-    protected $service;
+    public ShipmentService $service;
     /**
      * The Regulatory set associated with every regulated shipment. It must be same across the shipment. Valid values are:
      * - ADR – European Agreement concerning the International Carriage of Dangerous Goods by Road.
@@ -57,11 +52,19 @@ class PreNotificationRequestShipment extends \ArrayObject
      *
      * @var string
      */
-    protected $regulationSet;
+    public string $regulationSet;
     /**
      * @var list<PreNotificationShipmentPackage>
      */
-    protected $package;
+    public array $package;
+    public function definedProperties(): array
+    {
+        return ['shipperNumber' => 'ShipperNumber', 'shipmentIdentificationNumber' => 'ShipmentIdentificationNumber', 'shipToAddress' => 'ShipToAddress', 'shipFromAddress' => 'ShipFromAddress', 'pickupDate' => 'PickupDate', 'service' => 'Service', 'regulationSet' => 'RegulationSet', 'package' => 'Package'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Shipper's six digit account number.
      *
@@ -80,7 +83,6 @@ class PreNotificationRequestShipment extends \ArrayObject
      */
     public function setShipperNumber(string $shipperNumber): self
     {
-        $this->initialized['shipperNumber'] = true;
         $this->shipperNumber = $shipperNumber;
         return $this;
     }
@@ -102,7 +104,6 @@ class PreNotificationRequestShipment extends \ArrayObject
      */
     public function setShipmentIdentificationNumber(string $shipmentIdentificationNumber): self
     {
-        $this->initialized['shipmentIdentificationNumber'] = true;
         $this->shipmentIdentificationNumber = $shipmentIdentificationNumber;
         return $this;
     }
@@ -124,7 +125,6 @@ class PreNotificationRequestShipment extends \ArrayObject
      */
     public function setShipToAddress(PreNotificationShipmentShipToAddress $shipToAddress): self
     {
-        $this->initialized['shipToAddress'] = true;
         $this->shipToAddress = $shipToAddress;
         return $this;
     }
@@ -146,7 +146,6 @@ class PreNotificationRequestShipment extends \ArrayObject
      */
     public function setShipFromAddress(PreNotificationShipmentShipFromAddress $shipFromAddress): self
     {
-        $this->initialized['shipFromAddress'] = true;
         $this->shipFromAddress = $shipFromAddress;
         return $this;
     }
@@ -168,7 +167,6 @@ class PreNotificationRequestShipment extends \ArrayObject
      */
     public function setPickupDate(string $pickupDate): self
     {
-        $this->initialized['pickupDate'] = true;
         $this->pickupDate = $pickupDate;
         return $this;
     }
@@ -190,7 +188,6 @@ class PreNotificationRequestShipment extends \ArrayObject
      */
     public function setService(ShipmentService $service): self
     {
-        $this->initialized['service'] = true;
         $this->service = $service;
         return $this;
     }
@@ -199,7 +196,6 @@ class PreNotificationRequestShipment extends \ArrayObject
      * - ADR – European Agreement concerning the International Carriage of Dangerous Goods by Road.
      * - 49CFR – Title 49 of the United States Code of Federal Regulations.
      * - IATA – International Air Transport Association (IATA) Dangerous Goods Regulations.
-     * 
      *
      * @return string
      */
@@ -208,19 +204,17 @@ class PreNotificationRequestShipment extends \ArrayObject
         return $this->regulationSet;
     }
     /**
-    * The Regulatory set associated with every regulated shipment. It must be same across the shipment. Valid values are:
-    - ADR – European Agreement concerning the International Carriage of Dangerous Goods by Road.
-    - 49CFR – Title 49 of the United States Code of Federal Regulations.
-    - IATA – International Air Transport Association (IATA) Dangerous Goods Regulations.
-    
-    *
-    * @param string $regulationSet
-    *
-    * @return self
-    */
+     * The Regulatory set associated with every regulated shipment. It must be same across the shipment. Valid values are:
+     * - ADR – European Agreement concerning the International Carriage of Dangerous Goods by Road.
+     * - 49CFR – Title 49 of the United States Code of Federal Regulations.
+     * - IATA – International Air Transport Association (IATA) Dangerous Goods Regulations.
+     *
+     * @param string $regulationSet
+     *
+     * @return self
+     */
     public function setRegulationSet(string $regulationSet): self
     {
-        $this->initialized['regulationSet'] = true;
         $this->regulationSet = $regulationSet;
         return $this;
     }
@@ -238,7 +232,6 @@ class PreNotificationRequestShipment extends \ArrayObject
      */
     public function setPackage(array $package): self
     {
-        $this->initialized['package'] = true;
         $this->package = $package;
         return $this;
     }

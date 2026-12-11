@@ -2,52 +2,55 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class PaymentInformation extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class PaymentInformation implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * The payment amount. This value will contain the amount in dollars and cents, separated by a period (.) Example: '1025.50'.9
      *
      * @var string
      */
-    protected $amount;
+    public string $amount;
     /**
      * The payment currency code (see API codes for possible values).
      *
      * @var string
      */
-    protected $currency;
+    public string $currency;
     /**
      * The payment internal ID. This may be used in other systems to retrieve additional information on the payment.
      *
      * @var string
      */
-    protected $id;
+    public string $id;
     /**
      * The indication for whether the payment is paid or not. Valid values: 'true' the payment is paid. 'false' the payment is not paid.
      *
      * @var bool
      */
-    protected $paid;
+    public bool $paid;
     /**
      * The applicable payment methods.
      *
      * @var string
      */
-    protected $paymentMethod;
+    public string $paymentMethod;
     /**
      * The payment type.
      *
      * @var string
      */
-    protected $type;
+    public string $type;
+    public function definedProperties(): array
+    {
+        return ['amount' => 'amount', 'currency' => 'currency', 'id' => 'id', 'paid' => 'paid', 'paymentMethod' => 'paymentMethod', 'type' => 'type'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * The payment amount. This value will contain the amount in dollars and cents, separated by a period (.) Example: '1025.50'.9
      *
@@ -66,7 +69,6 @@ class PaymentInformation extends \ArrayObject
      */
     public function setAmount(string $amount): self
     {
-        $this->initialized['amount'] = true;
         $this->amount = $amount;
         return $this;
     }
@@ -88,7 +90,6 @@ class PaymentInformation extends \ArrayObject
      */
     public function setCurrency(string $currency): self
     {
-        $this->initialized['currency'] = true;
         $this->currency = $currency;
         return $this;
     }
@@ -110,7 +111,6 @@ class PaymentInformation extends \ArrayObject
      */
     public function setId(string $id): self
     {
-        $this->initialized['id'] = true;
         $this->id = $id;
         return $this;
     }
@@ -132,7 +132,6 @@ class PaymentInformation extends \ArrayObject
      */
     public function setPaid(bool $paid): self
     {
-        $this->initialized['paid'] = true;
         $this->paid = $paid;
         return $this;
     }
@@ -154,7 +153,6 @@ class PaymentInformation extends \ArrayObject
      */
     public function setPaymentMethod(string $paymentMethod): self
     {
-        $this->initialized['paymentMethod'] = true;
         $this->paymentMethod = $paymentMethod;
         return $this;
     }
@@ -176,7 +174,6 @@ class PaymentInformation extends \ArrayObject
      */
     public function setType(string $type): self
     {
-        $this->initialized['type'] = true;
         $this->type = $type;
         return $this;
     }

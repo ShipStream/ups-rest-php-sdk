@@ -27,18 +27,18 @@ class LOCATORResponseWrapperNormalizer implements DenormalizerInterface, Normali
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\LOCATORResponseWrapper();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\LOCATORResponseWrapper();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('LocatorResponse', $data)) {
-            $object->setLocatorResponse($this->denormalizer->denormalize($data['LocatorResponse'], \ShipStream\Ups\Api\Model\LocatorResponse::class, 'json', $context));
+            $object->locatorResponse = $this->denormalizer->denormalize($data['LocatorResponse'], \ShipStream\Ups\Api\Model\LocatorResponse::class, 'json', $context);
             unset($data['LocatorResponse']);
         }
         foreach ($data as $key => $value) {
@@ -51,8 +51,9 @@ class LOCATORResponseWrapperNormalizer implements DenormalizerInterface, Normali
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['LocatorResponse'] = $this->normalizer->normalize($data->getLocatorResponse(), 'json', $context);
-        foreach ($data as $key => $value) {
+        $normalized = $data->locatorResponse === null ? null : $this->normalizer->normalize($data->locatorResponse, 'json', $context);
+        $dataArray['LocatorResponse'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

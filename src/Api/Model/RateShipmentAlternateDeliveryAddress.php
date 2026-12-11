@@ -2,28 +2,31 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class RateShipmentAlternateDeliveryAddress extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class RateShipmentAlternateDeliveryAddress implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * UPS Access Point location name.
      *
      * @var string
      */
-    protected $name;
+    public string $name;
     /**
      * Address container for Alternate Delivery Address.
      *
      * @var RateAlternateDeliveryAddressAddress
      */
-    protected $address;
+    public RateAlternateDeliveryAddressAddress $address;
+    public function definedProperties(): array
+    {
+        return ['name' => 'Name', 'address' => 'Address'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * UPS Access Point location name.
      *
@@ -42,7 +45,6 @@ class RateShipmentAlternateDeliveryAddress extends \ArrayObject
      */
     public function setName(string $name): self
     {
-        $this->initialized['name'] = true;
         $this->name = $name;
         return $this;
     }
@@ -64,7 +66,6 @@ class RateShipmentAlternateDeliveryAddress extends \ArrayObject
      */
     public function setAddress(RateAlternateDeliveryAddressAddress $address): self
     {
-        $this->initialized['address'] = true;
         $this->address = $address;
         return $this;
     }

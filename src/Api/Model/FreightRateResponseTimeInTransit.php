@@ -2,22 +2,25 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class FreightRateResponseTimeInTransit extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class FreightRateResponseTimeInTransit implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Number of days in transit.
      *
      * @var string
      */
-    protected $daysInTransit;
+    public string $daysInTransit;
+    public function definedProperties(): array
+    {
+        return ['daysInTransit' => 'DaysInTransit'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Number of days in transit.
      *
@@ -36,7 +39,6 @@ class FreightRateResponseTimeInTransit extends \ArrayObject
      */
     public function setDaysInTransit(string $daysInTransit): self
     {
-        $this->initialized['daysInTransit'] = true;
         $this->daysInTransit = $daysInTransit;
         return $this;
     }

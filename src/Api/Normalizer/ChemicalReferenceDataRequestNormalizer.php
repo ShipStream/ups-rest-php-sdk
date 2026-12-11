@@ -27,30 +27,30 @@ class ChemicalReferenceDataRequestNormalizer implements DenormalizerInterface, N
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\ChemicalReferenceDataRequest();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\ChemicalReferenceDataRequest();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('Request', $data)) {
-            $object->setRequest($this->denormalizer->denormalize($data['Request'], \ShipStream\Ups\Api\Model\ChemicalReferenceDataRequestRequest::class, 'json', $context));
+            $object->request = $this->denormalizer->denormalize($data['Request'], \ShipStream\Ups\Api\Model\ChemicalReferenceDataRequestRequest::class, 'json', $context);
             unset($data['Request']);
         }
         if (\array_key_exists('IDNumber', $data)) {
-            $object->setIDNumber($data['IDNumber']);
+            $object->iDNumber = $data['IDNumber'];
             unset($data['IDNumber']);
         }
         if (\array_key_exists('ProperShippingName', $data)) {
-            $object->setProperShippingName($data['ProperShippingName']);
+            $object->properShippingName = $data['ProperShippingName'];
             unset($data['ProperShippingName']);
         }
         if (\array_key_exists('ShipperNumber', $data)) {
-            $object->setShipperNumber($data['ShipperNumber']);
+            $object->shipperNumber = $data['ShipperNumber'];
             unset($data['ShipperNumber']);
         }
         foreach ($data as $key => $value) {
@@ -63,15 +63,16 @@ class ChemicalReferenceDataRequestNormalizer implements DenormalizerInterface, N
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['Request'] = $this->normalizer->normalize($data->getRequest(), 'json', $context);
-        if ($data->isInitialized('iDNumber') && null !== $data->getIDNumber()) {
-            $dataArray['IDNumber'] = $data->getIDNumber();
+        $normalized = $data->request === null ? null : $this->normalizer->normalize($data->request, 'json', $context);
+        $dataArray['Request'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
+        if (array_key_exists('iDNumber', get_object_vars($data)) && null !== ($data->iDNumber ?? null)) {
+            $dataArray['IDNumber'] = $data->iDNumber;
         }
-        if ($data->isInitialized('properShippingName') && null !== $data->getProperShippingName()) {
-            $dataArray['ProperShippingName'] = $data->getProperShippingName();
+        if (array_key_exists('properShippingName', get_object_vars($data)) && null !== ($data->properShippingName ?? null)) {
+            $dataArray['ProperShippingName'] = $data->properShippingName;
         }
-        $dataArray['ShipperNumber'] = $data->getShipperNumber();
-        foreach ($data as $key => $value) {
+        $dataArray['ShipperNumber'] = $data->shipperNumber;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

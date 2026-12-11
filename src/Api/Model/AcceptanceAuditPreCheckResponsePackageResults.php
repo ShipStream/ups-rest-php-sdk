@@ -2,29 +2,24 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class AcceptanceAuditPreCheckResponsePackageResults extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class AcceptanceAuditPreCheckResponsePackageResults implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Identifies the package containing Dangerous Goods.
      *
      * @var string
      */
-    protected $packageIdentifier;
+    public string $packageIdentifier;
     /**
      * Indicates if a package is crew accessible or not.  Y = Package is crew accessible.
      * N = Package is not crew accessible.
      *
      * @var string
      */
-    protected $accessibleIndicator;
+    public string $accessibleIndicator;
     /**
      * Indicates if origin country or territory is in the Europe Business Unit.
      *   Y = Origin country or territory is in the Europe Business Unit.
@@ -32,11 +27,19 @@ class AcceptanceAuditPreCheckResponsePackageResults extends \ArrayObject
      *
      * @var string
      */
-    protected $europeBUIndicator;
+    public string $europeBUIndicator;
     /**
      * @var list<PackageResultsChemicalRecordResults>
      */
-    protected $chemicalRecordResults;
+    public array $chemicalRecordResults;
+    public function definedProperties(): array
+    {
+        return ['packageIdentifier' => 'PackageIdentifier', 'accessibleIndicator' => 'AccessibleIndicator', 'europeBUIndicator' => 'EuropeBUIndicator', 'chemicalRecordResults' => 'ChemicalRecordResults'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Identifies the package containing Dangerous Goods.
      *
@@ -55,7 +58,6 @@ class AcceptanceAuditPreCheckResponsePackageResults extends \ArrayObject
      */
     public function setPackageIdentifier(string $packageIdentifier): self
     {
-        $this->initialized['packageIdentifier'] = true;
         $this->packageIdentifier = $packageIdentifier;
         return $this;
     }
@@ -70,16 +72,15 @@ class AcceptanceAuditPreCheckResponsePackageResults extends \ArrayObject
         return $this->accessibleIndicator;
     }
     /**
-    * Indicates if a package is crew accessible or not.  Y = Package is crew accessible.
-    N = Package is not crew accessible.
-    *
-    * @param string $accessibleIndicator
-    *
-    * @return self
-    */
+     * Indicates if a package is crew accessible or not.  Y = Package is crew accessible.
+     * N = Package is not crew accessible.
+     *
+     * @param string $accessibleIndicator
+     *
+     * @return self
+     */
     public function setAccessibleIndicator(string $accessibleIndicator): self
     {
-        $this->initialized['accessibleIndicator'] = true;
         $this->accessibleIndicator = $accessibleIndicator;
         return $this;
     }
@@ -95,17 +96,16 @@ class AcceptanceAuditPreCheckResponsePackageResults extends \ArrayObject
         return $this->europeBUIndicator;
     }
     /**
-    * Indicates if origin country or territory is in the Europe Business Unit. 
-     Y = Origin country or territory is in the Europe Business Unit.
-    N = Origin country or territory is not in the Europe Business Unit.
-    *
-    * @param string $europeBUIndicator
-    *
-    * @return self
-    */
+     * Indicates if origin country or territory is in the Europe Business Unit.
+     *   Y = Origin country or territory is in the Europe Business Unit.
+     * N = Origin country or territory is not in the Europe Business Unit.
+     *
+     * @param string $europeBUIndicator
+     *
+     * @return self
+     */
     public function setEuropeBUIndicator(string $europeBUIndicator): self
     {
-        $this->initialized['europeBUIndicator'] = true;
         $this->europeBUIndicator = $europeBUIndicator;
         return $this;
     }
@@ -123,7 +123,6 @@ class AcceptanceAuditPreCheckResponsePackageResults extends \ArrayObject
      */
     public function setChemicalRecordResults(array $chemicalRecordResults): self
     {
-        $this->initialized['chemicalRecordResults'] = true;
         $this->chemicalRecordResults = $chemicalRecordResults;
         return $this;
     }

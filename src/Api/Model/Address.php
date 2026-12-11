@@ -2,64 +2,67 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class Address extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class Address implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * The physical street address line 1.
      *
      * @var string|null
      */
-    protected $addressLine1;
+    public ?string $addressLine1;
     /**
      * The physical street address line 2.
      *
      * @var string|null
      */
-    protected $addressLine2;
+    public ?string $addressLine2;
     /**
      * The physical street address line 3.
      *
      * @var string|null
      */
-    protected $addressLine3;
+    public ?string $addressLine3;
     /**
      * The physical address city.
      *
      * @var string|null
      */
-    protected $city;
+    public ?string $city;
     /**
      * The physical address country.
      *
      * @var string
      */
-    protected $country;
+    public string $country;
     /**
      * The physical address country code.
      *
      * @var string
      */
-    protected $countryCode;
+    public string $countryCode;
     /**
      * The physical address postal code.
      *
      * @var string|null
      */
-    protected $postalCode;
+    public ?string $postalCode;
     /**
      * The physical address state or province.
      *
      * @var string|null
      */
-    protected $stateProvince;
+    public ?string $stateProvince;
+    public function definedProperties(): array
+    {
+        return ['addressLine1' => 'addressLine1', 'addressLine2' => 'addressLine2', 'addressLine3' => 'addressLine3', 'city' => 'city', 'country' => 'country', 'countryCode' => 'countryCode', 'postalCode' => 'postalCode', 'stateProvince' => 'stateProvince'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * The physical street address line 1.
      *
@@ -67,7 +70,7 @@ class Address extends \ArrayObject
      */
     public function getAddressLine1(): ?string
     {
-        return $this->addressLine1;
+        return $this->addressLine1 ?? null;
     }
     /**
      * The physical street address line 1.
@@ -78,7 +81,6 @@ class Address extends \ArrayObject
      */
     public function setAddressLine1(?string $addressLine1): self
     {
-        $this->initialized['addressLine1'] = true;
         $this->addressLine1 = $addressLine1;
         return $this;
     }
@@ -89,7 +91,7 @@ class Address extends \ArrayObject
      */
     public function getAddressLine2(): ?string
     {
-        return $this->addressLine2;
+        return $this->addressLine2 ?? null;
     }
     /**
      * The physical street address line 2.
@@ -100,7 +102,6 @@ class Address extends \ArrayObject
      */
     public function setAddressLine2(?string $addressLine2): self
     {
-        $this->initialized['addressLine2'] = true;
         $this->addressLine2 = $addressLine2;
         return $this;
     }
@@ -111,7 +112,7 @@ class Address extends \ArrayObject
      */
     public function getAddressLine3(): ?string
     {
-        return $this->addressLine3;
+        return $this->addressLine3 ?? null;
     }
     /**
      * The physical street address line 3.
@@ -122,7 +123,6 @@ class Address extends \ArrayObject
      */
     public function setAddressLine3(?string $addressLine3): self
     {
-        $this->initialized['addressLine3'] = true;
         $this->addressLine3 = $addressLine3;
         return $this;
     }
@@ -133,7 +133,7 @@ class Address extends \ArrayObject
      */
     public function getCity(): ?string
     {
-        return $this->city;
+        return $this->city ?? null;
     }
     /**
      * The physical address city.
@@ -144,7 +144,6 @@ class Address extends \ArrayObject
      */
     public function setCity(?string $city): self
     {
-        $this->initialized['city'] = true;
         $this->city = $city;
         return $this;
     }
@@ -166,7 +165,6 @@ class Address extends \ArrayObject
      */
     public function setCountry(string $country): self
     {
-        $this->initialized['country'] = true;
         $this->country = $country;
         return $this;
     }
@@ -188,7 +186,6 @@ class Address extends \ArrayObject
      */
     public function setCountryCode(string $countryCode): self
     {
-        $this->initialized['countryCode'] = true;
         $this->countryCode = $countryCode;
         return $this;
     }
@@ -199,7 +196,7 @@ class Address extends \ArrayObject
      */
     public function getPostalCode(): ?string
     {
-        return $this->postalCode;
+        return $this->postalCode ?? null;
     }
     /**
      * The physical address postal code.
@@ -210,7 +207,6 @@ class Address extends \ArrayObject
      */
     public function setPostalCode(?string $postalCode): self
     {
-        $this->initialized['postalCode'] = true;
         $this->postalCode = $postalCode;
         return $this;
     }
@@ -221,7 +217,7 @@ class Address extends \ArrayObject
      */
     public function getStateProvince(): ?string
     {
-        return $this->stateProvince;
+        return $this->stateProvince ?? null;
     }
     /**
      * The physical address state or province.
@@ -232,7 +228,6 @@ class Address extends \ArrayObject
      */
     public function setStateProvince(?string $stateProvince): self
     {
-        $this->initialized['stateProvince'] = true;
         $this->stateProvince = $stateProvince;
         return $this;
     }

@@ -3,6 +3,7 @@
 namespace ShipStream\Ups\Normalizer\AddressValidation;
 
 use ShipStream\Ups\Api\Normalizer\XAVResponseNormalizer as BaseNormalizer;
+use function array_is_list;
 use function is_array;
 
 class XAVResponseNormalizer extends BaseNormalizer
@@ -18,7 +19,7 @@ class XAVResponseNormalizer extends BaseNormalizer
 
         // Force Candidate to always be an array even when the API returns a single value
         // @see https://github.com/UPS-API/api-documentation/issues/3
-        if (isset($data['Candidate']) && !is_array($data['Candidate'])) {
+        if (isset($data['Candidate']) && !array_is_list($data['Candidate'])) {
             $data['Candidate'] = [$data['Candidate']];
         }
         return parent::denormalize($data, $type, $format, $context);

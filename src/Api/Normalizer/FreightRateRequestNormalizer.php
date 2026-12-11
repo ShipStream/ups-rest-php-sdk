@@ -27,42 +27,42 @@ class FreightRateRequestNormalizer implements DenormalizerInterface, NormalizerI
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\FreightRateRequest();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\FreightRateRequest();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('Request', $data)) {
-            $object->setRequest($this->denormalizer->denormalize($data['Request'], \ShipStream\Ups\Api\Model\FreightRateRequestRequest::class, 'json', $context));
+            $object->request = $this->denormalizer->denormalize($data['Request'], \ShipStream\Ups\Api\Model\FreightRateRequestRequest::class, 'json', $context);
             unset($data['Request']);
         }
         if (\array_key_exists('ShipFrom', $data)) {
-            $object->setShipFrom($this->denormalizer->denormalize($data['ShipFrom'], \ShipStream\Ups\Api\Model\FreightRateRequestShipFrom::class, 'json', $context));
+            $object->shipFrom = $this->denormalizer->denormalize($data['ShipFrom'], \ShipStream\Ups\Api\Model\FreightRateRequestShipFrom::class, 'json', $context);
             unset($data['ShipFrom']);
         }
         if (\array_key_exists('ShipTo', $data)) {
-            $object->setShipTo($this->denormalizer->denormalize($data['ShipTo'], \ShipStream\Ups\Api\Model\FreightRateRequestShipTo::class, 'json', $context));
+            $object->shipTo = $this->denormalizer->denormalize($data['ShipTo'], \ShipStream\Ups\Api\Model\FreightRateRequestShipTo::class, 'json', $context);
             unset($data['ShipTo']);
         }
         if (\array_key_exists('PaymentInformation', $data)) {
-            $object->setPaymentInformation($this->denormalizer->denormalize($data['PaymentInformation'], \ShipStream\Ups\Api\Model\FreightRateRequestPaymentInformation::class, 'json', $context));
+            $object->paymentInformation = $this->denormalizer->denormalize($data['PaymentInformation'], \ShipStream\Ups\Api\Model\FreightRateRequestPaymentInformation::class, 'json', $context);
             unset($data['PaymentInformation']);
         }
         if (\array_key_exists('Service', $data)) {
-            $object->setService($this->denormalizer->denormalize($data['Service'], \ShipStream\Ups\Api\Model\FreightRateRequestService::class, 'json', $context));
+            $object->service = $this->denormalizer->denormalize($data['Service'], \ShipStream\Ups\Api\Model\FreightRateRequestService::class, 'json', $context);
             unset($data['Service']);
         }
         if (\array_key_exists('HandlingUnitOne', $data)) {
-            $object->setHandlingUnitOne($this->denormalizer->denormalize($data['HandlingUnitOne'], \ShipStream\Ups\Api\Model\FreightRateRequestHandlingUnitOne::class, 'json', $context));
+            $object->handlingUnitOne = $this->denormalizer->denormalize($data['HandlingUnitOne'], \ShipStream\Ups\Api\Model\FreightRateRequestHandlingUnitOne::class, 'json', $context);
             unset($data['HandlingUnitOne']);
         }
         if (\array_key_exists('HandlingUnitTwo', $data)) {
-            $object->setHandlingUnitTwo($this->denormalizer->denormalize($data['HandlingUnitTwo'], \ShipStream\Ups\Api\Model\FreightRateRequestHandlingUnitTwo::class, 'json', $context));
+            $object->handlingUnitTwo = $this->denormalizer->denormalize($data['HandlingUnitTwo'], \ShipStream\Ups\Api\Model\FreightRateRequestHandlingUnitTwo::class, 'json', $context);
             unset($data['HandlingUnitTwo']);
         }
         if (\array_key_exists('Commodity', $data)) {
@@ -70,35 +70,35 @@ class FreightRateRequestNormalizer implements DenormalizerInterface, NormalizerI
             foreach ($data['Commodity'] as $value) {
                 $values[] = $this->denormalizer->denormalize($value, \ShipStream\Ups\Api\Model\FreightRateRequestCommodity::class, 'json', $context);
             }
-            $object->setCommodity($values);
+            $object->commodity = $values;
             unset($data['Commodity']);
         }
         if (\array_key_exists('ShipmentServiceOptions', $data)) {
-            $object->setShipmentServiceOptions($this->denormalizer->denormalize($data['ShipmentServiceOptions'], \ShipStream\Ups\Api\Model\FreightRateRequestShipmentServiceOptions::class, 'json', $context));
+            $object->shipmentServiceOptions = $this->denormalizer->denormalize($data['ShipmentServiceOptions'], \ShipStream\Ups\Api\Model\FreightRateRequestShipmentServiceOptions::class, 'json', $context);
             unset($data['ShipmentServiceOptions']);
         }
         if (\array_key_exists('PickupRequest', $data)) {
-            $object->setPickupRequest($this->denormalizer->denormalize($data['PickupRequest'], \ShipStream\Ups\Api\Model\FreightRateRequestPickupRequest::class, 'json', $context));
+            $object->pickupRequest = $this->denormalizer->denormalize($data['PickupRequest'], \ShipStream\Ups\Api\Model\FreightRateRequestPickupRequest::class, 'json', $context);
             unset($data['PickupRequest']);
         }
         if (\array_key_exists('AlternateRateOptions', $data)) {
-            $object->setAlternateRateOptions($this->denormalizer->denormalize($data['AlternateRateOptions'], \ShipStream\Ups\Api\Model\FreightRateRequestAlternateRateOptions::class, 'json', $context));
+            $object->alternateRateOptions = $this->denormalizer->denormalize($data['AlternateRateOptions'], \ShipStream\Ups\Api\Model\FreightRateRequestAlternateRateOptions::class, 'json', $context);
             unset($data['AlternateRateOptions']);
         }
         if (\array_key_exists('GFPOptions', $data)) {
-            $object->setGFPOptions($this->denormalizer->denormalize($data['GFPOptions'], \ShipStream\Ups\Api\Model\FreightRateRequestGFPOptions::class, 'json', $context));
+            $object->gFPOptions = $this->denormalizer->denormalize($data['GFPOptions'], \ShipStream\Ups\Api\Model\FreightRateRequestGFPOptions::class, 'json', $context);
             unset($data['GFPOptions']);
         }
         if (\array_key_exists('HandlingUnitWeight', $data)) {
-            $object->setHandlingUnitWeight($this->denormalizer->denormalize($data['HandlingUnitWeight'], \ShipStream\Ups\Api\Model\FreightRateRequestHandlingUnitWeight::class, 'json', $context));
+            $object->handlingUnitWeight = $this->denormalizer->denormalize($data['HandlingUnitWeight'], \ShipStream\Ups\Api\Model\FreightRateRequestHandlingUnitWeight::class, 'json', $context);
             unset($data['HandlingUnitWeight']);
         }
         if (\array_key_exists('AdjustedWeightIndicator', $data)) {
-            $object->setAdjustedWeightIndicator($data['AdjustedWeightIndicator']);
+            $object->adjustedWeightIndicator = $data['AdjustedWeightIndicator'];
             unset($data['AdjustedWeightIndicator']);
         }
         if (\array_key_exists('TimeInTransitIndicator', $data)) {
-            $object->setTimeInTransitIndicator($data['TimeInTransitIndicator']);
+            $object->timeInTransitIndicator = $data['TimeInTransitIndicator'];
             unset($data['TimeInTransitIndicator']);
         }
         if (\array_key_exists('HandlingUnits', $data)) {
@@ -106,19 +106,19 @@ class FreightRateRequestNormalizer implements DenormalizerInterface, NormalizerI
             foreach ($data['HandlingUnits'] as $value_1) {
                 $values_1[] = $this->denormalizer->denormalize($value_1, \ShipStream\Ups\Api\Model\FreightRateRequestHandlingUnits::class, 'json', $context);
             }
-            $object->setHandlingUnits($values_1);
+            $object->handlingUnits = $values_1;
             unset($data['HandlingUnits']);
         }
         if (\array_key_exists('AdjustedHeightIndicator', $data)) {
-            $object->setAdjustedHeightIndicator($data['AdjustedHeightIndicator']);
+            $object->adjustedHeightIndicator = $data['AdjustedHeightIndicator'];
             unset($data['AdjustedHeightIndicator']);
         }
         if (\array_key_exists('DensityEligibleIndicator', $data)) {
-            $object->setDensityEligibleIndicator($data['DensityEligibleIndicator']);
+            $object->densityEligibleIndicator = $data['DensityEligibleIndicator'];
             unset($data['DensityEligibleIndicator']);
         }
         if (\array_key_exists('QuoteNumberIndicator', $data)) {
-            $object->setQuoteNumberIndicator($data['QuoteNumberIndicator']);
+            $object->quoteNumberIndicator = $data['QuoteNumberIndicator'];
             unset($data['QuoteNumberIndicator']);
         }
         foreach ($data as $key => $value_2) {
@@ -131,60 +131,77 @@ class FreightRateRequestNormalizer implements DenormalizerInterface, NormalizerI
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['Request'] = $this->normalizer->normalize($data->getRequest(), 'json', $context);
-        $dataArray['ShipFrom'] = $this->normalizer->normalize($data->getShipFrom(), 'json', $context);
-        $dataArray['ShipTo'] = $this->normalizer->normalize($data->getShipTo(), 'json', $context);
-        $dataArray['PaymentInformation'] = $this->normalizer->normalize($data->getPaymentInformation(), 'json', $context);
-        $dataArray['Service'] = $this->normalizer->normalize($data->getService(), 'json', $context);
-        if ($data->isInitialized('handlingUnitOne') && null !== $data->getHandlingUnitOne()) {
-            $dataArray['HandlingUnitOne'] = $this->normalizer->normalize($data->getHandlingUnitOne(), 'json', $context);
+        $normalized = $data->request === null ? null : $this->normalizer->normalize($data->request, 'json', $context);
+        $dataArray['Request'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
+        $normalized_1 = $data->shipFrom === null ? null : $this->normalizer->normalize($data->shipFrom, 'json', $context);
+        $dataArray['ShipFrom'] = \is_iterable($normalized_1) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
+        $normalized_2 = $data->shipTo === null ? null : $this->normalizer->normalize($data->shipTo, 'json', $context);
+        $dataArray['ShipTo'] = \is_iterable($normalized_2) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_2) : $normalized_2;
+        $normalized_3 = $data->paymentInformation === null ? null : $this->normalizer->normalize($data->paymentInformation, 'json', $context);
+        $dataArray['PaymentInformation'] = \is_iterable($normalized_3) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_3) : $normalized_3;
+        $normalized_4 = $data->service === null ? null : $this->normalizer->normalize($data->service, 'json', $context);
+        $dataArray['Service'] = \is_iterable($normalized_4) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_4) : $normalized_4;
+        if (array_key_exists('handlingUnitOne', get_object_vars($data)) && null !== ($data->handlingUnitOne ?? null)) {
+            $normalized_5 = $this->normalizer->normalize($data->handlingUnitOne, 'json', $context);
+            $dataArray['HandlingUnitOne'] = \is_iterable($normalized_5) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_5) : $normalized_5;
         }
-        if ($data->isInitialized('handlingUnitTwo') && null !== $data->getHandlingUnitTwo()) {
-            $dataArray['HandlingUnitTwo'] = $this->normalizer->normalize($data->getHandlingUnitTwo(), 'json', $context);
+        if (array_key_exists('handlingUnitTwo', get_object_vars($data)) && null !== ($data->handlingUnitTwo ?? null)) {
+            $normalized_6 = $this->normalizer->normalize($data->handlingUnitTwo, 'json', $context);
+            $dataArray['HandlingUnitTwo'] = \is_iterable($normalized_6) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_6) : $normalized_6;
         }
-        $values = [];
-        foreach ($data->getCommodity() as $value) {
-            $values[] = $this->normalizer->normalize($value, 'json', $context);
+        $values = null;
+        if (null !== $data->commodity) {
+            $values = [];
+            foreach ($data->commodity as $value) {
+                $normalized_7 = $value === null ? null : $this->normalizer->normalize($value, 'json', $context);
+                $values[] = \is_iterable($normalized_7) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_7) : $normalized_7;
+            }
         }
         $dataArray['Commodity'] = $values;
-        if ($data->isInitialized('shipmentServiceOptions') && null !== $data->getShipmentServiceOptions()) {
-            $dataArray['ShipmentServiceOptions'] = $this->normalizer->normalize($data->getShipmentServiceOptions(), 'json', $context);
+        if (array_key_exists('shipmentServiceOptions', get_object_vars($data)) && null !== ($data->shipmentServiceOptions ?? null)) {
+            $normalized_8 = $this->normalizer->normalize($data->shipmentServiceOptions, 'json', $context);
+            $dataArray['ShipmentServiceOptions'] = \is_iterable($normalized_8) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_8) : $normalized_8;
         }
-        if ($data->isInitialized('pickupRequest') && null !== $data->getPickupRequest()) {
-            $dataArray['PickupRequest'] = $this->normalizer->normalize($data->getPickupRequest(), 'json', $context);
+        if (array_key_exists('pickupRequest', get_object_vars($data)) && null !== ($data->pickupRequest ?? null)) {
+            $normalized_9 = $this->normalizer->normalize($data->pickupRequest, 'json', $context);
+            $dataArray['PickupRequest'] = \is_iterable($normalized_9) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_9) : $normalized_9;
         }
-        if ($data->isInitialized('alternateRateOptions') && null !== $data->getAlternateRateOptions()) {
-            $dataArray['AlternateRateOptions'] = $this->normalizer->normalize($data->getAlternateRateOptions(), 'json', $context);
+        if (array_key_exists('alternateRateOptions', get_object_vars($data)) && null !== ($data->alternateRateOptions ?? null)) {
+            $normalized_10 = $this->normalizer->normalize($data->alternateRateOptions, 'json', $context);
+            $dataArray['AlternateRateOptions'] = \is_iterable($normalized_10) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_10) : $normalized_10;
         }
-        if ($data->isInitialized('gFPOptions') && null !== $data->getGFPOptions()) {
-            $dataArray['GFPOptions'] = $this->normalizer->normalize($data->getGFPOptions(), 'json', $context);
+        if (array_key_exists('gFPOptions', get_object_vars($data)) && null !== ($data->gFPOptions ?? null)) {
+            $normalized_11 = $this->normalizer->normalize($data->gFPOptions, 'json', $context);
+            $dataArray['GFPOptions'] = \is_iterable($normalized_11) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_11) : $normalized_11;
         }
-        if ($data->isInitialized('handlingUnitWeight') && null !== $data->getHandlingUnitWeight()) {
-            $dataArray['HandlingUnitWeight'] = $this->normalizer->normalize($data->getHandlingUnitWeight(), 'json', $context);
+        if (array_key_exists('handlingUnitWeight', get_object_vars($data)) && null !== ($data->handlingUnitWeight ?? null)) {
+            $normalized_12 = $this->normalizer->normalize($data->handlingUnitWeight, 'json', $context);
+            $dataArray['HandlingUnitWeight'] = \is_iterable($normalized_12) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_12) : $normalized_12;
         }
-        if ($data->isInitialized('adjustedWeightIndicator') && null !== $data->getAdjustedWeightIndicator()) {
-            $dataArray['AdjustedWeightIndicator'] = $data->getAdjustedWeightIndicator();
+        if (array_key_exists('adjustedWeightIndicator', get_object_vars($data)) && null !== ($data->adjustedWeightIndicator ?? null)) {
+            $dataArray['AdjustedWeightIndicator'] = $data->adjustedWeightIndicator;
         }
-        if ($data->isInitialized('timeInTransitIndicator') && null !== $data->getTimeInTransitIndicator()) {
-            $dataArray['TimeInTransitIndicator'] = $data->getTimeInTransitIndicator();
+        if (array_key_exists('timeInTransitIndicator', get_object_vars($data)) && null !== ($data->timeInTransitIndicator ?? null)) {
+            $dataArray['TimeInTransitIndicator'] = $data->timeInTransitIndicator;
         }
-        if ($data->isInitialized('handlingUnits') && null !== $data->getHandlingUnits()) {
+        if (array_key_exists('handlingUnits', get_object_vars($data)) && null !== ($data->handlingUnits ?? null)) {
             $values_1 = [];
-            foreach ($data->getHandlingUnits() as $value_1) {
-                $values_1[] = $this->normalizer->normalize($value_1, 'json', $context);
+            foreach ($data->handlingUnits as $value_1) {
+                $normalized_13 = $value_1 === null ? null : $this->normalizer->normalize($value_1, 'json', $context);
+                $values_1[] = \is_iterable($normalized_13) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_13) : $normalized_13;
             }
             $dataArray['HandlingUnits'] = $values_1;
         }
-        if ($data->isInitialized('adjustedHeightIndicator') && null !== $data->getAdjustedHeightIndicator()) {
-            $dataArray['AdjustedHeightIndicator'] = $data->getAdjustedHeightIndicator();
+        if (array_key_exists('adjustedHeightIndicator', get_object_vars($data)) && null !== ($data->adjustedHeightIndicator ?? null)) {
+            $dataArray['AdjustedHeightIndicator'] = $data->adjustedHeightIndicator;
         }
-        if ($data->isInitialized('densityEligibleIndicator') && null !== $data->getDensityEligibleIndicator()) {
-            $dataArray['DensityEligibleIndicator'] = $data->getDensityEligibleIndicator();
+        if (array_key_exists('densityEligibleIndicator', get_object_vars($data)) && null !== ($data->densityEligibleIndicator ?? null)) {
+            $dataArray['DensityEligibleIndicator'] = $data->densityEligibleIndicator;
         }
-        if ($data->isInitialized('quoteNumberIndicator') && null !== $data->getQuoteNumberIndicator()) {
-            $dataArray['QuoteNumberIndicator'] = $data->getQuoteNumberIndicator();
+        if (array_key_exists('quoteNumberIndicator', get_object_vars($data)) && null !== ($data->quoteNumberIndicator ?? null)) {
+            $dataArray['QuoteNumberIndicator'] = $data->quoteNumberIndicator;
         }
-        foreach ($data as $key => $value_2) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_2) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value_2;
             }

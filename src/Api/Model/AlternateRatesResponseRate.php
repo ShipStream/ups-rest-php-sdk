@@ -2,34 +2,37 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class AlternateRatesResponseRate extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class AlternateRatesResponseRate implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Rate Type Container.
      *
      * @var RateType
      */
-    protected $type;
+    public RateType $type;
     /**
      * The subtype of itemized charges rate type. Please look at Appendix 1 Adding for 1800o_RFC8654
      *
      * @var string
      */
-    protected $subTypeCode;
+    public string $subTypeCode;
     /**
      * Factor Container.
      *
      * @var RateFactor
      */
-    protected $factor;
+    public RateFactor $factor;
+    public function definedProperties(): array
+    {
+        return ['type' => 'Type', 'subTypeCode' => 'SubTypeCode', 'factor' => 'Factor'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Rate Type Container.
      *
@@ -48,7 +51,6 @@ class AlternateRatesResponseRate extends \ArrayObject
      */
     public function setType(RateType $type): self
     {
-        $this->initialized['type'] = true;
         $this->type = $type;
         return $this;
     }
@@ -70,7 +72,6 @@ class AlternateRatesResponseRate extends \ArrayObject
      */
     public function setSubTypeCode(string $subTypeCode): self
     {
-        $this->initialized['subTypeCode'] = true;
         $this->subTypeCode = $subTypeCode;
         return $this;
     }
@@ -92,7 +93,6 @@ class AlternateRatesResponseRate extends \ArrayObject
      */
     public function setFactor(RateFactor $factor): self
     {
-        $this->initialized['factor'] = true;
         $this->factor = $factor;
         return $this;
     }

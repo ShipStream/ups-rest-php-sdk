@@ -2,28 +2,31 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class ShipmentResultsBillingWeight extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class ShipmentResultsBillingWeight implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Billing weight unit of measurement code. The unit of measurement used in Shipment request is returned.
      *
      * @var BillingWeightUnitOfMeasurement
      */
-    protected $unitOfMeasurement;
+    public BillingWeightUnitOfMeasurement $unitOfMeasurement;
     /**
      * Billing weight. Higher of the actual shipment weight versus the shipment dimensional weight.  When using a negotiated divisor different from the published UPS divisor (139 for inches and 5,000 for cm), the weight returned is based on the published divisor. Rates, however, are based on the negotiated divisor.
      *
      * @var string
      */
-    protected $weight;
+    public string $weight;
+    public function definedProperties(): array
+    {
+        return ['unitOfMeasurement' => 'UnitOfMeasurement', 'weight' => 'Weight'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Billing weight unit of measurement code. The unit of measurement used in Shipment request is returned.
      *
@@ -42,7 +45,6 @@ class ShipmentResultsBillingWeight extends \ArrayObject
      */
     public function setUnitOfMeasurement(BillingWeightUnitOfMeasurement $unitOfMeasurement): self
     {
-        $this->initialized['unitOfMeasurement'] = true;
         $this->unitOfMeasurement = $unitOfMeasurement;
         return $this;
     }
@@ -64,7 +66,6 @@ class ShipmentResultsBillingWeight extends \ArrayObject
      */
     public function setWeight(string $weight): self
     {
-        $this->initialized['weight'] = true;
         $this->weight = $weight;
         return $this;
     }

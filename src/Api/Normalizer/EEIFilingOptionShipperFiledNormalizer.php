@@ -27,34 +27,34 @@ class EEIFilingOptionShipperFiledNormalizer implements DenormalizerInterface, No
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\EEIFilingOptionShipperFiled();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\EEIFilingOptionShipperFiled();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('Code', $data)) {
-            $object->setCode($data['Code']);
+            $object->code = $data['Code'];
             unset($data['Code']);
         }
         if (\array_key_exists('Description', $data)) {
-            $object->setDescription($data['Description']);
+            $object->description = $data['Description'];
             unset($data['Description']);
         }
         if (\array_key_exists('PreDepartureITNNumber', $data)) {
-            $object->setPreDepartureITNNumber($data['PreDepartureITNNumber']);
+            $object->preDepartureITNNumber = $data['PreDepartureITNNumber'];
             unset($data['PreDepartureITNNumber']);
         }
         if (\array_key_exists('ExemptionLegend', $data)) {
-            $object->setExemptionLegend($data['ExemptionLegend']);
+            $object->exemptionLegend = $data['ExemptionLegend'];
             unset($data['ExemptionLegend']);
         }
         if (\array_key_exists('EEIShipmentReferenceNumber', $data)) {
-            $object->setEEIShipmentReferenceNumber($data['EEIShipmentReferenceNumber']);
+            $object->eEIShipmentReferenceNumber = $data['EEIShipmentReferenceNumber'];
             unset($data['EEIShipmentReferenceNumber']);
         }
         foreach ($data as $key => $value) {
@@ -67,20 +67,20 @@ class EEIFilingOptionShipperFiledNormalizer implements DenormalizerInterface, No
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['Code'] = $data->getCode();
-        if ($data->isInitialized('description') && null !== $data->getDescription()) {
-            $dataArray['Description'] = $data->getDescription();
+        $dataArray['Code'] = $data->code;
+        if (array_key_exists('description', get_object_vars($data)) && null !== ($data->description ?? null)) {
+            $dataArray['Description'] = $data->description;
         }
-        if ($data->isInitialized('preDepartureITNNumber') && null !== $data->getPreDepartureITNNumber()) {
-            $dataArray['PreDepartureITNNumber'] = $data->getPreDepartureITNNumber();
+        if (array_key_exists('preDepartureITNNumber', get_object_vars($data)) && null !== ($data->preDepartureITNNumber ?? null)) {
+            $dataArray['PreDepartureITNNumber'] = $data->preDepartureITNNumber;
         }
-        if ($data->isInitialized('exemptionLegend') && null !== $data->getExemptionLegend()) {
-            $dataArray['ExemptionLegend'] = $data->getExemptionLegend();
+        if (array_key_exists('exemptionLegend', get_object_vars($data)) && null !== ($data->exemptionLegend ?? null)) {
+            $dataArray['ExemptionLegend'] = $data->exemptionLegend;
         }
-        if ($data->isInitialized('eEIShipmentReferenceNumber') && null !== $data->getEEIShipmentReferenceNumber()) {
-            $dataArray['EEIShipmentReferenceNumber'] = $data->getEEIShipmentReferenceNumber();
+        if (array_key_exists('eEIShipmentReferenceNumber', get_object_vars($data)) && null !== ($data->eEIShipmentReferenceNumber ?? null)) {
+            $dataArray['EEIShipmentReferenceNumber'] = $data->eEIShipmentReferenceNumber;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

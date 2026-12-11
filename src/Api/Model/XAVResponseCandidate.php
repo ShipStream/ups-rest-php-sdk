@@ -2,26 +2,29 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class XAVResponseCandidate extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class XAVResponseCandidate implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * AddressClassification Container.
      *
      * @var CandidateAddressClassification|null
      */
-    protected $addressClassification;
+    public ?CandidateAddressClassification $addressClassification;
     /**
      * @var list<CandidateAddressKeyFormat>
      */
-    protected $addressKeyFormat;
+    public array $addressKeyFormat;
+    public function definedProperties(): array
+    {
+        return ['addressClassification' => 'AddressClassification', 'addressKeyFormat' => 'AddressKeyFormat'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * AddressClassification Container.
      *
@@ -29,7 +32,7 @@ class XAVResponseCandidate extends \ArrayObject
      */
     public function getAddressClassification(): ?CandidateAddressClassification
     {
-        return $this->addressClassification;
+        return $this->addressClassification ?? null;
     }
     /**
      * AddressClassification Container.
@@ -40,7 +43,6 @@ class XAVResponseCandidate extends \ArrayObject
      */
     public function setAddressClassification(?CandidateAddressClassification $addressClassification): self
     {
-        $this->initialized['addressClassification'] = true;
         $this->addressClassification = $addressClassification;
         return $this;
     }
@@ -58,7 +60,6 @@ class XAVResponseCandidate extends \ArrayObject
      */
     public function setAddressKeyFormat(array $addressKeyFormat): self
     {
-        $this->initialized['addressKeyFormat'] = true;
         $this->addressKeyFormat = $addressKeyFormat;
         return $this;
     }

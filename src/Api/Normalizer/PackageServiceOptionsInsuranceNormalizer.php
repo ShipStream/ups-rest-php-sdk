@@ -27,26 +27,26 @@ class PackageServiceOptionsInsuranceNormalizer implements DenormalizerInterface,
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\PackageServiceOptionsInsurance();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\PackageServiceOptionsInsurance();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('BasicFlexibleParcelIndicator', $data)) {
-            $object->setBasicFlexibleParcelIndicator($this->denormalizer->denormalize($data['BasicFlexibleParcelIndicator'], \ShipStream\Ups\Api\Model\InsuranceBasicFlexibleParcelIndicator::class, 'json', $context));
+            $object->basicFlexibleParcelIndicator = $this->denormalizer->denormalize($data['BasicFlexibleParcelIndicator'], \ShipStream\Ups\Api\Model\InsuranceBasicFlexibleParcelIndicator::class, 'json', $context);
             unset($data['BasicFlexibleParcelIndicator']);
         }
         if (\array_key_exists('ExtendedFlexibleParcelIndicator', $data)) {
-            $object->setExtendedFlexibleParcelIndicator($this->denormalizer->denormalize($data['ExtendedFlexibleParcelIndicator'], \ShipStream\Ups\Api\Model\InsuranceExtendedFlexibleParcelIndicator::class, 'json', $context));
+            $object->extendedFlexibleParcelIndicator = $this->denormalizer->denormalize($data['ExtendedFlexibleParcelIndicator'], \ShipStream\Ups\Api\Model\InsuranceExtendedFlexibleParcelIndicator::class, 'json', $context);
             unset($data['ExtendedFlexibleParcelIndicator']);
         }
         if (\array_key_exists('TimeInTransitFlexibleParcelIndicator', $data)) {
-            $object->setTimeInTransitFlexibleParcelIndicator($this->denormalizer->denormalize($data['TimeInTransitFlexibleParcelIndicator'], \ShipStream\Ups\Api\Model\InsuranceTimeInTransitFlexibleParcelIndicator::class, 'json', $context));
+            $object->timeInTransitFlexibleParcelIndicator = $this->denormalizer->denormalize($data['TimeInTransitFlexibleParcelIndicator'], \ShipStream\Ups\Api\Model\InsuranceTimeInTransitFlexibleParcelIndicator::class, 'json', $context);
             unset($data['TimeInTransitFlexibleParcelIndicator']);
         }
         foreach ($data as $key => $value) {
@@ -59,16 +59,19 @@ class PackageServiceOptionsInsuranceNormalizer implements DenormalizerInterface,
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('basicFlexibleParcelIndicator') && null !== $data->getBasicFlexibleParcelIndicator()) {
-            $dataArray['BasicFlexibleParcelIndicator'] = $this->normalizer->normalize($data->getBasicFlexibleParcelIndicator(), 'json', $context);
+        if (array_key_exists('basicFlexibleParcelIndicator', get_object_vars($data)) && null !== ($data->basicFlexibleParcelIndicator ?? null)) {
+            $normalized = $this->normalizer->normalize($data->basicFlexibleParcelIndicator, 'json', $context);
+            $dataArray['BasicFlexibleParcelIndicator'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
         }
-        if ($data->isInitialized('extendedFlexibleParcelIndicator') && null !== $data->getExtendedFlexibleParcelIndicator()) {
-            $dataArray['ExtendedFlexibleParcelIndicator'] = $this->normalizer->normalize($data->getExtendedFlexibleParcelIndicator(), 'json', $context);
+        if (array_key_exists('extendedFlexibleParcelIndicator', get_object_vars($data)) && null !== ($data->extendedFlexibleParcelIndicator ?? null)) {
+            $normalized_1 = $this->normalizer->normalize($data->extendedFlexibleParcelIndicator, 'json', $context);
+            $dataArray['ExtendedFlexibleParcelIndicator'] = \is_iterable($normalized_1) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
-        if ($data->isInitialized('timeInTransitFlexibleParcelIndicator') && null !== $data->getTimeInTransitFlexibleParcelIndicator()) {
-            $dataArray['TimeInTransitFlexibleParcelIndicator'] = $this->normalizer->normalize($data->getTimeInTransitFlexibleParcelIndicator(), 'json', $context);
+        if (array_key_exists('timeInTransitFlexibleParcelIndicator', get_object_vars($data)) && null !== ($data->timeInTransitFlexibleParcelIndicator ?? null)) {
+            $normalized_2 = $this->normalizer->normalize($data->timeInTransitFlexibleParcelIndicator, 'json', $context);
+            $dataArray['TimeInTransitFlexibleParcelIndicator'] = \is_iterable($normalized_2) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_2) : $normalized_2;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

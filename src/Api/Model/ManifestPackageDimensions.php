@@ -2,35 +2,38 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class ManifestPackageDimensions extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class ManifestPackageDimensions implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Package length.
      * Valid values: 0 to 108 IN and 0 to 270 CM
      *
      * @var string
      */
-    protected $length;
+    public string $length;
     /**
      * Package width.
      *
      * @var string
      */
-    protected $width;
+    public string $width;
     /**
      * Package height.
      *
      * @var string
      */
-    protected $height;
+    public string $height;
+    public function definedProperties(): array
+    {
+        return ['length' => 'Length', 'width' => 'Width', 'height' => 'Height'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Package length.
      * Valid values: 0 to 108 IN and 0 to 270 CM
@@ -42,16 +45,15 @@ class ManifestPackageDimensions extends \ArrayObject
         return $this->length;
     }
     /**
-    * Package length. 
-    Valid values: 0 to 108 IN and 0 to 270 CM
-    *
-    * @param string $length
-    *
-    * @return self
-    */
+     * Package length.
+     * Valid values: 0 to 108 IN and 0 to 270 CM
+     *
+     * @param string $length
+     *
+     * @return self
+     */
     public function setLength(string $length): self
     {
-        $this->initialized['length'] = true;
         $this->length = $length;
         return $this;
     }
@@ -73,7 +75,6 @@ class ManifestPackageDimensions extends \ArrayObject
      */
     public function setWidth(string $width): self
     {
-        $this->initialized['width'] = true;
         $this->width = $width;
         return $this;
     }
@@ -95,7 +96,6 @@ class ManifestPackageDimensions extends \ArrayObject
      */
     public function setHeight(string $height): self
     {
-        $this->initialized['height'] = true;
         $this->height = $height;
         return $this;
     }

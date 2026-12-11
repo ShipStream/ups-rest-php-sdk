@@ -2,22 +2,25 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class PAPERLESSDOCUMENTUploadResponseWrapper extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class PAPERLESSDOCUMENTUploadResponseWrapper implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Paperless Document API Response Container for upload request.
      *
      * @var UploadResponse
      */
-    protected $uploadResponse;
+    public UploadResponse $uploadResponse;
+    public function definedProperties(): array
+    {
+        return ['uploadResponse' => 'UploadResponse'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Paperless Document API Response Container for upload request.
      *
@@ -36,7 +39,6 @@ class PAPERLESSDOCUMENTUploadResponseWrapper extends \ArrayObject
      */
     public function setUploadResponse(UploadResponse $uploadResponse): self
     {
-        $this->initialized['uploadResponse'] = true;
         $this->uploadResponse = $uploadResponse;
         return $this;
     }

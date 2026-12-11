@@ -2,22 +2,25 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class PICKUPServCenterResponseWrapper extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class PICKUPServCenterResponseWrapper implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Returns service center location information for Origin UPS Facilities and Destination Facilities
      *
      * @var PickupGetServiceCenterFacilitiesResponse
      */
-    protected $pickupGetServiceCenterFacilitiesResponse;
+    public PickupGetServiceCenterFacilitiesResponse $pickupGetServiceCenterFacilitiesResponse;
+    public function definedProperties(): array
+    {
+        return ['pickupGetServiceCenterFacilitiesResponse' => 'PickupGetServiceCenterFacilitiesResponse'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Returns service center location information for Origin UPS Facilities and Destination Facilities
      *
@@ -36,7 +39,6 @@ class PICKUPServCenterResponseWrapper extends \ArrayObject
      */
     public function setPickupGetServiceCenterFacilitiesResponse(PickupGetServiceCenterFacilitiesResponse $pickupGetServiceCenterFacilitiesResponse): self
     {
-        $this->initialized['pickupGetServiceCenterFacilitiesResponse'] = true;
         $this->pickupGetServiceCenterFacilitiesResponse = $pickupGetServiceCenterFacilitiesResponse;
         return $this;
     }

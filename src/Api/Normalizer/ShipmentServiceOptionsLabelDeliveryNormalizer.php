@@ -27,22 +27,22 @@ class ShipmentServiceOptionsLabelDeliveryNormalizer implements DenormalizerInter
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\ShipmentServiceOptionsLabelDelivery();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\ShipmentServiceOptionsLabelDelivery();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('EMail', $data)) {
-            $object->setEMail($this->denormalizer->denormalize($data['EMail'], \ShipStream\Ups\Api\Model\LabelDeliveryEMail::class, 'json', $context));
+            $object->eMail = $this->denormalizer->denormalize($data['EMail'], \ShipStream\Ups\Api\Model\LabelDeliveryEMail::class, 'json', $context);
             unset($data['EMail']);
         }
         if (\array_key_exists('LabelLinksIndicator', $data)) {
-            $object->setLabelLinksIndicator($data['LabelLinksIndicator']);
+            $object->labelLinksIndicator = $data['LabelLinksIndicator'];
             unset($data['LabelLinksIndicator']);
         }
         foreach ($data as $key => $value) {
@@ -55,13 +55,14 @@ class ShipmentServiceOptionsLabelDeliveryNormalizer implements DenormalizerInter
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('eMail') && null !== $data->getEMail()) {
-            $dataArray['EMail'] = $this->normalizer->normalize($data->getEMail(), 'json', $context);
+        if (array_key_exists('eMail', get_object_vars($data)) && null !== ($data->eMail ?? null)) {
+            $normalized = $this->normalizer->normalize($data->eMail, 'json', $context);
+            $dataArray['EMail'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
         }
-        if ($data->isInitialized('labelLinksIndicator') && null !== $data->getLabelLinksIndicator()) {
-            $dataArray['LabelLinksIndicator'] = $data->getLabelLinksIndicator();
+        if (array_key_exists('labelLinksIndicator', get_object_vars($data)) && null !== ($data->labelLinksIndicator ?? null)) {
+            $dataArray['LabelLinksIndicator'] = $data->labelLinksIndicator;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

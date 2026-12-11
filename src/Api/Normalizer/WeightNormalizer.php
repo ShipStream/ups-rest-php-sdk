@@ -27,22 +27,22 @@ class WeightNormalizer implements DenormalizerInterface, NormalizerInterface, De
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\Weight();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\Weight();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('unitOfMeasurement', $data)) {
-            $object->setUnitOfMeasurement($data['unitOfMeasurement']);
+            $object->unitOfMeasurement = $data['unitOfMeasurement'];
             unset($data['unitOfMeasurement']);
         }
         if (\array_key_exists('weight', $data)) {
-            $object->setWeight($data['weight']);
+            $object->weight = $data['weight'];
             unset($data['weight']);
         }
         foreach ($data as $key => $value) {
@@ -55,13 +55,13 @@ class WeightNormalizer implements DenormalizerInterface, NormalizerInterface, De
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('unitOfMeasurement') && null !== $data->getUnitOfMeasurement()) {
-            $dataArray['unitOfMeasurement'] = $data->getUnitOfMeasurement();
+        if (array_key_exists('unitOfMeasurement', get_object_vars($data)) && null !== ($data->unitOfMeasurement ?? null)) {
+            $dataArray['unitOfMeasurement'] = $data->unitOfMeasurement;
         }
-        if ($data->isInitialized('weight') && null !== $data->getWeight()) {
-            $dataArray['weight'] = $data->getWeight();
+        if (array_key_exists('weight', get_object_vars($data)) && null !== ($data->weight ?? null)) {
+            $dataArray['weight'] = $data->weight;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

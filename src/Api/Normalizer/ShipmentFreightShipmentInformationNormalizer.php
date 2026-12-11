@@ -27,22 +27,22 @@ class ShipmentFreightShipmentInformationNormalizer implements DenormalizerInterf
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\ShipmentFreightShipmentInformation();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\ShipmentFreightShipmentInformation();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('FreightDensityInfo', $data)) {
-            $object->setFreightDensityInfo($this->denormalizer->denormalize($data['FreightDensityInfo'], \ShipStream\Ups\Api\Model\FreightShipmentInformationFreightDensityInfo::class, 'json', $context));
+            $object->freightDensityInfo = $this->denormalizer->denormalize($data['FreightDensityInfo'], \ShipStream\Ups\Api\Model\FreightShipmentInformationFreightDensityInfo::class, 'json', $context);
             unset($data['FreightDensityInfo']);
         }
         if (\array_key_exists('DensityEligibleIndicator', $data)) {
-            $object->setDensityEligibleIndicator($data['DensityEligibleIndicator']);
+            $object->densityEligibleIndicator = $data['DensityEligibleIndicator'];
             unset($data['DensityEligibleIndicator']);
         }
         foreach ($data as $key => $value) {
@@ -55,13 +55,14 @@ class ShipmentFreightShipmentInformationNormalizer implements DenormalizerInterf
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('freightDensityInfo') && null !== $data->getFreightDensityInfo()) {
-            $dataArray['FreightDensityInfo'] = $this->normalizer->normalize($data->getFreightDensityInfo(), 'json', $context);
+        if (array_key_exists('freightDensityInfo', get_object_vars($data)) && null !== ($data->freightDensityInfo ?? null)) {
+            $normalized = $this->normalizer->normalize($data->freightDensityInfo, 'json', $context);
+            $dataArray['FreightDensityInfo'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
         }
-        if ($data->isInitialized('densityEligibleIndicator') && null !== $data->getDensityEligibleIndicator()) {
-            $dataArray['DensityEligibleIndicator'] = $data->getDensityEligibleIndicator();
+        if (array_key_exists('densityEligibleIndicator', get_object_vars($data)) && null !== ($data->densityEligibleIndicator ?? null)) {
+            $dataArray['DensityEligibleIndicator'] = $data->densityEligibleIndicator;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

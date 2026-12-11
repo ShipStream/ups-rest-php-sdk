@@ -27,46 +27,46 @@ class PushToImageRepositoryRequestNormalizer implements DenormalizerInterface, N
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\PushToImageRepositoryRequest();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\PushToImageRepositoryRequest();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('Request', $data)) {
-            $object->setRequest($this->denormalizer->denormalize($data['Request'], \ShipStream\Ups\Api\Model\PushToImageRepositoryRequestRequest::class, 'json', $context));
+            $object->request = $this->denormalizer->denormalize($data['Request'], \ShipStream\Ups\Api\Model\PushToImageRepositoryRequestRequest::class, 'json', $context);
             unset($data['Request']);
         }
         if (\array_key_exists('ShipperNumber', $data)) {
-            $object->setShipperNumber($data['ShipperNumber']);
+            $object->shipperNumber = $data['ShipperNumber'];
             unset($data['ShipperNumber']);
         }
         if (\array_key_exists('FormsHistoryDocumentID', $data)) {
-            $object->setFormsHistoryDocumentID($this->denormalizer->denormalize($data['FormsHistoryDocumentID'], \ShipStream\Ups\Api\Model\PushToImageRepositoryRequestFormsHistoryDocumentID::class, 'json', $context));
+            $object->formsHistoryDocumentID = $this->denormalizer->denormalize($data['FormsHistoryDocumentID'], \ShipStream\Ups\Api\Model\PushToImageRepositoryRequestFormsHistoryDocumentID::class, 'json', $context);
             unset($data['FormsHistoryDocumentID']);
         }
         if (\array_key_exists('FormsGroupID', $data)) {
-            $object->setFormsGroupID($data['FormsGroupID']);
+            $object->formsGroupID = $data['FormsGroupID'];
             unset($data['FormsGroupID']);
         }
         if (\array_key_exists('ShipmentIdentifier', $data)) {
-            $object->setShipmentIdentifier($data['ShipmentIdentifier']);
+            $object->shipmentIdentifier = $data['ShipmentIdentifier'];
             unset($data['ShipmentIdentifier']);
         }
         if (\array_key_exists('ShipmentDateAndTime', $data)) {
-            $object->setShipmentDateAndTime($data['ShipmentDateAndTime']);
+            $object->shipmentDateAndTime = $data['ShipmentDateAndTime'];
             unset($data['ShipmentDateAndTime']);
         }
         if (\array_key_exists('ShipmentType', $data)) {
-            $object->setShipmentType($data['ShipmentType']);
+            $object->shipmentType = $data['ShipmentType'];
             unset($data['ShipmentType']);
         }
         if (\array_key_exists('PRQConfirmationNumber', $data)) {
-            $object->setPRQConfirmationNumber($data['PRQConfirmationNumber']);
+            $object->pRQConfirmationNumber = $data['PRQConfirmationNumber'];
             unset($data['PRQConfirmationNumber']);
         }
         if (\array_key_exists('TrackingNumber', $data)) {
@@ -74,7 +74,7 @@ class PushToImageRepositoryRequestNormalizer implements DenormalizerInterface, N
             foreach ($data['TrackingNumber'] as $value) {
                 $values[] = $value;
             }
-            $object->setTrackingNumber($values);
+            $object->trackingNumber = $values;
             unset($data['TrackingNumber']);
         }
         foreach ($data as $key => $value_1) {
@@ -87,28 +87,30 @@ class PushToImageRepositoryRequestNormalizer implements DenormalizerInterface, N
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['Request'] = $this->normalizer->normalize($data->getRequest(), 'json', $context);
-        $dataArray['ShipperNumber'] = $data->getShipperNumber();
-        $dataArray['FormsHistoryDocumentID'] = $this->normalizer->normalize($data->getFormsHistoryDocumentID(), 'json', $context);
-        if ($data->isInitialized('formsGroupID') && null !== $data->getFormsGroupID()) {
-            $dataArray['FormsGroupID'] = $data->getFormsGroupID();
+        $normalized = $data->request === null ? null : $this->normalizer->normalize($data->request, 'json', $context);
+        $dataArray['Request'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
+        $dataArray['ShipperNumber'] = $data->shipperNumber;
+        $normalized_1 = $data->formsHistoryDocumentID === null ? null : $this->normalizer->normalize($data->formsHistoryDocumentID, 'json', $context);
+        $dataArray['FormsHistoryDocumentID'] = \is_iterable($normalized_1) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
+        if (array_key_exists('formsGroupID', get_object_vars($data)) && null !== ($data->formsGroupID ?? null)) {
+            $dataArray['FormsGroupID'] = $data->formsGroupID;
         }
-        $dataArray['ShipmentIdentifier'] = $data->getShipmentIdentifier();
-        if ($data->isInitialized('shipmentDateAndTime') && null !== $data->getShipmentDateAndTime()) {
-            $dataArray['ShipmentDateAndTime'] = $data->getShipmentDateAndTime();
+        $dataArray['ShipmentIdentifier'] = $data->shipmentIdentifier;
+        if (array_key_exists('shipmentDateAndTime', get_object_vars($data)) && null !== ($data->shipmentDateAndTime ?? null)) {
+            $dataArray['ShipmentDateAndTime'] = $data->shipmentDateAndTime;
         }
-        $dataArray['ShipmentType'] = $data->getShipmentType();
-        if ($data->isInitialized('pRQConfirmationNumber') && null !== $data->getPRQConfirmationNumber()) {
-            $dataArray['PRQConfirmationNumber'] = $data->getPRQConfirmationNumber();
+        $dataArray['ShipmentType'] = $data->shipmentType;
+        if (array_key_exists('pRQConfirmationNumber', get_object_vars($data)) && null !== ($data->pRQConfirmationNumber ?? null)) {
+            $dataArray['PRQConfirmationNumber'] = $data->pRQConfirmationNumber;
         }
-        if ($data->isInitialized('trackingNumber') && null !== $data->getTrackingNumber()) {
+        if (array_key_exists('trackingNumber', get_object_vars($data)) && null !== ($data->trackingNumber ?? null)) {
             $values = [];
-            foreach ($data->getTrackingNumber() as $value) {
+            foreach ($data->trackingNumber as $value) {
                 $values[] = $value;
             }
             $dataArray['TrackingNumber'] = $values;
         }
-        foreach ($data as $key => $value_1) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value_1;
             }

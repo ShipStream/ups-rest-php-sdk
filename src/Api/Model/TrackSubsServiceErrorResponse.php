@@ -2,26 +2,29 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class TrackSubsServiceErrorResponse extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class TrackSubsServiceErrorResponse implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * @var ErrorResponseWrapper
      */
-    protected $response;
+    public ErrorResponseWrapper $response;
     /**
      * List of tracking numbers associated with errors preventing subscription creation.
      *
      * @var list<string>
      */
-    protected $invalidTrackingNumbers;
+    public array $invalidTrackingNumbers;
+    public function definedProperties(): array
+    {
+        return ['response' => 'response', 'invalidTrackingNumbers' => 'invalidTrackingNumbers'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * @return ErrorResponseWrapper
      */
@@ -36,7 +39,6 @@ class TrackSubsServiceErrorResponse extends \ArrayObject
      */
     public function setResponse(ErrorResponseWrapper $response): self
     {
-        $this->initialized['response'] = true;
         $this->response = $response;
         return $this;
     }
@@ -58,7 +60,6 @@ class TrackSubsServiceErrorResponse extends \ArrayObject
      */
     public function setInvalidTrackingNumbers(array $invalidTrackingNumbers): self
     {
-        $this->initialized['invalidTrackingNumbers'] = true;
         $this->invalidTrackingNumbers = $invalidTrackingNumbers;
         return $this;
     }

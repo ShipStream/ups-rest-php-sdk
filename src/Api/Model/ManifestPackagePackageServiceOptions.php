@@ -2,34 +2,29 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class ManifestPackagePackageServiceOptions extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class ManifestPackagePackageServiceOptions implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Container for cash on delivery (COD) information.
      *
      * @var ManifestPackageServiceOptionsCOD
      */
-    protected $cOD;
+    public ManifestPackageServiceOptionsCOD $cOD;
     /**
      * Container tag for insured value amount for the package.
      *
      * @var PackageServiceOptionsInsuredValue
      */
-    protected $insuredValue;
+    public PackageServiceOptionsInsuredValue $insuredValue;
     /**
      * Earliest delivery time. Time format is HHMMSS.
      *
      * @var string
      */
-    protected $earliestDeliveryTime;
+    public string $earliestDeliveryTime;
     /**
      * Indicates if the package contains hazardous materials. Valid values:
      * - 1 - Hazardous Material
@@ -40,19 +35,27 @@ class ManifestPackagePackageServiceOptions extends \ArrayObject
      *
      * @var string
      */
-    protected $hazardousMaterialsCode;
+    public string $hazardousMaterialsCode;
     /**
      * A flag indicating if a package should be held for pickup. True if tag exists, false otherwise.
      *
      * @var string
      */
-    protected $holdForPickup;
+    public string $holdForPickup;
     /**
      * An indicator flag that represents a Collect on Delivery (COD) package.
      *
      * @var string
      */
-    protected $addShippingChargesToCODIndicator;
+    public string $addShippingChargesToCODIndicator;
+    public function definedProperties(): array
+    {
+        return ['cOD' => 'COD', 'insuredValue' => 'InsuredValue', 'earliestDeliveryTime' => 'EarliestDeliveryTime', 'hazardousMaterialsCode' => 'HazardousMaterialsCode', 'holdForPickup' => 'HoldForPickup', 'addShippingChargesToCODIndicator' => 'AddShippingChargesToCODIndicator'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Container for cash on delivery (COD) information.
      *
@@ -71,7 +74,6 @@ class ManifestPackagePackageServiceOptions extends \ArrayObject
      */
     public function setCOD(ManifestPackageServiceOptionsCOD $cOD): self
     {
-        $this->initialized['cOD'] = true;
         $this->cOD = $cOD;
         return $this;
     }
@@ -93,7 +95,6 @@ class ManifestPackagePackageServiceOptions extends \ArrayObject
      */
     public function setInsuredValue(PackageServiceOptionsInsuredValue $insuredValue): self
     {
-        $this->initialized['insuredValue'] = true;
         $this->insuredValue = $insuredValue;
         return $this;
     }
@@ -115,7 +116,6 @@ class ManifestPackagePackageServiceOptions extends \ArrayObject
      */
     public function setEarliestDeliveryTime(string $earliestDeliveryTime): self
     {
-        $this->initialized['earliestDeliveryTime'] = true;
         $this->earliestDeliveryTime = $earliestDeliveryTime;
         return $this;
     }
@@ -123,9 +123,8 @@ class ManifestPackagePackageServiceOptions extends \ArrayObject
      * Indicates if the package contains hazardous materials. Valid values:
      * - 1 - Hazardous Material
      * - 2 - Electronically billed hazardous material.
-     * 
+     *
      * If present, only one package may exist in the shipment.
-     * 
      *
      * @return string
      */
@@ -134,20 +133,18 @@ class ManifestPackagePackageServiceOptions extends \ArrayObject
         return $this->hazardousMaterialsCode;
     }
     /**
-    * Indicates if the package contains hazardous materials. Valid values:
-    - 1 - Hazardous Material
-    - 2 - Electronically billed hazardous material.
-    
-    If present, only one package may exist in the shipment.
-    
-    *
-    * @param string $hazardousMaterialsCode
-    *
-    * @return self
-    */
+     * Indicates if the package contains hazardous materials. Valid values:
+     * - 1 - Hazardous Material
+     * - 2 - Electronically billed hazardous material.
+     *
+     * If present, only one package may exist in the shipment.
+     *
+     * @param string $hazardousMaterialsCode
+     *
+     * @return self
+     */
     public function setHazardousMaterialsCode(string $hazardousMaterialsCode): self
     {
-        $this->initialized['hazardousMaterialsCode'] = true;
         $this->hazardousMaterialsCode = $hazardousMaterialsCode;
         return $this;
     }
@@ -169,7 +166,6 @@ class ManifestPackagePackageServiceOptions extends \ArrayObject
      */
     public function setHoldForPickup(string $holdForPickup): self
     {
-        $this->initialized['holdForPickup'] = true;
         $this->holdForPickup = $holdForPickup;
         return $this;
     }
@@ -191,7 +187,6 @@ class ManifestPackagePackageServiceOptions extends \ArrayObject
      */
     public function setAddShippingChargesToCODIndicator(string $addShippingChargesToCODIndicator): self
     {
-        $this->initialized['addShippingChargesToCODIndicator'] = true;
         $this->addShippingChargesToCODIndicator = $addShippingChargesToCODIndicator;
         return $this;
     }

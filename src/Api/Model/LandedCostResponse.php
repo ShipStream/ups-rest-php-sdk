@@ -2,22 +2,25 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class LandedCostResponse extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class LandedCostResponse implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Every Landed Cost response must be based on a shipment.
      *
      * @var LandedCostResponseShipment
      */
-    protected $shipment;
+    public LandedCostResponseShipment $shipment;
+    public function definedProperties(): array
+    {
+        return ['shipment' => 'shipment'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Every Landed Cost response must be based on a shipment.
      *
@@ -36,7 +39,6 @@ class LandedCostResponse extends \ArrayObject
      */
     public function setShipment(LandedCostResponseShipment $shipment): self
     {
-        $this->initialized['shipment'] = true;
         $this->shipment = $shipment;
         return $this;
     }

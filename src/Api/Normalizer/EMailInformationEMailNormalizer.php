@@ -27,30 +27,30 @@ class EMailInformationEMailNormalizer implements DenormalizerInterface, Normaliz
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\EMailInformationEMail();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\EMailInformationEMail();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('EMailAddress', $data)) {
-            $object->setEMailAddress($data['EMailAddress']);
+            $object->eMailAddress = $data['EMailAddress'];
             unset($data['EMailAddress']);
         }
         if (\array_key_exists('EMailText', $data)) {
-            $object->setEMailText($data['EMailText']);
+            $object->eMailText = $data['EMailText'];
             unset($data['EMailText']);
         }
         if (\array_key_exists('UndeliverableEMailAddress', $data)) {
-            $object->setUndeliverableEMailAddress($data['UndeliverableEMailAddress']);
+            $object->undeliverableEMailAddress = $data['UndeliverableEMailAddress'];
             unset($data['UndeliverableEMailAddress']);
         }
         if (\array_key_exists('Subject', $data)) {
-            $object->setSubject($data['Subject']);
+            $object->subject = $data['Subject'];
             unset($data['Subject']);
         }
         foreach ($data as $key => $value) {
@@ -63,15 +63,15 @@ class EMailInformationEMailNormalizer implements DenormalizerInterface, Normaliz
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['EMailAddress'] = $data->getEMailAddress();
-        if ($data->isInitialized('eMailText') && null !== $data->getEMailText()) {
-            $dataArray['EMailText'] = $data->getEMailText();
+        $dataArray['EMailAddress'] = $data->eMailAddress;
+        if (array_key_exists('eMailText', get_object_vars($data)) && null !== ($data->eMailText ?? null)) {
+            $dataArray['EMailText'] = $data->eMailText;
         }
-        $dataArray['UndeliverableEMailAddress'] = $data->getUndeliverableEMailAddress();
-        if ($data->isInitialized('subject') && null !== $data->getSubject()) {
-            $dataArray['Subject'] = $data->getSubject();
+        $dataArray['UndeliverableEMailAddress'] = $data->undeliverableEMailAddress;
+        if (array_key_exists('subject', get_object_vars($data)) && null !== ($data->subject ?? null)) {
+            $dataArray['Subject'] = $data->subject;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

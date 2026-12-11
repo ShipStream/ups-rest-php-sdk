@@ -27,18 +27,18 @@ class POMPickupNotificationsNormalizer implements DenormalizerInterface, Normali
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\POMPickupNotifications();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\POMPickupNotifications();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('CompanyName', $data)) {
-            $object->setCompanyName($data['CompanyName']);
+            $object->companyName = $data['CompanyName'];
             unset($data['CompanyName']);
         }
         if (\array_key_exists('EMailNotification', $data)) {
@@ -46,11 +46,11 @@ class POMPickupNotificationsNormalizer implements DenormalizerInterface, Normali
             foreach ($data['EMailNotification'] as $value) {
                 $values[] = $this->denormalizer->denormalize($value, \ShipStream\Ups\Api\Model\PickupNotificationsEMailNotification::class, 'json', $context);
             }
-            $object->setEMailNotification($values);
+            $object->eMailNotification = $values;
             unset($data['EMailNotification']);
         }
         if (\array_key_exists('FailedEMail', $data)) {
-            $object->setFailedEMail($data['FailedEMail']);
+            $object->failedEMail = $data['FailedEMail'];
             unset($data['FailedEMail']);
         }
         foreach ($data as $key => $value_1) {
@@ -63,20 +63,21 @@ class POMPickupNotificationsNormalizer implements DenormalizerInterface, Normali
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('companyName') && null !== $data->getCompanyName()) {
-            $dataArray['CompanyName'] = $data->getCompanyName();
+        if (array_key_exists('companyName', get_object_vars($data)) && null !== ($data->companyName ?? null)) {
+            $dataArray['CompanyName'] = $data->companyName;
         }
-        if ($data->isInitialized('eMailNotification') && null !== $data->getEMailNotification()) {
+        if (array_key_exists('eMailNotification', get_object_vars($data)) && null !== ($data->eMailNotification ?? null)) {
             $values = [];
-            foreach ($data->getEMailNotification() as $value) {
-                $values[] = $this->normalizer->normalize($value, 'json', $context);
+            foreach ($data->eMailNotification as $value) {
+                $normalized = $value === null ? null : $this->normalizer->normalize($value, 'json', $context);
+                $values[] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
             }
             $dataArray['EMailNotification'] = $values;
         }
-        if ($data->isInitialized('failedEMail') && null !== $data->getFailedEMail()) {
-            $dataArray['FailedEMail'] = $data->getFailedEMail();
+        if (array_key_exists('failedEMail', get_object_vars($data)) && null !== ($data->failedEMail ?? null)) {
+            $dataArray['FailedEMail'] = $data->failedEMail;
         }
-        foreach ($data as $key => $value_1) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value_1;
             }

@@ -27,22 +27,22 @@ class SubscriptionFileExceptionNormalizer implements DenormalizerInterface, Norm
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\SubscriptionFileException();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
-        }
-        $object = new \ShipStream\Ups\Api\Model\SubscriptionFileException();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
         }
         if (\array_key_exists('PackageReferenceNumber', $data)) {
             $values = [];
             foreach ($data['PackageReferenceNumber'] as $value) {
                 $values[] = $this->denormalizer->denormalize($value, \ShipStream\Ups\Api\Model\ExceptionPackageReferenceNumber::class, 'json', $context);
             }
-            $object->setPackageReferenceNumber($values);
+            $object->packageReferenceNumber = $values;
             unset($data['PackageReferenceNumber']);
         }
         if (\array_key_exists('ShipmentReferenceNumber', $data)) {
@@ -50,67 +50,67 @@ class SubscriptionFileExceptionNormalizer implements DenormalizerInterface, Norm
             foreach ($data['ShipmentReferenceNumber'] as $value_1) {
                 $values_1[] = $this->denormalizer->denormalize($value_1, \ShipStream\Ups\Api\Model\ExceptionShipmentReferenceNumber::class, 'json', $context);
             }
-            $object->setShipmentReferenceNumber($values_1);
+            $object->shipmentReferenceNumber = $values_1;
             unset($data['ShipmentReferenceNumber']);
         }
         if (\array_key_exists('ShipperNumber', $data)) {
-            $object->setShipperNumber($data['ShipperNumber']);
+            $object->shipperNumber = $data['ShipperNumber'];
             unset($data['ShipperNumber']);
         }
         if (\array_key_exists('TrackingNumber', $data)) {
-            $object->setTrackingNumber($data['TrackingNumber']);
+            $object->trackingNumber = $data['TrackingNumber'];
             unset($data['TrackingNumber']);
         }
         if (\array_key_exists('Date', $data)) {
-            $object->setDate($data['Date']);
+            $object->date = $data['Date'];
             unset($data['Date']);
         }
         if (\array_key_exists('Time', $data)) {
-            $object->setTime($data['Time']);
+            $object->time = $data['Time'];
             unset($data['Time']);
         }
         if (\array_key_exists('UpdatedAddress', $data)) {
-            $object->setUpdatedAddress($this->denormalizer->denormalize($data['UpdatedAddress'], \ShipStream\Ups\Api\Model\ExceptionUpdatedAddress::class, 'json', $context));
+            $object->updatedAddress = $this->denormalizer->denormalize($data['UpdatedAddress'], \ShipStream\Ups\Api\Model\ExceptionUpdatedAddress::class, 'json', $context);
             unset($data['UpdatedAddress']);
         }
         if (\array_key_exists('StatusCode', $data)) {
-            $object->setStatusCode($data['StatusCode']);
+            $object->statusCode = $data['StatusCode'];
             unset($data['StatusCode']);
         }
         if (\array_key_exists('StatusDescription', $data)) {
-            $object->setStatusDescription($data['StatusDescription']);
+            $object->statusDescription = $data['StatusDescription'];
             unset($data['StatusDescription']);
         }
         if (\array_key_exists('ReasonCode', $data)) {
-            $object->setReasonCode($data['ReasonCode']);
+            $object->reasonCode = $data['ReasonCode'];
             unset($data['ReasonCode']);
         }
         if (\array_key_exists('ReasonDescription', $data)) {
-            $object->setReasonDescription($data['ReasonDescription']);
+            $object->reasonDescription = $data['ReasonDescription'];
             unset($data['ReasonDescription']);
         }
         if (\array_key_exists('Resolution', $data)) {
-            $object->setResolution($this->denormalizer->denormalize($data['Resolution'], \ShipStream\Ups\Api\Model\ExceptionResolution::class, 'json', $context));
+            $object->resolution = $this->denormalizer->denormalize($data['Resolution'], \ShipStream\Ups\Api\Model\ExceptionResolution::class, 'json', $context);
             unset($data['Resolution']);
         }
         if (\array_key_exists('RescheduledDeliveryDate', $data)) {
-            $object->setRescheduledDeliveryDate($data['RescheduledDeliveryDate']);
+            $object->rescheduledDeliveryDate = $data['RescheduledDeliveryDate'];
             unset($data['RescheduledDeliveryDate']);
         }
         if (\array_key_exists('RescheduledDeliveryTime', $data)) {
-            $object->setRescheduledDeliveryTime($data['RescheduledDeliveryTime']);
+            $object->rescheduledDeliveryTime = $data['RescheduledDeliveryTime'];
             unset($data['RescheduledDeliveryTime']);
         }
         if (\array_key_exists('ActivityLocation', $data)) {
-            $object->setActivityLocation($this->denormalizer->denormalize($data['ActivityLocation'], \ShipStream\Ups\Api\Model\ExceptionActivityLocation::class, 'json', $context));
+            $object->activityLocation = $this->denormalizer->denormalize($data['ActivityLocation'], \ShipStream\Ups\Api\Model\ExceptionActivityLocation::class, 'json', $context);
             unset($data['ActivityLocation']);
         }
         if (\array_key_exists('BillToAccount', $data)) {
-            $object->setBillToAccount($this->denormalizer->denormalize($data['BillToAccount'], \ShipStream\Ups\Api\Model\ExceptionBillToAccount::class, 'json', $context));
+            $object->billToAccount = $this->denormalizer->denormalize($data['BillToAccount'], \ShipStream\Ups\Api\Model\ExceptionBillToAccount::class, 'json', $context);
             unset($data['BillToAccount']);
         }
         if (\array_key_exists('AccessPointLocationID', $data)) {
-            $object->setAccessPointLocationID($data['AccessPointLocationID']);
+            $object->accessPointLocationID = $data['AccessPointLocationID'];
             unset($data['AccessPointLocationID']);
         }
         foreach ($data as $key => $value_2) {
@@ -123,58 +123,64 @@ class SubscriptionFileExceptionNormalizer implements DenormalizerInterface, Norm
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('packageReferenceNumber') && null !== $data->getPackageReferenceNumber()) {
+        if (array_key_exists('packageReferenceNumber', get_object_vars($data)) && null !== ($data->packageReferenceNumber ?? null)) {
             $values = [];
-            foreach ($data->getPackageReferenceNumber() as $value) {
-                $values[] = $this->normalizer->normalize($value, 'json', $context);
+            foreach ($data->packageReferenceNumber as $value) {
+                $normalized = $value === null ? null : $this->normalizer->normalize($value, 'json', $context);
+                $values[] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
             }
             $dataArray['PackageReferenceNumber'] = $values;
         }
-        if ($data->isInitialized('shipmentReferenceNumber') && null !== $data->getShipmentReferenceNumber()) {
+        if (array_key_exists('shipmentReferenceNumber', get_object_vars($data)) && null !== ($data->shipmentReferenceNumber ?? null)) {
             $values_1 = [];
-            foreach ($data->getShipmentReferenceNumber() as $value_1) {
-                $values_1[] = $this->normalizer->normalize($value_1, 'json', $context);
+            foreach ($data->shipmentReferenceNumber as $value_1) {
+                $normalized_1 = $value_1 === null ? null : $this->normalizer->normalize($value_1, 'json', $context);
+                $values_1[] = \is_iterable($normalized_1) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
             }
             $dataArray['ShipmentReferenceNumber'] = $values_1;
         }
-        $dataArray['ShipperNumber'] = $data->getShipperNumber();
-        $dataArray['TrackingNumber'] = $data->getTrackingNumber();
-        $dataArray['Date'] = $data->getDate();
-        $dataArray['Time'] = $data->getTime();
-        if ($data->isInitialized('updatedAddress') && null !== $data->getUpdatedAddress()) {
-            $dataArray['UpdatedAddress'] = $this->normalizer->normalize($data->getUpdatedAddress(), 'json', $context);
+        $dataArray['ShipperNumber'] = $data->shipperNumber;
+        $dataArray['TrackingNumber'] = $data->trackingNumber;
+        $dataArray['Date'] = $data->date;
+        $dataArray['Time'] = $data->time;
+        if (array_key_exists('updatedAddress', get_object_vars($data)) && null !== ($data->updatedAddress ?? null)) {
+            $normalized_2 = $this->normalizer->normalize($data->updatedAddress, 'json', $context);
+            $dataArray['UpdatedAddress'] = \is_iterable($normalized_2) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_2) : $normalized_2;
         }
-        if ($data->isInitialized('statusCode') && null !== $data->getStatusCode()) {
-            $dataArray['StatusCode'] = $data->getStatusCode();
+        if (array_key_exists('statusCode', get_object_vars($data)) && null !== ($data->statusCode ?? null)) {
+            $dataArray['StatusCode'] = $data->statusCode;
         }
-        if ($data->isInitialized('statusDescription') && null !== $data->getStatusDescription()) {
-            $dataArray['StatusDescription'] = $data->getStatusDescription();
+        if (array_key_exists('statusDescription', get_object_vars($data)) && null !== ($data->statusDescription ?? null)) {
+            $dataArray['StatusDescription'] = $data->statusDescription;
         }
-        if ($data->isInitialized('reasonCode') && null !== $data->getReasonCode()) {
-            $dataArray['ReasonCode'] = $data->getReasonCode();
+        if (array_key_exists('reasonCode', get_object_vars($data)) && null !== ($data->reasonCode ?? null)) {
+            $dataArray['ReasonCode'] = $data->reasonCode;
         }
-        if ($data->isInitialized('reasonDescription') && null !== $data->getReasonDescription()) {
-            $dataArray['ReasonDescription'] = $data->getReasonDescription();
+        if (array_key_exists('reasonDescription', get_object_vars($data)) && null !== ($data->reasonDescription ?? null)) {
+            $dataArray['ReasonDescription'] = $data->reasonDescription;
         }
-        if ($data->isInitialized('resolution') && null !== $data->getResolution()) {
-            $dataArray['Resolution'] = $this->normalizer->normalize($data->getResolution(), 'json', $context);
+        if (array_key_exists('resolution', get_object_vars($data)) && null !== ($data->resolution ?? null)) {
+            $normalized_3 = $this->normalizer->normalize($data->resolution, 'json', $context);
+            $dataArray['Resolution'] = \is_iterable($normalized_3) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_3) : $normalized_3;
         }
-        if ($data->isInitialized('rescheduledDeliveryDate') && null !== $data->getRescheduledDeliveryDate()) {
-            $dataArray['RescheduledDeliveryDate'] = $data->getRescheduledDeliveryDate();
+        if (array_key_exists('rescheduledDeliveryDate', get_object_vars($data)) && null !== ($data->rescheduledDeliveryDate ?? null)) {
+            $dataArray['RescheduledDeliveryDate'] = $data->rescheduledDeliveryDate;
         }
-        if ($data->isInitialized('rescheduledDeliveryTime') && null !== $data->getRescheduledDeliveryTime()) {
-            $dataArray['RescheduledDeliveryTime'] = $data->getRescheduledDeliveryTime();
+        if (array_key_exists('rescheduledDeliveryTime', get_object_vars($data)) && null !== ($data->rescheduledDeliveryTime ?? null)) {
+            $dataArray['RescheduledDeliveryTime'] = $data->rescheduledDeliveryTime;
         }
-        if ($data->isInitialized('activityLocation') && null !== $data->getActivityLocation()) {
-            $dataArray['ActivityLocation'] = $this->normalizer->normalize($data->getActivityLocation(), 'json', $context);
+        if (array_key_exists('activityLocation', get_object_vars($data)) && null !== ($data->activityLocation ?? null)) {
+            $normalized_4 = $this->normalizer->normalize($data->activityLocation, 'json', $context);
+            $dataArray['ActivityLocation'] = \is_iterable($normalized_4) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_4) : $normalized_4;
         }
-        if ($data->isInitialized('billToAccount') && null !== $data->getBillToAccount()) {
-            $dataArray['BillToAccount'] = $this->normalizer->normalize($data->getBillToAccount(), 'json', $context);
+        if (array_key_exists('billToAccount', get_object_vars($data)) && null !== ($data->billToAccount ?? null)) {
+            $normalized_5 = $this->normalizer->normalize($data->billToAccount, 'json', $context);
+            $dataArray['BillToAccount'] = \is_iterable($normalized_5) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_5) : $normalized_5;
         }
-        if ($data->isInitialized('accessPointLocationID') && null !== $data->getAccessPointLocationID()) {
-            $dataArray['AccessPointLocationID'] = $data->getAccessPointLocationID();
+        if (array_key_exists('accessPointLocationID', get_object_vars($data)) && null !== ($data->accessPointLocationID ?? null)) {
+            $dataArray['AccessPointLocationID'] = $data->accessPointLocationID;
         }
-        foreach ($data as $key => $value_2) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_2) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value_2;
             }

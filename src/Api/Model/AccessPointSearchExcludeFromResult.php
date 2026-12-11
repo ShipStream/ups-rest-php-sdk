@@ -2,40 +2,43 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class AccessPointSearchExcludeFromResult extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class AccessPointSearchExcludeFromResult implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * This contains the business classification code to exclude from UPS Access Point Search by address or geocode. Multiple codes can are possible in separate elements. Please refer to Appendix D for detailed business codes.
      *
      * @var list<string>
      */
-    protected $businessClassificationCode;
+    public array $businessClassificationCode;
     /**
      * This contains the business name to exclude from UPS Access Point Search by address or geocode. Partial names are accepted.
      *
      * @var string
      */
-    protected $businessName;
+    public string $businessName;
     /**
      * Public Access points within Radius (in specified Unit of Measure) of any included private access points will be excluded from the results. Valid only if at least one IncludeCriteria/MerchantAccountNumber is provided.
      *
      * @var string
      */
-    protected $radius;
+    public string $radius;
     /**
      * Container to hold a list of postal codes to exclude from the access point address or geocode search.
      *
      * @var ExcludeFromResultPostalCodeList
      */
-    protected $postalCodeList;
+    public ExcludeFromResultPostalCodeList $postalCodeList;
+    public function definedProperties(): array
+    {
+        return ['businessClassificationCode' => 'BusinessClassificationCode', 'businessName' => 'BusinessName', 'radius' => 'Radius', 'postalCodeList' => 'PostalCodeList'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * This contains the business classification code to exclude from UPS Access Point Search by address or geocode. Multiple codes can are possible in separate elements. Please refer to Appendix D for detailed business codes.
      *
@@ -54,7 +57,6 @@ class AccessPointSearchExcludeFromResult extends \ArrayObject
      */
     public function setBusinessClassificationCode(array $businessClassificationCode): self
     {
-        $this->initialized['businessClassificationCode'] = true;
         $this->businessClassificationCode = $businessClassificationCode;
         return $this;
     }
@@ -76,7 +78,6 @@ class AccessPointSearchExcludeFromResult extends \ArrayObject
      */
     public function setBusinessName(string $businessName): self
     {
-        $this->initialized['businessName'] = true;
         $this->businessName = $businessName;
         return $this;
     }
@@ -98,7 +99,6 @@ class AccessPointSearchExcludeFromResult extends \ArrayObject
      */
     public function setRadius(string $radius): self
     {
-        $this->initialized['radius'] = true;
         $this->radius = $radius;
         return $this;
     }
@@ -120,7 +120,6 @@ class AccessPointSearchExcludeFromResult extends \ArrayObject
      */
     public function setPostalCodeList(ExcludeFromResultPostalCodeList $postalCodeList): self
     {
-        $this->initialized['postalCodeList'] = true;
         $this->postalCodeList = $postalCodeList;
         return $this;
     }

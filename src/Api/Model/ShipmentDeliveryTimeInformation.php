@@ -2,16 +2,11 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class ShipmentDeliveryTimeInformation extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class ShipmentDeliveryTimeInformation implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Valid values are:
      * - 02 - Document only
@@ -24,26 +19,33 @@ class ShipmentDeliveryTimeInformation extends \ArrayObject
      *
      * @var string
      */
-    protected $packageBillType;
+    public string $packageBillType;
     /**
      * Pickup container.
      *
      * @var DeliveryTimeInformationPickup
      */
-    protected $pickup;
+    public DeliveryTimeInformationPickup $pickup;
     /**
      * @var list<DeliveryTimeInformationReturnContractServices>
      */
-    protected $returnContractServices;
+    public array $returnContractServices;
+    public function definedProperties(): array
+    {
+        return ['packageBillType' => 'PackageBillType', 'pickup' => 'Pickup', 'returnContractServices' => 'ReturnContractServices'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Valid values are:
      * - 02 - Document only
      * - 03 - Non-Document
      * - 04 - WWEF Pallet
      * - 07 - Domestic Pallet
-     * 
+     *
      * If 04 is included, Worldwide Express Freight and UPS Worldwide Express Freight Midday services (if applicable) will be included in the response.
-     * 
      *
      * @return string
      */
@@ -52,22 +54,20 @@ class ShipmentDeliveryTimeInformation extends \ArrayObject
         return $this->packageBillType;
     }
     /**
-    * Valid values are:
-    - 02 - Document only
-    - 03 - Non-Document
-    - 04 - WWEF Pallet
-    - 07 - Domestic Pallet
-    
-    If 04 is included, Worldwide Express Freight and UPS Worldwide Express Freight Midday services (if applicable) will be included in the response.
-    
-    *
-    * @param string $packageBillType
-    *
-    * @return self
-    */
+     * Valid values are:
+     * - 02 - Document only
+     * - 03 - Non-Document
+     * - 04 - WWEF Pallet
+     * - 07 - Domestic Pallet
+     *
+     * If 04 is included, Worldwide Express Freight and UPS Worldwide Express Freight Midday services (if applicable) will be included in the response.
+     *
+     * @param string $packageBillType
+     *
+     * @return self
+     */
     public function setPackageBillType(string $packageBillType): self
     {
-        $this->initialized['packageBillType'] = true;
         $this->packageBillType = $packageBillType;
         return $this;
     }
@@ -89,7 +89,6 @@ class ShipmentDeliveryTimeInformation extends \ArrayObject
      */
     public function setPickup(DeliveryTimeInformationPickup $pickup): self
     {
-        $this->initialized['pickup'] = true;
         $this->pickup = $pickup;
         return $this;
     }
@@ -107,7 +106,6 @@ class ShipmentDeliveryTimeInformation extends \ArrayObject
      */
     public function setReturnContractServices(array $returnContractServices): self
     {
-        $this->initialized['returnContractServices'] = true;
         $this->returnContractServices = $returnContractServices;
         return $this;
     }

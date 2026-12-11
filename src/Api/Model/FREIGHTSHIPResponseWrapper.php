@@ -2,22 +2,25 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class FREIGHTSHIPResponseWrapper extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class FREIGHTSHIPResponseWrapper implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Freight Ship Response Container.
      *
      * @var FreightShipResponse
      */
-    protected $freightShipResponse;
+    public FreightShipResponse $freightShipResponse;
+    public function definedProperties(): array
+    {
+        return ['freightShipResponse' => 'FreightShipResponse'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Freight Ship Response Container.
      *
@@ -36,7 +39,6 @@ class FREIGHTSHIPResponseWrapper extends \ArrayObject
      */
     public function setFreightShipResponse(FreightShipResponse $freightShipResponse): self
     {
-        $this->initialized['freightShipResponse'] = true;
         $this->freightShipResponse = $freightShipResponse;
         return $this;
     }

@@ -2,16 +2,11 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class AvailableLocationAttributesOptionCodeTransportationPickUpSchedule extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class AvailableLocationAttributesOptionCodeTransportationPickUpSchedule implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Container to hold information regarding pickup day of the week and details.
      * 
@@ -20,12 +15,19 @@ class AvailableLocationAttributesOptionCodeTransportationPickUpSchedule extends 
      *
      * @var list<AvailableLocationAttributesTransportationPickUpSchedulePickUp>
      */
-    protected $pickUp;
+    public array $pickUp;
+    public function definedProperties(): array
+    {
+        return ['pickUp' => 'PickUp'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Container to hold information regarding pickup day of the week and details.
-     * 
+     *
      * **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
-     * 
      *
      * @return list<AvailableLocationAttributesTransportationPickUpSchedulePickUp>
      */
@@ -35,7 +37,8 @@ class AvailableLocationAttributesOptionCodeTransportationPickUpSchedule extends 
     }
     /**
      * Container to hold information regarding pickup day of the week and details.
-     **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
+     *
+     * **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
      *
      * @param list<AvailableLocationAttributesTransportationPickUpSchedulePickUp> $pickUp
      *
@@ -43,7 +46,6 @@ class AvailableLocationAttributesOptionCodeTransportationPickUpSchedule extends 
      */
     public function setPickUp(array $pickUp): self
     {
-        $this->initialized['pickUp'] = true;
         $this->pickUp = $pickUp;
         return $this;
     }

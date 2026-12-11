@@ -2,16 +2,11 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class DropLocationServiceOfferingList extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class DropLocationServiceOfferingList implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Container for Service offering code.
      * 
@@ -20,12 +15,19 @@ class DropLocationServiceOfferingList extends \ArrayObject
      *
      * @var list<ServiceOfferingListServiceOffering>
      */
-    protected $serviceOffering;
+    public array $serviceOffering;
+    public function definedProperties(): array
+    {
+        return ['serviceOffering' => 'ServiceOffering'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Container for Service offering code.
-     * 
+     *
      * **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
-     * 
      *
      * @return list<ServiceOfferingListServiceOffering>
      */
@@ -35,7 +37,8 @@ class DropLocationServiceOfferingList extends \ArrayObject
     }
     /**
      * Container for Service offering code.
-     **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
+     *
+     * **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
      *
      * @param list<ServiceOfferingListServiceOffering> $serviceOffering
      *
@@ -43,7 +46,6 @@ class DropLocationServiceOfferingList extends \ArrayObject
      */
     public function setServiceOffering(array $serviceOffering): self
     {
-        $this->initialized['serviceOffering'] = true;
         $this->serviceOffering = $serviceOffering;
         return $this;
     }

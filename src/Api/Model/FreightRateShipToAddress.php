@@ -2,58 +2,61 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class FreightRateShipToAddress extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class FreightRateShipToAddress implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Consignee's street address.
      *
      * @var list<string>
      */
-    protected $addressLine;
+    public array $addressLine;
     /**
      * Consignee's city.
      *
      * @var string
      */
-    protected $city;
+    public string $city;
     /**
      * Consignee's state or province code.
      *
      * @var string
      */
-    protected $stateProvinceCode;
+    public string $stateProvinceCode;
     /**
      * Consignee's town code.
      *
      * @var string
      */
-    protected $town;
+    public string $town;
     /**
      * Consignee's postal code.
      *
      * @var string
      */
-    protected $postalCode;
+    public string $postalCode;
     /**
      * Consignee's country or territory code..
      *
      * @var string
      */
-    protected $countryCode;
+    public string $countryCode;
     /**
      * The presence of the tag indicates that the Consignee's address is residential
      *
      * @var string
      */
-    protected $residentialAddressIndicator;
+    public string $residentialAddressIndicator;
+    public function definedProperties(): array
+    {
+        return ['addressLine' => 'AddressLine', 'city' => 'City', 'stateProvinceCode' => 'StateProvinceCode', 'town' => 'Town', 'postalCode' => 'PostalCode', 'countryCode' => 'CountryCode', 'residentialAddressIndicator' => 'ResidentialAddressIndicator'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Consignee's street address.
      *
@@ -72,7 +75,6 @@ class FreightRateShipToAddress extends \ArrayObject
      */
     public function setAddressLine(array $addressLine): self
     {
-        $this->initialized['addressLine'] = true;
         $this->addressLine = $addressLine;
         return $this;
     }
@@ -94,7 +96,6 @@ class FreightRateShipToAddress extends \ArrayObject
      */
     public function setCity(string $city): self
     {
-        $this->initialized['city'] = true;
         $this->city = $city;
         return $this;
     }
@@ -116,7 +117,6 @@ class FreightRateShipToAddress extends \ArrayObject
      */
     public function setStateProvinceCode(string $stateProvinceCode): self
     {
-        $this->initialized['stateProvinceCode'] = true;
         $this->stateProvinceCode = $stateProvinceCode;
         return $this;
     }
@@ -138,7 +138,6 @@ class FreightRateShipToAddress extends \ArrayObject
      */
     public function setTown(string $town): self
     {
-        $this->initialized['town'] = true;
         $this->town = $town;
         return $this;
     }
@@ -160,7 +159,6 @@ class FreightRateShipToAddress extends \ArrayObject
      */
     public function setPostalCode(string $postalCode): self
     {
-        $this->initialized['postalCode'] = true;
         $this->postalCode = $postalCode;
         return $this;
     }
@@ -182,7 +180,6 @@ class FreightRateShipToAddress extends \ArrayObject
      */
     public function setCountryCode(string $countryCode): self
     {
-        $this->initialized['countryCode'] = true;
         $this->countryCode = $countryCode;
         return $this;
     }
@@ -204,7 +201,6 @@ class FreightRateShipToAddress extends \ArrayObject
      */
     public function setResidentialAddressIndicator(string $residentialAddressIndicator): self
     {
-        $this->initialized['residentialAddressIndicator'] = true;
         $this->residentialAddressIndicator = $residentialAddressIndicator;
         return $this;
     }

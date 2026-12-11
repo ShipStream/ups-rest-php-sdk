@@ -2,23 +2,18 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class PickupPendingStatusResponsePendingStatus extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class PickupPendingStatusResponsePendingStatus implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Specify the type of pending pickup.
      * - 01 = on-callPickup
      *
      * @var string
      */
-    protected $pickupType;
+    public string $pickupType;
     /**
      * Local service date. Format: yyyyMMdd
      * - yyyy = Year applicable
@@ -27,25 +22,25 @@ class PickupPendingStatusResponsePendingStatus extends \ArrayObject
      *
      * @var string
      */
-    protected $serviceDate;
+    public string $serviceDate;
     /**
      * Returned PRN
      *
      * @var string
      */
-    protected $pRN;
+    public string $pRN;
     /**
      * Status code for Smart Pickup.
      *
      * @var string
      */
-    protected $gWNStatusCode;
+    public string $gWNStatusCode;
     /**
      * A unique string identifier to identify a success pre-notification processing. Only available if end result is success.
      *
      * @var string
      */
-    protected $onCallStatusCode;
+    public string $onCallStatusCode;
     /**
      * The status for on-callpickup.
      * 
@@ -63,7 +58,7 @@ class PickupPendingStatusResponsePendingStatus extends \ArrayObject
      *
      * @var string
      */
-    protected $pickupStatusMessage;
+    public string $pickupStatusMessage;
     /**
      * Pickup billing classification for on call
      * - 01 = Regular
@@ -72,19 +67,27 @@ class PickupPendingStatusResponsePendingStatus extends \ArrayObject
      *
      * @var string
      */
-    protected $billingCode;
+    public string $billingCode;
     /**
      * on-callpickup contact name
      *
      * @var string
      */
-    protected $contactName;
+    public string $contactName;
     /**
      * Customer provided reference number for on-call pickup
      *
      * @var string
      */
-    protected $referenceNumber;
+    public string $referenceNumber;
+    public function definedProperties(): array
+    {
+        return ['pickupType' => 'PickupType', 'serviceDate' => 'ServiceDate', 'pRN' => 'PRN', 'gWNStatusCode' => 'GWNStatusCode', 'onCallStatusCode' => 'OnCallStatusCode', 'pickupStatusMessage' => 'PickupStatusMessage', 'billingCode' => 'BillingCode', 'contactName' => 'ContactName', 'referenceNumber' => 'ReferenceNumber'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Specify the type of pending pickup.
      * - 01 = on-callPickup
@@ -96,16 +99,15 @@ class PickupPendingStatusResponsePendingStatus extends \ArrayObject
         return $this->pickupType;
     }
     /**
-    * Specify the type of pending pickup.
-    - 01 = on-callPickup
-    *
-    * @param string $pickupType
-    *
-    * @return self
-    */
+     * Specify the type of pending pickup.
+     * - 01 = on-callPickup
+     *
+     * @param string $pickupType
+     *
+     * @return self
+     */
     public function setPickupType(string $pickupType): self
     {
-        $this->initialized['pickupType'] = true;
         $this->pickupType = $pickupType;
         return $this;
     }
@@ -122,18 +124,17 @@ class PickupPendingStatusResponsePendingStatus extends \ArrayObject
         return $this->serviceDate;
     }
     /**
-    * Local service date. Format: yyyyMMdd
-    - yyyy = Year applicable
-    - MM = 01-12
-    - dd = 01-31
-    *
-    * @param string $serviceDate
-    *
-    * @return self
-    */
+     * Local service date. Format: yyyyMMdd
+     * - yyyy = Year applicable
+     * - MM = 01-12
+     * - dd = 01-31
+     *
+     * @param string $serviceDate
+     *
+     * @return self
+     */
     public function setServiceDate(string $serviceDate): self
     {
-        $this->initialized['serviceDate'] = true;
         $this->serviceDate = $serviceDate;
         return $this;
     }
@@ -155,7 +156,6 @@ class PickupPendingStatusResponsePendingStatus extends \ArrayObject
      */
     public function setPRN(string $pRN): self
     {
-        $this->initialized['pRN'] = true;
         $this->pRN = $pRN;
         return $this;
     }
@@ -177,7 +177,6 @@ class PickupPendingStatusResponsePendingStatus extends \ArrayObject
      */
     public function setGWNStatusCode(string $gWNStatusCode): self
     {
-        $this->initialized['gWNStatusCode'] = true;
         $this->gWNStatusCode = $gWNStatusCode;
         return $this;
     }
@@ -199,13 +198,12 @@ class PickupPendingStatusResponsePendingStatus extends \ArrayObject
      */
     public function setOnCallStatusCode(string $onCallStatusCode): self
     {
-        $this->initialized['onCallStatusCode'] = true;
         $this->onCallStatusCode = $onCallStatusCode;
         return $this;
     }
     /**
      * The status for on-callpickup.
-     * 
+     *
      * PickupPendingStatusResponse will only display incomplete status for today and tomorrow only.
      * - 002 and 012 are the most common responses.
      * - 001 = Received at dispatch
@@ -216,7 +214,6 @@ class PickupPendingStatusResponsePendingStatus extends \ArrayObject
      * - 007 = Cancelled
      * - 008 = Order has invalid order status
      * - 012 = Your pickup request is being processed
-     * 
      *
      * @return string
      */
@@ -225,27 +222,25 @@ class PickupPendingStatusResponsePendingStatus extends \ArrayObject
         return $this->pickupStatusMessage;
     }
     /**
-    * The status for on-callpickup.
-    
-    PickupPendingStatusResponse will only display incomplete status for today and tomorrow only.
-    - 002 and 012 are the most common responses.
-    - 001 = Received at dispatch
-    - 002 = Dispatched to driver
-    - 003 = Order successfully completed
-    - 004 = Order unsuccessfully completed
-    - 005 = Missed commit – Updated ETA supplied by driver
-    - 007 = Cancelled
-    - 008 = Order has invalid order status
-    - 012 = Your pickup request is being processed
-    
-    *
-    * @param string $pickupStatusMessage
-    *
-    * @return self
-    */
+     * The status for on-callpickup.
+     *
+     * PickupPendingStatusResponse will only display incomplete status for today and tomorrow only.
+     * - 002 and 012 are the most common responses.
+     * - 001 = Received at dispatch
+     * - 002 = Dispatched to driver
+     * - 003 = Order successfully completed
+     * - 004 = Order unsuccessfully completed
+     * - 005 = Missed commit – Updated ETA supplied by driver
+     * - 007 = Cancelled
+     * - 008 = Order has invalid order status
+     * - 012 = Your pickup request is being processed
+     *
+     * @param string $pickupStatusMessage
+     *
+     * @return self
+     */
     public function setPickupStatusMessage(string $pickupStatusMessage): self
     {
-        $this->initialized['pickupStatusMessage'] = true;
         $this->pickupStatusMessage = $pickupStatusMessage;
         return $this;
     }
@@ -262,18 +257,17 @@ class PickupPendingStatusResponsePendingStatus extends \ArrayObject
         return $this->billingCode;
     }
     /**
-    * Pickup billing classification for on call
-    - 01 = Regular
-    - 02 = Return
-    - 03 = Alternate Address (Not supported for now)
-    *
-    * @param string $billingCode
-    *
-    * @return self
-    */
+     * Pickup billing classification for on call
+     * - 01 = Regular
+     * - 02 = Return
+     * - 03 = Alternate Address (Not supported for now)
+     *
+     * @param string $billingCode
+     *
+     * @return self
+     */
     public function setBillingCode(string $billingCode): self
     {
-        $this->initialized['billingCode'] = true;
         $this->billingCode = $billingCode;
         return $this;
     }
@@ -295,7 +289,6 @@ class PickupPendingStatusResponsePendingStatus extends \ArrayObject
      */
     public function setContactName(string $contactName): self
     {
-        $this->initialized['contactName'] = true;
         $this->contactName = $contactName;
         return $this;
     }
@@ -317,7 +310,6 @@ class PickupPendingStatusResponsePendingStatus extends \ArrayObject
      */
     public function setReferenceNumber(string $referenceNumber): self
     {
-        $this->initialized['referenceNumber'] = true;
         $this->referenceNumber = $referenceNumber;
         return $this;
     }

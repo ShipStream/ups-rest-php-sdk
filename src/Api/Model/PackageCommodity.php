@@ -2,28 +2,31 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class PackageCommodity extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class PackageCommodity implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Freight Classification. Freight class partially determines the freight rate for the article.  Required for Ground Freight Pricing Shipments only.
      *
      * @var string
      */
-    protected $freightClass;
+    public string $freightClass;
     /**
      * Container to hold the NMFC codes.
      *
      * @var CommodityNMFC
      */
-    protected $nMFC;
+    public CommodityNMFC $nMFC;
+    public function definedProperties(): array
+    {
+        return ['freightClass' => 'FreightClass', 'nMFC' => 'NMFC'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Freight Classification. Freight class partially determines the freight rate for the article.  Required for Ground Freight Pricing Shipments only.
      *
@@ -42,7 +45,6 @@ class PackageCommodity extends \ArrayObject
      */
     public function setFreightClass(string $freightClass): self
     {
-        $this->initialized['freightClass'] = true;
         $this->freightClass = $freightClass;
         return $this;
     }
@@ -64,7 +66,6 @@ class PackageCommodity extends \ArrayObject
      */
     public function setNMFC(CommodityNMFC $nMFC): self
     {
-        $this->initialized['nMFC'] = true;
         $this->nMFC = $nMFC;
         return $this;
     }

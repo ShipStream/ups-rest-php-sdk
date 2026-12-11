@@ -27,22 +27,22 @@ class PickupCreationRequestShipperNormalizer implements DenormalizerInterface, N
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\PickupCreationRequestShipper();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\PickupCreationRequestShipper();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('Account', $data)) {
-            $object->setAccount($this->denormalizer->denormalize($data['Account'], \ShipStream\Ups\Api\Model\ShipperAccount::class, 'json', $context));
+            $object->account = $this->denormalizer->denormalize($data['Account'], \ShipStream\Ups\Api\Model\ShipperAccount::class, 'json', $context);
             unset($data['Account']);
         }
         if (\array_key_exists('ChargeCard', $data)) {
-            $object->setChargeCard($this->denormalizer->denormalize($data['ChargeCard'], \ShipStream\Ups\Api\Model\ShipperChargeCard::class, 'json', $context));
+            $object->chargeCard = $this->denormalizer->denormalize($data['ChargeCard'], \ShipStream\Ups\Api\Model\ShipperChargeCard::class, 'json', $context);
             unset($data['ChargeCard']);
         }
         foreach ($data as $key => $value) {
@@ -55,13 +55,15 @@ class PickupCreationRequestShipperNormalizer implements DenormalizerInterface, N
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('account') && null !== $data->getAccount()) {
-            $dataArray['Account'] = $this->normalizer->normalize($data->getAccount(), 'json', $context);
+        if (array_key_exists('account', get_object_vars($data)) && null !== ($data->account ?? null)) {
+            $normalized = $this->normalizer->normalize($data->account, 'json', $context);
+            $dataArray['Account'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
         }
-        if ($data->isInitialized('chargeCard') && null !== $data->getChargeCard()) {
-            $dataArray['ChargeCard'] = $this->normalizer->normalize($data->getChargeCard(), 'json', $context);
+        if (array_key_exists('chargeCard', get_object_vars($data)) && null !== ($data->chargeCard ?? null)) {
+            $normalized_1 = $this->normalizer->normalize($data->chargeCard, 'json', $context);
+            $dataArray['ChargeCard'] = \is_iterable($normalized_1) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

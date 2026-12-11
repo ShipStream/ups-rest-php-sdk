@@ -2,26 +2,29 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class ShipmentPaymentInformation extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class ShipmentPaymentInformation implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * @var list<PaymentInformationShipmentCharge>
      */
-    protected $shipmentCharge;
+    public array $shipmentCharge;
     /**
      * Split Duty VAT Indicator. The presence indicates the payer specified for Transportation Charges will pay transportation charges and any duties that apply to the shipment. The payer specified for Duties and Taxes will pay the VAT (Value-Added Tax) only.  This is an empty tag, any value inside is ignored. The payment method for Transportation charges must be UPS account. The UPS account must be a daily pickup account or an occasional account.
      *
      * @var string
      */
-    protected $splitDutyVATIndicator;
+    public string $splitDutyVATIndicator;
+    public function definedProperties(): array
+    {
+        return ['shipmentCharge' => 'ShipmentCharge', 'splitDutyVATIndicator' => 'SplitDutyVATIndicator'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * @return list<PaymentInformationShipmentCharge>
      */
@@ -36,7 +39,6 @@ class ShipmentPaymentInformation extends \ArrayObject
      */
     public function setShipmentCharge(array $shipmentCharge): self
     {
-        $this->initialized['shipmentCharge'] = true;
         $this->shipmentCharge = $shipmentCharge;
         return $this;
     }
@@ -58,7 +60,6 @@ class ShipmentPaymentInformation extends \ArrayObject
      */
     public function setSplitDutyVATIndicator(string $splitDutyVATIndicator): self
     {
-        $this->initialized['splitDutyVATIndicator'] = true;
         $this->splitDutyVATIndicator = $splitDutyVATIndicator;
         return $this;
     }

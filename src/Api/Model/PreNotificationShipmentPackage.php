@@ -2,50 +2,53 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class PreNotificationShipmentPackage extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class PreNotificationShipmentPackage implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * The packages tracking number.
      *
      * @var string
      */
-    protected $trackingNumber;
+    public string $trackingNumber;
     /**
      * Container to hold package weight information.  Package weight is a required for Ground Freight Pricing shipments and Heavy Goods service. Package Weight will be ignored for Simple Rate.
      *
      * @var PackagePackageWeight
      */
-    protected $packageWeight;
+    public PackagePackageWeight $packageWeight;
     /**
      * Declares that a package was prepared according to ground, passenger aircraft, or cargo aircraft only. Only required when the CommodityRegulatedLevelCode is FR or LQ.  Valid entries include: GND, CAO, PAX.
      *
      * @var string
      */
-    protected $transportationMode;
+    public string $transportationMode;
     /**
      * Indicator to specify that a Dangerous Goods package is voided. True if VoidIndicator tag exists; false otherwise.
      *
      * @var string
      */
-    protected $voidIndicator;
+    public string $voidIndicator;
     /**
      * Regulated Commodity Transport Package Score Quantity
      *
      * @var string
      */
-    protected $packagePoints;
+    public string $packagePoints;
     /**
      * @var list<PreNotificationPackageChemicalRecord>
      */
-    protected $chemicalRecord;
+    public array $chemicalRecord;
+    public function definedProperties(): array
+    {
+        return ['trackingNumber' => 'TrackingNumber', 'packageWeight' => 'PackageWeight', 'transportationMode' => 'TransportationMode', 'voidIndicator' => 'VoidIndicator', 'packagePoints' => 'PackagePoints', 'chemicalRecord' => 'ChemicalRecord'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * The packages tracking number.
      *
@@ -64,7 +67,6 @@ class PreNotificationShipmentPackage extends \ArrayObject
      */
     public function setTrackingNumber(string $trackingNumber): self
     {
-        $this->initialized['trackingNumber'] = true;
         $this->trackingNumber = $trackingNumber;
         return $this;
     }
@@ -86,7 +88,6 @@ class PreNotificationShipmentPackage extends \ArrayObject
      */
     public function setPackageWeight(PackagePackageWeight $packageWeight): self
     {
-        $this->initialized['packageWeight'] = true;
         $this->packageWeight = $packageWeight;
         return $this;
     }
@@ -108,7 +109,6 @@ class PreNotificationShipmentPackage extends \ArrayObject
      */
     public function setTransportationMode(string $transportationMode): self
     {
-        $this->initialized['transportationMode'] = true;
         $this->transportationMode = $transportationMode;
         return $this;
     }
@@ -130,7 +130,6 @@ class PreNotificationShipmentPackage extends \ArrayObject
      */
     public function setVoidIndicator(string $voidIndicator): self
     {
-        $this->initialized['voidIndicator'] = true;
         $this->voidIndicator = $voidIndicator;
         return $this;
     }
@@ -152,7 +151,6 @@ class PreNotificationShipmentPackage extends \ArrayObject
      */
     public function setPackagePoints(string $packagePoints): self
     {
-        $this->initialized['packagePoints'] = true;
         $this->packagePoints = $packagePoints;
         return $this;
     }
@@ -170,7 +168,6 @@ class PreNotificationShipmentPackage extends \ArrayObject
      */
     public function setChemicalRecord(array $chemicalRecord): self
     {
-        $this->initialized['chemicalRecord'] = true;
         $this->chemicalRecord = $chemicalRecord;
         return $this;
     }

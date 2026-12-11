@@ -2,22 +2,25 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class GFPOptionsOnCallInformation extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class GFPOptionsOnCallInformation implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * The presence of OnCallPickupIndicator is to request on call pickup fee in response
      *
      * @var string
      */
-    protected $onCallPickupIndicator;
+    public string $onCallPickupIndicator;
+    public function definedProperties(): array
+    {
+        return ['onCallPickupIndicator' => 'OnCallPickupIndicator'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * The presence of OnCallPickupIndicator is to request on call pickup fee in response
      *
@@ -36,7 +39,6 @@ class GFPOptionsOnCallInformation extends \ArrayObject
      */
     public function setOnCallPickupIndicator(string $onCallPickupIndicator): self
     {
-        $this->initialized['onCallPickupIndicator'] = true;
         $this->onCallPickupIndicator = $onCallPickupIndicator;
         return $this;
     }

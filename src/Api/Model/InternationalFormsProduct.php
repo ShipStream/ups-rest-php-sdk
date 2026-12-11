@@ -2,52 +2,47 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class InternationalFormsProduct extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class InternationalFormsProduct implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Description of the product.  Applies to all International Forms. Optional for Partial Invoice. Must be present at least once and can occur for a maximum of 3 times.
      *
      * @var list<string>
      */
-    protected $description;
+    public array $description;
     /**
      * Container tag for the Unit information of each product. (also called as commodity)  Required for Invoice forms and optional for Partial Invoice.
      *
      * @var ProductUnit
      */
-    protected $unit;
+    public ProductUnit $unit;
     /**
      * 6-to-15-alphanumeric commodity code. Customs uses this code to determine what duties should be assessed on the commodity.  Applies to Invoice, Partial Invoice and NAFTA CO. Required for NAFTA CO and optional for Partial Invoice. Should be at least 6 alphanumeric. For NAFTA CO: For each good described in Description of Goods field, identify the H.S. tariff classification to six digits. If the good is subject to a specific rule of origin in Annex 401 that requires eight digits, identify to eight digits, using the H.S. tariff classification of the country or territory into whose territory the good is imported.
      *
      * @var string
      */
-    protected $commodityCode;
+    public string $commodityCode;
     /**
      * The part number or reference number for the product contained in the invoice line, as indicated on the customs invoice.  Applies to Invoice and Partial Invoice. Required for Invoice forms and optional for Partial Invoice.
      *
      * @var string
      */
-    protected $partNumber;
+    public string $partNumber;
     /**
      * The country or territory in which the good was manufactured, produced or grown. For detailed information on country or territory of origin, certificate of origin, rules of origin, and any related matters, please refer to the U.S. Customs and Border Protection Web site at www.customs.gov or contact your country or territory's Customs authority.
      *
      * @var string
      */
-    protected $originCountryCode;
+    public string $originCountryCode;
     /**
      * If present, JNT will be used as the origin of country or territory code on the NAFTA form and the Product/Origincountry or territoryCode tag will be ignored.  Applies to NAFTA CO only.
      *
      * @var string
      */
-    protected $jointProductionIndicator;
+    public string $jointProductionIndicator;
     /**
      * For each good described in the Description of Goods field, where the good is subject to a regional value content (RVC) requirement, indicate NC if the RVC is calculated according to the net cost method; otherwise, indicate NO. If the RVC is calculated over a period of time then indicate "NC with begin/end date" by passing code "ND"  Applies to NAFTA CO only. Required for NAFTA CO.  Valid values:
      * - NC
@@ -57,13 +52,13 @@ class InternationalFormsProduct extends \ArrayObject
      *
      * @var string
      */
-    protected $netCostCode;
+    public string $netCostCode;
     /**
      * Date Range for regional value content (RVC).  Applies to NAFTA CO only.
      *
      * @var ProductNetCostDateRange
      */
-    protected $netCostDateRange;
+    public ProductNetCostDateRange $netCostDateRange;
     /**
      * Indicates the criterion (A through F) for each good described in the Description of Goods field if applicable.
      * 
@@ -73,7 +68,7 @@ class InternationalFormsProduct extends \ArrayObject
      *
      * @var string
      */
-    protected $preferenceCriteria;
+    public string $preferenceCriteria;
     /**
      * Indicate the following:  Yes - If shipper is the producer of the good. If not, state 02, 03, and 04 depending on whether this certificate was based upon:
      * No [1] - Knowledge of whether the good qualifies as an originating good.
@@ -82,43 +77,43 @@ class InternationalFormsProduct extends \ArrayObject
      *
      * @var string
      */
-    protected $producerInfo;
+    public string $producerInfo;
     /**
      * Any special marks, codes, and numbers that may appear on package.  Applies to CO Only.
      *
      * @var string
      */
-    protected $marksAndNumbers;
+    public string $marksAndNumbers;
     /**
      * The total number of packages, cartons, or containers for the commodity.  Applicable for CO and is required. Should be numeric. Valid characters are 0 -9.
      *
      * @var string
      */
-    protected $numberOfPackagesPerCommodity;
+    public string $numberOfPackagesPerCommodity;
     /**
      * The shipping weight, including containers, for each commodity with a separate Harmonized Tariff Code / Schedule B Number. This weight does not include carrier equipment.  Applies to CO and EEI forms only. Required for CO and EEI forms.
      *
      * @var ProductProductWeight
      */
-    protected $productWeight;
+    public ProductProductWeight $productWeight;
     /**
      * Includes the following information for used self-propelled vehicles as defined in Customs regulations 19 CFR 192.1: The unique Vehicle Identification Number (VIN) in the proper format. Or The Product Identification Number (PIN) for those used self-propelled vehicles for which there are no VINs.  Or the Vehicle Title Number.  Applies to EEI forms only.
      *
      * @var string
      */
-    protected $vehicleID;
+    public string $vehicleID;
     /**
      * Container tag for the schedule B information of a commodity.  Applies to EEI forms only. Required for EEI form
      *
      * @var ProductScheduleB
      */
-    protected $scheduleB;
+    public ProductScheduleB $scheduleB;
     /**
      * Code indicating Domestic: Exports that have been produced, manufactured, or grown in the United States or Puerto Rico. This includes imported merchandise which has been enhanced in value or changed from the form in which imported by further manufacture or processing in the United States or Puerto Rico. Foreign: Merchandise that has entered the United States and is being exported again in the same condition as when imported.   Applies to EEI forms only. Required for EEI form.  Valid values:  D: Domestic; F: Foreign.
      *
      * @var string
      */
-    protected $exportType;
+    public string $exportType;
     /**
      * This amount will always be USD.  Applies to EEI forms only. Required for EEI form. Valid characters are 0-9 and \'.\' (Decimal point). Limit to 2 digit after the decimal. The maximum length of the field is 15 including \'.\' and can hold up to 2 decimal places.
      * 
@@ -127,25 +122,33 @@ class InternationalFormsProduct extends \ArrayObject
      *
      * @var string
      */
-    protected $sEDTotalValue;
+    public string $sEDTotalValue;
     /**
      * Container tag for determining whether or not to exclude product information from a particular form.  If this container is not present we assume that the DEFAULT is selected which is "none" and all products will appear on all forms.
      *
      * @var ProductExcludeFromForm
      */
-    protected $excludeFromForm;
+    public ProductExcludeFromForm $excludeFromForm;
     /**
      * Data Container holding package related information.  Required for packaging list and Air Freight Packing list.
      *
      * @var ProductPackingListInfo
      */
-    protected $packingListInfo;
+    public ProductPackingListInfo $packingListInfo;
     /**
      * Required for EEI form.  Applies to EEI form only.
      *
      * @var ProductEEIInformation
      */
-    protected $eEIInformation;
+    public ProductEEIInformation $eEIInformation;
+    public function definedProperties(): array
+    {
+        return ['description' => 'Description', 'unit' => 'Unit', 'commodityCode' => 'CommodityCode', 'partNumber' => 'PartNumber', 'originCountryCode' => 'OriginCountryCode', 'jointProductionIndicator' => 'JointProductionIndicator', 'netCostCode' => 'NetCostCode', 'netCostDateRange' => 'NetCostDateRange', 'preferenceCriteria' => 'PreferenceCriteria', 'producerInfo' => 'ProducerInfo', 'marksAndNumbers' => 'MarksAndNumbers', 'numberOfPackagesPerCommodity' => 'NumberOfPackagesPerCommodity', 'productWeight' => 'ProductWeight', 'vehicleID' => 'VehicleID', 'scheduleB' => 'ScheduleB', 'exportType' => 'ExportType', 'sEDTotalValue' => 'SEDTotalValue', 'excludeFromForm' => 'ExcludeFromForm', 'packingListInfo' => 'PackingListInfo', 'eEIInformation' => 'EEIInformation'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Description of the product.  Applies to all International Forms. Optional for Partial Invoice. Must be present at least once and can occur for a maximum of 3 times.
      *
@@ -164,7 +167,6 @@ class InternationalFormsProduct extends \ArrayObject
      */
     public function setDescription(array $description): self
     {
-        $this->initialized['description'] = true;
         $this->description = $description;
         return $this;
     }
@@ -186,7 +188,6 @@ class InternationalFormsProduct extends \ArrayObject
      */
     public function setUnit(ProductUnit $unit): self
     {
-        $this->initialized['unit'] = true;
         $this->unit = $unit;
         return $this;
     }
@@ -208,7 +209,6 @@ class InternationalFormsProduct extends \ArrayObject
      */
     public function setCommodityCode(string $commodityCode): self
     {
-        $this->initialized['commodityCode'] = true;
         $this->commodityCode = $commodityCode;
         return $this;
     }
@@ -230,7 +230,6 @@ class InternationalFormsProduct extends \ArrayObject
      */
     public function setPartNumber(string $partNumber): self
     {
-        $this->initialized['partNumber'] = true;
         $this->partNumber = $partNumber;
         return $this;
     }
@@ -252,7 +251,6 @@ class InternationalFormsProduct extends \ArrayObject
      */
     public function setOriginCountryCode(string $originCountryCode): self
     {
-        $this->initialized['originCountryCode'] = true;
         $this->originCountryCode = $originCountryCode;
         return $this;
     }
@@ -274,7 +272,6 @@ class InternationalFormsProduct extends \ArrayObject
      */
     public function setJointProductionIndicator(string $jointProductionIndicator): self
     {
-        $this->initialized['jointProductionIndicator'] = true;
         $this->jointProductionIndicator = $jointProductionIndicator;
         return $this;
     }
@@ -283,7 +280,6 @@ class InternationalFormsProduct extends \ArrayObject
      * - NC
      * - ND
      * - NO
-     * 
      *
      * @return string
      */
@@ -292,19 +288,17 @@ class InternationalFormsProduct extends \ArrayObject
         return $this->netCostCode;
     }
     /**
-    * For each good described in the Description of Goods field, where the good is subject to a regional value content (RVC) requirement, indicate NC if the RVC is calculated according to the net cost method; otherwise, indicate NO. If the RVC is calculated over a period of time then indicate "NC with begin/end date" by passing code "ND"  Applies to NAFTA CO only. Required for NAFTA CO.  Valid values:
-    - NC
-    - ND
-    - NO
-    
-    *
-    * @param string $netCostCode
-    *
-    * @return self
-    */
+     * For each good described in the Description of Goods field, where the good is subject to a regional value content (RVC) requirement, indicate NC if the RVC is calculated according to the net cost method; otherwise, indicate NO. If the RVC is calculated over a period of time then indicate "NC with begin/end date" by passing code "ND"  Applies to NAFTA CO only. Required for NAFTA CO.  Valid values:
+     * - NC
+     * - ND
+     * - NO
+     *
+     * @param string $netCostCode
+     *
+     * @return self
+     */
     public function setNetCostCode(string $netCostCode): self
     {
-        $this->initialized['netCostCode'] = true;
         $this->netCostCode = $netCostCode;
         return $this;
     }
@@ -326,15 +320,14 @@ class InternationalFormsProduct extends \ArrayObject
      */
     public function setNetCostDateRange(ProductNetCostDateRange $netCostDateRange): self
     {
-        $this->initialized['netCostDateRange'] = true;
         $this->netCostDateRange = $netCostDateRange;
         return $this;
     }
     /**
      * Indicates the criterion (A through F) for each good described in the Description of Goods field if applicable.
-     * 
+     *
      * The rules of origin are contained in Chapter Four and Annex 401.
-     * 
+     *
      * Additional rules are described in Annex 703.2 (certain agricultural goods), Annex 300-B, Appendix 6 (certain textile goods) and Annex 308.1 (certain automatic data processing goods and their parts).  Applies to NAFTA CO only.
      *
      * @return string
@@ -344,19 +337,18 @@ class InternationalFormsProduct extends \ArrayObject
         return $this->preferenceCriteria;
     }
     /**
-    * Indicates the criterion (A through F) for each good described in the Description of Goods field if applicable. 
-    
-    The rules of origin are contained in Chapter Four and Annex 401. 
-    
-    Additional rules are described in Annex 703.2 (certain agricultural goods), Annex 300-B, Appendix 6 (certain textile goods) and Annex 308.1 (certain automatic data processing goods and their parts).  Applies to NAFTA CO only.
-    *
-    * @param string $preferenceCriteria
-    *
-    * @return self
-    */
+     * Indicates the criterion (A through F) for each good described in the Description of Goods field if applicable.
+     *
+     * The rules of origin are contained in Chapter Four and Annex 401.
+     *
+     * Additional rules are described in Annex 703.2 (certain agricultural goods), Annex 300-B, Appendix 6 (certain textile goods) and Annex 308.1 (certain automatic data processing goods and their parts).  Applies to NAFTA CO only.
+     *
+     * @param string $preferenceCriteria
+     *
+     * @return self
+     */
     public function setPreferenceCriteria(string $preferenceCriteria): self
     {
-        $this->initialized['preferenceCriteria'] = true;
         $this->preferenceCriteria = $preferenceCriteria;
         return $this;
     }
@@ -373,18 +365,17 @@ class InternationalFormsProduct extends \ArrayObject
         return $this->producerInfo;
     }
     /**
-    * Indicate the following:  Yes - If shipper is the producer of the good. If not, state 02, 03, and 04 depending on whether this certificate was based upon:  
-    No [1] - Knowledge of whether the good qualifies as an originating good. 
-    No [2] - Reliance on the producers written representation (other than a Certificate of Origin) that the good qualifies as an originating good. 
-    No [3] - A completed and signed Certificate for the good voluntarily provided to the exporter by the producer.  Applicable for NAFTA CO and is required. Valid values: Yes, No [1], No [2], and No [3].
-    *
-    * @param string $producerInfo
-    *
-    * @return self
-    */
+     * Indicate the following:  Yes - If shipper is the producer of the good. If not, state 02, 03, and 04 depending on whether this certificate was based upon:
+     * No [1] - Knowledge of whether the good qualifies as an originating good.
+     * No [2] - Reliance on the producers written representation (other than a Certificate of Origin) that the good qualifies as an originating good.
+     * No [3] - A completed and signed Certificate for the good voluntarily provided to the exporter by the producer.  Applicable for NAFTA CO and is required. Valid values: Yes, No [1], No [2], and No [3].
+     *
+     * @param string $producerInfo
+     *
+     * @return self
+     */
     public function setProducerInfo(string $producerInfo): self
     {
-        $this->initialized['producerInfo'] = true;
         $this->producerInfo = $producerInfo;
         return $this;
     }
@@ -406,7 +397,6 @@ class InternationalFormsProduct extends \ArrayObject
      */
     public function setMarksAndNumbers(string $marksAndNumbers): self
     {
-        $this->initialized['marksAndNumbers'] = true;
         $this->marksAndNumbers = $marksAndNumbers;
         return $this;
     }
@@ -428,7 +418,6 @@ class InternationalFormsProduct extends \ArrayObject
      */
     public function setNumberOfPackagesPerCommodity(string $numberOfPackagesPerCommodity): self
     {
-        $this->initialized['numberOfPackagesPerCommodity'] = true;
         $this->numberOfPackagesPerCommodity = $numberOfPackagesPerCommodity;
         return $this;
     }
@@ -450,7 +439,6 @@ class InternationalFormsProduct extends \ArrayObject
      */
     public function setProductWeight(ProductProductWeight $productWeight): self
     {
-        $this->initialized['productWeight'] = true;
         $this->productWeight = $productWeight;
         return $this;
     }
@@ -472,7 +460,6 @@ class InternationalFormsProduct extends \ArrayObject
      */
     public function setVehicleID(string $vehicleID): self
     {
-        $this->initialized['vehicleID'] = true;
         $this->vehicleID = $vehicleID;
         return $this;
     }
@@ -494,7 +481,6 @@ class InternationalFormsProduct extends \ArrayObject
      */
     public function setScheduleB(ProductScheduleB $scheduleB): self
     {
-        $this->initialized['scheduleB'] = true;
         $this->scheduleB = $scheduleB;
         return $this;
     }
@@ -516,15 +502,13 @@ class InternationalFormsProduct extends \ArrayObject
      */
     public function setExportType(string $exportType): self
     {
-        $this->initialized['exportType'] = true;
         $this->exportType = $exportType;
         return $this;
     }
     /**
      * This amount will always be USD.  Applies to EEI forms only. Required for EEI form. Valid characters are 0-9 and \'.\' (Decimal point). Limit to 2 digit after the decimal. The maximum length of the field is 15 including \'.\' and can hold up to 2 decimal places.
-     * 
+     *
      * Note: This value is calculated based on the Product/Unit/Value and /Product/Unit/Number (Number of Units * Price per Unit). If the total value is incorrect it will be replaced by the actual calculated total value.
-     * 
      *
      * @return string
      */
@@ -533,18 +517,16 @@ class InternationalFormsProduct extends \ArrayObject
         return $this->sEDTotalValue;
     }
     /**
-    * This amount will always be USD.  Applies to EEI forms only. Required for EEI form. Valid characters are 0-9 and \'.\' (Decimal point). Limit to 2 digit after the decimal. The maximum length of the field is 15 including \'.\' and can hold up to 2 decimal places.
-    
-    Note: This value is calculated based on the Product/Unit/Value and /Product/Unit/Number (Number of Units * Price per Unit). If the total value is incorrect it will be replaced by the actual calculated total value.
-    
-    *
-    * @param string $sEDTotalValue
-    *
-    * @return self
-    */
+     * This amount will always be USD.  Applies to EEI forms only. Required for EEI form. Valid characters are 0-9 and \'.\' (Decimal point). Limit to 2 digit after the decimal. The maximum length of the field is 15 including \'.\' and can hold up to 2 decimal places.
+     *
+     * Note: This value is calculated based on the Product/Unit/Value and /Product/Unit/Number (Number of Units * Price per Unit). If the total value is incorrect it will be replaced by the actual calculated total value.
+     *
+     * @param string $sEDTotalValue
+     *
+     * @return self
+     */
     public function setSEDTotalValue(string $sEDTotalValue): self
     {
-        $this->initialized['sEDTotalValue'] = true;
         $this->sEDTotalValue = $sEDTotalValue;
         return $this;
     }
@@ -566,7 +548,6 @@ class InternationalFormsProduct extends \ArrayObject
      */
     public function setExcludeFromForm(ProductExcludeFromForm $excludeFromForm): self
     {
-        $this->initialized['excludeFromForm'] = true;
         $this->excludeFromForm = $excludeFromForm;
         return $this;
     }
@@ -588,7 +569,6 @@ class InternationalFormsProduct extends \ArrayObject
      */
     public function setPackingListInfo(ProductPackingListInfo $packingListInfo): self
     {
-        $this->initialized['packingListInfo'] = true;
         $this->packingListInfo = $packingListInfo;
         return $this;
     }
@@ -610,7 +590,6 @@ class InternationalFormsProduct extends \ArrayObject
      */
     public function setEEIInformation(ProductEEIInformation $eEIInformation): self
     {
-        $this->initialized['eEIInformation'] = true;
         $this->eEIInformation = $eEIInformation;
         return $this;
     }

@@ -27,42 +27,42 @@ class DeliveryLocationAddressArtifactFormatNormalizer implements DenormalizerInt
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\DeliveryLocationAddressArtifactFormat();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\DeliveryLocationAddressArtifactFormat();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('ConsigneeName', $data)) {
-            $object->setConsigneeName($data['ConsigneeName']);
+            $object->consigneeName = $data['ConsigneeName'];
             unset($data['ConsigneeName']);
         }
         if (\array_key_exists('StreetNumberLow', $data)) {
-            $object->setStreetNumberLow($data['StreetNumberLow']);
+            $object->streetNumberLow = $data['StreetNumberLow'];
             unset($data['StreetNumberLow']);
         }
         if (\array_key_exists('StreetPrefix', $data)) {
-            $object->setStreetPrefix($data['StreetPrefix']);
+            $object->streetPrefix = $data['StreetPrefix'];
             unset($data['StreetPrefix']);
         }
         if (\array_key_exists('StreetName', $data)) {
-            $object->setStreetName($data['StreetName']);
+            $object->streetName = $data['StreetName'];
             unset($data['StreetName']);
         }
         if (\array_key_exists('StreetType', $data)) {
-            $object->setStreetType($data['StreetType']);
+            $object->streetType = $data['StreetType'];
             unset($data['StreetType']);
         }
         if (\array_key_exists('StreetSuffix', $data)) {
-            $object->setStreetSuffix($data['StreetSuffix']);
+            $object->streetSuffix = $data['StreetSuffix'];
             unset($data['StreetSuffix']);
         }
         if (\array_key_exists('BuildingName', $data)) {
-            $object->setBuildingName($data['BuildingName']);
+            $object->buildingName = $data['BuildingName'];
             unset($data['BuildingName']);
         }
         if (\array_key_exists('AddressExtendedInformation', $data)) {
@@ -70,35 +70,35 @@ class DeliveryLocationAddressArtifactFormatNormalizer implements DenormalizerInt
             foreach ($data['AddressExtendedInformation'] as $value) {
                 $values[] = $this->denormalizer->denormalize($value, \ShipStream\Ups\Api\Model\AddressArtifactFormatAddressExtendedInformation::class, 'json', $context);
             }
-            $object->setAddressExtendedInformation($values);
+            $object->addressExtendedInformation = $values;
             unset($data['AddressExtendedInformation']);
         }
         if (\array_key_exists('PoliticalDivision3', $data)) {
-            $object->setPoliticalDivision3($data['PoliticalDivision3']);
+            $object->politicalDivision3 = $data['PoliticalDivision3'];
             unset($data['PoliticalDivision3']);
         }
         if (\array_key_exists('PoliticalDivision2', $data)) {
-            $object->setPoliticalDivision2($data['PoliticalDivision2']);
+            $object->politicalDivision2 = $data['PoliticalDivision2'];
             unset($data['PoliticalDivision2']);
         }
         if (\array_key_exists('PoliticalDivision1', $data)) {
-            $object->setPoliticalDivision1($data['PoliticalDivision1']);
+            $object->politicalDivision1 = $data['PoliticalDivision1'];
             unset($data['PoliticalDivision1']);
         }
         if (\array_key_exists('CountryCode', $data)) {
-            $object->setCountryCode($data['CountryCode']);
+            $object->countryCode = $data['CountryCode'];
             unset($data['CountryCode']);
         }
         if (\array_key_exists('PostcodePrimaryLow', $data)) {
-            $object->setPostcodePrimaryLow($data['PostcodePrimaryLow']);
+            $object->postcodePrimaryLow = $data['PostcodePrimaryLow'];
             unset($data['PostcodePrimaryLow']);
         }
         if (\array_key_exists('PostcodeExtendedLow', $data)) {
-            $object->setPostcodeExtendedLow($data['PostcodeExtendedLow']);
+            $object->postcodeExtendedLow = $data['PostcodeExtendedLow'];
             unset($data['PostcodeExtendedLow']);
         }
         if (\array_key_exists('ResidentialAddressIndicator', $data)) {
-            $object->setResidentialAddressIndicator($data['ResidentialAddressIndicator']);
+            $object->residentialAddressIndicator = $data['ResidentialAddressIndicator'];
             unset($data['ResidentialAddressIndicator']);
         }
         foreach ($data as $key => $value_1) {
@@ -111,54 +111,55 @@ class DeliveryLocationAddressArtifactFormatNormalizer implements DenormalizerInt
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('consigneeName') && null !== $data->getConsigneeName()) {
-            $dataArray['ConsigneeName'] = $data->getConsigneeName();
+        if (array_key_exists('consigneeName', get_object_vars($data)) && null !== ($data->consigneeName ?? null)) {
+            $dataArray['ConsigneeName'] = $data->consigneeName;
         }
-        if ($data->isInitialized('streetNumberLow') && null !== $data->getStreetNumberLow()) {
-            $dataArray['StreetNumberLow'] = $data->getStreetNumberLow();
+        if (array_key_exists('streetNumberLow', get_object_vars($data)) && null !== ($data->streetNumberLow ?? null)) {
+            $dataArray['StreetNumberLow'] = $data->streetNumberLow;
         }
-        if ($data->isInitialized('streetPrefix') && null !== $data->getStreetPrefix()) {
-            $dataArray['StreetPrefix'] = $data->getStreetPrefix();
+        if (array_key_exists('streetPrefix', get_object_vars($data)) && null !== ($data->streetPrefix ?? null)) {
+            $dataArray['StreetPrefix'] = $data->streetPrefix;
         }
-        if ($data->isInitialized('streetName') && null !== $data->getStreetName()) {
-            $dataArray['StreetName'] = $data->getStreetName();
+        if (array_key_exists('streetName', get_object_vars($data)) && null !== ($data->streetName ?? null)) {
+            $dataArray['StreetName'] = $data->streetName;
         }
-        if ($data->isInitialized('streetType') && null !== $data->getStreetType()) {
-            $dataArray['StreetType'] = $data->getStreetType();
+        if (array_key_exists('streetType', get_object_vars($data)) && null !== ($data->streetType ?? null)) {
+            $dataArray['StreetType'] = $data->streetType;
         }
-        if ($data->isInitialized('streetSuffix') && null !== $data->getStreetSuffix()) {
-            $dataArray['StreetSuffix'] = $data->getStreetSuffix();
+        if (array_key_exists('streetSuffix', get_object_vars($data)) && null !== ($data->streetSuffix ?? null)) {
+            $dataArray['StreetSuffix'] = $data->streetSuffix;
         }
-        if ($data->isInitialized('buildingName') && null !== $data->getBuildingName()) {
-            $dataArray['BuildingName'] = $data->getBuildingName();
+        if (array_key_exists('buildingName', get_object_vars($data)) && null !== ($data->buildingName ?? null)) {
+            $dataArray['BuildingName'] = $data->buildingName;
         }
-        if ($data->isInitialized('addressExtendedInformation') && null !== $data->getAddressExtendedInformation()) {
+        if (array_key_exists('addressExtendedInformation', get_object_vars($data)) && null !== ($data->addressExtendedInformation ?? null)) {
             $values = [];
-            foreach ($data->getAddressExtendedInformation() as $value) {
-                $values[] = $this->normalizer->normalize($value, 'json', $context);
+            foreach ($data->addressExtendedInformation as $value) {
+                $normalized = $value === null ? null : $this->normalizer->normalize($value, 'json', $context);
+                $values[] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
             }
             $dataArray['AddressExtendedInformation'] = $values;
         }
-        if ($data->isInitialized('politicalDivision3') && null !== $data->getPoliticalDivision3()) {
-            $dataArray['PoliticalDivision3'] = $data->getPoliticalDivision3();
+        if (array_key_exists('politicalDivision3', get_object_vars($data)) && null !== ($data->politicalDivision3 ?? null)) {
+            $dataArray['PoliticalDivision3'] = $data->politicalDivision3;
         }
-        if ($data->isInitialized('politicalDivision2') && null !== $data->getPoliticalDivision2()) {
-            $dataArray['PoliticalDivision2'] = $data->getPoliticalDivision2();
+        if (array_key_exists('politicalDivision2', get_object_vars($data)) && null !== ($data->politicalDivision2 ?? null)) {
+            $dataArray['PoliticalDivision2'] = $data->politicalDivision2;
         }
-        if ($data->isInitialized('politicalDivision1') && null !== $data->getPoliticalDivision1()) {
-            $dataArray['PoliticalDivision1'] = $data->getPoliticalDivision1();
+        if (array_key_exists('politicalDivision1', get_object_vars($data)) && null !== ($data->politicalDivision1 ?? null)) {
+            $dataArray['PoliticalDivision1'] = $data->politicalDivision1;
         }
-        if ($data->isInitialized('countryCode') && null !== $data->getCountryCode()) {
-            $dataArray['CountryCode'] = $data->getCountryCode();
+        if (array_key_exists('countryCode', get_object_vars($data)) && null !== ($data->countryCode ?? null)) {
+            $dataArray['CountryCode'] = $data->countryCode;
         }
-        if ($data->isInitialized('postcodePrimaryLow') && null !== $data->getPostcodePrimaryLow()) {
-            $dataArray['PostcodePrimaryLow'] = $data->getPostcodePrimaryLow();
+        if (array_key_exists('postcodePrimaryLow', get_object_vars($data)) && null !== ($data->postcodePrimaryLow ?? null)) {
+            $dataArray['PostcodePrimaryLow'] = $data->postcodePrimaryLow;
         }
-        if ($data->isInitialized('postcodeExtendedLow') && null !== $data->getPostcodeExtendedLow()) {
-            $dataArray['PostcodeExtendedLow'] = $data->getPostcodeExtendedLow();
+        if (array_key_exists('postcodeExtendedLow', get_object_vars($data)) && null !== ($data->postcodeExtendedLow ?? null)) {
+            $dataArray['PostcodeExtendedLow'] = $data->postcodeExtendedLow;
         }
-        $dataArray['ResidentialAddressIndicator'] = $data->getResidentialAddressIndicator();
-        foreach ($data as $key => $value_1) {
+        $dataArray['ResidentialAddressIndicator'] = $data->residentialAddressIndicator;
+        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value_1;
             }

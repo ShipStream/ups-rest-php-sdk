@@ -2,22 +2,17 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class ManifestPackageReferenceNumber extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class ManifestPackageReferenceNumber implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Number tag.
      *
      * @var string
      */
-    protected $number;
+    public string $number;
     /**
      * Reference number type code for entire shipment, two-character alphanumeric.
      * The code specifies the Reference name.
@@ -26,13 +21,21 @@ class ManifestPackageReferenceNumber extends \ArrayObject
      *
      * @var string
      */
-    protected $code;
+    public string $code;
     /**
      * Customer supplied reference number, defined by the shipper and can contain any character string. Valid if the origin/destination pair is US/US or PR/PR.
      *
      * @var string
      */
-    protected $value;
+    public string $value;
+    public function definedProperties(): array
+    {
+        return ['number' => 'Number', 'code' => 'Code', 'value' => 'Value'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Number tag.
      *
@@ -51,7 +54,6 @@ class ManifestPackageReferenceNumber extends \ArrayObject
      */
     public function setNumber(string $number): self
     {
-        $this->initialized['number'] = true;
         $this->number = $number;
         return $this;
     }
@@ -68,18 +70,17 @@ class ManifestPackageReferenceNumber extends \ArrayObject
         return $this->code;
     }
     /**
-    * Reference number type code for entire shipment, two-character alphanumeric. 
-    The code specifies the Reference name. 
-    Valid if the origin/destination pair is US/US or PR/PR.
-    For additional information, refer to the Reference Codes table in the Appendix.
-    *
-    * @param string $code
-    *
-    * @return self
-    */
+     * Reference number type code for entire shipment, two-character alphanumeric.
+     * The code specifies the Reference name.
+     * Valid if the origin/destination pair is US/US or PR/PR.
+     * For additional information, refer to the Reference Codes table in the Appendix.
+     *
+     * @param string $code
+     *
+     * @return self
+     */
     public function setCode(string $code): self
     {
-        $this->initialized['code'] = true;
         $this->code = $code;
         return $this;
     }
@@ -101,7 +102,6 @@ class ManifestPackageReferenceNumber extends \ArrayObject
      */
     public function setValue(string $value): self
     {
-        $this->initialized['value'] = true;
         $this->value = $value;
         return $this;
     }

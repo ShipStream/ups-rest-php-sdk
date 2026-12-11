@@ -2,28 +2,31 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class AlternateRatesResponseFreightDensityRate extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class AlternateRatesResponseFreightDensityRate implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Density is returned if the Shipper is eligible for Density based rate.
      *
      * @var string
      */
-    protected $density;
+    public string $density;
     /**
      * TotalCubic feet is returned if the Shipper is eligible for Density based rate.
      *
      * @var string
      */
-    protected $totalCubicFeet;
+    public string $totalCubicFeet;
+    public function definedProperties(): array
+    {
+        return ['density' => 'Density', 'totalCubicFeet' => 'TotalCubicFeet'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Density is returned if the Shipper is eligible for Density based rate.
      *
@@ -42,7 +45,6 @@ class AlternateRatesResponseFreightDensityRate extends \ArrayObject
      */
     public function setDensity(string $density): self
     {
-        $this->initialized['density'] = true;
         $this->density = $density;
         return $this;
     }
@@ -64,7 +66,6 @@ class AlternateRatesResponseFreightDensityRate extends \ArrayObject
      */
     public function setTotalCubicFeet(string $totalCubicFeet): self
     {
-        $this->initialized['totalCubicFeet'] = true;
         $this->totalCubicFeet = $totalCubicFeet;
         return $this;
     }

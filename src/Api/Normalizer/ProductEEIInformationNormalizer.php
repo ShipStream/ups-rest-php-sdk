@@ -27,26 +27,26 @@ class ProductEEIInformationNormalizer implements DenormalizerInterface, Normaliz
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\ProductEEIInformation();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\ProductEEIInformation();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('ExportInformation', $data)) {
-            $object->setExportInformation($data['ExportInformation']);
+            $object->exportInformation = $data['ExportInformation'];
             unset($data['ExportInformation']);
         }
         if (\array_key_exists('License', $data)) {
-            $object->setLicense($this->denormalizer->denormalize($data['License'], \ShipStream\Ups\Api\Model\EEIInformationLicense::class, 'json', $context));
+            $object->license = $this->denormalizer->denormalize($data['License'], \ShipStream\Ups\Api\Model\EEIInformationLicense::class, 'json', $context);
             unset($data['License']);
         }
         if (\array_key_exists('DDTCInformation', $data)) {
-            $object->setDDTCInformation($this->denormalizer->denormalize($data['DDTCInformation'], \ShipStream\Ups\Api\Model\EEIInformationDDTCInformation::class, 'json', $context));
+            $object->dDTCInformation = $this->denormalizer->denormalize($data['DDTCInformation'], \ShipStream\Ups\Api\Model\EEIInformationDDTCInformation::class, 'json', $context);
             unset($data['DDTCInformation']);
         }
         foreach ($data as $key => $value) {
@@ -59,16 +59,18 @@ class ProductEEIInformationNormalizer implements DenormalizerInterface, Normaliz
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('exportInformation') && null !== $data->getExportInformation()) {
-            $dataArray['ExportInformation'] = $data->getExportInformation();
+        if (array_key_exists('exportInformation', get_object_vars($data)) && null !== ($data->exportInformation ?? null)) {
+            $dataArray['ExportInformation'] = $data->exportInformation;
         }
-        if ($data->isInitialized('license') && null !== $data->getLicense()) {
-            $dataArray['License'] = $this->normalizer->normalize($data->getLicense(), 'json', $context);
+        if (array_key_exists('license', get_object_vars($data)) && null !== ($data->license ?? null)) {
+            $normalized = $this->normalizer->normalize($data->license, 'json', $context);
+            $dataArray['License'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
         }
-        if ($data->isInitialized('dDTCInformation') && null !== $data->getDDTCInformation()) {
-            $dataArray['DDTCInformation'] = $this->normalizer->normalize($data->getDDTCInformation(), 'json', $context);
+        if (array_key_exists('dDTCInformation', get_object_vars($data)) && null !== ($data->dDTCInformation ?? null)) {
+            $normalized_1 = $this->normalizer->normalize($data->dDTCInformation, 'json', $context);
+            $dataArray['DDTCInformation'] = \is_iterable($normalized_1) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

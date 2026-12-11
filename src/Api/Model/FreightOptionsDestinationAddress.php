@@ -2,22 +2,17 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class FreightOptionsDestinationAddress extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class FreightOptionsDestinationAddress implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * The city of pickup address if available.  It is required for non-postal country Ireland (IE).
      *
      * @var string
      */
-    protected $city;
+    public string $city;
     /**
      * 1. It means district code for Hong Kong (HK)
      * 2. It means county for Ireland (IE)
@@ -25,20 +20,28 @@ class FreightOptionsDestinationAddress extends \ArrayObject
      *
      * @var string
      */
-    protected $stateProvince;
+    public string $stateProvince;
     /**
      * Postal Code for postal countries.  It does not apply to non-postal countries such as IE and HK
      *
      * @var string
      */
-    protected $postalCode;
+    public string $postalCode;
     /**
      * The pickup country or territory code as defined by ISO-3166.
      * Refer to Country or Territory Codes in the Appendix for valid values.  Upper-case two-letter string.
      *
      * @var string
      */
-    protected $countryCode;
+    public string $countryCode;
+    public function definedProperties(): array
+    {
+        return ['city' => 'City', 'stateProvince' => 'StateProvince', 'postalCode' => 'PostalCode', 'countryCode' => 'CountryCode'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * The city of pickup address if available.  It is required for non-postal country Ireland (IE).
      *
@@ -57,7 +60,6 @@ class FreightOptionsDestinationAddress extends \ArrayObject
      */
     public function setCity(string $city): self
     {
-        $this->initialized['city'] = true;
         $this->city = $city;
         return $this;
     }
@@ -73,17 +75,16 @@ class FreightOptionsDestinationAddress extends \ArrayObject
         return $this->stateProvince;
     }
     /**
-    * 1. It means district code for Hong Kong (HK)
-    2. It means county for Ireland (IE)
-    3. It means state or province for all the postal countries  It is required for non-postal countries including HK and IE.
-    *
-    * @param string $stateProvince
-    *
-    * @return self
-    */
+     * 1. It means district code for Hong Kong (HK)
+     * 2. It means county for Ireland (IE)
+     * 3. It means state or province for all the postal countries  It is required for non-postal countries including HK and IE.
+     *
+     * @param string $stateProvince
+     *
+     * @return self
+     */
     public function setStateProvince(string $stateProvince): self
     {
-        $this->initialized['stateProvince'] = true;
         $this->stateProvince = $stateProvince;
         return $this;
     }
@@ -105,7 +106,6 @@ class FreightOptionsDestinationAddress extends \ArrayObject
      */
     public function setPostalCode(string $postalCode): self
     {
-        $this->initialized['postalCode'] = true;
         $this->postalCode = $postalCode;
         return $this;
     }
@@ -120,16 +120,15 @@ class FreightOptionsDestinationAddress extends \ArrayObject
         return $this->countryCode;
     }
     /**
-    * The pickup country or territory code as defined by ISO-3166. 
-    Refer to Country or Territory Codes in the Appendix for valid values.  Upper-case two-letter string.
-    *
-    * @param string $countryCode
-    *
-    * @return self
-    */
+     * The pickup country or territory code as defined by ISO-3166.
+     * Refer to Country or Territory Codes in the Appendix for valid values.  Upper-case two-letter string.
+     *
+     * @param string $countryCode
+     *
+     * @return self
+     */
     public function setCountryCode(string $countryCode): self
     {
-        $this->initialized['countryCode'] = true;
         $this->countryCode = $countryCode;
         return $this;
     }

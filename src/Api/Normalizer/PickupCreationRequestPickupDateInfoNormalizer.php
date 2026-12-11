@@ -27,26 +27,26 @@ class PickupCreationRequestPickupDateInfoNormalizer implements DenormalizerInter
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\PickupCreationRequestPickupDateInfo();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\PickupCreationRequestPickupDateInfo();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('CloseTime', $data)) {
-            $object->setCloseTime($data['CloseTime']);
+            $object->closeTime = $data['CloseTime'];
             unset($data['CloseTime']);
         }
         if (\array_key_exists('ReadyTime', $data)) {
-            $object->setReadyTime($data['ReadyTime']);
+            $object->readyTime = $data['ReadyTime'];
             unset($data['ReadyTime']);
         }
         if (\array_key_exists('PickupDate', $data)) {
-            $object->setPickupDate($data['PickupDate']);
+            $object->pickupDate = $data['PickupDate'];
             unset($data['PickupDate']);
         }
         foreach ($data as $key => $value) {
@@ -59,10 +59,10 @@ class PickupCreationRequestPickupDateInfoNormalizer implements DenormalizerInter
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['CloseTime'] = $data->getCloseTime();
-        $dataArray['ReadyTime'] = $data->getReadyTime();
-        $dataArray['PickupDate'] = $data->getPickupDate();
-        foreach ($data as $key => $value) {
+        $dataArray['CloseTime'] = $data->closeTime;
+        $dataArray['ReadyTime'] = $data->readyTime;
+        $dataArray['PickupDate'] = $data->pickupDate;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

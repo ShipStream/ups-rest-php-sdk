@@ -27,22 +27,22 @@ class GenericActivityNormalizer implements DenormalizerInterface, NormalizerInte
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\GenericActivity();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\GenericActivity();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('Date', $data)) {
-            $object->setDate($data['Date']);
+            $object->date = $data['Date'];
             unset($data['Date']);
         }
         if (\array_key_exists('Time', $data)) {
-            $object->setTime($data['Time']);
+            $object->time = $data['Time'];
             unset($data['Time']);
         }
         foreach ($data as $key => $value) {
@@ -55,13 +55,13 @@ class GenericActivityNormalizer implements DenormalizerInterface, NormalizerInte
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('date') && null !== $data->getDate()) {
-            $dataArray['Date'] = $data->getDate();
+        if (array_key_exists('date', get_object_vars($data)) && null !== ($data->date ?? null)) {
+            $dataArray['Date'] = $data->date;
         }
-        if ($data->isInitialized('time') && null !== $data->getTime()) {
-            $dataArray['Time'] = $data->getTime();
+        if (array_key_exists('time', get_object_vars($data)) && null !== ($data->time ?? null)) {
+            $dataArray['Time'] = $data->time;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

@@ -27,58 +27,58 @@ class FreightPickupRequestNormalizer implements DenormalizerInterface, Normalize
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\FreightPickupRequest();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\FreightPickupRequest();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('Request', $data)) {
-            $object->setRequest($this->denormalizer->denormalize($data['Request'], \ShipStream\Ups\Api\Model\FreightPickupRequestRequest::class, 'json', $context));
+            $object->request = $this->denormalizer->denormalize($data['Request'], \ShipStream\Ups\Api\Model\FreightPickupRequestRequest::class, 'json', $context);
             unset($data['Request']);
         }
         if (\array_key_exists('PickupRequestConfirmationNumber', $data)) {
-            $object->setPickupRequestConfirmationNumber($data['PickupRequestConfirmationNumber']);
+            $object->pickupRequestConfirmationNumber = $data['PickupRequestConfirmationNumber'];
             unset($data['PickupRequestConfirmationNumber']);
         }
         if (\array_key_exists('DestinationPostalCode', $data)) {
-            $object->setDestinationPostalCode($data['DestinationPostalCode']);
+            $object->destinationPostalCode = $data['DestinationPostalCode'];
             unset($data['DestinationPostalCode']);
         }
         if (\array_key_exists('DestinationCountryCode', $data)) {
-            $object->setDestinationCountryCode($data['DestinationCountryCode']);
+            $object->destinationCountryCode = $data['DestinationCountryCode'];
             unset($data['DestinationCountryCode']);
         }
         if (\array_key_exists('Requester', $data)) {
-            $object->setRequester($this->denormalizer->denormalize($data['Requester'], \ShipStream\Ups\Api\Model\FreightPickupRequestRequester::class, 'json', $context));
+            $object->requester = $this->denormalizer->denormalize($data['Requester'], \ShipStream\Ups\Api\Model\FreightPickupRequestRequester::class, 'json', $context);
             unset($data['Requester']);
         }
         if (\array_key_exists('ShipFrom', $data)) {
-            $object->setShipFrom($this->denormalizer->denormalize($data['ShipFrom'], \ShipStream\Ups\Api\Model\FreightPickupRequestShipFrom::class, 'json', $context));
+            $object->shipFrom = $this->denormalizer->denormalize($data['ShipFrom'], \ShipStream\Ups\Api\Model\FreightPickupRequestShipFrom::class, 'json', $context);
             unset($data['ShipFrom']);
         }
         if (\array_key_exists('ShipTo', $data)) {
-            $object->setShipTo($this->denormalizer->denormalize($data['ShipTo'], \ShipStream\Ups\Api\Model\FreightPickupRequestShipTo::class, 'json', $context));
+            $object->shipTo = $this->denormalizer->denormalize($data['ShipTo'], \ShipStream\Ups\Api\Model\FreightPickupRequestShipTo::class, 'json', $context);
             unset($data['ShipTo']);
         }
         if (\array_key_exists('PickupDate', $data)) {
-            $object->setPickupDate($data['PickupDate']);
+            $object->pickupDate = $data['PickupDate'];
             unset($data['PickupDate']);
         }
         if (\array_key_exists('EarliestTimeReady', $data)) {
-            $object->setEarliestTimeReady($data['EarliestTimeReady']);
+            $object->earliestTimeReady = $data['EarliestTimeReady'];
             unset($data['EarliestTimeReady']);
         }
         if (\array_key_exists('LatestTimeReady', $data)) {
-            $object->setLatestTimeReady($data['LatestTimeReady']);
+            $object->latestTimeReady = $data['LatestTimeReady'];
             unset($data['LatestTimeReady']);
         }
         if (\array_key_exists('ShipmentServiceOptions', $data)) {
-            $object->setShipmentServiceOptions($this->denormalizer->denormalize($data['ShipmentServiceOptions'], \ShipStream\Ups\Api\Model\FreightPickupRequestShipmentServiceOptions::class, 'json', $context));
+            $object->shipmentServiceOptions = $this->denormalizer->denormalize($data['ShipmentServiceOptions'], \ShipStream\Ups\Api\Model\FreightPickupRequestShipmentServiceOptions::class, 'json', $context);
             unset($data['ShipmentServiceOptions']);
         }
         if (\array_key_exists('ShipmentDetail', $data)) {
@@ -86,35 +86,35 @@ class FreightPickupRequestNormalizer implements DenormalizerInterface, Normalize
             foreach ($data['ShipmentDetail'] as $value) {
                 $values[] = $this->denormalizer->denormalize($value, \ShipStream\Ups\Api\Model\FreightPickupRequestShipmentDetail::class, 'json', $context);
             }
-            $object->setShipmentDetail($values);
+            $object->shipmentDetail = $values;
             unset($data['ShipmentDetail']);
         }
         if (\array_key_exists('ExistingShipmentID', $data)) {
-            $object->setExistingShipmentID($this->denormalizer->denormalize($data['ExistingShipmentID'], \ShipStream\Ups\Api\Model\FreightPickupRequestExistingShipmentID::class, 'json', $context));
+            $object->existingShipmentID = $this->denormalizer->denormalize($data['ExistingShipmentID'], \ShipStream\Ups\Api\Model\FreightPickupRequestExistingShipmentID::class, 'json', $context);
             unset($data['ExistingShipmentID']);
         }
         if (\array_key_exists('POM', $data)) {
-            $object->setPOM($this->denormalizer->denormalize($data['POM'], \ShipStream\Ups\Api\Model\FreightPickupRequestPOM::class, 'json', $context));
+            $object->pOM = $this->denormalizer->denormalize($data['POM'], \ShipStream\Ups\Api\Model\FreightPickupRequestPOM::class, 'json', $context);
             unset($data['POM']);
         }
         if (\array_key_exists('PickupInstructions', $data)) {
-            $object->setPickupInstructions($data['PickupInstructions']);
+            $object->pickupInstructions = $data['PickupInstructions'];
             unset($data['PickupInstructions']);
         }
         if (\array_key_exists('AdditionalComments', $data)) {
-            $object->setAdditionalComments($data['AdditionalComments']);
+            $object->additionalComments = $data['AdditionalComments'];
             unset($data['AdditionalComments']);
         }
         if (\array_key_exists('HandlingInstructions', $data)) {
-            $object->setHandlingInstructions($data['HandlingInstructions']);
+            $object->handlingInstructions = $data['HandlingInstructions'];
             unset($data['HandlingInstructions']);
         }
         if (\array_key_exists('SpecialInstructions', $data)) {
-            $object->setSpecialInstructions($data['SpecialInstructions']);
+            $object->specialInstructions = $data['SpecialInstructions'];
             unset($data['SpecialInstructions']);
         }
         if (\array_key_exists('DeliveryInstructions', $data)) {
-            $object->setDeliveryInstructions($data['DeliveryInstructions']);
+            $object->deliveryInstructions = $data['DeliveryInstructions'];
             unset($data['DeliveryInstructions']);
         }
         foreach ($data as $key => $value_1) {
@@ -127,54 +127,62 @@ class FreightPickupRequestNormalizer implements DenormalizerInterface, Normalize
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['Request'] = $this->normalizer->normalize($data->getRequest(), 'json', $context);
-        if ($data->isInitialized('pickupRequestConfirmationNumber') && null !== $data->getPickupRequestConfirmationNumber()) {
-            $dataArray['PickupRequestConfirmationNumber'] = $data->getPickupRequestConfirmationNumber();
+        $normalized = $data->request === null ? null : $this->normalizer->normalize($data->request, 'json', $context);
+        $dataArray['Request'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
+        if (array_key_exists('pickupRequestConfirmationNumber', get_object_vars($data)) && null !== ($data->pickupRequestConfirmationNumber ?? null)) {
+            $dataArray['PickupRequestConfirmationNumber'] = $data->pickupRequestConfirmationNumber;
         }
-        if ($data->isInitialized('destinationPostalCode') && null !== $data->getDestinationPostalCode()) {
-            $dataArray['DestinationPostalCode'] = $data->getDestinationPostalCode();
+        if (array_key_exists('destinationPostalCode', get_object_vars($data)) && null !== ($data->destinationPostalCode ?? null)) {
+            $dataArray['DestinationPostalCode'] = $data->destinationPostalCode;
         }
-        $dataArray['DestinationCountryCode'] = $data->getDestinationCountryCode();
-        $dataArray['Requester'] = $this->normalizer->normalize($data->getRequester(), 'json', $context);
-        $dataArray['ShipFrom'] = $this->normalizer->normalize($data->getShipFrom(), 'json', $context);
-        if ($data->isInitialized('shipTo') && null !== $data->getShipTo()) {
-            $dataArray['ShipTo'] = $this->normalizer->normalize($data->getShipTo(), 'json', $context);
+        $dataArray['DestinationCountryCode'] = $data->destinationCountryCode;
+        $normalized_1 = $data->requester === null ? null : $this->normalizer->normalize($data->requester, 'json', $context);
+        $dataArray['Requester'] = \is_iterable($normalized_1) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
+        $normalized_2 = $data->shipFrom === null ? null : $this->normalizer->normalize($data->shipFrom, 'json', $context);
+        $dataArray['ShipFrom'] = \is_iterable($normalized_2) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_2) : $normalized_2;
+        if (array_key_exists('shipTo', get_object_vars($data)) && null !== ($data->shipTo ?? null)) {
+            $normalized_3 = $this->normalizer->normalize($data->shipTo, 'json', $context);
+            $dataArray['ShipTo'] = \is_iterable($normalized_3) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_3) : $normalized_3;
         }
-        $dataArray['PickupDate'] = $data->getPickupDate();
-        $dataArray['EarliestTimeReady'] = $data->getEarliestTimeReady();
-        $dataArray['LatestTimeReady'] = $data->getLatestTimeReady();
-        if ($data->isInitialized('shipmentServiceOptions') && null !== $data->getShipmentServiceOptions()) {
-            $dataArray['ShipmentServiceOptions'] = $this->normalizer->normalize($data->getShipmentServiceOptions(), 'json', $context);
+        $dataArray['PickupDate'] = $data->pickupDate;
+        $dataArray['EarliestTimeReady'] = $data->earliestTimeReady;
+        $dataArray['LatestTimeReady'] = $data->latestTimeReady;
+        if (array_key_exists('shipmentServiceOptions', get_object_vars($data)) && null !== ($data->shipmentServiceOptions ?? null)) {
+            $normalized_4 = $this->normalizer->normalize($data->shipmentServiceOptions, 'json', $context);
+            $dataArray['ShipmentServiceOptions'] = \is_iterable($normalized_4) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_4) : $normalized_4;
         }
-        if ($data->isInitialized('shipmentDetail') && null !== $data->getShipmentDetail()) {
+        if (array_key_exists('shipmentDetail', get_object_vars($data)) && null !== ($data->shipmentDetail ?? null)) {
             $values = [];
-            foreach ($data->getShipmentDetail() as $value) {
-                $values[] = $this->normalizer->normalize($value, 'json', $context);
+            foreach ($data->shipmentDetail as $value) {
+                $normalized_5 = $value === null ? null : $this->normalizer->normalize($value, 'json', $context);
+                $values[] = \is_iterable($normalized_5) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_5) : $normalized_5;
             }
             $dataArray['ShipmentDetail'] = $values;
         }
-        if ($data->isInitialized('existingShipmentID') && null !== $data->getExistingShipmentID()) {
-            $dataArray['ExistingShipmentID'] = $this->normalizer->normalize($data->getExistingShipmentID(), 'json', $context);
+        if (array_key_exists('existingShipmentID', get_object_vars($data)) && null !== ($data->existingShipmentID ?? null)) {
+            $normalized_6 = $this->normalizer->normalize($data->existingShipmentID, 'json', $context);
+            $dataArray['ExistingShipmentID'] = \is_iterable($normalized_6) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_6) : $normalized_6;
         }
-        if ($data->isInitialized('pOM') && null !== $data->getPOM()) {
-            $dataArray['POM'] = $this->normalizer->normalize($data->getPOM(), 'json', $context);
+        if (array_key_exists('pOM', get_object_vars($data)) && null !== ($data->pOM ?? null)) {
+            $normalized_7 = $this->normalizer->normalize($data->pOM, 'json', $context);
+            $dataArray['POM'] = \is_iterable($normalized_7) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_7) : $normalized_7;
         }
-        if ($data->isInitialized('pickupInstructions') && null !== $data->getPickupInstructions()) {
-            $dataArray['PickupInstructions'] = $data->getPickupInstructions();
+        if (array_key_exists('pickupInstructions', get_object_vars($data)) && null !== ($data->pickupInstructions ?? null)) {
+            $dataArray['PickupInstructions'] = $data->pickupInstructions;
         }
-        if ($data->isInitialized('additionalComments') && null !== $data->getAdditionalComments()) {
-            $dataArray['AdditionalComments'] = $data->getAdditionalComments();
+        if (array_key_exists('additionalComments', get_object_vars($data)) && null !== ($data->additionalComments ?? null)) {
+            $dataArray['AdditionalComments'] = $data->additionalComments;
         }
-        if ($data->isInitialized('handlingInstructions') && null !== $data->getHandlingInstructions()) {
-            $dataArray['HandlingInstructions'] = $data->getHandlingInstructions();
+        if (array_key_exists('handlingInstructions', get_object_vars($data)) && null !== ($data->handlingInstructions ?? null)) {
+            $dataArray['HandlingInstructions'] = $data->handlingInstructions;
         }
-        if ($data->isInitialized('specialInstructions') && null !== $data->getSpecialInstructions()) {
-            $dataArray['SpecialInstructions'] = $data->getSpecialInstructions();
+        if (array_key_exists('specialInstructions', get_object_vars($data)) && null !== ($data->specialInstructions ?? null)) {
+            $dataArray['SpecialInstructions'] = $data->specialInstructions;
         }
-        if ($data->isInitialized('deliveryInstructions') && null !== $data->getDeliveryInstructions()) {
-            $dataArray['DeliveryInstructions'] = $data->getDeliveryInstructions();
+        if (array_key_exists('deliveryInstructions', get_object_vars($data)) && null !== ($data->deliveryInstructions ?? null)) {
+            $dataArray['DeliveryInstructions'] = $data->deliveryInstructions;
         }
-        foreach ($data as $key => $value_1) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value_1;
             }

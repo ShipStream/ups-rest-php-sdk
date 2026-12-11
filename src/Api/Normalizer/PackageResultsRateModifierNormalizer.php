@@ -27,26 +27,26 @@ class PackageResultsRateModifierNormalizer implements DenormalizerInterface, Nor
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\PackageResultsRateModifier();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\PackageResultsRateModifier();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('ModifierType', $data)) {
-            $object->setModifierType($data['ModifierType']);
+            $object->modifierType = $data['ModifierType'];
             unset($data['ModifierType']);
         }
         if (\array_key_exists('ModifierDesc', $data)) {
-            $object->setModifierDesc($data['ModifierDesc']);
+            $object->modifierDesc = $data['ModifierDesc'];
             unset($data['ModifierDesc']);
         }
         if (\array_key_exists('Amount', $data)) {
-            $object->setAmount($data['Amount']);
+            $object->amount = $data['Amount'];
             unset($data['Amount']);
         }
         foreach ($data as $key => $value) {
@@ -59,10 +59,10 @@ class PackageResultsRateModifierNormalizer implements DenormalizerInterface, Nor
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['ModifierType'] = $data->getModifierType();
-        $dataArray['ModifierDesc'] = $data->getModifierDesc();
-        $dataArray['Amount'] = $data->getAmount();
-        foreach ($data as $key => $value) {
+        $dataArray['ModifierType'] = $data->modifierType;
+        $dataArray['ModifierDesc'] = $data->modifierDesc;
+        $dataArray['Amount'] = $data->amount;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

@@ -27,58 +27,58 @@ class ShipmentCommodityNormalizer implements DenormalizerInterface, NormalizerIn
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\ShipmentCommodity();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\ShipmentCommodity();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('CommodityID', $data)) {
-            $object->setCommodityID($data['CommodityID']);
+            $object->commodityID = $data['CommodityID'];
             unset($data['CommodityID']);
         }
         if (\array_key_exists('Description', $data)) {
-            $object->setDescription($data['Description']);
+            $object->description = $data['Description'];
             unset($data['Description']);
         }
         if (\array_key_exists('Weight', $data)) {
-            $object->setWeight($data['Weight']);
+            $object->weight = $data['Weight'];
             unset($data['Weight']);
         }
         if (\array_key_exists('Dimensions', $data)) {
-            $object->setDimensions($this->denormalizer->denormalize($data['Dimensions'], \ShipStream\Ups\Api\Model\FreightShipCommodityDimensions::class, 'json', $context));
+            $object->dimensions = $this->denormalizer->denormalize($data['Dimensions'], \ShipStream\Ups\Api\Model\FreightShipCommodityDimensions::class, 'json', $context);
             unset($data['Dimensions']);
         }
         if (\array_key_exists('NumberOfPieces', $data)) {
-            $object->setNumberOfPieces($data['NumberOfPieces']);
+            $object->numberOfPieces = $data['NumberOfPieces'];
             unset($data['NumberOfPieces']);
         }
         if (\array_key_exists('PackagingType', $data)) {
-            $object->setPackagingType($this->denormalizer->denormalize($data['PackagingType'], \ShipStream\Ups\Api\Model\CommodityPackagingType::class, 'json', $context));
+            $object->packagingType = $this->denormalizer->denormalize($data['PackagingType'], \ShipStream\Ups\Api\Model\CommodityPackagingType::class, 'json', $context);
             unset($data['PackagingType']);
         }
         if (\array_key_exists('DangerousGoodsIndicator', $data)) {
-            $object->setDangerousGoodsIndicator($data['DangerousGoodsIndicator']);
+            $object->dangerousGoodsIndicator = $data['DangerousGoodsIndicator'];
             unset($data['DangerousGoodsIndicator']);
         }
         if (\array_key_exists('CommodityValue', $data)) {
-            $object->setCommodityValue($data['CommodityValue']);
+            $object->commodityValue = $data['CommodityValue'];
             unset($data['CommodityValue']);
         }
         if (\array_key_exists('FreightClass', $data)) {
-            $object->setFreightClass($data['FreightClass']);
+            $object->freightClass = $data['FreightClass'];
             unset($data['FreightClass']);
         }
         if (\array_key_exists('NMFCCommodityCode', $data)) {
-            $object->setNMFCCommodityCode($data['NMFCCommodityCode']);
+            $object->nMFCCommodityCode = $data['NMFCCommodityCode'];
             unset($data['NMFCCommodityCode']);
         }
         if (\array_key_exists('NMFCCommodity', $data)) {
-            $object->setNMFCCommodity($this->denormalizer->denormalize($data['NMFCCommodity'], \ShipStream\Ups\Api\Model\CommodityNMFCCommodity::class, 'json', $context));
+            $object->nMFCCommodity = $this->denormalizer->denormalize($data['NMFCCommodity'], \ShipStream\Ups\Api\Model\CommodityNMFCCommodity::class, 'json', $context);
             unset($data['NMFCCommodity']);
         }
         foreach ($data as $key => $value) {
@@ -91,38 +91,41 @@ class ShipmentCommodityNormalizer implements DenormalizerInterface, NormalizerIn
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('commodityID') && null !== $data->getCommodityID()) {
-            $dataArray['CommodityID'] = $data->getCommodityID();
+        if (array_key_exists('commodityID', get_object_vars($data)) && null !== ($data->commodityID ?? null)) {
+            $dataArray['CommodityID'] = $data->commodityID;
         }
-        if ($data->isInitialized('description') && null !== $data->getDescription()) {
-            $dataArray['Description'] = $data->getDescription();
+        if (array_key_exists('description', get_object_vars($data)) && null !== ($data->description ?? null)) {
+            $dataArray['Description'] = $data->description;
         }
-        if ($data->isInitialized('weight') && null !== $data->getWeight()) {
-            $dataArray['Weight'] = $data->getWeight();
+        if (array_key_exists('weight', get_object_vars($data)) && null !== ($data->weight ?? null)) {
+            $dataArray['Weight'] = $data->weight;
         }
-        if ($data->isInitialized('dimensions') && null !== $data->getDimensions()) {
-            $dataArray['Dimensions'] = $this->normalizer->normalize($data->getDimensions(), 'json', $context);
+        if (array_key_exists('dimensions', get_object_vars($data)) && null !== ($data->dimensions ?? null)) {
+            $normalized = $this->normalizer->normalize($data->dimensions, 'json', $context);
+            $dataArray['Dimensions'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
         }
-        if ($data->isInitialized('numberOfPieces') && null !== $data->getNumberOfPieces()) {
-            $dataArray['NumberOfPieces'] = $data->getNumberOfPieces();
+        if (array_key_exists('numberOfPieces', get_object_vars($data)) && null !== ($data->numberOfPieces ?? null)) {
+            $dataArray['NumberOfPieces'] = $data->numberOfPieces;
         }
-        if ($data->isInitialized('packagingType') && null !== $data->getPackagingType()) {
-            $dataArray['PackagingType'] = $this->normalizer->normalize($data->getPackagingType(), 'json', $context);
+        if (array_key_exists('packagingType', get_object_vars($data)) && null !== ($data->packagingType ?? null)) {
+            $normalized_1 = $this->normalizer->normalize($data->packagingType, 'json', $context);
+            $dataArray['PackagingType'] = \is_iterable($normalized_1) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
-        if ($data->isInitialized('dangerousGoodsIndicator') && null !== $data->getDangerousGoodsIndicator()) {
-            $dataArray['DangerousGoodsIndicator'] = $data->getDangerousGoodsIndicator();
+        if (array_key_exists('dangerousGoodsIndicator', get_object_vars($data)) && null !== ($data->dangerousGoodsIndicator ?? null)) {
+            $dataArray['DangerousGoodsIndicator'] = $data->dangerousGoodsIndicator;
         }
-        if ($data->isInitialized('commodityValue') && null !== $data->getCommodityValue()) {
-            $dataArray['CommodityValue'] = $data->getCommodityValue();
+        if (array_key_exists('commodityValue', get_object_vars($data)) && null !== ($data->commodityValue ?? null)) {
+            $dataArray['CommodityValue'] = $data->commodityValue;
         }
-        $dataArray['FreightClass'] = $data->getFreightClass();
-        if ($data->isInitialized('nMFCCommodityCode') && null !== $data->getNMFCCommodityCode()) {
-            $dataArray['NMFCCommodityCode'] = $data->getNMFCCommodityCode();
+        $dataArray['FreightClass'] = $data->freightClass;
+        if (array_key_exists('nMFCCommodityCode', get_object_vars($data)) && null !== ($data->nMFCCommodityCode ?? null)) {
+            $dataArray['NMFCCommodityCode'] = $data->nMFCCommodityCode;
         }
-        if ($data->isInitialized('nMFCCommodity') && null !== $data->getNMFCCommodity()) {
-            $dataArray['NMFCCommodity'] = $this->normalizer->normalize($data->getNMFCCommodity(), 'json', $context);
+        if (array_key_exists('nMFCCommodity', get_object_vars($data)) && null !== ($data->nMFCCommodity ?? null)) {
+            $normalized_2 = $this->normalizer->normalize($data->nMFCCommodity, 'json', $context);
+            $dataArray['NMFCCommodity'] = \is_iterable($normalized_2) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_2) : $normalized_2;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

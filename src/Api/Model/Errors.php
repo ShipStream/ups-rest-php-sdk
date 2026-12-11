@@ -2,46 +2,49 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class Errors extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class Errors implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Error Code
      *
      * @var string
      */
-    protected $code;
+    public string $code;
     /**
      * Description of the error.
      *
      * @var string
      */
-    protected $description;
+    public string $description;
     /**
      * Consumer tailored error message.
      *
      * @var string
      */
-    protected $message;
+    public string $message;
     /**
      * The value that caused the error.
      *
      * @var string
      */
-    protected $value;
+    public string $value;
     /**
      * The path to the field causing the error, as returned from the backend services.
      *
      * @var string
      */
-    protected $field;
+    public string $field;
+    public function definedProperties(): array
+    {
+        return ['code' => 'code', 'description' => 'description', 'message' => 'message', 'value' => 'value', 'field' => 'field'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Error Code
      *
@@ -60,7 +63,6 @@ class Errors extends \ArrayObject
      */
     public function setCode(string $code): self
     {
-        $this->initialized['code'] = true;
         $this->code = $code;
         return $this;
     }
@@ -82,7 +84,6 @@ class Errors extends \ArrayObject
      */
     public function setDescription(string $description): self
     {
-        $this->initialized['description'] = true;
         $this->description = $description;
         return $this;
     }
@@ -104,7 +105,6 @@ class Errors extends \ArrayObject
      */
     public function setMessage(string $message): self
     {
-        $this->initialized['message'] = true;
         $this->message = $message;
         return $this;
     }
@@ -126,7 +126,6 @@ class Errors extends \ArrayObject
      */
     public function setValue(string $value): self
     {
-        $this->initialized['value'] = true;
         $this->value = $value;
         return $this;
     }
@@ -148,7 +147,6 @@ class Errors extends \ArrayObject
      */
     public function setField(string $field): self
     {
-        $this->initialized['field'] = true;
         $this->field = $field;
         return $this;
     }

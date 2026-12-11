@@ -2,28 +2,31 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class ShipmentPromotionalDiscountInformation extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class ShipmentPromotionalDiscountInformation implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Promotion Code. A discount that is applied to the user.  Required if PromotionalDiscountInformation container is present.
      *
      * @var string
      */
-    protected $promoCode;
+    public string $promoCode;
     /**
      * Promotion Alias code  Required if PromotionalDiscountInformation container is present.
      *
      * @var string
      */
-    protected $promoAliasCode;
+    public string $promoAliasCode;
+    public function definedProperties(): array
+    {
+        return ['promoCode' => 'PromoCode', 'promoAliasCode' => 'PromoAliasCode'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Promotion Code. A discount that is applied to the user.  Required if PromotionalDiscountInformation container is present.
      *
@@ -42,7 +45,6 @@ class ShipmentPromotionalDiscountInformation extends \ArrayObject
      */
     public function setPromoCode(string $promoCode): self
     {
-        $this->initialized['promoCode'] = true;
         $this->promoCode = $promoCode;
         return $this;
     }
@@ -64,7 +66,6 @@ class ShipmentPromotionalDiscountInformation extends \ArrayObject
      */
     public function setPromoAliasCode(string $promoAliasCode): self
     {
-        $this->initialized['promoAliasCode'] = true;
         $this->promoAliasCode = $promoAliasCode;
         return $this;
     }

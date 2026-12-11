@@ -2,16 +2,11 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class ShipperAddress extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class ShipperAddress implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * The Shipper street address including name and number (when applicable). Up to three occurrences are allowed; only the first is printed on the label.
      * 
@@ -20,13 +15,13 @@ class ShipperAddress extends \ArrayObject
      *
      * @var list<string>
      */
-    protected $addressLine;
+    public array $addressLine;
     /**
      * Shipper's City.   For forward Shipment 30 characters are accepted, but only 15 characters will be printed on the label.
      *
      * @var string
      */
-    protected $city;
+    public string $city;
     /**
      * Shipper's state or province code.
      * 
@@ -35,13 +30,13 @@ class ShipperAddress extends \ArrayObject
      *
      * @var string
      */
-    protected $stateProvinceCode;
+    public string $stateProvinceCode;
     /**
      * Shipper's postal code.
      *
      * @var string
      */
-    protected $postalCode;
+    public string $postalCode;
     /**
      * Shipper's country or territory code.
      * 
@@ -52,12 +47,19 @@ class ShipperAddress extends \ArrayObject
      *
      * @var string
      */
-    protected $countryCode;
+    public string $countryCode;
+    public function definedProperties(): array
+    {
+        return ['addressLine' => 'AddressLine', 'city' => 'City', 'stateProvinceCode' => 'StateProvinceCode', 'postalCode' => 'PostalCode', 'countryCode' => 'CountryCode'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * The Shipper street address including name and number (when applicable). Up to three occurrences are allowed; only the first is printed on the label.
-     * 
+     *
      * 35 characters are accepted, but for the first occurrence, only 30 characters will be printed on the label for return shipments.
-     * 
      *
      * @return list<string>
      */
@@ -66,18 +68,16 @@ class ShipperAddress extends \ArrayObject
         return $this->addressLine;
     }
     /**
-    * The Shipper street address including name and number (when applicable). Up to three occurrences are allowed; only the first is printed on the label.
-    
-    35 characters are accepted, but for the first occurrence, only 30 characters will be printed on the label for return shipments.
-    
-    *
-    * @param list<string> $addressLine
-    *
-    * @return self
-    */
+     * The Shipper street address including name and number (when applicable). Up to three occurrences are allowed; only the first is printed on the label.
+     *
+     * 35 characters are accepted, but for the first occurrence, only 30 characters will be printed on the label for return shipments.
+     *
+     * @param list<string> $addressLine
+     *
+     * @return self
+     */
     public function setAddressLine(array $addressLine): self
     {
-        $this->initialized['addressLine'] = true;
         $this->addressLine = $addressLine;
         return $this;
     }
@@ -99,15 +99,13 @@ class ShipperAddress extends \ArrayObject
      */
     public function setCity(string $city): self
     {
-        $this->initialized['city'] = true;
         $this->city = $city;
         return $this;
     }
     /**
      * Shipper's state or province code.
-     * 
+     *
      * For forward Shipment 5 characters are accepted, but only 2 characters will be printed on the label.  For US, PR and CA accounts, the account must be either a daily pickup account, an occasional account, or a customer B.I.N account.
-     * 
      *
      * @return string
      */
@@ -116,18 +114,16 @@ class ShipperAddress extends \ArrayObject
         return $this->stateProvinceCode;
     }
     /**
-    * Shipper's state or province code.
-    
-    For forward Shipment 5 characters are accepted, but only 2 characters will be printed on the label.  For US, PR and CA accounts, the account must be either a daily pickup account, an occasional account, or a customer B.I.N account.
-    
-    *
-    * @param string $stateProvinceCode
-    *
-    * @return self
-    */
+     * Shipper's state or province code.
+     *
+     * For forward Shipment 5 characters are accepted, but only 2 characters will be printed on the label.  For US, PR and CA accounts, the account must be either a daily pickup account, an occasional account, or a customer B.I.N account.
+     *
+     * @param string $stateProvinceCode
+     *
+     * @return self
+     */
     public function setStateProvinceCode(string $stateProvinceCode): self
     {
-        $this->initialized['stateProvinceCode'] = true;
         $this->stateProvinceCode = $stateProvinceCode;
         return $this;
     }
@@ -149,17 +145,15 @@ class ShipperAddress extends \ArrayObject
      */
     public function setPostalCode(string $postalCode): self
     {
-        $this->initialized['postalCode'] = true;
         $this->postalCode = $postalCode;
         return $this;
     }
     /**
      * Shipper's country or territory code.
-     * 
+     *
      * Refer to country or territory Codes in the Appendix for valid values.
-     * 
+     *
      * Drop Shipper accounts are valid for return service shipments only if the account is Trade Direct (TD) enabled.
-     * 
      *
      * @return string
      */
@@ -168,20 +162,18 @@ class ShipperAddress extends \ArrayObject
         return $this->countryCode;
     }
     /**
-    * Shipper's country or territory code.
-    
-    Refer to country or territory Codes in the Appendix for valid values.
-    
-    Drop Shipper accounts are valid for return service shipments only if the account is Trade Direct (TD) enabled.
-    
-    *
-    * @param string $countryCode
-    *
-    * @return self
-    */
+     * Shipper's country or territory code.
+     *
+     * Refer to country or territory Codes in the Appendix for valid values.
+     *
+     * Drop Shipper accounts are valid for return service shipments only if the account is Trade Direct (TD) enabled.
+     *
+     * @param string $countryCode
+     *
+     * @return self
+     */
     public function setCountryCode(string $countryCode): self
     {
-        $this->initialized['countryCode'] = true;
         $this->countryCode = $countryCode;
         return $this;
     }

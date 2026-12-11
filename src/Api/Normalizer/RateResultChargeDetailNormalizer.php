@@ -27,34 +27,34 @@ class RateResultChargeDetailNormalizer implements DenormalizerInterface, Normali
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\RateResultChargeDetail();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\RateResultChargeDetail();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('ChargeCode', $data)) {
-            $object->setChargeCode($data['ChargeCode']);
+            $object->chargeCode = $data['ChargeCode'];
             unset($data['ChargeCode']);
         }
         if (\array_key_exists('ChargeDescription', $data)) {
-            $object->setChargeDescription($data['ChargeDescription']);
+            $object->chargeDescription = $data['ChargeDescription'];
             unset($data['ChargeDescription']);
         }
         if (\array_key_exists('ChargeAmount', $data)) {
-            $object->setChargeAmount($data['ChargeAmount']);
+            $object->chargeAmount = $data['ChargeAmount'];
             unset($data['ChargeAmount']);
         }
         if (\array_key_exists('IncentedAmount', $data)) {
-            $object->setIncentedAmount($data['IncentedAmount']);
+            $object->incentedAmount = $data['IncentedAmount'];
             unset($data['IncentedAmount']);
         }
         if (\array_key_exists('TaxAmount', $data)) {
-            $object->setTaxAmount($data['TaxAmount']);
+            $object->taxAmount = $data['TaxAmount'];
             unset($data['TaxAmount']);
         }
         foreach ($data as $key => $value) {
@@ -67,18 +67,18 @@ class RateResultChargeDetailNormalizer implements DenormalizerInterface, Normali
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['ChargeCode'] = $data->getChargeCode();
-        if ($data->isInitialized('chargeDescription') && null !== $data->getChargeDescription()) {
-            $dataArray['ChargeDescription'] = $data->getChargeDescription();
+        $dataArray['ChargeCode'] = $data->chargeCode;
+        if (array_key_exists('chargeDescription', get_object_vars($data)) && null !== ($data->chargeDescription ?? null)) {
+            $dataArray['ChargeDescription'] = $data->chargeDescription;
         }
-        $dataArray['ChargeAmount'] = $data->getChargeAmount();
-        if ($data->isInitialized('incentedAmount') && null !== $data->getIncentedAmount()) {
-            $dataArray['IncentedAmount'] = $data->getIncentedAmount();
+        $dataArray['ChargeAmount'] = $data->chargeAmount;
+        if (array_key_exists('incentedAmount', get_object_vars($data)) && null !== ($data->incentedAmount ?? null)) {
+            $dataArray['IncentedAmount'] = $data->incentedAmount;
         }
-        if ($data->isInitialized('taxAmount') && null !== $data->getTaxAmount()) {
-            $dataArray['TaxAmount'] = $data->getTaxAmount();
+        if (array_key_exists('taxAmount', get_object_vars($data)) && null !== ($data->taxAmount ?? null)) {
+            $dataArray['TaxAmount'] = $data->taxAmount;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

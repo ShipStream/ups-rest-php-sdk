@@ -27,22 +27,22 @@ class ShipmentResultsFreightDensityRateNormalizer implements DenormalizerInterfa
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\ShipmentResultsFreightDensityRate();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\ShipmentResultsFreightDensityRate();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('Density', $data)) {
-            $object->setDensity($data['Density']);
+            $object->density = $data['Density'];
             unset($data['Density']);
         }
         if (\array_key_exists('TotalCubicFeet', $data)) {
-            $object->setTotalCubicFeet($data['TotalCubicFeet']);
+            $object->totalCubicFeet = $data['TotalCubicFeet'];
             unset($data['TotalCubicFeet']);
         }
         foreach ($data as $key => $value) {
@@ -55,13 +55,13 @@ class ShipmentResultsFreightDensityRateNormalizer implements DenormalizerInterfa
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('density') && null !== $data->getDensity()) {
-            $dataArray['Density'] = $data->getDensity();
+        if (array_key_exists('density', get_object_vars($data)) && null !== ($data->density ?? null)) {
+            $dataArray['Density'] = $data->density;
         }
-        if ($data->isInitialized('totalCubicFeet') && null !== $data->getTotalCubicFeet()) {
-            $dataArray['TotalCubicFeet'] = $data->getTotalCubicFeet();
+        if (array_key_exists('totalCubicFeet', get_object_vars($data)) && null !== ($data->totalCubicFeet ?? null)) {
+            $dataArray['TotalCubicFeet'] = $data->totalCubicFeet;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

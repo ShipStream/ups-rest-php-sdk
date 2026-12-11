@@ -2,44 +2,47 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class RatePackageServiceOptionsHazMat extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class RatePackageServiceOptionsHazMat implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Identifies the package containing Dangerous Goods.  Required if SubVersion is greater than or equal to 1701.
      *
      * @var string
      */
-    protected $packageIdentifier;
+    public string $packageIdentifier;
     /**
      * QValue is required when a HazMat shipment specifies AllPackedInOneIndicator and the regulation set for that shipment is IATA.   Applies only if SubVersion is greater than or equal to 1701. Valid values are : 0.1; 0.2; 0.3; 0.4; 0.5; 0.6; 0.7; 0.8; 0.9; 1.0
      *
      * @var string
      */
-    protected $qValue;
+    public string $qValue;
     /**
      * Presence/Absence Indicator. Any value is ignored. Presence indicates that shipment is overpack.  Applies only if SubVersion is greater than or equal to 1701.
      *
      * @var string
      */
-    protected $overPackedIndicator;
+    public string $overPackedIndicator;
     /**
      * Presence/Absence Indicator. Any value is ignored. Indicates the hazmat shipment/package is all packed in one.  Applies only if SubVersion is greater than or equal to 1701.
      *
      * @var string
      */
-    protected $allPackedInOneIndicator;
+    public string $allPackedInOneIndicator;
     /**
      * @var list<HazMatHazMatChemicalRecord>
      */
-    protected $hazMatChemicalRecord;
+    public array $hazMatChemicalRecord;
+    public function definedProperties(): array
+    {
+        return ['packageIdentifier' => 'PackageIdentifier', 'qValue' => 'QValue', 'overPackedIndicator' => 'OverPackedIndicator', 'allPackedInOneIndicator' => 'AllPackedInOneIndicator', 'hazMatChemicalRecord' => 'HazMatChemicalRecord'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Identifies the package containing Dangerous Goods.  Required if SubVersion is greater than or equal to 1701.
      *
@@ -58,7 +61,6 @@ class RatePackageServiceOptionsHazMat extends \ArrayObject
      */
     public function setPackageIdentifier(string $packageIdentifier): self
     {
-        $this->initialized['packageIdentifier'] = true;
         $this->packageIdentifier = $packageIdentifier;
         return $this;
     }
@@ -80,7 +82,6 @@ class RatePackageServiceOptionsHazMat extends \ArrayObject
      */
     public function setQValue(string $qValue): self
     {
-        $this->initialized['qValue'] = true;
         $this->qValue = $qValue;
         return $this;
     }
@@ -102,7 +103,6 @@ class RatePackageServiceOptionsHazMat extends \ArrayObject
      */
     public function setOverPackedIndicator(string $overPackedIndicator): self
     {
-        $this->initialized['overPackedIndicator'] = true;
         $this->overPackedIndicator = $overPackedIndicator;
         return $this;
     }
@@ -124,7 +124,6 @@ class RatePackageServiceOptionsHazMat extends \ArrayObject
      */
     public function setAllPackedInOneIndicator(string $allPackedInOneIndicator): self
     {
-        $this->initialized['allPackedInOneIndicator'] = true;
         $this->allPackedInOneIndicator = $allPackedInOneIndicator;
         return $this;
     }
@@ -142,7 +141,6 @@ class RatePackageServiceOptionsHazMat extends \ArrayObject
      */
     public function setHazMatChemicalRecord(array $hazMatChemicalRecord): self
     {
-        $this->initialized['hazMatChemicalRecord'] = true;
         $this->hazMatChemicalRecord = $hazMatChemicalRecord;
         return $this;
     }

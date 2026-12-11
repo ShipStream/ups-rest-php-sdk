@@ -2,21 +2,23 @@
 
 namespace ShipStream\Ups;
 
-use Http\Client\Common\PluginClient;
-use Http\Discovery\Psr17FactoryDiscovery;
-use Http\Discovery\Psr18ClientDiscovery;
+use Psr\Http\Client\ClientInterface;
 use ShipStream\Ups\Api\Client as ApiClient;
+use ShipStream\Ups\Api\Runtime\Client\FormEncoder;
 use ShipStream\Ups\Endpoint\AuthorizeClient;
 use ShipStream\Ups\Authentication\AccessToken;
 use ShipStream\Ups\Authentication\AuthenticationManager;
 use ShipStream\Ups\Exception\AuthenticationException;
+use ShipStream\Ups\Http\Psr18HttpClient;
 use ShipStream\Ups\Model\AuthorizeClientResponse;
 use ShipStream\Ups\Normalizer\CustomJaneObjectNormalizer;
+use Symfony\Component\HttpClient\HttpClient;
 use Symfony\Component\Serializer\Encoder\JsonDecode;
 use Symfony\Component\Serializer\Encoder\JsonEncode;
 use Symfony\Component\Serializer\Encoder\JsonEncoder;
 use Symfony\Component\Serializer\Normalizer\ArrayDenormalizer;
 use Symfony\Component\Serializer\Serializer;
+use Symfony\Contracts\HttpClient\HttpClientInterface;
 
 class Client extends ApiClient
 {
@@ -73,31 +75,40 @@ class Client extends ApiClient
     /**
      * @inheritDoc
      *
-     * @return \Psr\Http\Message\ResponseInterface|AuthorizeClientResponse
+     * @return AuthorizeClientResponse
      */
-    public function authorizeClient(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function authorizeClient(array $queryParameters)
     {
-        return $this->executeEndpoint(new AuthorizeClient($queryParameters), $fetch);
+        return $this->executeEndpoint(new AuthorizeClient($queryParameters));
     }
 
-    public static function create($httpClient = null, array $additionalPlugins = [], array $additionalNormalizers = []): Client
+    /**
+     * Create a client without authentication or a base URL. Use ClientFactory::create() for a client ready to call the API.
+     *
+     * @param HttpClientInterface|ClientInterface|null $httpClient A Symfony or PSR-18 HTTP client. Defaults to a Symfony
+     *        HTTP client that does not follow redirects.
+     * @param array<callable(HttpClientInterface): HttpClientInterface> $additionalPlugins Decorators applied to the HTTP client in order.
+     */
+    public static function create(HttpClientInterface|ClientInterface|null $httpClient = null, array $additionalPlugins = [], array $additionalNormalizers = []): static
     {
         if ($httpClient === null) {
-            $httpClient = Psr18ClientDiscovery::find();
-            $plugins = [];
-            if (count($additionalPlugins) > 0) {
-                $plugins = array_merge($plugins, $additionalPlugins);
-            }
-            $httpClient = new PluginClient($httpClient, $plugins);
+            // OAuth authorization answers with a redirect the SDK reads instead of following.
+            $httpClient = HttpClient::create(['max_redirects' => 0]);
+        } elseif ($httpClient instanceof ClientInterface) {
+            $httpClient = new Psr18HttpClient($httpClient);
         }
-        $requestFactory = Psr17FactoryDiscovery::findRequestFactory();
-        $streamFactory = Psr17FactoryDiscovery::findStreamFactory();
+        foreach ($additionalPlugins as $plugin) {
+            $httpClient = $plugin($httpClient);
+        }
         // Use the custom object normalizer to override the generated normalizers
         $normalizers = [new ArrayDenormalizer(), new CustomJaneObjectNormalizer()];
         if (count($additionalNormalizers) > 0) {
             $normalizers = array_merge($normalizers, $additionalNormalizers);
         }
-        $serializer = new Serializer($normalizers, [new JsonEncoder(new JsonEncode(), new JsonDecode(['json_decode_associative' => true]))]);
-        return new static($httpClient, $requestFactory, $serializer, $streamFactory);
+        $serializer = new Serializer($normalizers, [
+            new JsonEncoder(new JsonEncode(), new JsonDecode(['json_decode_associative' => true])),
+            new FormEncoder(),
+        ]);
+        return new static($httpClient, $serializer);
     }
 }

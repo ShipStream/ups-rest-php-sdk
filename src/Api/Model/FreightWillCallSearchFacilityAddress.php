@@ -2,58 +2,61 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class FreightWillCallSearchFacilityAddress extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class FreightWillCallSearchFacilityAddress implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Facility SLIC. Required for Freight Will call search if FreightWillCallRequestType is 2.
      *
      * @var string
      */
-    protected $sLIC;
+    public string $sLIC;
     /**
      * Address line
      *
      * @var list<string>
      */
-    protected $addressLine;
+    public array $addressLine;
     /**
      * City. Required for Freight Will call search if FreightWillCallRequestType is 3.
      *
      * @var string
      */
-    protected $city;
+    public string $city;
     /**
      * Postal code. Required for Freight Will call search if FreightWillCallRequestType is 1.
      *
      * @var string
      */
-    protected $postalCodePrimaryLow;
+    public string $postalCodePrimaryLow;
     /**
      * 4 Digit postal code extension. Valid for US only.
      *
      * @var string
      */
-    protected $postalCodeExtendedLow;
+    public string $postalCodeExtendedLow;
     /**
      * State. Required if FrieghtWillCallRequestType is 3 if State is available.
      *
      * @var string
      */
-    protected $state;
+    public string $state;
     /**
      * Country or territory code.
      *
      * @var string
      */
-    protected $countryCode;
+    public string $countryCode;
+    public function definedProperties(): array
+    {
+        return ['sLIC' => 'SLIC', 'addressLine' => 'AddressLine', 'city' => 'City', 'postalCodePrimaryLow' => 'PostalCodePrimaryLow', 'postalCodeExtendedLow' => 'PostalCodeExtendedLow', 'state' => 'State', 'countryCode' => 'CountryCode'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Facility SLIC. Required for Freight Will call search if FreightWillCallRequestType is 2.
      *
@@ -72,7 +75,6 @@ class FreightWillCallSearchFacilityAddress extends \ArrayObject
      */
     public function setSLIC(string $sLIC): self
     {
-        $this->initialized['sLIC'] = true;
         $this->sLIC = $sLIC;
         return $this;
     }
@@ -94,7 +96,6 @@ class FreightWillCallSearchFacilityAddress extends \ArrayObject
      */
     public function setAddressLine(array $addressLine): self
     {
-        $this->initialized['addressLine'] = true;
         $this->addressLine = $addressLine;
         return $this;
     }
@@ -116,7 +117,6 @@ class FreightWillCallSearchFacilityAddress extends \ArrayObject
      */
     public function setCity(string $city): self
     {
-        $this->initialized['city'] = true;
         $this->city = $city;
         return $this;
     }
@@ -138,7 +138,6 @@ class FreightWillCallSearchFacilityAddress extends \ArrayObject
      */
     public function setPostalCodePrimaryLow(string $postalCodePrimaryLow): self
     {
-        $this->initialized['postalCodePrimaryLow'] = true;
         $this->postalCodePrimaryLow = $postalCodePrimaryLow;
         return $this;
     }
@@ -160,7 +159,6 @@ class FreightWillCallSearchFacilityAddress extends \ArrayObject
      */
     public function setPostalCodeExtendedLow(string $postalCodeExtendedLow): self
     {
-        $this->initialized['postalCodeExtendedLow'] = true;
         $this->postalCodeExtendedLow = $postalCodeExtendedLow;
         return $this;
     }
@@ -182,7 +180,6 @@ class FreightWillCallSearchFacilityAddress extends \ArrayObject
      */
     public function setState(string $state): self
     {
-        $this->initialized['state'] = true;
         $this->state = $state;
         return $this;
     }
@@ -204,7 +201,6 @@ class FreightWillCallSearchFacilityAddress extends \ArrayObject
      */
     public function setCountryCode(string $countryCode): self
     {
-        $this->initialized['countryCode'] = true;
         $this->countryCode = $countryCode;
         return $this;
     }

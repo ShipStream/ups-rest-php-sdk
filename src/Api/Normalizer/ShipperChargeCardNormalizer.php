@@ -27,38 +27,38 @@ class ShipperChargeCardNormalizer implements DenormalizerInterface, NormalizerIn
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\ShipperChargeCard();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\ShipperChargeCard();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('CardHolderName', $data)) {
-            $object->setCardHolderName($data['CardHolderName']);
+            $object->cardHolderName = $data['CardHolderName'];
             unset($data['CardHolderName']);
         }
         if (\array_key_exists('CardType', $data)) {
-            $object->setCardType($data['CardType']);
+            $object->cardType = $data['CardType'];
             unset($data['CardType']);
         }
         if (\array_key_exists('CardNumber', $data)) {
-            $object->setCardNumber($data['CardNumber']);
+            $object->cardNumber = $data['CardNumber'];
             unset($data['CardNumber']);
         }
         if (\array_key_exists('ExpirationDate', $data)) {
-            $object->setExpirationDate($data['ExpirationDate']);
+            $object->expirationDate = $data['ExpirationDate'];
             unset($data['ExpirationDate']);
         }
         if (\array_key_exists('SecurityCode', $data)) {
-            $object->setSecurityCode($data['SecurityCode']);
+            $object->securityCode = $data['SecurityCode'];
             unset($data['SecurityCode']);
         }
         if (\array_key_exists('CardAddress', $data)) {
-            $object->setCardAddress($this->denormalizer->denormalize($data['CardAddress'], \ShipStream\Ups\Api\Model\ChargeCardCardAddress::class, 'json', $context));
+            $object->cardAddress = $this->denormalizer->denormalize($data['CardAddress'], \ShipStream\Ups\Api\Model\ChargeCardCardAddress::class, 'json', $context);
             unset($data['CardAddress']);
         }
         foreach ($data as $key => $value) {
@@ -71,15 +71,16 @@ class ShipperChargeCardNormalizer implements DenormalizerInterface, NormalizerIn
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('cardHolderName') && null !== $data->getCardHolderName()) {
-            $dataArray['CardHolderName'] = $data->getCardHolderName();
+        if (array_key_exists('cardHolderName', get_object_vars($data)) && null !== ($data->cardHolderName ?? null)) {
+            $dataArray['CardHolderName'] = $data->cardHolderName;
         }
-        $dataArray['CardType'] = $data->getCardType();
-        $dataArray['CardNumber'] = $data->getCardNumber();
-        $dataArray['ExpirationDate'] = $data->getExpirationDate();
-        $dataArray['SecurityCode'] = $data->getSecurityCode();
-        $dataArray['CardAddress'] = $this->normalizer->normalize($data->getCardAddress(), 'json', $context);
-        foreach ($data as $key => $value) {
+        $dataArray['CardType'] = $data->cardType;
+        $dataArray['CardNumber'] = $data->cardNumber;
+        $dataArray['ExpirationDate'] = $data->expirationDate;
+        $dataArray['SecurityCode'] = $data->securityCode;
+        $normalized = $data->cardAddress === null ? null : $this->normalizer->normalize($data->cardAddress, 'json', $context);
+        $dataArray['CardAddress'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

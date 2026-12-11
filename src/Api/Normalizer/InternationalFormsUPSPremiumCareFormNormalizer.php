@@ -27,34 +27,34 @@ class InternationalFormsUPSPremiumCareFormNormalizer implements DenormalizerInte
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\InternationalFormsUPSPremiumCareForm();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\InternationalFormsUPSPremiumCareForm();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('ShipmentDate', $data)) {
-            $object->setShipmentDate($data['ShipmentDate']);
+            $object->shipmentDate = $data['ShipmentDate'];
             unset($data['ShipmentDate']);
         }
         if (\array_key_exists('PageSize', $data)) {
-            $object->setPageSize($data['PageSize']);
+            $object->pageSize = $data['PageSize'];
             unset($data['PageSize']);
         }
         if (\array_key_exists('PrintType', $data)) {
-            $object->setPrintType($data['PrintType']);
+            $object->printType = $data['PrintType'];
             unset($data['PrintType']);
         }
         if (\array_key_exists('NumOfCopies', $data)) {
-            $object->setNumOfCopies($data['NumOfCopies']);
+            $object->numOfCopies = $data['NumOfCopies'];
             unset($data['NumOfCopies']);
         }
         if (\array_key_exists('LanguageForUPSPremiumCare', $data)) {
-            $object->setLanguageForUPSPremiumCare($this->denormalizer->denormalize($data['LanguageForUPSPremiumCare'], \ShipStream\Ups\Api\Model\UPSPremiumCareFormLanguageForUPSPremiumCare::class, 'json', $context));
+            $object->languageForUPSPremiumCare = $this->denormalizer->denormalize($data['LanguageForUPSPremiumCare'], \ShipStream\Ups\Api\Model\UPSPremiumCareFormLanguageForUPSPremiumCare::class, 'json', $context);
             unset($data['LanguageForUPSPremiumCare']);
         }
         foreach ($data as $key => $value) {
@@ -67,12 +67,13 @@ class InternationalFormsUPSPremiumCareFormNormalizer implements DenormalizerInte
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['ShipmentDate'] = $data->getShipmentDate();
-        $dataArray['PageSize'] = $data->getPageSize();
-        $dataArray['PrintType'] = $data->getPrintType();
-        $dataArray['NumOfCopies'] = $data->getNumOfCopies();
-        $dataArray['LanguageForUPSPremiumCare'] = $this->normalizer->normalize($data->getLanguageForUPSPremiumCare(), 'json', $context);
-        foreach ($data as $key => $value) {
+        $dataArray['ShipmentDate'] = $data->shipmentDate;
+        $dataArray['PageSize'] = $data->pageSize;
+        $dataArray['PrintType'] = $data->printType;
+        $dataArray['NumOfCopies'] = $data->numOfCopies;
+        $normalized = $data->languageForUPSPremiumCare === null ? null : $this->normalizer->normalize($data->languageForUPSPremiumCare, 'json', $context);
+        $dataArray['LanguageForUPSPremiumCare'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

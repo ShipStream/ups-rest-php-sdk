@@ -27,26 +27,26 @@ class SecurityV1OauthTokenPostBodyNormalizer implements DenormalizerInterface, N
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\SecurityV1OauthTokenPostBody();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\SecurityV1OauthTokenPostBody();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('grant_type', $data)) {
-            $object->setGrantType($data['grant_type']);
+            $object->grantType = $data['grant_type'];
             unset($data['grant_type']);
         }
         if (\array_key_exists('code', $data)) {
-            $object->setCode($data['code']);
+            $object->code = $data['code'];
             unset($data['code']);
         }
         if (\array_key_exists('redirect_uri', $data)) {
-            $object->setRedirectUri($data['redirect_uri']);
+            $object->redirectUri = $data['redirect_uri'];
             unset($data['redirect_uri']);
         }
         foreach ($data as $key => $value) {
@@ -59,14 +59,14 @@ class SecurityV1OauthTokenPostBodyNormalizer implements DenormalizerInterface, N
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['grant_type'] = $data->getGrantType();
-        if ($data->isInitialized('code') && null !== $data->getCode()) {
-            $dataArray['code'] = $data->getCode();
+        $dataArray['grant_type'] = $data->grantType;
+        if (array_key_exists('code', get_object_vars($data)) && null !== ($data->code ?? null)) {
+            $dataArray['code'] = $data->code;
         }
-        if ($data->isInitialized('redirectUri') && null !== $data->getRedirectUri()) {
-            $dataArray['redirect_uri'] = $data->getRedirectUri();
+        if (array_key_exists('redirectUri', get_object_vars($data)) && null !== ($data->redirectUri ?? null)) {
+            $dataArray['redirect_uri'] = $data->redirectUri;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

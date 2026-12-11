@@ -2,38 +2,40 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class FRSPaymentInformationType extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class FRSPaymentInformationType implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
-     * @var array
+     * Valid codes:
+     * - 01 = Prepaid
+     * - 02 = FreightCollect
+     * - 03 = ThirdParty
+     * 
+     *
+     * @var string
      */
-    protected $initialized = [];
-    public function isInitialized($property): bool
+    public string $code;
+    /**
+     * Specifies the description for Ground Freight Pricing payment type.
+     *
+     * @var string
+     */
+    public string $description;
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
+        return ['code' => 'Code', 'description' => 'Description'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
     }
     /**
      * Valid codes:
      * - 01 = Prepaid
      * - 02 = FreightCollect
      * - 03 = ThirdParty
-     * 
-     *
-     * @var string
-     */
-    protected $code;
-    /**
-     * Specifies the description for Ground Freight Pricing payment type.
-     *
-     * @var string
-     */
-    protected $description;
-    /**
-     * Valid codes:
-     * - 01 = Prepaid
-     * - 02 = FreightCollect
-     * - 03 = ThirdParty
-     * 
      *
      * @return string
      */
@@ -42,19 +44,17 @@ class FRSPaymentInformationType extends \ArrayObject
         return $this->code;
     }
     /**
-    * Valid codes:
-    - 01 = Prepaid
-    - 02 = FreightCollect
-    - 03 = ThirdParty
-    
-    *
-    * @param string $code
-    *
-    * @return self
-    */
+     * Valid codes:
+     * - 01 = Prepaid
+     * - 02 = FreightCollect
+     * - 03 = ThirdParty
+     *
+     * @param string $code
+     *
+     * @return self
+     */
     public function setCode(string $code): self
     {
-        $this->initialized['code'] = true;
         $this->code = $code;
         return $this;
     }
@@ -76,7 +76,6 @@ class FRSPaymentInformationType extends \ArrayObject
      */
     public function setDescription(string $description): self
     {
-        $this->initialized['description'] = true;
         $this->description = $description;
         return $this;
     }

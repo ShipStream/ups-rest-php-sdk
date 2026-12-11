@@ -27,22 +27,22 @@ class AvailableLocationAttributesPickUpPickUpDetailsNormalizer implements Denorm
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\AvailableLocationAttributesPickUpPickUpDetails();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\AvailableLocationAttributesPickUpPickUpDetails();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('PickUpTime', $data)) {
-            $object->setPickUpTime($data['PickUpTime']);
+            $object->pickUpTime = $data['PickUpTime'];
             unset($data['PickUpTime']);
         }
         if (\array_key_exists('NoPickUpIndicator', $data)) {
-            $object->setNoPickUpIndicator($data['NoPickUpIndicator']);
+            $object->noPickUpIndicator = $data['NoPickUpIndicator'];
             unset($data['NoPickUpIndicator']);
         }
         foreach ($data as $key => $value) {
@@ -55,11 +55,11 @@ class AvailableLocationAttributesPickUpPickUpDetailsNormalizer implements Denorm
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('pickUpTime') && null !== $data->getPickUpTime()) {
-            $dataArray['PickUpTime'] = $data->getPickUpTime();
+        if (array_key_exists('pickUpTime', get_object_vars($data)) && null !== ($data->pickUpTime ?? null)) {
+            $dataArray['PickUpTime'] = $data->pickUpTime;
         }
-        $dataArray['NoPickUpIndicator'] = $data->getNoPickUpIndicator();
-        foreach ($data as $key => $value) {
+        $dataArray['NoPickUpIndicator'] = $data->noPickUpIndicator;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

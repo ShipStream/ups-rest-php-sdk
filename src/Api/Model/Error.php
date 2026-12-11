@@ -2,28 +2,31 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class Error extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class Error implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Error code
      *
      * @var string
      */
-    protected $code;
+    public string $code;
     /**
      * Error message
      *
      * @var string
      */
-    protected $message;
+    public string $message;
+    public function definedProperties(): array
+    {
+        return ['code' => 'code', 'message' => 'message'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Error code
      *
@@ -42,7 +45,6 @@ class Error extends \ArrayObject
      */
     public function setCode(string $code): self
     {
-        $this->initialized['code'] = true;
         $this->code = $code;
         return $this;
     }
@@ -64,7 +66,6 @@ class Error extends \ArrayObject
      */
     public function setMessage(string $message): self
     {
-        $this->initialized['message'] = true;
         $this->message = $message;
         return $this;
     }

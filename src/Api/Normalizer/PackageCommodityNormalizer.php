@@ -27,22 +27,22 @@ class PackageCommodityNormalizer implements DenormalizerInterface, NormalizerInt
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\PackageCommodity();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\PackageCommodity();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('FreightClass', $data)) {
-            $object->setFreightClass($data['FreightClass']);
+            $object->freightClass = $data['FreightClass'];
             unset($data['FreightClass']);
         }
         if (\array_key_exists('NMFC', $data)) {
-            $object->setNMFC($this->denormalizer->denormalize($data['NMFC'], \ShipStream\Ups\Api\Model\CommodityNMFC::class, 'json', $context));
+            $object->nMFC = $this->denormalizer->denormalize($data['NMFC'], \ShipStream\Ups\Api\Model\CommodityNMFC::class, 'json', $context);
             unset($data['NMFC']);
         }
         foreach ($data as $key => $value) {
@@ -55,11 +55,12 @@ class PackageCommodityNormalizer implements DenormalizerInterface, NormalizerInt
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['FreightClass'] = $data->getFreightClass();
-        if ($data->isInitialized('nMFC') && null !== $data->getNMFC()) {
-            $dataArray['NMFC'] = $this->normalizer->normalize($data->getNMFC(), 'json', $context);
+        $dataArray['FreightClass'] = $data->freightClass;
+        if (array_key_exists('nMFC', get_object_vars($data)) && null !== ($data->nMFC ?? null)) {
+            $normalized = $this->normalizer->normalize($data->nMFC, 'json', $context);
+            $dataArray['NMFC'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

@@ -27,50 +27,50 @@ class LabelRecoveryRequestNormalizer implements DenormalizerInterface, Normalize
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\LabelRecoveryRequest();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\LabelRecoveryRequest();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('Request', $data)) {
-            $object->setRequest($this->denormalizer->denormalize($data['Request'], \ShipStream\Ups\Api\Model\LabelRecoveryRequestRequest::class, 'json', $context));
+            $object->request = $this->denormalizer->denormalize($data['Request'], \ShipStream\Ups\Api\Model\LabelRecoveryRequestRequest::class, 'json', $context);
             unset($data['Request']);
         }
         if (\array_key_exists('LabelSpecification', $data)) {
-            $object->setLabelSpecification($this->denormalizer->denormalize($data['LabelSpecification'], \ShipStream\Ups\Api\Model\LabelRecoveryRequestLabelSpecification::class, 'json', $context));
+            $object->labelSpecification = $this->denormalizer->denormalize($data['LabelSpecification'], \ShipStream\Ups\Api\Model\LabelRecoveryRequestLabelSpecification::class, 'json', $context);
             unset($data['LabelSpecification']);
         }
         if (\array_key_exists('Translate', $data)) {
-            $object->setTranslate($this->denormalizer->denormalize($data['Translate'], \ShipStream\Ups\Api\Model\LabelRecoveryRequestTranslate::class, 'json', $context));
+            $object->translate = $this->denormalizer->denormalize($data['Translate'], \ShipStream\Ups\Api\Model\LabelRecoveryRequestTranslate::class, 'json', $context);
             unset($data['Translate']);
         }
         if (\array_key_exists('LabelDelivery', $data)) {
-            $object->setLabelDelivery($this->denormalizer->denormalize($data['LabelDelivery'], \ShipStream\Ups\Api\Model\LabelRecoveryRequestLabelDelivery::class, 'json', $context));
+            $object->labelDelivery = $this->denormalizer->denormalize($data['LabelDelivery'], \ShipStream\Ups\Api\Model\LabelRecoveryRequestLabelDelivery::class, 'json', $context);
             unset($data['LabelDelivery']);
         }
         if (\array_key_exists('TrackingNumber', $data)) {
-            $object->setTrackingNumber($data['TrackingNumber']);
+            $object->trackingNumber = $data['TrackingNumber'];
             unset($data['TrackingNumber']);
         }
         if (\array_key_exists('MailInnovationsTrackingNumber', $data)) {
-            $object->setMailInnovationsTrackingNumber($data['MailInnovationsTrackingNumber']);
+            $object->mailInnovationsTrackingNumber = $data['MailInnovationsTrackingNumber'];
             unset($data['MailInnovationsTrackingNumber']);
         }
         if (\array_key_exists('ReferenceValues', $data)) {
-            $object->setReferenceValues($this->denormalizer->denormalize($data['ReferenceValues'], \ShipStream\Ups\Api\Model\LabelRecoveryRequestReferenceValues::class, 'json', $context));
+            $object->referenceValues = $this->denormalizer->denormalize($data['ReferenceValues'], \ShipStream\Ups\Api\Model\LabelRecoveryRequestReferenceValues::class, 'json', $context);
             unset($data['ReferenceValues']);
         }
         if (\array_key_exists('Locale', $data)) {
-            $object->setLocale($data['Locale']);
+            $object->locale = $data['Locale'];
             unset($data['Locale']);
         }
         if (\array_key_exists('UPSPremiumCareForm', $data)) {
-            $object->setUPSPremiumCareForm($this->denormalizer->denormalize($data['UPSPremiumCareForm'], \ShipStream\Ups\Api\Model\LabelRecoveryRequestUPSPremiumCareForm::class, 'json', $context));
+            $object->uPSPremiumCareForm = $this->denormalizer->denormalize($data['UPSPremiumCareForm'], \ShipStream\Ups\Api\Model\LabelRecoveryRequestUPSPremiumCareForm::class, 'json', $context);
             unset($data['UPSPremiumCareForm']);
         }
         foreach ($data as $key => $value) {
@@ -83,32 +83,38 @@ class LabelRecoveryRequestNormalizer implements DenormalizerInterface, Normalize
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['Request'] = $this->normalizer->normalize($data->getRequest(), 'json', $context);
-        if ($data->isInitialized('labelSpecification') && null !== $data->getLabelSpecification()) {
-            $dataArray['LabelSpecification'] = $this->normalizer->normalize($data->getLabelSpecification(), 'json', $context);
+        $normalized = $data->request === null ? null : $this->normalizer->normalize($data->request, 'json', $context);
+        $dataArray['Request'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
+        if (array_key_exists('labelSpecification', get_object_vars($data)) && null !== ($data->labelSpecification ?? null)) {
+            $normalized_1 = $this->normalizer->normalize($data->labelSpecification, 'json', $context);
+            $dataArray['LabelSpecification'] = \is_iterable($normalized_1) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
-        if ($data->isInitialized('translate') && null !== $data->getTranslate()) {
-            $dataArray['Translate'] = $this->normalizer->normalize($data->getTranslate(), 'json', $context);
+        if (array_key_exists('translate', get_object_vars($data)) && null !== ($data->translate ?? null)) {
+            $normalized_2 = $this->normalizer->normalize($data->translate, 'json', $context);
+            $dataArray['Translate'] = \is_iterable($normalized_2) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_2) : $normalized_2;
         }
-        if ($data->isInitialized('labelDelivery') && null !== $data->getLabelDelivery()) {
-            $dataArray['LabelDelivery'] = $this->normalizer->normalize($data->getLabelDelivery(), 'json', $context);
+        if (array_key_exists('labelDelivery', get_object_vars($data)) && null !== ($data->labelDelivery ?? null)) {
+            $normalized_3 = $this->normalizer->normalize($data->labelDelivery, 'json', $context);
+            $dataArray['LabelDelivery'] = \is_iterable($normalized_3) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_3) : $normalized_3;
         }
-        if ($data->isInitialized('trackingNumber') && null !== $data->getTrackingNumber()) {
-            $dataArray['TrackingNumber'] = $data->getTrackingNumber();
+        if (array_key_exists('trackingNumber', get_object_vars($data)) && null !== ($data->trackingNumber ?? null)) {
+            $dataArray['TrackingNumber'] = $data->trackingNumber;
         }
-        if ($data->isInitialized('mailInnovationsTrackingNumber') && null !== $data->getMailInnovationsTrackingNumber()) {
-            $dataArray['MailInnovationsTrackingNumber'] = $data->getMailInnovationsTrackingNumber();
+        if (array_key_exists('mailInnovationsTrackingNumber', get_object_vars($data)) && null !== ($data->mailInnovationsTrackingNumber ?? null)) {
+            $dataArray['MailInnovationsTrackingNumber'] = $data->mailInnovationsTrackingNumber;
         }
-        if ($data->isInitialized('referenceValues') && null !== $data->getReferenceValues()) {
-            $dataArray['ReferenceValues'] = $this->normalizer->normalize($data->getReferenceValues(), 'json', $context);
+        if (array_key_exists('referenceValues', get_object_vars($data)) && null !== ($data->referenceValues ?? null)) {
+            $normalized_4 = $this->normalizer->normalize($data->referenceValues, 'json', $context);
+            $dataArray['ReferenceValues'] = \is_iterable($normalized_4) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_4) : $normalized_4;
         }
-        if ($data->isInitialized('locale') && null !== $data->getLocale()) {
-            $dataArray['Locale'] = $data->getLocale();
+        if (array_key_exists('locale', get_object_vars($data)) && null !== ($data->locale ?? null)) {
+            $dataArray['Locale'] = $data->locale;
         }
-        if ($data->isInitialized('uPSPremiumCareForm') && null !== $data->getUPSPremiumCareForm()) {
-            $dataArray['UPSPremiumCareForm'] = $this->normalizer->normalize($data->getUPSPremiumCareForm(), 'json', $context);
+        if (array_key_exists('uPSPremiumCareForm', get_object_vars($data)) && null !== ($data->uPSPremiumCareForm ?? null)) {
+            $normalized_5 = $this->normalizer->normalize($data->uPSPremiumCareForm, 'json', $context);
+            $dataArray['UPSPremiumCareForm'] = \is_iterable($normalized_5) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_5) : $normalized_5;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

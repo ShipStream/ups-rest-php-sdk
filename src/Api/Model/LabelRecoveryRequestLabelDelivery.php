@@ -2,16 +2,11 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class LabelRecoveryRequestLabelDelivery extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class LabelRecoveryRequestLabelDelivery implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Indicates the Label Recovery and Receipt Recovery URL links are to be returned in the XML Response. Valid for following shipment -
      * Print/Electronic Return Label
@@ -20,13 +15,21 @@ class LabelRecoveryRequestLabelDelivery extends \ArrayObject
      *
      * @var string
      */
-    protected $labelLinkIndicator;
+    public string $labelLinkIndicator;
     /**
      * Not Used. If this tag is present, resend the Label Delivery notification email.
      *
      * @var string
      */
-    protected $resendEMailIndicator;
+    public string $resendEMailIndicator;
+    public function definedProperties(): array
+    {
+        return ['labelLinkIndicator' => 'LabelLinkIndicator', 'resendEMailIndicator' => 'ResendEMailIndicator'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Indicates the Label Recovery and Receipt Recovery URL links are to be returned in the XML Response. Valid for following shipment -
      * Print/Electronic Return Label
@@ -40,18 +43,17 @@ class LabelRecoveryRequestLabelDelivery extends \ArrayObject
         return $this->labelLinkIndicator;
     }
     /**
-    * Indicates the Label Recovery and Receipt Recovery URL links are to be returned in the XML Response. Valid for following shipment -
-    Print/Electronic Return Label
-    Print/Electronic Import Control Label
-    Forward shipment except for Mail Innovations Forward
-    *
-    * @param string $labelLinkIndicator
-    *
-    * @return self
-    */
+     * Indicates the Label Recovery and Receipt Recovery URL links are to be returned in the XML Response. Valid for following shipment -
+     * Print/Electronic Return Label
+     * Print/Electronic Import Control Label
+     * Forward shipment except for Mail Innovations Forward
+     *
+     * @param string $labelLinkIndicator
+     *
+     * @return self
+     */
     public function setLabelLinkIndicator(string $labelLinkIndicator): self
     {
-        $this->initialized['labelLinkIndicator'] = true;
         $this->labelLinkIndicator = $labelLinkIndicator;
         return $this;
     }
@@ -73,7 +75,6 @@ class LabelRecoveryRequestLabelDelivery extends \ArrayObject
      */
     public function setResendEMailIndicator(string $resendEMailIndicator): self
     {
-        $this->initialized['resendEMailIndicator'] = true;
         $this->resendEMailIndicator = $resendEMailIndicator;
         return $this;
     }

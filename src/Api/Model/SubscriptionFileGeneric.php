@@ -2,16 +2,11 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class SubscriptionFileGeneric extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class SubscriptionFileGeneric implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Unique identifier that defines the type of activity.
      * - VM = Void for Manifest
@@ -33,19 +28,19 @@ class SubscriptionFileGeneric extends \ArrayObject
      *
      * @var string
      */
-    protected $activityType;
+    public string $activityType;
     /**
      * Package's tracking number.
      *
      * @var string
      */
-    protected $trackingNumber;
+    public string $trackingNumber;
     /**
      * Shipper's alphanumeric account number.
      *
      * @var string
      */
-    protected $shipperNumber;
+    public string $shipperNumber;
     /**
      * Container tag for shipment reference number.
      * 
@@ -54,7 +49,7 @@ class SubscriptionFileGeneric extends \ArrayObject
      *
      * @var list<GenericShipmentReferenceNumber>
      */
-    protected $shipmentReferenceNumber;
+    public array $shipmentReferenceNumber;
     /**
      * Package-level reference number.
      * 
@@ -63,31 +58,31 @@ class SubscriptionFileGeneric extends \ArrayObject
      *
      * @var list<GenericPackageReferenceNumber>
      */
-    protected $packageReferenceNumber;
+    public array $packageReferenceNumber;
     /**
      * Container for service code and description.
      *
      * @var GenericService
      */
-    protected $service;
+    public GenericService $service;
     /**
      * Information about package activity.
      *
      * @var GenericActivity
      */
-    protected $activity;
+    public GenericActivity $activity;
     /**
      * The information provided within this container identifies the shipper number and billing option the user specified to view during the subscription process.
      *
      * @var GenericBillToAccount
      */
-    protected $billToAccount;
+    public GenericBillToAccount $billToAccount;
     /**
      * Address and contact information describing the location where a return is to be delivered.
      *
      * @var GenericShipTo
      */
-    protected $shipTo;
+    public GenericShipTo $shipTo;
     /**
      * If Activity Type is "DS" or "UD", this element will contain Rescheduled Delivery Date. Format will be YYYYMMDD.
      * 
@@ -98,13 +93,21 @@ class SubscriptionFileGeneric extends \ArrayObject
      *
      * @var string
      */
-    protected $rescheduledDeliveryDate;
+    public string $rescheduledDeliveryDate;
     /**
      * Failure notification information containing email address and Notification code
      *
      * @var GenericFailureNotification
      */
-    protected $failureNotification;
+    public GenericFailureNotification $failureNotification;
+    public function definedProperties(): array
+    {
+        return ['activityType' => 'ActivityType', 'trackingNumber' => 'TrackingNumber', 'shipperNumber' => 'ShipperNumber', 'shipmentReferenceNumber' => 'ShipmentReferenceNumber', 'packageReferenceNumber' => 'PackageReferenceNumber', 'service' => 'Service', 'activity' => 'Activity', 'billToAccount' => 'BillToAccount', 'shipTo' => 'ShipTo', 'rescheduledDeliveryDate' => 'RescheduledDeliveryDate', 'failureNotification' => 'FailureNotification'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Unique identifier that defines the type of activity.
      * - VM = Void for Manifest
@@ -122,7 +125,6 @@ class SubscriptionFileGeneric extends \ArrayObject
      * - FM = Tendered to FMP
      * - PT = UPS Courier Handoff (Package Tendered) DIALS -VX
      * - PC = UPS Courier Confirmation – XPLD -VX
-     * 
      *
      * @return string
      */
@@ -131,31 +133,29 @@ class SubscriptionFileGeneric extends \ArrayObject
         return $this->activityType;
     }
     /**
-    * Unique identifier that defines the type of activity.
-    - VM = Void for Manifest
-    - UR = Undeliverable Returns
-    - IR = Invoice Removal Successful
-    - TC = Transport Company USPS scan PS = 'Postal Service Possession Scan'
-    - FN = UPS Access Point/Alternate Delivery Location Email Notification Failure
-    - DS = Destination Scan
-    - AG = Package is in transit to a UPS facility
-    - RE = UPS Returns Exchange
-    - RP = Retail Pickup
-    - UD = Updated delivery date
-    - OD = Out for Delivery
-    - SD = Scheduled for Delivery
-    - FM = Tendered to FMP
-    - PT = UPS Courier Handoff (Package Tendered) DIALS -VX
-    - PC = UPS Courier Confirmation – XPLD -VX
-    
-    *
-    * @param string $activityType
-    *
-    * @return self
-    */
+     * Unique identifier that defines the type of activity.
+     * - VM = Void for Manifest
+     * - UR = Undeliverable Returns
+     * - IR = Invoice Removal Successful
+     * - TC = Transport Company USPS scan PS = 'Postal Service Possession Scan'
+     * - FN = UPS Access Point/Alternate Delivery Location Email Notification Failure
+     * - DS = Destination Scan
+     * - AG = Package is in transit to a UPS facility
+     * - RE = UPS Returns Exchange
+     * - RP = Retail Pickup
+     * - UD = Updated delivery date
+     * - OD = Out for Delivery
+     * - SD = Scheduled for Delivery
+     * - FM = Tendered to FMP
+     * - PT = UPS Courier Handoff (Package Tendered) DIALS -VX
+     * - PC = UPS Courier Confirmation – XPLD -VX
+     *
+     * @param string $activityType
+     *
+     * @return self
+     */
     public function setActivityType(string $activityType): self
     {
-        $this->initialized['activityType'] = true;
         $this->activityType = $activityType;
         return $this;
     }
@@ -177,7 +177,6 @@ class SubscriptionFileGeneric extends \ArrayObject
      */
     public function setTrackingNumber(string $trackingNumber): self
     {
-        $this->initialized['trackingNumber'] = true;
         $this->trackingNumber = $trackingNumber;
         return $this;
     }
@@ -199,15 +198,13 @@ class SubscriptionFileGeneric extends \ArrayObject
      */
     public function setShipperNumber(string $shipperNumber): self
     {
-        $this->initialized['shipperNumber'] = true;
         $this->shipperNumber = $shipperNumber;
         return $this;
     }
     /**
      * Container tag for shipment reference number.
-     * 
+     *
      * **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
-     * 
      *
      * @return list<GenericShipmentReferenceNumber>
      */
@@ -217,7 +214,8 @@ class SubscriptionFileGeneric extends \ArrayObject
     }
     /**
      * Container tag for shipment reference number.
-     **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
+     *
+     * **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
      *
      * @param list<GenericShipmentReferenceNumber> $shipmentReferenceNumber
      *
@@ -225,15 +223,13 @@ class SubscriptionFileGeneric extends \ArrayObject
      */
     public function setShipmentReferenceNumber(array $shipmentReferenceNumber): self
     {
-        $this->initialized['shipmentReferenceNumber'] = true;
         $this->shipmentReferenceNumber = $shipmentReferenceNumber;
         return $this;
     }
     /**
      * Package-level reference number.
-     * 
+     *
      * **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
-     * 
      *
      * @return list<GenericPackageReferenceNumber>
      */
@@ -243,7 +239,8 @@ class SubscriptionFileGeneric extends \ArrayObject
     }
     /**
      * Package-level reference number.
-     **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
+     *
+     * **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
      *
      * @param list<GenericPackageReferenceNumber> $packageReferenceNumber
      *
@@ -251,7 +248,6 @@ class SubscriptionFileGeneric extends \ArrayObject
      */
     public function setPackageReferenceNumber(array $packageReferenceNumber): self
     {
-        $this->initialized['packageReferenceNumber'] = true;
         $this->packageReferenceNumber = $packageReferenceNumber;
         return $this;
     }
@@ -273,7 +269,6 @@ class SubscriptionFileGeneric extends \ArrayObject
      */
     public function setService(GenericService $service): self
     {
-        $this->initialized['service'] = true;
         $this->service = $service;
         return $this;
     }
@@ -295,7 +290,6 @@ class SubscriptionFileGeneric extends \ArrayObject
      */
     public function setActivity(GenericActivity $activity): self
     {
-        $this->initialized['activity'] = true;
         $this->activity = $activity;
         return $this;
     }
@@ -317,7 +311,6 @@ class SubscriptionFileGeneric extends \ArrayObject
      */
     public function setBillToAccount(GenericBillToAccount $billToAccount): self
     {
-        $this->initialized['billToAccount'] = true;
         $this->billToAccount = $billToAccount;
         return $this;
     }
@@ -339,17 +332,15 @@ class SubscriptionFileGeneric extends \ArrayObject
      */
     public function setShipTo(GenericShipTo $shipTo): self
     {
-        $this->initialized['shipTo'] = true;
         $this->shipTo = $shipTo;
         return $this;
     }
     /**
      * If Activity Type is "DS" or "UD", this element will contain Rescheduled Delivery Date. Format will be YYYYMMDD.
-     * 
+     *
      * If Activity Type is "OD", this element will contain Rescheduled Delivery Date. Format will be YYYYMMDD.
-     * 
+     *
      * If Activity Type is "SD", this element will contain agreed upon date with Customer for delivery Date. Format will be YYYYMMDD.
-     * 
      *
      * @return string
      */
@@ -358,20 +349,18 @@ class SubscriptionFileGeneric extends \ArrayObject
         return $this->rescheduledDeliveryDate;
     }
     /**
-    * If Activity Type is "DS" or "UD", this element will contain Rescheduled Delivery Date. Format will be YYYYMMDD.
-    
-    If Activity Type is "OD", this element will contain Rescheduled Delivery Date. Format will be YYYYMMDD.
-    
-    If Activity Type is "SD", this element will contain agreed upon date with Customer for delivery Date. Format will be YYYYMMDD.
-    
-    *
-    * @param string $rescheduledDeliveryDate
-    *
-    * @return self
-    */
+     * If Activity Type is "DS" or "UD", this element will contain Rescheduled Delivery Date. Format will be YYYYMMDD.
+     *
+     * If Activity Type is "OD", this element will contain Rescheduled Delivery Date. Format will be YYYYMMDD.
+     *
+     * If Activity Type is "SD", this element will contain agreed upon date with Customer for delivery Date. Format will be YYYYMMDD.
+     *
+     * @param string $rescheduledDeliveryDate
+     *
+     * @return self
+     */
     public function setRescheduledDeliveryDate(string $rescheduledDeliveryDate): self
     {
-        $this->initialized['rescheduledDeliveryDate'] = true;
         $this->rescheduledDeliveryDate = $rescheduledDeliveryDate;
         return $this;
     }
@@ -393,7 +382,6 @@ class SubscriptionFileGeneric extends \ArrayObject
      */
     public function setFailureNotification(GenericFailureNotification $failureNotification): self
     {
-        $this->initialized['failureNotification'] = true;
         $this->failureNotification = $failureNotification;
         return $this;
     }

@@ -2,28 +2,31 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class FreightPickupRequestExistingShipmentID extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class FreightPickupRequestExistingShipmentID implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * The PRO Number assigned to the shipment.
      *
      * @var string
      */
-    protected $shipmentNumber;
+    public string $shipmentNumber;
     /**
      * The retrieval key for the stored BOL.
      *
      * @var string
      */
-    protected $bOLID;
+    public string $bOLID;
+    public function definedProperties(): array
+    {
+        return ['shipmentNumber' => 'ShipmentNumber', 'bOLID' => 'BOLID'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * The PRO Number assigned to the shipment.
      *
@@ -42,7 +45,6 @@ class FreightPickupRequestExistingShipmentID extends \ArrayObject
      */
     public function setShipmentNumber(string $shipmentNumber): self
     {
-        $this->initialized['shipmentNumber'] = true;
         $this->shipmentNumber = $shipmentNumber;
         return $this;
     }
@@ -64,7 +66,6 @@ class FreightPickupRequestExistingShipmentID extends \ArrayObject
      */
     public function setBOLID(string $bOLID): self
     {
-        $this->initialized['bOLID'] = true;
         $this->bOLID = $bOLID;
         return $this;
     }

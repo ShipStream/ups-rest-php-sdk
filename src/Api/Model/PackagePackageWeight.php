@@ -2,28 +2,31 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class PackagePackageWeight extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class PackagePackageWeight implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Container to hold UnitOfMeasurement information for package weight.
      *
      * @var PackageWeightUnitOfMeasurement
      */
-    protected $unitOfMeasurement;
+    public PackageWeightUnitOfMeasurement $unitOfMeasurement;
     /**
      * Packages weight. Weight accepted for letters/envelopes.  Only average package weight is required for Ground Freight Pricing Shipment.
      *
      * @var string
      */
-    protected $weight;
+    public string $weight;
+    public function definedProperties(): array
+    {
+        return ['unitOfMeasurement' => 'UnitOfMeasurement', 'weight' => 'Weight'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Container to hold UnitOfMeasurement information for package weight.
      *
@@ -42,7 +45,6 @@ class PackagePackageWeight extends \ArrayObject
      */
     public function setUnitOfMeasurement(PackageWeightUnitOfMeasurement $unitOfMeasurement): self
     {
-        $this->initialized['unitOfMeasurement'] = true;
         $this->unitOfMeasurement = $unitOfMeasurement;
         return $this;
     }
@@ -64,7 +66,6 @@ class PackagePackageWeight extends \ArrayObject
      */
     public function setWeight(string $weight): self
     {
-        $this->initialized['weight'] = true;
         $this->weight = $weight;
         return $this;
     }

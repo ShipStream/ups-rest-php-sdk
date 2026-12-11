@@ -2,28 +2,31 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class FreightShipShipmentServiceOptionsDangerousGoods extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class FreightShipShipmentServiceOptionsDangerousGoods implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * The contact name for question re: Dangerous Goods.
      *
      * @var string
      */
-    protected $name;
+    public string $name;
     /**
      * Phone Container.
      *
      * @var DangerousGoodsPhone
      */
-    protected $phone;
+    public DangerousGoodsPhone $phone;
+    public function definedProperties(): array
+    {
+        return ['name' => 'Name', 'phone' => 'Phone'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * The contact name for question re: Dangerous Goods.
      *
@@ -42,7 +45,6 @@ class FreightShipShipmentServiceOptionsDangerousGoods extends \ArrayObject
      */
     public function setName(string $name): self
     {
-        $this->initialized['name'] = true;
         $this->name = $name;
         return $this;
     }
@@ -64,7 +66,6 @@ class FreightShipShipmentServiceOptionsDangerousGoods extends \ArrayObject
      */
     public function setPhone(DangerousGoodsPhone $phone): self
     {
-        $this->initialized['phone'] = true;
         $this->phone = $phone;
         return $this;
     }

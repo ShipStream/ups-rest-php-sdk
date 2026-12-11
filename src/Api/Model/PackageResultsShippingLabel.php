@@ -2,28 +2,23 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class PackageResultsShippingLabel extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class PackageResultsShippingLabel implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * The container image format.
      *
      * @var ShippingLabelImageFormat
      */
-    protected $imageFormat;
+    public ShippingLabelImageFormat $imageFormat;
     /**
      * Base 64 encoded graphic image.
      *
      * @var string
      */
-    protected $graphicImage;
+    public string $graphicImage;
     /**
      * Base 64 encoded graphic image. Applicable only for Mail Innovations CN22 Combination Forward Label with more than 3 commodities.
      * 
@@ -32,25 +27,33 @@ class PackageResultsShippingLabel extends \ArrayObject
      *
      * @var list<string>
      */
-    protected $graphicImagePart;
+    public array $graphicImagePart;
     /**
      * Base 64 encoded graphic image of the Warsaw text and signature box. EPL2, ZPL and SPL labels. The image will be returned for non-US based shipments. One image will be given per shipment and it will be in the first PackageResults container.
      *
      * @var string
      */
-    protected $internationalSignatureGraphicImage;
+    public string $internationalSignatureGraphicImage;
     /**
      * Base 64 encoded html browser image rendering software. This is only returned for gif and png image formats.
      *
      * @var string
      */
-    protected $hTMLImage;
+    public string $hTMLImage;
     /**
      * PDF-417 is a two-dimensional barcode, which can store up to about 1,800 printable ASCII characters or 1,100 binary characters per symbol. The symbol is rectangular. The image is Base 64 encoded and returned if the LabelImageFormat code is GIF. Shipment with PRL return service only.
      *
      * @var string
      */
-    protected $pDF417;
+    public string $pDF417;
+    public function definedProperties(): array
+    {
+        return ['imageFormat' => 'ImageFormat', 'graphicImage' => 'GraphicImage', 'graphicImagePart' => 'GraphicImagePart', 'internationalSignatureGraphicImage' => 'InternationalSignatureGraphicImage', 'hTMLImage' => 'HTMLImage', 'pDF417' => 'PDF417'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * The container image format.
      *
@@ -69,7 +72,6 @@ class PackageResultsShippingLabel extends \ArrayObject
      */
     public function setImageFormat(ShippingLabelImageFormat $imageFormat): self
     {
-        $this->initialized['imageFormat'] = true;
         $this->imageFormat = $imageFormat;
         return $this;
     }
@@ -91,15 +93,13 @@ class PackageResultsShippingLabel extends \ArrayObject
      */
     public function setGraphicImage(string $graphicImage): self
     {
-        $this->initialized['graphicImage'] = true;
         $this->graphicImage = $graphicImage;
         return $this;
     }
     /**
      * Base 64 encoded graphic image. Applicable only for Mail Innovations CN22 Combination Forward Label with more than 3 commodities.
-     * 
+     *
      * **NOTE:** For versions >= v2403, this element will always be returned as an array. For requests using versions < v2403, this element will be returned as an array if there is more than one object and a single object if there is only 1.
-     * 
      *
      * @return list<string>
      */
@@ -109,7 +109,8 @@ class PackageResultsShippingLabel extends \ArrayObject
     }
     /**
      * Base 64 encoded graphic image. Applicable only for Mail Innovations CN22 Combination Forward Label with more than 3 commodities.
-     **NOTE:** For versions >= v2403, this element will always be returned as an array. For requests using versions < v2403, this element will be returned as an array if there is more than one object and a single object if there is only 1.
+     *
+     * **NOTE:** For versions >= v2403, this element will always be returned as an array. For requests using versions < v2403, this element will be returned as an array if there is more than one object and a single object if there is only 1.
      *
      * @param list<string> $graphicImagePart
      *
@@ -117,7 +118,6 @@ class PackageResultsShippingLabel extends \ArrayObject
      */
     public function setGraphicImagePart(array $graphicImagePart): self
     {
-        $this->initialized['graphicImagePart'] = true;
         $this->graphicImagePart = $graphicImagePart;
         return $this;
     }
@@ -139,7 +139,6 @@ class PackageResultsShippingLabel extends \ArrayObject
      */
     public function setInternationalSignatureGraphicImage(string $internationalSignatureGraphicImage): self
     {
-        $this->initialized['internationalSignatureGraphicImage'] = true;
         $this->internationalSignatureGraphicImage = $internationalSignatureGraphicImage;
         return $this;
     }
@@ -161,7 +160,6 @@ class PackageResultsShippingLabel extends \ArrayObject
      */
     public function setHTMLImage(string $hTMLImage): self
     {
-        $this->initialized['hTMLImage'] = true;
         $this->hTMLImage = $hTMLImage;
         return $this;
     }
@@ -183,7 +181,6 @@ class PackageResultsShippingLabel extends \ArrayObject
      */
     public function setPDF417(string $pDF417): self
     {
-        $this->initialized['pDF417'] = true;
         $this->pDF417 = $pDF417;
         return $this;
     }

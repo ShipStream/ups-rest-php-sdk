@@ -2,28 +2,31 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class VoidShipmentResponsePackageLevelResult extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class VoidShipmentResponsePackageLevelResult implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * The package's identification number
      *
      * @var string
      */
-    protected $trackingNumber;
+    public string $trackingNumber;
     /**
      * Contains the status code tags.
      *
      * @var PackageLevelResultStatus
      */
-    protected $status;
+    public PackageLevelResultStatus $status;
+    public function definedProperties(): array
+    {
+        return ['trackingNumber' => 'TrackingNumber', 'status' => 'Status'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * The package's identification number
      *
@@ -42,7 +45,6 @@ class VoidShipmentResponsePackageLevelResult extends \ArrayObject
      */
     public function setTrackingNumber(string $trackingNumber): self
     {
-        $this->initialized['trackingNumber'] = true;
         $this->trackingNumber = $trackingNumber;
         return $this;
     }
@@ -64,7 +66,6 @@ class VoidShipmentResponsePackageLevelResult extends \ArrayObject
      */
     public function setStatus(PackageLevelResultStatus $status): self
     {
-        $this->initialized['status'] = true;
         $this->status = $status;
         return $this;
     }

@@ -27,26 +27,26 @@ class ShipmentChargeBillShipperNormalizer implements DenormalizerInterface, Norm
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\ShipmentChargeBillShipper();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\ShipmentChargeBillShipper();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('AccountNumber', $data)) {
-            $object->setAccountNumber($data['AccountNumber']);
+            $object->accountNumber = $data['AccountNumber'];
             unset($data['AccountNumber']);
         }
         if (\array_key_exists('CreditCard', $data)) {
-            $object->setCreditCard($this->denormalizer->denormalize($data['CreditCard'], \ShipStream\Ups\Api\Model\BillShipperCreditCard::class, 'json', $context));
+            $object->creditCard = $this->denormalizer->denormalize($data['CreditCard'], \ShipStream\Ups\Api\Model\BillShipperCreditCard::class, 'json', $context);
             unset($data['CreditCard']);
         }
         if (\array_key_exists('AlternatePaymentMethod', $data)) {
-            $object->setAlternatePaymentMethod($data['AlternatePaymentMethod']);
+            $object->alternatePaymentMethod = $data['AlternatePaymentMethod'];
             unset($data['AlternatePaymentMethod']);
         }
         foreach ($data as $key => $value) {
@@ -59,16 +59,17 @@ class ShipmentChargeBillShipperNormalizer implements DenormalizerInterface, Norm
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('accountNumber') && null !== $data->getAccountNumber()) {
-            $dataArray['AccountNumber'] = $data->getAccountNumber();
+        if (array_key_exists('accountNumber', get_object_vars($data)) && null !== ($data->accountNumber ?? null)) {
+            $dataArray['AccountNumber'] = $data->accountNumber;
         }
-        if ($data->isInitialized('creditCard') && null !== $data->getCreditCard()) {
-            $dataArray['CreditCard'] = $this->normalizer->normalize($data->getCreditCard(), 'json', $context);
+        if (array_key_exists('creditCard', get_object_vars($data)) && null !== ($data->creditCard ?? null)) {
+            $normalized = $this->normalizer->normalize($data->creditCard, 'json', $context);
+            $dataArray['CreditCard'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
         }
-        if ($data->isInitialized('alternatePaymentMethod') && null !== $data->getAlternatePaymentMethod()) {
-            $dataArray['AlternatePaymentMethod'] = $data->getAlternatePaymentMethod();
+        if (array_key_exists('alternatePaymentMethod', get_object_vars($data)) && null !== ($data->alternatePaymentMethod ?? null)) {
+            $dataArray['AlternatePaymentMethod'] = $data->alternatePaymentMethod;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

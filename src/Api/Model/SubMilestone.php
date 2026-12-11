@@ -2,22 +2,25 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class SubMilestone extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class SubMilestone implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * The sub-milestone category.
      *
      * @var string
      */
-    protected $category;
+    public string $category;
+    public function definedProperties(): array
+    {
+        return ['category' => 'category'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * The sub-milestone category.
      *
@@ -36,7 +39,6 @@ class SubMilestone extends \ArrayObject
      */
     public function setCategory(string $category): self
     {
-        $this->initialized['category'] = true;
         $this->category = $category;
         return $this;
     }

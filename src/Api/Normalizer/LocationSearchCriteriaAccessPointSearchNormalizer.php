@@ -27,42 +27,42 @@ class LocationSearchCriteriaAccessPointSearchNormalizer implements DenormalizerI
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\LocationSearchCriteriaAccessPointSearch();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\LocationSearchCriteriaAccessPointSearch();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('PublicAccessPointID', $data)) {
-            $object->setPublicAccessPointID($data['PublicAccessPointID']);
+            $object->publicAccessPointID = $data['PublicAccessPointID'];
             unset($data['PublicAccessPointID']);
         }
         if (\array_key_exists('AccessPointStatus', $data)) {
-            $object->setAccessPointStatus($data['AccessPointStatus']);
+            $object->accessPointStatus = $data['AccessPointStatus'];
             unset($data['AccessPointStatus']);
         }
         if (\array_key_exists('AccountNumber', $data)) {
-            $object->setAccountNumber($data['AccountNumber']);
+            $object->accountNumber = $data['AccountNumber'];
             unset($data['AccountNumber']);
         }
         if (\array_key_exists('IncludeCriteria', $data)) {
-            $object->setIncludeCriteria($this->denormalizer->denormalize($data['IncludeCriteria'], \ShipStream\Ups\Api\Model\AccessPointSearchIncludeCriteria::class, 'json', $context));
+            $object->includeCriteria = $this->denormalizer->denormalize($data['IncludeCriteria'], \ShipStream\Ups\Api\Model\AccessPointSearchIncludeCriteria::class, 'json', $context);
             unset($data['IncludeCriteria']);
         }
         if (\array_key_exists('ExcludeFromResult', $data)) {
-            $object->setExcludeFromResult($this->denormalizer->denormalize($data['ExcludeFromResult'], \ShipStream\Ups\Api\Model\AccessPointSearchExcludeFromResult::class, 'json', $context));
+            $object->excludeFromResult = $this->denormalizer->denormalize($data['ExcludeFromResult'], \ShipStream\Ups\Api\Model\AccessPointSearchExcludeFromResult::class, 'json', $context);
             unset($data['ExcludeFromResult']);
         }
         if (\array_key_exists('ExactMatchIndicator', $data)) {
-            $object->setExactMatchIndicator($data['ExactMatchIndicator']);
+            $object->exactMatchIndicator = $data['ExactMatchIndicator'];
             unset($data['ExactMatchIndicator']);
         }
         if (\array_key_exists('ExistIndicator', $data)) {
-            $object->setExistIndicator($data['ExistIndicator']);
+            $object->existIndicator = $data['ExistIndicator'];
             unset($data['ExistIndicator']);
         }
         foreach ($data as $key => $value) {
@@ -75,28 +75,30 @@ class LocationSearchCriteriaAccessPointSearchNormalizer implements DenormalizerI
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('publicAccessPointID') && null !== $data->getPublicAccessPointID()) {
-            $dataArray['PublicAccessPointID'] = $data->getPublicAccessPointID();
+        if (array_key_exists('publicAccessPointID', get_object_vars($data)) && null !== ($data->publicAccessPointID ?? null)) {
+            $dataArray['PublicAccessPointID'] = $data->publicAccessPointID;
         }
-        if ($data->isInitialized('accessPointStatus') && null !== $data->getAccessPointStatus()) {
-            $dataArray['AccessPointStatus'] = $data->getAccessPointStatus();
+        if (array_key_exists('accessPointStatus', get_object_vars($data)) && null !== ($data->accessPointStatus ?? null)) {
+            $dataArray['AccessPointStatus'] = $data->accessPointStatus;
         }
-        if ($data->isInitialized('accountNumber') && null !== $data->getAccountNumber()) {
-            $dataArray['AccountNumber'] = $data->getAccountNumber();
+        if (array_key_exists('accountNumber', get_object_vars($data)) && null !== ($data->accountNumber ?? null)) {
+            $dataArray['AccountNumber'] = $data->accountNumber;
         }
-        if ($data->isInitialized('includeCriteria') && null !== $data->getIncludeCriteria()) {
-            $dataArray['IncludeCriteria'] = $this->normalizer->normalize($data->getIncludeCriteria(), 'json', $context);
+        if (array_key_exists('includeCriteria', get_object_vars($data)) && null !== ($data->includeCriteria ?? null)) {
+            $normalized = $this->normalizer->normalize($data->includeCriteria, 'json', $context);
+            $dataArray['IncludeCriteria'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
         }
-        if ($data->isInitialized('excludeFromResult') && null !== $data->getExcludeFromResult()) {
-            $dataArray['ExcludeFromResult'] = $this->normalizer->normalize($data->getExcludeFromResult(), 'json', $context);
+        if (array_key_exists('excludeFromResult', get_object_vars($data)) && null !== ($data->excludeFromResult ?? null)) {
+            $normalized_1 = $this->normalizer->normalize($data->excludeFromResult, 'json', $context);
+            $dataArray['ExcludeFromResult'] = \is_iterable($normalized_1) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
-        if ($data->isInitialized('exactMatchIndicator') && null !== $data->getExactMatchIndicator()) {
-            $dataArray['ExactMatchIndicator'] = $data->getExactMatchIndicator();
+        if (array_key_exists('exactMatchIndicator', get_object_vars($data)) && null !== ($data->exactMatchIndicator ?? null)) {
+            $dataArray['ExactMatchIndicator'] = $data->exactMatchIndicator;
         }
-        if ($data->isInitialized('existIndicator') && null !== $data->getExistIndicator()) {
-            $dataArray['ExistIndicator'] = $data->getExistIndicator();
+        if (array_key_exists('existIndicator', get_object_vars($data)) && null !== ($data->existIndicator ?? null)) {
+            $dataArray['ExistIndicator'] = $data->existIndicator;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

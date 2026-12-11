@@ -2,22 +2,17 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class PickupGetServiceCenterFacilitiesRequestDestinationAddress extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class PickupGetServiceCenterFacilitiesRequestDestinationAddress implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Indicates the address of the consignee to allow for the nearest Pickup facility Search.  Required for non-postal country Ireland (IE).
      *
      * @var string
      */
-    protected $city;
+    public string $city;
     /**
      * Indicates the address of the consignee to allow for the nearest Pickup facility Search.
      * 1 = District code for Hong Kong (HK)
@@ -26,19 +21,27 @@ class PickupGetServiceCenterFacilitiesRequestDestinationAddress extends \ArrayOb
      *
      * @var string
      */
-    protected $stateProvince;
+    public string $stateProvince;
     /**
      * Indicates the address of the consignee to allow for the nearest Pickup facility Search  It does not apply to non-postal countries. Example: IE and HK.
      *
      * @var string
      */
-    protected $postalCode;
+    public string $postalCode;
     /**
      * The pickup country or territory code as defined by ISO-3166. Please check check separate pickup country or territory list to find out all the pickup eligible countries.
      *
      * @var string
      */
-    protected $countryCode;
+    public string $countryCode;
+    public function definedProperties(): array
+    {
+        return ['city' => 'City', 'stateProvince' => 'StateProvince', 'postalCode' => 'PostalCode', 'countryCode' => 'CountryCode'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Indicates the address of the consignee to allow for the nearest Pickup facility Search.  Required for non-postal country Ireland (IE).
      *
@@ -57,7 +60,6 @@ class PickupGetServiceCenterFacilitiesRequestDestinationAddress extends \ArrayOb
      */
     public function setCity(string $city): self
     {
-        $this->initialized['city'] = true;
         $this->city = $city;
         return $this;
     }
@@ -74,18 +76,17 @@ class PickupGetServiceCenterFacilitiesRequestDestinationAddress extends \ArrayOb
         return $this->stateProvince;
     }
     /**
-    * Indicates the address of the consignee to allow for the nearest Pickup facility Search.
-    1 = District code for Hong Kong (HK)
-    2 = County for Ireland (IE)
-    3 = State or province for all the postal countries  Required for non-postal countries including HK and IE.
-    *
-    * @param string $stateProvince
-    *
-    * @return self
-    */
+     * Indicates the address of the consignee to allow for the nearest Pickup facility Search.
+     * 1 = District code for Hong Kong (HK)
+     * 2 = County for Ireland (IE)
+     * 3 = State or province for all the postal countries  Required for non-postal countries including HK and IE.
+     *
+     * @param string $stateProvince
+     *
+     * @return self
+     */
     public function setStateProvince(string $stateProvince): self
     {
-        $this->initialized['stateProvince'] = true;
         $this->stateProvince = $stateProvince;
         return $this;
     }
@@ -107,7 +108,6 @@ class PickupGetServiceCenterFacilitiesRequestDestinationAddress extends \ArrayOb
      */
     public function setPostalCode(string $postalCode): self
     {
-        $this->initialized['postalCode'] = true;
         $this->postalCode = $postalCode;
         return $this;
     }
@@ -129,7 +129,6 @@ class PickupGetServiceCenterFacilitiesRequestDestinationAddress extends \ArrayOb
      */
     public function setCountryCode(string $countryCode): self
     {
-        $this->initialized['countryCode'] = true;
         $this->countryCode = $countryCode;
         return $this;
     }

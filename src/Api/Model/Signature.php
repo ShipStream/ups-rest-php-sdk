@@ -2,22 +2,25 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class Signature extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class Signature implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * The base64 encoded string representation of the signature image. Note: This is considered sensitive data and may only be returned for a user that has rights to the package.
      *
      * @var string
      */
-    protected $image;
+    public string $image;
+    public function definedProperties(): array
+    {
+        return ['image' => 'image'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * The base64 encoded string representation of the signature image. Note: This is considered sensitive data and may only be returned for a user that has rights to the package.
      *
@@ -36,7 +39,6 @@ class Signature extends \ArrayObject
      */
     public function setImage(string $image): self
     {
-        $this->initialized['image'] = true;
         $this->image = $image;
         return $this;
     }

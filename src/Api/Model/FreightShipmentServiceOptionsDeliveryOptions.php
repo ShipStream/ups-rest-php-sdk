@@ -2,58 +2,61 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class FreightShipmentServiceOptionsDeliveryOptions extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class FreightShipmentServiceOptionsDeliveryOptions implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * The presence of the tag CallBeforeDeliveryIndicator indicates that the shipment is going to be delivered after calling the consignee.
      *
      * @var string
      */
-    protected $callBeforeDeliveryIndicator;
+    public string $callBeforeDeliveryIndicator;
     /**
      * The presence of the tag HolidayDeliveryIndicator indicates that the shipment is going to be delivered on a holiday.
      *
      * @var string
      */
-    protected $holidayDeliveryIndicator;
+    public string $holidayDeliveryIndicator;
     /**
      * The presence of the tag InsideDeliveryIndicator indicates that the shipment requires an inside delivery.
      *
      * @var string
      */
-    protected $insideDeliveryIndicator;
+    public string $insideDeliveryIndicator;
     /**
      * The presence of the tag ResidentialDeliveryIndicator indicates that the shipment requires a residential delivery.
      *
      * @var string
      */
-    protected $residentialDeliveryIndicator;
+    public string $residentialDeliveryIndicator;
     /**
      * The presence of the tag WeekendDeliveryIndicator indicates that the shipment is going to be delivered on a weekend.
      *
      * @var string
      */
-    protected $weekendDeliveryIndicator;
+    public string $weekendDeliveryIndicator;
     /**
      * The presence of the tag LiftGateRequiredIndicator indicates that the shipment requires a lift gate.
      *
      * @var string
      */
-    protected $liftGateRequiredIndicator;
+    public string $liftGateRequiredIndicator;
     /**
      * The presence of the tag LimitedAccessDeliveryIndicator indicates that there is limited access for delivery.
      *
      * @var string
      */
-    protected $limitedAccessDeliveryIndicator;
+    public string $limitedAccessDeliveryIndicator;
+    public function definedProperties(): array
+    {
+        return ['callBeforeDeliveryIndicator' => 'CallBeforeDeliveryIndicator', 'holidayDeliveryIndicator' => 'HolidayDeliveryIndicator', 'insideDeliveryIndicator' => 'InsideDeliveryIndicator', 'residentialDeliveryIndicator' => 'ResidentialDeliveryIndicator', 'weekendDeliveryIndicator' => 'WeekendDeliveryIndicator', 'liftGateRequiredIndicator' => 'LiftGateRequiredIndicator', 'limitedAccessDeliveryIndicator' => 'LimitedAccessDeliveryIndicator'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * The presence of the tag CallBeforeDeliveryIndicator indicates that the shipment is going to be delivered after calling the consignee.
      *
@@ -72,7 +75,6 @@ class FreightShipmentServiceOptionsDeliveryOptions extends \ArrayObject
      */
     public function setCallBeforeDeliveryIndicator(string $callBeforeDeliveryIndicator): self
     {
-        $this->initialized['callBeforeDeliveryIndicator'] = true;
         $this->callBeforeDeliveryIndicator = $callBeforeDeliveryIndicator;
         return $this;
     }
@@ -94,7 +96,6 @@ class FreightShipmentServiceOptionsDeliveryOptions extends \ArrayObject
      */
     public function setHolidayDeliveryIndicator(string $holidayDeliveryIndicator): self
     {
-        $this->initialized['holidayDeliveryIndicator'] = true;
         $this->holidayDeliveryIndicator = $holidayDeliveryIndicator;
         return $this;
     }
@@ -116,7 +117,6 @@ class FreightShipmentServiceOptionsDeliveryOptions extends \ArrayObject
      */
     public function setInsideDeliveryIndicator(string $insideDeliveryIndicator): self
     {
-        $this->initialized['insideDeliveryIndicator'] = true;
         $this->insideDeliveryIndicator = $insideDeliveryIndicator;
         return $this;
     }
@@ -138,7 +138,6 @@ class FreightShipmentServiceOptionsDeliveryOptions extends \ArrayObject
      */
     public function setResidentialDeliveryIndicator(string $residentialDeliveryIndicator): self
     {
-        $this->initialized['residentialDeliveryIndicator'] = true;
         $this->residentialDeliveryIndicator = $residentialDeliveryIndicator;
         return $this;
     }
@@ -160,7 +159,6 @@ class FreightShipmentServiceOptionsDeliveryOptions extends \ArrayObject
      */
     public function setWeekendDeliveryIndicator(string $weekendDeliveryIndicator): self
     {
-        $this->initialized['weekendDeliveryIndicator'] = true;
         $this->weekendDeliveryIndicator = $weekendDeliveryIndicator;
         return $this;
     }
@@ -182,7 +180,6 @@ class FreightShipmentServiceOptionsDeliveryOptions extends \ArrayObject
      */
     public function setLiftGateRequiredIndicator(string $liftGateRequiredIndicator): self
     {
-        $this->initialized['liftGateRequiredIndicator'] = true;
         $this->liftGateRequiredIndicator = $liftGateRequiredIndicator;
         return $this;
     }
@@ -204,7 +201,6 @@ class FreightShipmentServiceOptionsDeliveryOptions extends \ArrayObject
      */
     public function setLimitedAccessDeliveryIndicator(string $limitedAccessDeliveryIndicator): self
     {
-        $this->initialized['limitedAccessDeliveryIndicator'] = true;
         $this->limitedAccessDeliveryIndicator = $limitedAccessDeliveryIndicator;
         return $this;
     }

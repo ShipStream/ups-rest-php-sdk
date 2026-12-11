@@ -2,28 +2,31 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class RatedPackageBillingWeightUnitOfMeasurement extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class RatedPackageBillingWeightUnitOfMeasurement implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * The code associated with the unit of measure for the billable weight of a package.
      *
      * @var string
      */
-    protected $code;
+    public string $code;
     /**
      * The Description for the Unit Of Measurement.
      *
      * @var string
      */
-    protected $description;
+    public string $description;
+    public function definedProperties(): array
+    {
+        return ['code' => 'Code', 'description' => 'Description'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * The code associated with the unit of measure for the billable weight of a package.
      *
@@ -42,7 +45,6 @@ class RatedPackageBillingWeightUnitOfMeasurement extends \ArrayObject
      */
     public function setCode(string $code): self
     {
-        $this->initialized['code'] = true;
         $this->code = $code;
         return $this;
     }
@@ -64,7 +66,6 @@ class RatedPackageBillingWeightUnitOfMeasurement extends \ArrayObject
      */
     public function setDescription(string $description): self
     {
-        $this->initialized['description'] = true;
         $this->description = $description;
         return $this;
     }

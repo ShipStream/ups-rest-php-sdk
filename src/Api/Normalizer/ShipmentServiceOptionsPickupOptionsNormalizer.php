@@ -27,22 +27,22 @@ class ShipmentServiceOptionsPickupOptionsNormalizer implements DenormalizerInter
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\ShipmentServiceOptionsPickupOptions();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\ShipmentServiceOptionsPickupOptions();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('LiftGateAtPickupIndicator', $data)) {
-            $object->setLiftGateAtPickupIndicator($data['LiftGateAtPickupIndicator']);
+            $object->liftGateAtPickupIndicator = $data['LiftGateAtPickupIndicator'];
             unset($data['LiftGateAtPickupIndicator']);
         }
         if (\array_key_exists('HoldForPickupIndicator', $data)) {
-            $object->setHoldForPickupIndicator($data['HoldForPickupIndicator']);
+            $object->holdForPickupIndicator = $data['HoldForPickupIndicator'];
             unset($data['HoldForPickupIndicator']);
         }
         foreach ($data as $key => $value) {
@@ -55,13 +55,13 @@ class ShipmentServiceOptionsPickupOptionsNormalizer implements DenormalizerInter
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('liftGateAtPickupIndicator') && null !== $data->getLiftGateAtPickupIndicator()) {
-            $dataArray['LiftGateAtPickupIndicator'] = $data->getLiftGateAtPickupIndicator();
+        if (array_key_exists('liftGateAtPickupIndicator', get_object_vars($data)) && null !== ($data->liftGateAtPickupIndicator ?? null)) {
+            $dataArray['LiftGateAtPickupIndicator'] = $data->liftGateAtPickupIndicator;
         }
-        if ($data->isInitialized('holdForPickupIndicator') && null !== $data->getHoldForPickupIndicator()) {
-            $dataArray['HoldForPickupIndicator'] = $data->getHoldForPickupIndicator();
+        if (array_key_exists('holdForPickupIndicator', get_object_vars($data)) && null !== ($data->holdForPickupIndicator ?? null)) {
+            $dataArray['HoldForPickupIndicator'] = $data->holdForPickupIndicator;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

@@ -2,28 +2,23 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class LabelResultsReceipt extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class LabelResultsReceipt implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Base 64 encoded html browser image.
      *
      * @var string
      */
-    protected $hTMLImage;
+    public string $hTMLImage;
     /**
      * Container for the receipt in the format other than HTML.
      *
      * @var ReceiptImage
      */
-    protected $image;
+    public ReceiptImage $image;
     /**
      * Receipt's url  Applicable for following types of shipments:
      * Print/Electronic Return Label
@@ -31,7 +26,15 @@ class LabelResultsReceipt extends \ArrayObject
      *
      * @var string
      */
-    protected $uRL;
+    public string $uRL;
+    public function definedProperties(): array
+    {
+        return ['hTMLImage' => 'HTMLImage', 'image' => 'Image', 'uRL' => 'URL'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Base 64 encoded html browser image.
      *
@@ -50,7 +53,6 @@ class LabelResultsReceipt extends \ArrayObject
      */
     public function setHTMLImage(string $hTMLImage): self
     {
-        $this->initialized['hTMLImage'] = true;
         $this->hTMLImage = $hTMLImage;
         return $this;
     }
@@ -72,7 +74,6 @@ class LabelResultsReceipt extends \ArrayObject
      */
     public function setImage(ReceiptImage $image): self
     {
-        $this->initialized['image'] = true;
         $this->image = $image;
         return $this;
     }
@@ -88,17 +89,16 @@ class LabelResultsReceipt extends \ArrayObject
         return $this->uRL;
     }
     /**
-    * Receipt's url  Applicable for following types of shipments:
-    Print/Electronic Return Label
-    Print/Electronic Import Control Label
-    *
-    * @param string $uRL
-    *
-    * @return self
-    */
+     * Receipt's url  Applicable for following types of shipments:
+     * Print/Electronic Return Label
+     * Print/Electronic Import Control Label
+     *
+     * @param string $uRL
+     *
+     * @return self
+     */
     public function setURL(string $uRL): self
     {
-        $this->initialized['uRL'] = true;
         $this->uRL = $uRL;
         return $this;
     }

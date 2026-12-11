@@ -27,22 +27,22 @@ class PackageResultsShippingLabelNormalizer implements DenormalizerInterface, No
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\PackageResultsShippingLabel();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\PackageResultsShippingLabel();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('ImageFormat', $data)) {
-            $object->setImageFormat($this->denormalizer->denormalize($data['ImageFormat'], \ShipStream\Ups\Api\Model\ShippingLabelImageFormat::class, 'json', $context));
+            $object->imageFormat = $this->denormalizer->denormalize($data['ImageFormat'], \ShipStream\Ups\Api\Model\ShippingLabelImageFormat::class, 'json', $context);
             unset($data['ImageFormat']);
         }
         if (\array_key_exists('GraphicImage', $data)) {
-            $object->setGraphicImage($data['GraphicImage']);
+            $object->graphicImage = $data['GraphicImage'];
             unset($data['GraphicImage']);
         }
         if (\array_key_exists('GraphicImagePart', $data)) {
@@ -50,19 +50,19 @@ class PackageResultsShippingLabelNormalizer implements DenormalizerInterface, No
             foreach ($data['GraphicImagePart'] as $value) {
                 $values[] = $value;
             }
-            $object->setGraphicImagePart($values);
+            $object->graphicImagePart = $values;
             unset($data['GraphicImagePart']);
         }
         if (\array_key_exists('InternationalSignatureGraphicImage', $data)) {
-            $object->setInternationalSignatureGraphicImage($data['InternationalSignatureGraphicImage']);
+            $object->internationalSignatureGraphicImage = $data['InternationalSignatureGraphicImage'];
             unset($data['InternationalSignatureGraphicImage']);
         }
         if (\array_key_exists('HTMLImage', $data)) {
-            $object->setHTMLImage($data['HTMLImage']);
+            $object->hTMLImage = $data['HTMLImage'];
             unset($data['HTMLImage']);
         }
         if (\array_key_exists('PDF417', $data)) {
-            $object->setPDF417($data['PDF417']);
+            $object->pDF417 = $data['PDF417'];
             unset($data['PDF417']);
         }
         foreach ($data as $key => $value_1) {
@@ -75,25 +75,26 @@ class PackageResultsShippingLabelNormalizer implements DenormalizerInterface, No
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['ImageFormat'] = $this->normalizer->normalize($data->getImageFormat(), 'json', $context);
-        $dataArray['GraphicImage'] = $data->getGraphicImage();
-        if ($data->isInitialized('graphicImagePart') && null !== $data->getGraphicImagePart()) {
+        $normalized = $data->imageFormat === null ? null : $this->normalizer->normalize($data->imageFormat, 'json', $context);
+        $dataArray['ImageFormat'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
+        $dataArray['GraphicImage'] = $data->graphicImage;
+        if (array_key_exists('graphicImagePart', get_object_vars($data)) && null !== ($data->graphicImagePart ?? null)) {
             $values = [];
-            foreach ($data->getGraphicImagePart() as $value) {
+            foreach ($data->graphicImagePart as $value) {
                 $values[] = $value;
             }
             $dataArray['GraphicImagePart'] = $values;
         }
-        if ($data->isInitialized('internationalSignatureGraphicImage') && null !== $data->getInternationalSignatureGraphicImage()) {
-            $dataArray['InternationalSignatureGraphicImage'] = $data->getInternationalSignatureGraphicImage();
+        if (array_key_exists('internationalSignatureGraphicImage', get_object_vars($data)) && null !== ($data->internationalSignatureGraphicImage ?? null)) {
+            $dataArray['InternationalSignatureGraphicImage'] = $data->internationalSignatureGraphicImage;
         }
-        if ($data->isInitialized('hTMLImage') && null !== $data->getHTMLImage()) {
-            $dataArray['HTMLImage'] = $data->getHTMLImage();
+        if (array_key_exists('hTMLImage', get_object_vars($data)) && null !== ($data->hTMLImage ?? null)) {
+            $dataArray['HTMLImage'] = $data->hTMLImage;
         }
-        if ($data->isInitialized('pDF417') && null !== $data->getPDF417()) {
-            $dataArray['PDF417'] = $data->getPDF417();
+        if (array_key_exists('pDF417', get_object_vars($data)) && null !== ($data->pDF417 ?? null)) {
+            $dataArray['PDF417'] = $data->pDF417;
         }
-        foreach ($data as $key => $value_1) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value_1;
             }

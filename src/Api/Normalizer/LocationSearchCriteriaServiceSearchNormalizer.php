@@ -27,18 +27,18 @@ class LocationSearchCriteriaServiceSearchNormalizer implements DenormalizerInter
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\LocationSearchCriteriaServiceSearch();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\LocationSearchCriteriaServiceSearch();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('Time', $data)) {
-            $object->setTime($data['Time']);
+            $object->time = $data['Time'];
             unset($data['Time']);
         }
         if (\array_key_exists('ServiceCode', $data)) {
@@ -46,7 +46,7 @@ class LocationSearchCriteriaServiceSearchNormalizer implements DenormalizerInter
             foreach ($data['ServiceCode'] as $value) {
                 $values[] = $this->denormalizer->denormalize($value, \ShipStream\Ups\Api\Model\ServiceSearchServiceCode::class, 'json', $context);
             }
-            $object->setServiceCode($values);
+            $object->serviceCode = $values;
             unset($data['ServiceCode']);
         }
         if (\array_key_exists('ServiceOptionCode', $data)) {
@@ -54,7 +54,7 @@ class LocationSearchCriteriaServiceSearchNormalizer implements DenormalizerInter
             foreach ($data['ServiceOptionCode'] as $value_1) {
                 $values_1[] = $this->denormalizer->denormalize($value_1, \ShipStream\Ups\Api\Model\ServiceSearchServiceOptionCode::class, 'json', $context);
             }
-            $object->setServiceOptionCode($values_1);
+            $object->serviceOptionCode = $values_1;
             unset($data['ServiceOptionCode']);
         }
         foreach ($data as $key => $value_2) {
@@ -67,24 +67,26 @@ class LocationSearchCriteriaServiceSearchNormalizer implements DenormalizerInter
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('time') && null !== $data->getTime()) {
-            $dataArray['Time'] = $data->getTime();
+        if (array_key_exists('time', get_object_vars($data)) && null !== ($data->time ?? null)) {
+            $dataArray['Time'] = $data->time;
         }
-        if ($data->isInitialized('serviceCode') && null !== $data->getServiceCode()) {
+        if (array_key_exists('serviceCode', get_object_vars($data)) && null !== ($data->serviceCode ?? null)) {
             $values = [];
-            foreach ($data->getServiceCode() as $value) {
-                $values[] = $this->normalizer->normalize($value, 'json', $context);
+            foreach ($data->serviceCode as $value) {
+                $normalized = $value === null ? null : $this->normalizer->normalize($value, 'json', $context);
+                $values[] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
             }
             $dataArray['ServiceCode'] = $values;
         }
-        if ($data->isInitialized('serviceOptionCode') && null !== $data->getServiceOptionCode()) {
+        if (array_key_exists('serviceOptionCode', get_object_vars($data)) && null !== ($data->serviceOptionCode ?? null)) {
             $values_1 = [];
-            foreach ($data->getServiceOptionCode() as $value_1) {
-                $values_1[] = $this->normalizer->normalize($value_1, 'json', $context);
+            foreach ($data->serviceOptionCode as $value_1) {
+                $normalized_1 = $value_1 === null ? null : $this->normalizer->normalize($value_1, 'json', $context);
+                $values_1[] = \is_iterable($normalized_1) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
             }
             $dataArray['ServiceOptionCode'] = $values_1;
         }
-        foreach ($data as $key => $value_2) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_2) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value_2;
             }

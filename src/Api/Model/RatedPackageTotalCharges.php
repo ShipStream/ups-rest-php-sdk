@@ -2,28 +2,31 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class RatedPackageTotalCharges extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class RatedPackageTotalCharges implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * The IATA currency code associated with the total charges for the package.
      *
      * @var string
      */
-    protected $currencyCode;
+    public string $currencyCode;
     /**
      * The value for the total charges associated with the package.
      *
      * @var string
      */
-    protected $monetaryValue;
+    public string $monetaryValue;
+    public function definedProperties(): array
+    {
+        return ['currencyCode' => 'CurrencyCode', 'monetaryValue' => 'MonetaryValue'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * The IATA currency code associated with the total charges for the package.
      *
@@ -42,7 +45,6 @@ class RatedPackageTotalCharges extends \ArrayObject
      */
     public function setCurrencyCode(string $currencyCode): self
     {
-        $this->initialized['currencyCode'] = true;
         $this->currencyCode = $currencyCode;
         return $this;
     }
@@ -64,7 +66,6 @@ class RatedPackageTotalCharges extends \ArrayObject
      */
     public function setMonetaryValue(string $monetaryValue): self
     {
-        $this->initialized['monetaryValue'] = true;
         $this->monetaryValue = $monetaryValue;
         return $this;
     }

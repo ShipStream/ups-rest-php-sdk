@@ -27,22 +27,22 @@ class ShipperPhoneNormalizer implements DenormalizerInterface, NormalizerInterfa
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\ShipperPhone();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\ShipperPhone();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('Number', $data)) {
-            $object->setNumber($data['Number']);
+            $object->number = $data['Number'];
             unset($data['Number']);
         }
         if (\array_key_exists('Extension', $data)) {
-            $object->setExtension($data['Extension']);
+            $object->extension = $data['Extension'];
             unset($data['Extension']);
         }
         foreach ($data as $key => $value) {
@@ -55,11 +55,11 @@ class ShipperPhoneNormalizer implements DenormalizerInterface, NormalizerInterfa
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['Number'] = $data->getNumber();
-        if ($data->isInitialized('extension') && null !== $data->getExtension()) {
-            $dataArray['Extension'] = $data->getExtension();
+        $dataArray['Number'] = $data->number;
+        if (array_key_exists('extension', get_object_vars($data)) && null !== ($data->extension ?? null)) {
+            $dataArray['Extension'] = $data->extension;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

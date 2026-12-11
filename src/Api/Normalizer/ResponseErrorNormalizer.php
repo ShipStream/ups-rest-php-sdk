@@ -27,30 +27,30 @@ class ResponseErrorNormalizer implements DenormalizerInterface, NormalizerInterf
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\ResponseError();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\ResponseError();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('ErrorSeverity', $data)) {
-            $object->setErrorSeverity($data['ErrorSeverity']);
+            $object->errorSeverity = $data['ErrorSeverity'];
             unset($data['ErrorSeverity']);
         }
         if (\array_key_exists('ErrorCode', $data)) {
-            $object->setErrorCode($data['ErrorCode']);
+            $object->errorCode = $data['ErrorCode'];
             unset($data['ErrorCode']);
         }
         if (\array_key_exists('ErrorDescription', $data)) {
-            $object->setErrorDescription($data['ErrorDescription']);
+            $object->errorDescription = $data['ErrorDescription'];
             unset($data['ErrorDescription']);
         }
         if (\array_key_exists('MinimumRetrySeconds', $data)) {
-            $object->setMinimumRetrySeconds($data['MinimumRetrySeconds']);
+            $object->minimumRetrySeconds = $data['MinimumRetrySeconds'];
             unset($data['MinimumRetrySeconds']);
         }
         if (\array_key_exists('ErrorLocation', $data)) {
@@ -58,7 +58,7 @@ class ResponseErrorNormalizer implements DenormalizerInterface, NormalizerInterf
             foreach ($data['ErrorLocation'] as $value) {
                 $values[] = $this->denormalizer->denormalize($value, \ShipStream\Ups\Api\Model\ErrorErrorLocation::class, 'json', $context);
             }
-            $object->setErrorLocation($values);
+            $object->errorLocation = $values;
             unset($data['ErrorLocation']);
         }
         if (\array_key_exists('ErrorDigest', $data)) {
@@ -66,7 +66,7 @@ class ResponseErrorNormalizer implements DenormalizerInterface, NormalizerInterf
             foreach ($data['ErrorDigest'] as $value_1) {
                 $values_1[] = $value_1;
             }
-            $object->setErrorDigest($values_1);
+            $object->errorDigest = $values_1;
             unset($data['ErrorDigest']);
         }
         foreach ($data as $key => $value_2) {
@@ -79,31 +79,35 @@ class ResponseErrorNormalizer implements DenormalizerInterface, NormalizerInterf
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('errorSeverity') && null !== $data->getErrorSeverity()) {
-            $dataArray['ErrorSeverity'] = $data->getErrorSeverity();
+        if (array_key_exists('errorSeverity', get_object_vars($data)) && null !== ($data->errorSeverity ?? null)) {
+            $dataArray['ErrorSeverity'] = $data->errorSeverity;
         }
-        if ($data->isInitialized('errorCode') && null !== $data->getErrorCode()) {
-            $dataArray['ErrorCode'] = $data->getErrorCode();
+        if (array_key_exists('errorCode', get_object_vars($data)) && null !== ($data->errorCode ?? null)) {
+            $dataArray['ErrorCode'] = $data->errorCode;
         }
-        if ($data->isInitialized('errorDescription') && null !== $data->getErrorDescription()) {
-            $dataArray['ErrorDescription'] = $data->getErrorDescription();
+        if (array_key_exists('errorDescription', get_object_vars($data)) && null !== ($data->errorDescription ?? null)) {
+            $dataArray['ErrorDescription'] = $data->errorDescription;
         }
-        if ($data->isInitialized('minimumRetrySeconds') && null !== $data->getMinimumRetrySeconds()) {
-            $dataArray['MinimumRetrySeconds'] = $data->getMinimumRetrySeconds();
+        if (array_key_exists('minimumRetrySeconds', get_object_vars($data)) && null !== ($data->minimumRetrySeconds ?? null)) {
+            $dataArray['MinimumRetrySeconds'] = $data->minimumRetrySeconds;
         }
-        $values = [];
-        foreach ($data->getErrorLocation() as $value) {
-            $values[] = $this->normalizer->normalize($value, 'json', $context);
+        $values = null;
+        if (null !== $data->errorLocation) {
+            $values = [];
+            foreach ($data->errorLocation as $value) {
+                $normalized = $value === null ? null : $this->normalizer->normalize($value, 'json', $context);
+                $values[] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
+            }
         }
         $dataArray['ErrorLocation'] = $values;
-        if ($data->isInitialized('errorDigest') && null !== $data->getErrorDigest()) {
+        if (array_key_exists('errorDigest', get_object_vars($data)) && null !== ($data->errorDigest ?? null)) {
             $values_1 = [];
-            foreach ($data->getErrorDigest() as $value_1) {
+            foreach ($data->errorDigest as $value_1) {
                 $values_1[] = $value_1;
             }
             $dataArray['ErrorDigest'] = $values_1;
         }
-        foreach ($data as $key => $value_2) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_2) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value_2;
             }

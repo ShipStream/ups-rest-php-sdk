@@ -2,29 +2,32 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class PickupNotificationsEMailNotification extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class PickupNotificationsEMailNotification implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Email address which should receive pre-pickup notification
      *
      * @var string
      */
-    protected $eMailAddress;
+    public string $eMailAddress;
     /**
      * Type of event for Pickup Notifications for LTL. Allows up to four events.
      * For valid values, see LTL Event Types in the Appendix.  The values must match a type defined, case sensitive.
      *
      * @var list<string>
      */
-    protected $eventType;
+    public array $eventType;
+    public function definedProperties(): array
+    {
+        return ['eMailAddress' => 'EMailAddress', 'eventType' => 'EventType'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Email address which should receive pre-pickup notification
      *
@@ -43,7 +46,6 @@ class PickupNotificationsEMailNotification extends \ArrayObject
      */
     public function setEMailAddress(string $eMailAddress): self
     {
-        $this->initialized['eMailAddress'] = true;
         $this->eMailAddress = $eMailAddress;
         return $this;
     }
@@ -58,16 +60,15 @@ class PickupNotificationsEMailNotification extends \ArrayObject
         return $this->eventType;
     }
     /**
-    * Type of event for Pickup Notifications for LTL. Allows up to four events.
-    For valid values, see LTL Event Types in the Appendix.  The values must match a type defined, case sensitive.
-    *
-    * @param list<string> $eventType
-    *
-    * @return self
-    */
+     * Type of event for Pickup Notifications for LTL. Allows up to four events.
+     * For valid values, see LTL Event Types in the Appendix.  The values must match a type defined, case sensitive.
+     *
+     * @param list<string> $eventType
+     *
+     * @return self
+     */
     public function setEventType(array $eventType): self
     {
-        $this->initialized['eventType'] = true;
         $this->eventType = $eventType;
         return $this;
     }

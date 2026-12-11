@@ -2,30 +2,33 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class LocatorRequestServiceGeoUnit extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class LocatorRequestServiceGeoUnit implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Service Code. Required if ServiceGeoUnit Container present.
      * Valid value is '096' .
      *
      * @var string
      */
-    protected $serviceCode;
+    public string $serviceCode;
     /**
      * GeoPoliticalUnit. Required if ServiceGeoUnit container present.
      * Valid value is '002' .
      *
      * @var string
      */
-    protected $geoPoliticalUnit;
+    public string $geoPoliticalUnit;
+    public function definedProperties(): array
+    {
+        return ['serviceCode' => 'ServiceCode', 'geoPoliticalUnit' => 'GeoPoliticalUnit'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Service Code. Required if ServiceGeoUnit Container present.
      * Valid value is '096' .
@@ -37,16 +40,15 @@ class LocatorRequestServiceGeoUnit extends \ArrayObject
         return $this->serviceCode;
     }
     /**
-    * Service Code. Required if ServiceGeoUnit Container present. 
-    Valid value is '096' .
-    *
-    * @param string $serviceCode
-    *
-    * @return self
-    */
+     * Service Code. Required if ServiceGeoUnit Container present.
+     * Valid value is '096' .
+     *
+     * @param string $serviceCode
+     *
+     * @return self
+     */
     public function setServiceCode(string $serviceCode): self
     {
-        $this->initialized['serviceCode'] = true;
         $this->serviceCode = $serviceCode;
         return $this;
     }
@@ -61,16 +63,15 @@ class LocatorRequestServiceGeoUnit extends \ArrayObject
         return $this->geoPoliticalUnit;
     }
     /**
-    * GeoPoliticalUnit. Required if ServiceGeoUnit container present.
-    Valid value is '002' .
-    *
-    * @param string $geoPoliticalUnit
-    *
-    * @return self
-    */
+     * GeoPoliticalUnit. Required if ServiceGeoUnit container present.
+     * Valid value is '002' .
+     *
+     * @param string $geoPoliticalUnit
+     *
+     * @return self
+     */
     public function setGeoPoliticalUnit(string $geoPoliticalUnit): self
     {
-        $this->initialized['geoPoliticalUnit'] = true;
         $this->geoPoliticalUnit = $geoPoliticalUnit;
         return $this;
     }

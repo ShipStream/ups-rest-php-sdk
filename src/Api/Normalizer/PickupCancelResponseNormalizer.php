@@ -27,26 +27,26 @@ class PickupCancelResponseNormalizer implements DenormalizerInterface, Normalize
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\PickupCancelResponse();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\PickupCancelResponse();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('Response', $data)) {
-            $object->setResponse($this->denormalizer->denormalize($data['Response'], \ShipStream\Ups\Api\Model\PickupCancelResponseResponse::class, 'json', $context));
+            $object->response = $this->denormalizer->denormalize($data['Response'], \ShipStream\Ups\Api\Model\PickupCancelResponseResponse::class, 'json', $context);
             unset($data['Response']);
         }
         if (\array_key_exists('PickupType', $data)) {
-            $object->setPickupType($data['PickupType']);
+            $object->pickupType = $data['PickupType'];
             unset($data['PickupType']);
         }
         if (\array_key_exists('GWNStatus', $data)) {
-            $object->setGWNStatus($this->denormalizer->denormalize($data['GWNStatus'], \ShipStream\Ups\Api\Model\PickupCancelResponseGWNStatus::class, 'json', $context));
+            $object->gWNStatus = $this->denormalizer->denormalize($data['GWNStatus'], \ShipStream\Ups\Api\Model\PickupCancelResponseGWNStatus::class, 'json', $context);
             unset($data['GWNStatus']);
         }
         foreach ($data as $key => $value) {
@@ -59,12 +59,14 @@ class PickupCancelResponseNormalizer implements DenormalizerInterface, Normalize
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['Response'] = $this->normalizer->normalize($data->getResponse(), 'json', $context);
-        $dataArray['PickupType'] = $data->getPickupType();
-        if ($data->isInitialized('gWNStatus') && null !== $data->getGWNStatus()) {
-            $dataArray['GWNStatus'] = $this->normalizer->normalize($data->getGWNStatus(), 'json', $context);
+        $normalized = $data->response === null ? null : $this->normalizer->normalize($data->response, 'json', $context);
+        $dataArray['Response'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
+        $dataArray['PickupType'] = $data->pickupType;
+        if (array_key_exists('gWNStatus', get_object_vars($data)) && null !== ($data->gWNStatus ?? null)) {
+            $normalized_1 = $this->normalizer->normalize($data->gWNStatus, 'json', $context);
+            $dataArray['GWNStatus'] = \is_iterable($normalized_1) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

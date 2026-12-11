@@ -2,34 +2,37 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class RateShipmentShipFrom extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class RateShipmentShipFrom implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Origin attention name or company name.  Length is not validated.
      *
      * @var string
      */
-    protected $name;
+    public string $name;
     /**
      * Origin attention name.  Length is not validated.
      *
      * @var string
      */
-    protected $attentionName;
+    public string $attentionName;
     /**
      * Address Container.
      *
      * @var ShipFromAddress
      */
-    protected $address;
+    public ShipFromAddress $address;
+    public function definedProperties(): array
+    {
+        return ['name' => 'Name', 'attentionName' => 'AttentionName', 'address' => 'Address'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Origin attention name or company name.  Length is not validated.
      *
@@ -48,7 +51,6 @@ class RateShipmentShipFrom extends \ArrayObject
      */
     public function setName(string $name): self
     {
-        $this->initialized['name'] = true;
         $this->name = $name;
         return $this;
     }
@@ -70,7 +72,6 @@ class RateShipmentShipFrom extends \ArrayObject
      */
     public function setAttentionName(string $attentionName): self
     {
-        $this->initialized['attentionName'] = true;
         $this->attentionName = $attentionName;
         return $this;
     }
@@ -92,7 +93,6 @@ class RateShipmentShipFrom extends \ArrayObject
      */
     public function setAddress(ShipFromAddress $address): self
     {
-        $this->initialized['address'] = true;
         $this->address = $address;
         return $this;
     }

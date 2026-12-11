@@ -2,16 +2,11 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class PaymentInformationShipmentBillingOption extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class PaymentInformationShipmentBillingOption implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Billing Option Code.
      * Valid values:
@@ -21,13 +16,21 @@ class PaymentInformationShipmentBillingOption extends \ArrayObject
      *
      * @var string
      */
-    protected $code;
+    public string $code;
     /**
      * Billing Option Description.
      *
      * @var string
      */
-    protected $description;
+    public string $description;
+    public function definedProperties(): array
+    {
+        return ['code' => 'Code', 'description' => 'Description'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Billing Option Code.
      * Valid values:
@@ -42,19 +45,18 @@ class PaymentInformationShipmentBillingOption extends \ArrayObject
         return $this->code;
     }
     /**
-    * Billing Option Code.
-    Valid values:
-    10 - Prepaid
-    30 - Bill to Third Party
-    40 - Freight Collect
-    *
-    * @param string $code
-    *
-    * @return self
-    */
+     * Billing Option Code.
+     * Valid values:
+     * 10 - Prepaid
+     * 30 - Bill to Third Party
+     * 40 - Freight Collect
+     *
+     * @param string $code
+     *
+     * @return self
+     */
     public function setCode(string $code): self
     {
-        $this->initialized['code'] = true;
         $this->code = $code;
         return $this;
     }
@@ -76,7 +78,6 @@ class PaymentInformationShipmentBillingOption extends \ArrayObject
      */
     public function setDescription(string $description): self
     {
-        $this->initialized['description'] = true;
         $this->description = $description;
         return $this;
     }

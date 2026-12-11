@@ -2,16 +2,11 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class LocationSearchCriteriaFreightWillCallSearch extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class LocationSearchCriteriaFreightWillCallSearch implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Valid values are:
      * 1 - Postal Code
@@ -21,11 +16,11 @@ class LocationSearchCriteriaFreightWillCallSearch extends \ArrayObject
      *
      * @var string
      */
-    protected $freightWillCallRequestType;
+    public string $freightWillCallRequestType;
     /**
      * @var list<FreightWillCallSearchFacilityAddress>
      */
-    protected $facilityAddress;
+    public array $facilityAddress;
     /**
      * OriginOrDestination is required for FreightWillCallRequestType 1 and type 3 . Valid values:
      * 01-Origin facilities
@@ -33,7 +28,7 @@ class LocationSearchCriteriaFreightWillCallSearch extends \ArrayObject
      *
      * @var string
      */
-    protected $originOrDestination;
+    public string $originOrDestination;
     /**
      * FormatPostalCode would be required in the request when FreightWillCallRequestType is 1. Valid values are:
      * NFR-No format requested
@@ -43,7 +38,7 @@ class LocationSearchCriteriaFreightWillCallSearch extends \ArrayObject
      *
      * @var string
      */
-    protected $formatPostalCode;
+    public string $formatPostalCode;
     /**
      * Day Of week Code. Valid Values are 1 to 7.
      * 1-Sunday
@@ -56,7 +51,15 @@ class LocationSearchCriteriaFreightWillCallSearch extends \ArrayObject
      *
      * @var string
      */
-    protected $dayOfWeekCode;
+    public string $dayOfWeekCode;
+    public function definedProperties(): array
+    {
+        return ['freightWillCallRequestType' => 'FreightWillCallRequestType', 'facilityAddress' => 'FacilityAddress', 'originOrDestination' => 'OriginOrDestination', 'formatPostalCode' => 'FormatPostalCode', 'dayOfWeekCode' => 'DayOfWeekCode'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Valid values are:
      * 1 - Postal Code
@@ -71,19 +74,18 @@ class LocationSearchCriteriaFreightWillCallSearch extends \ArrayObject
         return $this->freightWillCallRequestType;
     }
     /**
-    * Valid values are: 
-    1 - Postal Code
-    2 - Delivery SLIC
-    3 - Delivery City/State.
-    1: Freight Will Call Search based on Postal Code, this search is valid for Postal code countries. 2: Freight Will Call Search based on SLIC. 3: Freight Will Call Search based on City and/or State. This Search is valid for non-postal code Countries
-    *
-    * @param string $freightWillCallRequestType
-    *
-    * @return self
-    */
+     * Valid values are:
+     * 1 - Postal Code
+     * 2 - Delivery SLIC
+     * 3 - Delivery City/State.
+     * 1: Freight Will Call Search based on Postal Code, this search is valid for Postal code countries. 2: Freight Will Call Search based on SLIC. 3: Freight Will Call Search based on City and/or State. This Search is valid for non-postal code Countries
+     *
+     * @param string $freightWillCallRequestType
+     *
+     * @return self
+     */
     public function setFreightWillCallRequestType(string $freightWillCallRequestType): self
     {
-        $this->initialized['freightWillCallRequestType'] = true;
         $this->freightWillCallRequestType = $freightWillCallRequestType;
         return $this;
     }
@@ -101,7 +103,6 @@ class LocationSearchCriteriaFreightWillCallSearch extends \ArrayObject
      */
     public function setFacilityAddress(array $facilityAddress): self
     {
-        $this->initialized['facilityAddress'] = true;
         $this->facilityAddress = $facilityAddress;
         return $this;
     }
@@ -117,17 +118,16 @@ class LocationSearchCriteriaFreightWillCallSearch extends \ArrayObject
         return $this->originOrDestination;
     }
     /**
-    * OriginOrDestination is required for FreightWillCallRequestType 1 and type 3 . Valid values:
-    01-Origin facilities
-    02-Destination facilities.
-    *
-    * @param string $originOrDestination
-    *
-    * @return self
-    */
+     * OriginOrDestination is required for FreightWillCallRequestType 1 and type 3 . Valid values:
+     * 01-Origin facilities
+     * 02-Destination facilities.
+     *
+     * @param string $originOrDestination
+     *
+     * @return self
+     */
     public function setOriginOrDestination(string $originOrDestination): self
     {
-        $this->initialized['originOrDestination'] = true;
         $this->originOrDestination = $originOrDestination;
         return $this;
     }
@@ -145,19 +145,18 @@ class LocationSearchCriteriaFreightWillCallSearch extends \ArrayObject
         return $this->formatPostalCode;
     }
     /**
-    * FormatPostalCode would be required in the request when FreightWillCallRequestType is 1. Valid values are:
-    NFR-No format requested
-    FR-format requested
-    FS-format and search
-    NVR-No validation requested.
-    *
-    * @param string $formatPostalCode
-    *
-    * @return self
-    */
+     * FormatPostalCode would be required in the request when FreightWillCallRequestType is 1. Valid values are:
+     * NFR-No format requested
+     * FR-format requested
+     * FS-format and search
+     * NVR-No validation requested.
+     *
+     * @param string $formatPostalCode
+     *
+     * @return self
+     */
     public function setFormatPostalCode(string $formatPostalCode): self
     {
-        $this->initialized['formatPostalCode'] = true;
         $this->formatPostalCode = $formatPostalCode;
         return $this;
     }
@@ -178,22 +177,21 @@ class LocationSearchCriteriaFreightWillCallSearch extends \ArrayObject
         return $this->dayOfWeekCode;
     }
     /**
-    * Day Of week Code. Valid Values are 1 to 7. 
-    1-Sunday
-    2-Monday 
-    3-Tuesday 
-    4-Wednesday
-    5-Thursday
-    6-Friday
-    7-Saturday.
-    *
-    * @param string $dayOfWeekCode
-    *
-    * @return self
-    */
+     * Day Of week Code. Valid Values are 1 to 7.
+     * 1-Sunday
+     * 2-Monday
+     * 3-Tuesday
+     * 4-Wednesday
+     * 5-Thursday
+     * 6-Friday
+     * 7-Saturday.
+     *
+     * @param string $dayOfWeekCode
+     *
+     * @return self
+     */
     public function setDayOfWeekCode(string $dayOfWeekCode): self
     {
-        $this->initialized['dayOfWeekCode'] = true;
         $this->dayOfWeekCode = $dayOfWeekCode;
         return $this;
     }

@@ -2,40 +2,35 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class RateRequestShipment extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class RateRequestShipment implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * The time that the request was made from the originating system. UTC time down to milliseconds. Example - 2016-07-14T12:01:33.999  Applicable only for HazMat request and with subversion greater than or equal to 1701.
      *
      * @var string
      */
-    protected $originRecordTransactionTimestamp;
+    public string $originRecordTransactionTimestamp;
     /**
      * Shipper container. Information associated with the UPS account number.
      *
      * @var RateShipmentShipper
      */
-    protected $shipper;
+    public RateShipmentShipper $shipper;
     /**
      * Ship To Container
      *
      * @var RateShipmentShipTo
      */
-    protected $shipTo;
+    public RateShipmentShipTo $shipTo;
     /**
      * Ship From Container.
      *
      * @var RateShipmentShipFrom
      */
-    protected $shipFrom;
+    public RateShipmentShipFrom $shipFrom;
     /**
      * Alternate Delivery Address container. Applies for deliveries to UPS Access Point™ locations.
      * 
@@ -46,117 +41,125 @@ class RateRequestShipment extends \ArrayObject
      *
      * @var RateShipmentAlternateDeliveryAddress
      */
-    protected $alternateDeliveryAddress;
+    public RateShipmentAlternateDeliveryAddress $alternateDeliveryAddress;
     /**
      * @var list<ShipmentShipmentIndicationType>
      */
-    protected $shipmentIndicationType;
+    public array $shipmentIndicationType;
     /**
      * Payment details container for detailed shipment charges. The two shipment charges that are available for specification are Transportation charges and Duties and Taxes.  This container is used for Who Pays What functionality.
      *
      * @var ShipmentPaymentDetails
      */
-    protected $paymentDetails;
+    public ShipmentPaymentDetails $paymentDetails;
     /**
      * UPS Ground Freight Pricing (GFP) Payment Information container.  Required only for GFP and when the FRSIndicator is present.
      *
      * @var RateShipmentFRSPaymentInformation
      */
-    protected $fRSPaymentInformation;
+    public RateShipmentFRSPaymentInformation $fRSPaymentInformation;
     /**
      * Container to hold Freight Shipment information.
      *
      * @var ShipmentFreightShipmentInformation
      */
-    protected $freightShipmentInformation;
+    public ShipmentFreightShipmentInformation $freightShipmentInformation;
     /**
      * Goods Not In Free Circulation indicator.  This is an empty tag, any value inside is ignored. This indicator is invalid for a package type of UPS Letter and DocumentsOnly.
      *
      * @var string
      */
-    protected $goodsNotInFreeCirculationIndicator;
+    public string $goodsNotInFreeCirculationIndicator;
     /**
      * Service Container.
      *
      * @var ShipmentService
      */
-    protected $service;
+    public ShipmentService $service;
     /**
      * Total number of pieces in all pallets. Required for UPS Worldwide Express Freight and UPS Worldwide Express Freight Midday shipments.
      *
      * @var string
      */
-    protected $numOfPieces;
+    public string $numOfPieces;
     /**
      * Shipment Total Weight Container. This container is only applicable for "ratetimeintransit" and "shoptimeintransit" request options.  Required for all international shipments when retreiving time in transit information, including letters and documents shipments.
      *
      * @var ShipmentShipmentTotalWeight
      */
-    protected $shipmentTotalWeight;
+    public ShipmentShipmentTotalWeight $shipmentTotalWeight;
     /**
      * Valid values are Document and Non-document. If the indicator is present then the value is Document else Non-Document. Note: Not applicable for FRS rating  requests.  Empty Tag.
      *
      * @var string
      */
-    protected $documentsOnlyIndicator;
+    public string $documentsOnlyIndicator;
     /**
      * @var list<RateShipmentPackage>
      */
-    protected $package;
+    public array $package;
     /**
      * Shipment level Accessorials are included in this container.
      *
      * @var RateShipmentShipmentServiceOptions
      */
-    protected $shipmentServiceOptions;
+    public RateShipmentShipmentServiceOptions $shipmentServiceOptions;
     /**
      * ShipmentRatingOptions container.
      *
      * @var ShipmentShipmentRatingOptions
      */
-    protected $shipmentRatingOptions;
+    public ShipmentShipmentRatingOptions $shipmentRatingOptions;
     /**
      * Container to hold InvoiceLineTotal Information.  Required for forward shipments whose origin is the US and destination is Puerto Rico or Canada. Not available for any other shipments. FOR OTHER DESTINATIONS the InvoiceLineTotal in the International Forms Container must be used.
      *
      * @var ShipmentInvoiceLineTotal
      */
-    protected $invoiceLineTotal;
+    public ShipmentInvoiceLineTotal $invoiceLineTotal;
     /**
      * Presence/Absence Indicator. Any value inside is ignored. RatingMethodRequestedIndicator is an indicator. If present, Billable Weight Calculation method and Rating Method information would be returned in response.
      *
      * @var string
      */
-    protected $ratingMethodRequestedIndicator;
+    public string $ratingMethodRequestedIndicator;
     /**
      * Presence/Absence Indicator. Any value inside is ignored. TaxInformationIndicator is an indicator. The Tax related information includes any type of Taxes, corresponding Monetary Values, Total Charges with Taxes and disclaimers (if applicable) would be returned in response.  If present, any taxes that may be applicable to a shipment would be returned in response. If this indicator is requested with NegotiatedRatesIndicator, Tax related information, if applicable, would be returned only for Negotiated Rates and not for Published Rates.
      *
      * @var string
      */
-    protected $taxInformationIndicator;
+    public string $taxInformationIndicator;
     /**
      * PromotionalDiscountInformation container. This container contains discount information that the customer wants to request each time while placing a shipment.
      *
      * @var ShipmentPromotionalDiscountInformation
      */
-    protected $promotionalDiscountInformation;
+    public ShipmentPromotionalDiscountInformation $promotionalDiscountInformation;
     /**
      * Container for requesting Time In Transit Information. Required to view time in transit information.  Required to view any time in transit information.
      *
      * @var ShipmentDeliveryTimeInformation
      */
-    protected $deliveryTimeInformation;
+    public ShipmentDeliveryTimeInformation $deliveryTimeInformation;
     /**
      * Presence/Absence Indicator. Any value inside is ignored. MasterCartonIndicator is an indicator and presence implies that shipment is Master Carton type.  If present, the shipment will be rated as a Master Carton Type. If this indicator is requested with NegotiatedRatesIndicator, rates would be returned only for Negotiated Rates and not for Published Rates.
      *
      * @var string
      */
-    protected $masterCartonIndicator;
+    public string $masterCartonIndicator;
     /**
      * Presence/Absence Indicator. Any value inside is ignored. WWEShipmentIndicator is an indicator and presence implies that WWE service details requested for RequestOption=Shop or  RequestOption=Shoptimeintransit  RequestOption=Shop or  RequestOption=Shoptimeintransit
      *
      * @var string
      */
-    protected $wWEShipmentIndicator;
+    public string $wWEShipmentIndicator;
+    public function definedProperties(): array
+    {
+        return ['originRecordTransactionTimestamp' => 'OriginRecordTransactionTimestamp', 'shipper' => 'Shipper', 'shipTo' => 'ShipTo', 'shipFrom' => 'ShipFrom', 'alternateDeliveryAddress' => 'AlternateDeliveryAddress', 'shipmentIndicationType' => 'ShipmentIndicationType', 'paymentDetails' => 'PaymentDetails', 'fRSPaymentInformation' => 'FRSPaymentInformation', 'freightShipmentInformation' => 'FreightShipmentInformation', 'goodsNotInFreeCirculationIndicator' => 'GoodsNotInFreeCirculationIndicator', 'service' => 'Service', 'numOfPieces' => 'NumOfPieces', 'shipmentTotalWeight' => 'ShipmentTotalWeight', 'documentsOnlyIndicator' => 'DocumentsOnlyIndicator', 'package' => 'Package', 'shipmentServiceOptions' => 'ShipmentServiceOptions', 'shipmentRatingOptions' => 'ShipmentRatingOptions', 'invoiceLineTotal' => 'InvoiceLineTotal', 'ratingMethodRequestedIndicator' => 'RatingMethodRequestedIndicator', 'taxInformationIndicator' => 'TaxInformationIndicator', 'promotionalDiscountInformation' => 'PromotionalDiscountInformation', 'deliveryTimeInformation' => 'DeliveryTimeInformation', 'masterCartonIndicator' => 'MasterCartonIndicator', 'wWEShipmentIndicator' => 'WWEShipmentIndicator'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * The time that the request was made from the originating system. UTC time down to milliseconds. Example - 2016-07-14T12:01:33.999  Applicable only for HazMat request and with subversion greater than or equal to 1701.
      *
@@ -175,7 +178,6 @@ class RateRequestShipment extends \ArrayObject
      */
     public function setOriginRecordTransactionTimestamp(string $originRecordTransactionTimestamp): self
     {
-        $this->initialized['originRecordTransactionTimestamp'] = true;
         $this->originRecordTransactionTimestamp = $originRecordTransactionTimestamp;
         return $this;
     }
@@ -197,7 +199,6 @@ class RateRequestShipment extends \ArrayObject
      */
     public function setShipper(RateShipmentShipper $shipper): self
     {
-        $this->initialized['shipper'] = true;
         $this->shipper = $shipper;
         return $this;
     }
@@ -219,7 +220,6 @@ class RateRequestShipment extends \ArrayObject
      */
     public function setShipTo(RateShipmentShipTo $shipTo): self
     {
-        $this->initialized['shipTo'] = true;
         $this->shipTo = $shipTo;
         return $this;
     }
@@ -241,17 +241,15 @@ class RateRequestShipment extends \ArrayObject
      */
     public function setShipFrom(RateShipmentShipFrom $shipFrom): self
     {
-        $this->initialized['shipFrom'] = true;
         $this->shipFrom = $shipFrom;
         return $this;
     }
     /**
      * Alternate Delivery Address container. Applies for deliveries to UPS Access Point™ locations.
-     * 
+     *
      * Required for the following ShipmentIndicationType values:
      * - 01 - Hold for Pickup at UPS Access Point™
      * - 02 - UPS Access Point™ Delivery
-     * 
      *
      * @return RateShipmentAlternateDeliveryAddress
      */
@@ -260,20 +258,18 @@ class RateRequestShipment extends \ArrayObject
         return $this->alternateDeliveryAddress;
     }
     /**
-    * Alternate Delivery Address container. Applies for deliveries to UPS Access Point™ locations.
-    
-    Required for the following ShipmentIndicationType values:
-    - 01 - Hold for Pickup at UPS Access Point™
-    - 02 - UPS Access Point™ Delivery
-    
-    *
-    * @param RateShipmentAlternateDeliveryAddress $alternateDeliveryAddress
-    *
-    * @return self
-    */
+     * Alternate Delivery Address container. Applies for deliveries to UPS Access Point™ locations.
+     *
+     * Required for the following ShipmentIndicationType values:
+     * - 01 - Hold for Pickup at UPS Access Point™
+     * - 02 - UPS Access Point™ Delivery
+     *
+     * @param RateShipmentAlternateDeliveryAddress $alternateDeliveryAddress
+     *
+     * @return self
+     */
     public function setAlternateDeliveryAddress(RateShipmentAlternateDeliveryAddress $alternateDeliveryAddress): self
     {
-        $this->initialized['alternateDeliveryAddress'] = true;
         $this->alternateDeliveryAddress = $alternateDeliveryAddress;
         return $this;
     }
@@ -291,7 +287,6 @@ class RateRequestShipment extends \ArrayObject
      */
     public function setShipmentIndicationType(array $shipmentIndicationType): self
     {
-        $this->initialized['shipmentIndicationType'] = true;
         $this->shipmentIndicationType = $shipmentIndicationType;
         return $this;
     }
@@ -313,7 +308,6 @@ class RateRequestShipment extends \ArrayObject
      */
     public function setPaymentDetails(ShipmentPaymentDetails $paymentDetails): self
     {
-        $this->initialized['paymentDetails'] = true;
         $this->paymentDetails = $paymentDetails;
         return $this;
     }
@@ -335,7 +329,6 @@ class RateRequestShipment extends \ArrayObject
      */
     public function setFRSPaymentInformation(RateShipmentFRSPaymentInformation $fRSPaymentInformation): self
     {
-        $this->initialized['fRSPaymentInformation'] = true;
         $this->fRSPaymentInformation = $fRSPaymentInformation;
         return $this;
     }
@@ -357,7 +350,6 @@ class RateRequestShipment extends \ArrayObject
      */
     public function setFreightShipmentInformation(ShipmentFreightShipmentInformation $freightShipmentInformation): self
     {
-        $this->initialized['freightShipmentInformation'] = true;
         $this->freightShipmentInformation = $freightShipmentInformation;
         return $this;
     }
@@ -379,7 +371,6 @@ class RateRequestShipment extends \ArrayObject
      */
     public function setGoodsNotInFreeCirculationIndicator(string $goodsNotInFreeCirculationIndicator): self
     {
-        $this->initialized['goodsNotInFreeCirculationIndicator'] = true;
         $this->goodsNotInFreeCirculationIndicator = $goodsNotInFreeCirculationIndicator;
         return $this;
     }
@@ -401,7 +392,6 @@ class RateRequestShipment extends \ArrayObject
      */
     public function setService(ShipmentService $service): self
     {
-        $this->initialized['service'] = true;
         $this->service = $service;
         return $this;
     }
@@ -423,7 +413,6 @@ class RateRequestShipment extends \ArrayObject
      */
     public function setNumOfPieces(string $numOfPieces): self
     {
-        $this->initialized['numOfPieces'] = true;
         $this->numOfPieces = $numOfPieces;
         return $this;
     }
@@ -445,7 +434,6 @@ class RateRequestShipment extends \ArrayObject
      */
     public function setShipmentTotalWeight(ShipmentShipmentTotalWeight $shipmentTotalWeight): self
     {
-        $this->initialized['shipmentTotalWeight'] = true;
         $this->shipmentTotalWeight = $shipmentTotalWeight;
         return $this;
     }
@@ -467,7 +455,6 @@ class RateRequestShipment extends \ArrayObject
      */
     public function setDocumentsOnlyIndicator(string $documentsOnlyIndicator): self
     {
-        $this->initialized['documentsOnlyIndicator'] = true;
         $this->documentsOnlyIndicator = $documentsOnlyIndicator;
         return $this;
     }
@@ -485,7 +472,6 @@ class RateRequestShipment extends \ArrayObject
      */
     public function setPackage(array $package): self
     {
-        $this->initialized['package'] = true;
         $this->package = $package;
         return $this;
     }
@@ -507,7 +493,6 @@ class RateRequestShipment extends \ArrayObject
      */
     public function setShipmentServiceOptions(RateShipmentShipmentServiceOptions $shipmentServiceOptions): self
     {
-        $this->initialized['shipmentServiceOptions'] = true;
         $this->shipmentServiceOptions = $shipmentServiceOptions;
         return $this;
     }
@@ -529,7 +514,6 @@ class RateRequestShipment extends \ArrayObject
      */
     public function setShipmentRatingOptions(ShipmentShipmentRatingOptions $shipmentRatingOptions): self
     {
-        $this->initialized['shipmentRatingOptions'] = true;
         $this->shipmentRatingOptions = $shipmentRatingOptions;
         return $this;
     }
@@ -551,7 +535,6 @@ class RateRequestShipment extends \ArrayObject
      */
     public function setInvoiceLineTotal(ShipmentInvoiceLineTotal $invoiceLineTotal): self
     {
-        $this->initialized['invoiceLineTotal'] = true;
         $this->invoiceLineTotal = $invoiceLineTotal;
         return $this;
     }
@@ -573,7 +556,6 @@ class RateRequestShipment extends \ArrayObject
      */
     public function setRatingMethodRequestedIndicator(string $ratingMethodRequestedIndicator): self
     {
-        $this->initialized['ratingMethodRequestedIndicator'] = true;
         $this->ratingMethodRequestedIndicator = $ratingMethodRequestedIndicator;
         return $this;
     }
@@ -595,7 +577,6 @@ class RateRequestShipment extends \ArrayObject
      */
     public function setTaxInformationIndicator(string $taxInformationIndicator): self
     {
-        $this->initialized['taxInformationIndicator'] = true;
         $this->taxInformationIndicator = $taxInformationIndicator;
         return $this;
     }
@@ -617,7 +598,6 @@ class RateRequestShipment extends \ArrayObject
      */
     public function setPromotionalDiscountInformation(ShipmentPromotionalDiscountInformation $promotionalDiscountInformation): self
     {
-        $this->initialized['promotionalDiscountInformation'] = true;
         $this->promotionalDiscountInformation = $promotionalDiscountInformation;
         return $this;
     }
@@ -639,7 +619,6 @@ class RateRequestShipment extends \ArrayObject
      */
     public function setDeliveryTimeInformation(ShipmentDeliveryTimeInformation $deliveryTimeInformation): self
     {
-        $this->initialized['deliveryTimeInformation'] = true;
         $this->deliveryTimeInformation = $deliveryTimeInformation;
         return $this;
     }
@@ -661,7 +640,6 @@ class RateRequestShipment extends \ArrayObject
      */
     public function setMasterCartonIndicator(string $masterCartonIndicator): self
     {
-        $this->initialized['masterCartonIndicator'] = true;
         $this->masterCartonIndicator = $masterCartonIndicator;
         return $this;
     }
@@ -683,7 +661,6 @@ class RateRequestShipment extends \ArrayObject
      */
     public function setWWEShipmentIndicator(string $wWEShipmentIndicator): self
     {
-        $this->initialized['wWEShipmentIndicator'] = true;
         $this->wWEShipmentIndicator = $wWEShipmentIndicator;
         return $this;
     }

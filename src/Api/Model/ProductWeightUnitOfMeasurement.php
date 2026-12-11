@@ -2,16 +2,11 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class ProductWeightUnitOfMeasurement extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class ProductWeightUnitOfMeasurement implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Code for unit of Measurement of weight.  Applies to CO and EEI forms only.  Valid values:
      * - KGS
@@ -20,18 +15,25 @@ class ProductWeightUnitOfMeasurement extends \ArrayObject
      *
      * @var string
      */
-    protected $code;
+    public string $code;
     /**
      * Description of the Unit of Measure.
      *
      * @var string
      */
-    protected $description;
+    public string $description;
+    public function definedProperties(): array
+    {
+        return ['code' => 'Code', 'description' => 'Description'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Code for unit of Measurement of weight.  Applies to CO and EEI forms only.  Valid values:
      * - KGS
      * - LBS
-     * 
      *
      * @return string
      */
@@ -40,18 +42,16 @@ class ProductWeightUnitOfMeasurement extends \ArrayObject
         return $this->code;
     }
     /**
-    * Code for unit of Measurement of weight.  Applies to CO and EEI forms only.  Valid values:
-    - KGS
-    - LBS
-    
-    *
-    * @param string $code
-    *
-    * @return self
-    */
+     * Code for unit of Measurement of weight.  Applies to CO and EEI forms only.  Valid values:
+     * - KGS
+     * - LBS
+     *
+     * @param string $code
+     *
+     * @return self
+     */
     public function setCode(string $code): self
     {
-        $this->initialized['code'] = true;
         $this->code = $code;
         return $this;
     }
@@ -73,7 +73,6 @@ class ProductWeightUnitOfMeasurement extends \ArrayObject
      */
     public function setDescription(string $description): self
     {
-        $this->initialized['description'] = true;
         $this->description = $description;
         return $this;
     }

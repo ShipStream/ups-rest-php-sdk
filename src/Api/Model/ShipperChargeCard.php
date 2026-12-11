@@ -2,22 +2,17 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class ShipperChargeCard extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class ShipperChargeCard implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Charge card holder name. If the name is not provided, defaults to "No Name Provided".
      *
      * @var string
      */
-    protected $cardHolderName;
+    public string $cardHolderName;
     /**
      * Charge card type. Valid values:
      * - 01 = American Express
@@ -27,13 +22,13 @@ class ShipperChargeCard extends \ArrayObject
      *
      * @var string
      */
-    protected $cardType;
+    public string $cardType;
     /**
      * Charge card number.  For Privileged clients, this element must be tokenized card number.
      *
      * @var string
      */
-    protected $cardNumber;
+    public string $cardNumber;
     /**
      * Credit card expiration date.
      * Format: yyyyMM
@@ -42,7 +37,7 @@ class ShipperChargeCard extends \ArrayObject
      *
      * @var string
      */
-    protected $expirationDate;
+    public string $expirationDate;
     /**
      * Three or four digits that can be found either on top of credit card number or on the back of credit card.
      * Number of digits varies for different type of credit card.  Valid values are 3 or 4 digits.
@@ -50,13 +45,21 @@ class ShipperChargeCard extends \ArrayObject
      *
      * @var string
      */
-    protected $securityCode;
+    public string $securityCode;
     /**
      * Container to hold the Charge card address.
      *
      * @var ChargeCardCardAddress
      */
-    protected $cardAddress;
+    public ChargeCardCardAddress $cardAddress;
+    public function definedProperties(): array
+    {
+        return ['cardHolderName' => 'CardHolderName', 'cardType' => 'CardType', 'cardNumber' => 'CardNumber', 'expirationDate' => 'ExpirationDate', 'securityCode' => 'SecurityCode', 'cardAddress' => 'CardAddress'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Charge card holder name. If the name is not provided, defaults to "No Name Provided".
      *
@@ -75,7 +78,6 @@ class ShipperChargeCard extends \ArrayObject
      */
     public function setCardHolderName(string $cardHolderName): self
     {
-        $this->initialized['cardHolderName'] = true;
         $this->cardHolderName = $cardHolderName;
         return $this;
     }
@@ -93,19 +95,18 @@ class ShipperChargeCard extends \ArrayObject
         return $this->cardType;
     }
     /**
-    * Charge card type. Valid values:
-    - 01 = American Express
-    - 03 = Discover
-    - 04 = Mastercard
-    - 06 = VISA  Discover card Pickup country US only.
-    *
-    * @param string $cardType
-    *
-    * @return self
-    */
+     * Charge card type. Valid values:
+     * - 01 = American Express
+     * - 03 = Discover
+     * - 04 = Mastercard
+     * - 06 = VISA  Discover card Pickup country US only.
+     *
+     * @param string $cardType
+     *
+     * @return self
+     */
     public function setCardType(string $cardType): self
     {
-        $this->initialized['cardType'] = true;
         $this->cardType = $cardType;
         return $this;
     }
@@ -127,7 +128,6 @@ class ShipperChargeCard extends \ArrayObject
      */
     public function setCardNumber(string $cardNumber): self
     {
-        $this->initialized['cardNumber'] = true;
         $this->cardNumber = $cardNumber;
         return $this;
     }
@@ -144,18 +144,17 @@ class ShipperChargeCard extends \ArrayObject
         return $this->expirationDate;
     }
     /**
-    * Credit card expiration date.
-    Format: yyyyMM
-    yyyy = 4 digit year, valid value current year - 10 years.
-    MM = 2 digit month, valid values 01-12
-    *
-    * @param string $expirationDate
-    *
-    * @return self
-    */
+     * Credit card expiration date.
+     * Format: yyyyMM
+     * yyyy = 4 digit year, valid value current year - 10 years.
+     * MM = 2 digit month, valid values 01-12
+     *
+     * @param string $expirationDate
+     *
+     * @return self
+     */
     public function setExpirationDate(string $expirationDate): self
     {
-        $this->initialized['expirationDate'] = true;
         $this->expirationDate = $expirationDate;
         return $this;
     }
@@ -171,17 +170,16 @@ class ShipperChargeCard extends \ArrayObject
         return $this->securityCode;
     }
     /**
-    * Three or four digits that can be found either on top of credit card number or on the back of credit card. 
-    Number of digits varies for different type of credit card.  Valid values are 3 or 4 digits.
-    Security code is required if credit card information is provided.
-    *
-    * @param string $securityCode
-    *
-    * @return self
-    */
+     * Three or four digits that can be found either on top of credit card number or on the back of credit card.
+     * Number of digits varies for different type of credit card.  Valid values are 3 or 4 digits.
+     * Security code is required if credit card information is provided.
+     *
+     * @param string $securityCode
+     *
+     * @return self
+     */
     public function setSecurityCode(string $securityCode): self
     {
-        $this->initialized['securityCode'] = true;
         $this->securityCode = $securityCode;
         return $this;
     }
@@ -203,7 +201,6 @@ class ShipperChargeCard extends \ArrayObject
      */
     public function setCardAddress(ChargeCardCardAddress $cardAddress): self
     {
-        $this->initialized['cardAddress'] = true;
         $this->cardAddress = $cardAddress;
         return $this;
     }

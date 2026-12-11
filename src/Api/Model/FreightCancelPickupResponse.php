@@ -2,28 +2,31 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class FreightCancelPickupResponse extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class FreightCancelPickupResponse implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Response container.
      *
      * @var FreightCancelPickupResponseResponse
      */
-    protected $response;
+    public FreightCancelPickupResponseResponse $response;
     /**
      * Container which stores the response status
      *
      * @var FreightCancelStatus
      */
-    protected $freightCancelStatus;
+    public FreightCancelStatus $freightCancelStatus;
+    public function definedProperties(): array
+    {
+        return ['response' => 'Response', 'freightCancelStatus' => 'FreightCancelStatus'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Response container.
      *
@@ -42,7 +45,6 @@ class FreightCancelPickupResponse extends \ArrayObject
      */
     public function setResponse(FreightCancelPickupResponseResponse $response): self
     {
-        $this->initialized['response'] = true;
         $this->response = $response;
         return $this;
     }
@@ -64,7 +66,6 @@ class FreightCancelPickupResponse extends \ArrayObject
      */
     public function setFreightCancelStatus(FreightCancelStatus $freightCancelStatus): self
     {
-        $this->initialized['freightCancelStatus'] = true;
         $this->freightCancelStatus = $freightCancelStatus;
         return $this;
     }

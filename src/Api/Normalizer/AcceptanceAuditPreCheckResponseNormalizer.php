@@ -27,30 +27,30 @@ class AcceptanceAuditPreCheckResponseNormalizer implements DenormalizerInterface
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\AcceptanceAuditPreCheckResponse();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\AcceptanceAuditPreCheckResponse();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('Response', $data)) {
-            $object->setResponse($this->denormalizer->denormalize($data['Response'], \ShipStream\Ups\Api\Model\AcceptanceAuditPreCheckResponseResponse::class, 'json', $context));
+            $object->response = $this->denormalizer->denormalize($data['Response'], \ShipStream\Ups\Api\Model\AcceptanceAuditPreCheckResponseResponse::class, 'json', $context);
             unset($data['Response']);
         }
         if (\array_key_exists('ShipperNumber', $data)) {
-            $object->setShipperNumber($data['ShipperNumber']);
+            $object->shipperNumber = $data['ShipperNumber'];
             unset($data['ShipperNumber']);
         }
         if (\array_key_exists('Service', $data)) {
-            $object->setService($this->denormalizer->denormalize($data['Service'], \ShipStream\Ups\Api\Model\AcceptanceAuditPreCheckResponseService::class, 'json', $context));
+            $object->service = $this->denormalizer->denormalize($data['Service'], \ShipStream\Ups\Api\Model\AcceptanceAuditPreCheckResponseService::class, 'json', $context);
             unset($data['Service']);
         }
         if (\array_key_exists('RegulationSet', $data)) {
-            $object->setRegulationSet($data['RegulationSet']);
+            $object->regulationSet = $data['RegulationSet'];
             unset($data['RegulationSet']);
         }
         if (\array_key_exists('PackageResults', $data)) {
@@ -58,7 +58,7 @@ class AcceptanceAuditPreCheckResponseNormalizer implements DenormalizerInterface
             foreach ($data['PackageResults'] as $value) {
                 $values[] = $this->denormalizer->denormalize($value, \ShipStream\Ups\Api\Model\AcceptanceAuditPreCheckResponsePackageResults::class, 'json', $context);
             }
-            $object->setPackageResults($values);
+            $object->packageResults = $values;
             unset($data['PackageResults']);
         }
         foreach ($data as $key => $value_1) {
@@ -71,24 +71,27 @@ class AcceptanceAuditPreCheckResponseNormalizer implements DenormalizerInterface
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['Response'] = $this->normalizer->normalize($data->getResponse(), 'json', $context);
-        if ($data->isInitialized('shipperNumber') && null !== $data->getShipperNumber()) {
-            $dataArray['ShipperNumber'] = $data->getShipperNumber();
+        $normalized = $data->response === null ? null : $this->normalizer->normalize($data->response, 'json', $context);
+        $dataArray['Response'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
+        if (array_key_exists('shipperNumber', get_object_vars($data)) && null !== ($data->shipperNumber ?? null)) {
+            $dataArray['ShipperNumber'] = $data->shipperNumber;
         }
-        if ($data->isInitialized('service') && null !== $data->getService()) {
-            $dataArray['Service'] = $this->normalizer->normalize($data->getService(), 'json', $context);
+        if (array_key_exists('service', get_object_vars($data)) && null !== ($data->service ?? null)) {
+            $normalized_1 = $this->normalizer->normalize($data->service, 'json', $context);
+            $dataArray['Service'] = \is_iterable($normalized_1) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
-        if ($data->isInitialized('regulationSet') && null !== $data->getRegulationSet()) {
-            $dataArray['RegulationSet'] = $data->getRegulationSet();
+        if (array_key_exists('regulationSet', get_object_vars($data)) && null !== ($data->regulationSet ?? null)) {
+            $dataArray['RegulationSet'] = $data->regulationSet;
         }
-        if ($data->isInitialized('packageResults') && null !== $data->getPackageResults()) {
+        if (array_key_exists('packageResults', get_object_vars($data)) && null !== ($data->packageResults ?? null)) {
             $values = [];
-            foreach ($data->getPackageResults() as $value) {
-                $values[] = $this->normalizer->normalize($value, 'json', $context);
+            foreach ($data->packageResults as $value) {
+                $normalized_2 = $value === null ? null : $this->normalizer->normalize($value, 'json', $context);
+                $values[] = \is_iterable($normalized_2) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_2) : $normalized_2;
             }
             $dataArray['PackageResults'] = $values;
         }
-        foreach ($data as $key => $value_1) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value_1;
             }

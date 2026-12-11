@@ -27,18 +27,21 @@ class TimeInTransitRequestNormalizer implements DenormalizerInterface, Normalize
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\TimeInTransitRequest();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\TimeInTransitRequest();
         if (\array_key_exists('weight', $data) && \is_int($data['weight'])) {
-            $data['weight'] = (double) $data['weight'];
+            $data['weight'] = (float) $data['weight'];
         }
         if (\array_key_exists('shipmentContentsValue', $data) && \is_int($data['shipmentContentsValue'])) {
-            $data['shipmentContentsValue'] = (double) $data['shipmentContentsValue'];
+            $data['shipmentContentsValue'] = (float) $data['shipmentContentsValue'];
         }
         if (\array_key_exists('avvFlag', $data) && \is_int($data['avvFlag'])) {
             $data['avvFlag'] = (bool) $data['avvFlag'];
@@ -46,103 +49,100 @@ class TimeInTransitRequestNormalizer implements DenormalizerInterface, Normalize
         if (\array_key_exists('returnUnfilterdServices', $data) && \is_int($data['returnUnfilterdServices'])) {
             $data['returnUnfilterdServices'] = (bool) $data['returnUnfilterdServices'];
         }
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('originCountryCode', $data)) {
-            $object->setOriginCountryCode($data['originCountryCode']);
+            $object->originCountryCode = $data['originCountryCode'];
             unset($data['originCountryCode']);
         }
         if (\array_key_exists('originStateProvince', $data)) {
-            $object->setOriginStateProvince($data['originStateProvince']);
+            $object->originStateProvince = $data['originStateProvince'];
             unset($data['originStateProvince']);
         }
         if (\array_key_exists('originCityName', $data)) {
-            $object->setOriginCityName($data['originCityName']);
+            $object->originCityName = $data['originCityName'];
             unset($data['originCityName']);
         }
         if (\array_key_exists('originTownName', $data)) {
-            $object->setOriginTownName($data['originTownName']);
+            $object->originTownName = $data['originTownName'];
             unset($data['originTownName']);
         }
         if (\array_key_exists('originPostalCode', $data)) {
-            $object->setOriginPostalCode($data['originPostalCode']);
+            $object->originPostalCode = $data['originPostalCode'];
             unset($data['originPostalCode']);
         }
         if (\array_key_exists('destinationCountryCode', $data)) {
-            $object->setDestinationCountryCode($data['destinationCountryCode']);
+            $object->destinationCountryCode = $data['destinationCountryCode'];
             unset($data['destinationCountryCode']);
         }
         if (\array_key_exists('destinationStateProvince', $data)) {
-            $object->setDestinationStateProvince($data['destinationStateProvince']);
+            $object->destinationStateProvince = $data['destinationStateProvince'];
             unset($data['destinationStateProvince']);
         }
         if (\array_key_exists('destinationCityName', $data)) {
-            $object->setDestinationCityName($data['destinationCityName']);
+            $object->destinationCityName = $data['destinationCityName'];
             unset($data['destinationCityName']);
         }
         if (\array_key_exists('destinationTownName', $data)) {
-            $object->setDestinationTownName($data['destinationTownName']);
+            $object->destinationTownName = $data['destinationTownName'];
             unset($data['destinationTownName']);
         }
         if (\array_key_exists('destinationPostalCode', $data)) {
-            $object->setDestinationPostalCode($data['destinationPostalCode']);
+            $object->destinationPostalCode = $data['destinationPostalCode'];
             unset($data['destinationPostalCode']);
         }
         if (\array_key_exists('residentialIndicator', $data)) {
-            $object->setResidentialIndicator($data['residentialIndicator']);
+            $object->residentialIndicator = $data['residentialIndicator'];
             unset($data['residentialIndicator']);
         }
         if (\array_key_exists('shipDate', $data)) {
-            $object->setShipDate($data['shipDate']);
+            $object->shipDate = $data['shipDate'];
             unset($data['shipDate']);
         }
         if (\array_key_exists('shipTime', $data)) {
-            $object->setShipTime($data['shipTime']);
+            $object->shipTime = $data['shipTime'];
             unset($data['shipTime']);
         }
         if (\array_key_exists('weight', $data)) {
-            $object->setWeight($data['weight']);
+            $object->weight = $data['weight'];
             unset($data['weight']);
         }
         if (\array_key_exists('weightUnitOfMeasure', $data)) {
-            $object->setWeightUnitOfMeasure($data['weightUnitOfMeasure']);
+            $object->weightUnitOfMeasure = $data['weightUnitOfMeasure'];
             unset($data['weightUnitOfMeasure']);
         }
         if (\array_key_exists('shipmentContentsValue', $data)) {
-            $object->setShipmentContentsValue($data['shipmentContentsValue']);
+            $object->shipmentContentsValue = $data['shipmentContentsValue'];
             unset($data['shipmentContentsValue']);
         }
         if (\array_key_exists('shipmentContentsCurrencyCode', $data)) {
-            $object->setShipmentContentsCurrencyCode($data['shipmentContentsCurrencyCode']);
+            $object->shipmentContentsCurrencyCode = $data['shipmentContentsCurrencyCode'];
             unset($data['shipmentContentsCurrencyCode']);
         }
         if (\array_key_exists('billType', $data)) {
-            $object->setBillType($data['billType']);
+            $object->billType = $data['billType'];
             unset($data['billType']);
         }
         if (\array_key_exists('avvFlag', $data)) {
-            $object->setAvvFlag($data['avvFlag']);
+            $object->avvFlag = $data['avvFlag'];
             unset($data['avvFlag']);
         }
         if (\array_key_exists('numberOfPackages', $data)) {
-            $object->setNumberOfPackages($data['numberOfPackages']);
+            $object->numberOfPackages = $data['numberOfPackages'];
             unset($data['numberOfPackages']);
         }
         if (\array_key_exists('dropOffAtFacilityIndicator', $data)) {
-            $object->setDropOffAtFacilityIndicator($data['dropOffAtFacilityIndicator']);
+            $object->dropOffAtFacilityIndicator = $data['dropOffAtFacilityIndicator'];
             unset($data['dropOffAtFacilityIndicator']);
         }
         if (\array_key_exists('holdForPickupIndicator', $data)) {
-            $object->setHoldForPickupIndicator($data['holdForPickupIndicator']);
+            $object->holdForPickupIndicator = $data['holdForPickupIndicator'];
             unset($data['holdForPickupIndicator']);
         }
         if (\array_key_exists('returnUnfilterdServices', $data)) {
-            $object->setReturnUnfilterdServices($data['returnUnfilterdServices']);
+            $object->returnUnfilterdServices = $data['returnUnfilterdServices'];
             unset($data['returnUnfilterdServices']);
         }
         if (\array_key_exists('maxList', $data)) {
-            $object->setMaxList($data['maxList']);
+            $object->maxList = $data['maxList'];
             unset($data['maxList']);
         }
         foreach ($data as $key => $value) {
@@ -155,77 +155,77 @@ class TimeInTransitRequestNormalizer implements DenormalizerInterface, Normalize
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['originCountryCode'] = $data->getOriginCountryCode();
-        if ($data->isInitialized('originStateProvince') && null !== $data->getOriginStateProvince()) {
-            $dataArray['originStateProvince'] = $data->getOriginStateProvince();
+        $dataArray['originCountryCode'] = $data->originCountryCode;
+        if (array_key_exists('originStateProvince', get_object_vars($data)) && null !== ($data->originStateProvince ?? null)) {
+            $dataArray['originStateProvince'] = $data->originStateProvince;
         }
-        if ($data->isInitialized('originCityName') && null !== $data->getOriginCityName()) {
-            $dataArray['originCityName'] = $data->getOriginCityName();
+        if (array_key_exists('originCityName', get_object_vars($data)) && null !== ($data->originCityName ?? null)) {
+            $dataArray['originCityName'] = $data->originCityName;
         }
-        if ($data->isInitialized('originTownName') && null !== $data->getOriginTownName()) {
-            $dataArray['originTownName'] = $data->getOriginTownName();
+        if (array_key_exists('originTownName', get_object_vars($data)) && null !== ($data->originTownName ?? null)) {
+            $dataArray['originTownName'] = $data->originTownName;
         }
-        if ($data->isInitialized('originPostalCode') && null !== $data->getOriginPostalCode()) {
-            $dataArray['originPostalCode'] = $data->getOriginPostalCode();
+        if (array_key_exists('originPostalCode', get_object_vars($data)) && null !== ($data->originPostalCode ?? null)) {
+            $dataArray['originPostalCode'] = $data->originPostalCode;
         }
-        if ($data->isInitialized('destinationCountryCode') && null !== $data->getDestinationCountryCode()) {
-            $dataArray['destinationCountryCode'] = $data->getDestinationCountryCode();
+        if (array_key_exists('destinationCountryCode', get_object_vars($data)) && null !== ($data->destinationCountryCode ?? null)) {
+            $dataArray['destinationCountryCode'] = $data->destinationCountryCode;
         }
-        if ($data->isInitialized('destinationStateProvince') && null !== $data->getDestinationStateProvince()) {
-            $dataArray['destinationStateProvince'] = $data->getDestinationStateProvince();
+        if (array_key_exists('destinationStateProvince', get_object_vars($data)) && null !== ($data->destinationStateProvince ?? null)) {
+            $dataArray['destinationStateProvince'] = $data->destinationStateProvince;
         }
-        if ($data->isInitialized('destinationCityName') && null !== $data->getDestinationCityName()) {
-            $dataArray['destinationCityName'] = $data->getDestinationCityName();
+        if (array_key_exists('destinationCityName', get_object_vars($data)) && null !== ($data->destinationCityName ?? null)) {
+            $dataArray['destinationCityName'] = $data->destinationCityName;
         }
-        if ($data->isInitialized('destinationTownName') && null !== $data->getDestinationTownName()) {
-            $dataArray['destinationTownName'] = $data->getDestinationTownName();
+        if (array_key_exists('destinationTownName', get_object_vars($data)) && null !== ($data->destinationTownName ?? null)) {
+            $dataArray['destinationTownName'] = $data->destinationTownName;
         }
-        if ($data->isInitialized('destinationPostalCode') && null !== $data->getDestinationPostalCode()) {
-            $dataArray['destinationPostalCode'] = $data->getDestinationPostalCode();
+        if (array_key_exists('destinationPostalCode', get_object_vars($data)) && null !== ($data->destinationPostalCode ?? null)) {
+            $dataArray['destinationPostalCode'] = $data->destinationPostalCode;
         }
-        if ($data->isInitialized('residentialIndicator') && null !== $data->getResidentialIndicator()) {
-            $dataArray['residentialIndicator'] = $data->getResidentialIndicator();
+        if (array_key_exists('residentialIndicator', get_object_vars($data)) && null !== ($data->residentialIndicator ?? null)) {
+            $dataArray['residentialIndicator'] = $data->residentialIndicator;
         }
-        if ($data->isInitialized('shipDate') && null !== $data->getShipDate()) {
-            $dataArray['shipDate'] = $data->getShipDate();
+        if (array_key_exists('shipDate', get_object_vars($data)) && null !== ($data->shipDate ?? null)) {
+            $dataArray['shipDate'] = $data->shipDate;
         }
-        if ($data->isInitialized('shipTime') && null !== $data->getShipTime()) {
-            $dataArray['shipTime'] = $data->getShipTime();
+        if (array_key_exists('shipTime', get_object_vars($data)) && null !== ($data->shipTime ?? null)) {
+            $dataArray['shipTime'] = $data->shipTime;
         }
-        if ($data->isInitialized('weight') && null !== $data->getWeight()) {
-            $dataArray['weight'] = $data->getWeight();
+        if (array_key_exists('weight', get_object_vars($data)) && null !== ($data->weight ?? null)) {
+            $dataArray['weight'] = $data->weight;
         }
-        if ($data->isInitialized('weightUnitOfMeasure') && null !== $data->getWeightUnitOfMeasure()) {
-            $dataArray['weightUnitOfMeasure'] = $data->getWeightUnitOfMeasure();
+        if (array_key_exists('weightUnitOfMeasure', get_object_vars($data)) && null !== ($data->weightUnitOfMeasure ?? null)) {
+            $dataArray['weightUnitOfMeasure'] = $data->weightUnitOfMeasure;
         }
-        if ($data->isInitialized('shipmentContentsValue') && null !== $data->getShipmentContentsValue()) {
-            $dataArray['shipmentContentsValue'] = $data->getShipmentContentsValue();
+        if (array_key_exists('shipmentContentsValue', get_object_vars($data)) && null !== ($data->shipmentContentsValue ?? null)) {
+            $dataArray['shipmentContentsValue'] = $data->shipmentContentsValue;
         }
-        if ($data->isInitialized('shipmentContentsCurrencyCode') && null !== $data->getShipmentContentsCurrencyCode()) {
-            $dataArray['shipmentContentsCurrencyCode'] = $data->getShipmentContentsCurrencyCode();
+        if (array_key_exists('shipmentContentsCurrencyCode', get_object_vars($data)) && null !== ($data->shipmentContentsCurrencyCode ?? null)) {
+            $dataArray['shipmentContentsCurrencyCode'] = $data->shipmentContentsCurrencyCode;
         }
-        if ($data->isInitialized('billType') && null !== $data->getBillType()) {
-            $dataArray['billType'] = $data->getBillType();
+        if (array_key_exists('billType', get_object_vars($data)) && null !== ($data->billType ?? null)) {
+            $dataArray['billType'] = $data->billType;
         }
-        if ($data->isInitialized('avvFlag') && null !== $data->getAvvFlag()) {
-            $dataArray['avvFlag'] = $data->getAvvFlag();
+        if (array_key_exists('avvFlag', get_object_vars($data)) && null !== ($data->avvFlag ?? null)) {
+            $dataArray['avvFlag'] = $data->avvFlag;
         }
-        if ($data->isInitialized('numberOfPackages') && null !== $data->getNumberOfPackages()) {
-            $dataArray['numberOfPackages'] = $data->getNumberOfPackages();
+        if (array_key_exists('numberOfPackages', get_object_vars($data)) && null !== ($data->numberOfPackages ?? null)) {
+            $dataArray['numberOfPackages'] = $data->numberOfPackages;
         }
-        if ($data->isInitialized('dropOffAtFacilityIndicator') && null !== $data->getDropOffAtFacilityIndicator()) {
-            $dataArray['dropOffAtFacilityIndicator'] = $data->getDropOffAtFacilityIndicator();
+        if (array_key_exists('dropOffAtFacilityIndicator', get_object_vars($data)) && null !== ($data->dropOffAtFacilityIndicator ?? null)) {
+            $dataArray['dropOffAtFacilityIndicator'] = $data->dropOffAtFacilityIndicator;
         }
-        if ($data->isInitialized('holdForPickupIndicator') && null !== $data->getHoldForPickupIndicator()) {
-            $dataArray['holdForPickupIndicator'] = $data->getHoldForPickupIndicator();
+        if (array_key_exists('holdForPickupIndicator', get_object_vars($data)) && null !== ($data->holdForPickupIndicator ?? null)) {
+            $dataArray['holdForPickupIndicator'] = $data->holdForPickupIndicator;
         }
-        if ($data->isInitialized('returnUnfilterdServices') && null !== $data->getReturnUnfilterdServices()) {
-            $dataArray['returnUnfilterdServices'] = $data->getReturnUnfilterdServices();
+        if (array_key_exists('returnUnfilterdServices', get_object_vars($data)) && null !== ($data->returnUnfilterdServices ?? null)) {
+            $dataArray['returnUnfilterdServices'] = $data->returnUnfilterdServices;
         }
-        if ($data->isInitialized('maxList') && null !== $data->getMaxList()) {
-            $dataArray['maxList'] = $data->getMaxList();
+        if (array_key_exists('maxList', get_object_vars($data)) && null !== ($data->maxList ?? null)) {
+            $dataArray['maxList'] = $data->maxList;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

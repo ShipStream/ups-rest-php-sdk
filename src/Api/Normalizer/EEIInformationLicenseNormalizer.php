@@ -27,30 +27,30 @@ class EEIInformationLicenseNormalizer implements DenormalizerInterface, Normaliz
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\EEIInformationLicense();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\EEIInformationLicense();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('Number', $data)) {
-            $object->setNumber($data['Number']);
+            $object->number = $data['Number'];
             unset($data['Number']);
         }
         if (\array_key_exists('Code', $data)) {
-            $object->setCode($data['Code']);
+            $object->code = $data['Code'];
             unset($data['Code']);
         }
         if (\array_key_exists('LicenseLineValue', $data)) {
-            $object->setLicenseLineValue($data['LicenseLineValue']);
+            $object->licenseLineValue = $data['LicenseLineValue'];
             unset($data['LicenseLineValue']);
         }
         if (\array_key_exists('ECCNNumber', $data)) {
-            $object->setECCNNumber($data['ECCNNumber']);
+            $object->eCCNNumber = $data['ECCNNumber'];
             unset($data['ECCNNumber']);
         }
         foreach ($data as $key => $value) {
@@ -63,19 +63,19 @@ class EEIInformationLicenseNormalizer implements DenormalizerInterface, Normaliz
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('number') && null !== $data->getNumber()) {
-            $dataArray['Number'] = $data->getNumber();
+        if (array_key_exists('number', get_object_vars($data)) && null !== ($data->number ?? null)) {
+            $dataArray['Number'] = $data->number;
         }
-        if ($data->isInitialized('code') && null !== $data->getCode()) {
-            $dataArray['Code'] = $data->getCode();
+        if (array_key_exists('code', get_object_vars($data)) && null !== ($data->code ?? null)) {
+            $dataArray['Code'] = $data->code;
         }
-        if ($data->isInitialized('licenseLineValue') && null !== $data->getLicenseLineValue()) {
-            $dataArray['LicenseLineValue'] = $data->getLicenseLineValue();
+        if (array_key_exists('licenseLineValue', get_object_vars($data)) && null !== ($data->licenseLineValue ?? null)) {
+            $dataArray['LicenseLineValue'] = $data->licenseLineValue;
         }
-        if ($data->isInitialized('eCCNNumber') && null !== $data->getECCNNumber()) {
-            $dataArray['ECCNNumber'] = $data->getECCNNumber();
+        if (array_key_exists('eCCNNumber', get_object_vars($data)) && null !== ($data->eCCNNumber ?? null)) {
+            $dataArray['ECCNNumber'] = $data->eCCNNumber;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

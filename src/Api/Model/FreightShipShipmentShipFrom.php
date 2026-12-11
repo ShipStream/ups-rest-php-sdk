@@ -2,59 +2,62 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class FreightShipShipmentShipFrom extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class FreightShipShipmentShipFrom implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * The shipper�s name or company name.
      *
      * @var string
      */
-    protected $name;
+    public string $name;
     /**
      * Company�s Tax Identification Number at the pickup location.
      * Required if SED form (International forms) is requested
      *
      * @var string
      */
-    protected $taxIdentificationNumber;
+    public string $taxIdentificationNumber;
     /**
      * Shipper�s Address Container.
      *
      * @var FreightShipShipFromAddress
      */
-    protected $address;
+    public FreightShipShipFromAddress $address;
     /**
      * Contact name at the ship from location.
      *
      * @var string
      */
-    protected $attentionName;
+    public string $attentionName;
     /**
      * Phone Container
      *
      * @var ShipFromPhone
      */
-    protected $phone;
+    public ShipFromPhone $phone;
     /**
      * The ship from location�s Fax Number.
      *
      * @var string
      */
-    protected $faxNumber;
+    public string $faxNumber;
     /**
      * Shipper�s email address.
      *
      * @var string
      */
-    protected $eMailAddress;
+    public string $eMailAddress;
+    public function definedProperties(): array
+    {
+        return ['name' => 'Name', 'taxIdentificationNumber' => 'TaxIdentificationNumber', 'address' => 'Address', 'attentionName' => 'AttentionName', 'phone' => 'Phone', 'faxNumber' => 'FaxNumber', 'eMailAddress' => 'EMailAddress'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * The shipper�s name or company name.
      *
@@ -73,7 +76,6 @@ class FreightShipShipmentShipFrom extends \ArrayObject
      */
     public function setName(string $name): self
     {
-        $this->initialized['name'] = true;
         $this->name = $name;
         return $this;
     }
@@ -88,16 +90,15 @@ class FreightShipShipmentShipFrom extends \ArrayObject
         return $this->taxIdentificationNumber;
     }
     /**
-    * Company�s Tax Identification Number at the pickup location.
-    Required if SED form (International forms) is requested
-    *
-    * @param string $taxIdentificationNumber
-    *
-    * @return self
-    */
+     * Company�s Tax Identification Number at the pickup location.
+     * Required if SED form (International forms) is requested
+     *
+     * @param string $taxIdentificationNumber
+     *
+     * @return self
+     */
     public function setTaxIdentificationNumber(string $taxIdentificationNumber): self
     {
-        $this->initialized['taxIdentificationNumber'] = true;
         $this->taxIdentificationNumber = $taxIdentificationNumber;
         return $this;
     }
@@ -119,7 +120,6 @@ class FreightShipShipmentShipFrom extends \ArrayObject
      */
     public function setAddress(FreightShipShipFromAddress $address): self
     {
-        $this->initialized['address'] = true;
         $this->address = $address;
         return $this;
     }
@@ -141,7 +141,6 @@ class FreightShipShipmentShipFrom extends \ArrayObject
      */
     public function setAttentionName(string $attentionName): self
     {
-        $this->initialized['attentionName'] = true;
         $this->attentionName = $attentionName;
         return $this;
     }
@@ -163,7 +162,6 @@ class FreightShipShipmentShipFrom extends \ArrayObject
      */
     public function setPhone(ShipFromPhone $phone): self
     {
-        $this->initialized['phone'] = true;
         $this->phone = $phone;
         return $this;
     }
@@ -185,7 +183,6 @@ class FreightShipShipmentShipFrom extends \ArrayObject
      */
     public function setFaxNumber(string $faxNumber): self
     {
-        $this->initialized['faxNumber'] = true;
         $this->faxNumber = $faxNumber;
         return $this;
     }
@@ -207,7 +204,6 @@ class FreightShipShipmentShipFrom extends \ArrayObject
      */
     public function setEMailAddress(string $eMailAddress): self
     {
-        $this->initialized['eMailAddress'] = true;
         $this->eMailAddress = $eMailAddress;
         return $this;
     }

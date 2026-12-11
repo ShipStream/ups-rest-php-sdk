@@ -2,16 +2,11 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class LocatorResponseSearchResults extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class LocatorResponseSearchResults implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * If the origin address provided in the location request document does not have a match, a list of candidate addresses, geocodes and optionally a landmark will be returned.
      * 
@@ -20,7 +15,7 @@ class LocatorResponseSearchResults extends \ArrayObject
      *
      * @var list<SearchResultsGeocodeCandidate>
      */
-    protected $geocodeCandidate;
+    public array $geocodeCandidate;
     /**
      * Disclaimer. In the event the user requested Ground and Air service types and the maximum UPS locations list size has not been met, the list of locations will continue with locations that provide either ground or air within the search radius.
      * 
@@ -28,7 +23,7 @@ class LocatorResponseSearchResults extends \ArrayObject
      *
      * @var string
      */
-    protected $disclaimer;
+    public string $disclaimer;
     /**
      * When a location request is submitted with a valid origin address, UPS locations will be returned.
      * 
@@ -37,7 +32,7 @@ class LocatorResponseSearchResults extends \ArrayObject
      *
      * @var list<SearchResultsDropLocation>
      */
-    protected $dropLocation;
+    public array $dropLocation;
     /**
      * This container contains the information about the currently existing Retail Locations or Additional Services or Program types.
      * 
@@ -46,7 +41,7 @@ class LocatorResponseSearchResults extends \ArrayObject
      *
      * @var list<SearchResultsAvailableLocationAttributes>
      */
-    protected $availableLocationAttributes;
+    public array $availableLocationAttributes;
     /**
      * Indicates whether the country or territory has AccessPoints or not.
      * 
@@ -54,12 +49,19 @@ class LocatorResponseSearchResults extends \ArrayObject
      *
      * @var string
      */
-    protected $activeAvailableAccessPointIndicator;
+    public string $activeAvailableAccessPointIndicator;
+    public function definedProperties(): array
+    {
+        return ['geocodeCandidate' => 'GeocodeCandidate', 'disclaimer' => 'Disclaimer', 'dropLocation' => 'DropLocation', 'availableLocationAttributes' => 'AvailableLocationAttributes', 'activeAvailableAccessPointIndicator' => 'ActiveAvailableAccessPointIndicator'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * If the origin address provided in the location request document does not have a match, a list of candidate addresses, geocodes and optionally a landmark will be returned.
-     * 
+     *
      * **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
-     * 
      *
      * @return list<SearchResultsGeocodeCandidate>
      */
@@ -69,7 +71,8 @@ class LocatorResponseSearchResults extends \ArrayObject
     }
     /**
      * If the origin address provided in the location request document does not have a match, a list of candidate addresses, geocodes and optionally a landmark will be returned.
-     **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
+     *
+     * **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
      *
      * @param list<SearchResultsGeocodeCandidate> $geocodeCandidate
      *
@@ -77,13 +80,12 @@ class LocatorResponseSearchResults extends \ArrayObject
      */
     public function setGeocodeCandidate(array $geocodeCandidate): self
     {
-        $this->initialized['geocodeCandidate'] = true;
         $this->geocodeCandidate = $geocodeCandidate;
         return $this;
     }
     /**
      * Disclaimer. In the event the user requested Ground and Air service types and the maximum UPS locations list size has not been met, the list of locations will continue with locations that provide either ground or air within the search radius.
-     * 
+     *
      * The disclaimer will note this deviation from the requested search criteria. The disclaimer is also the location where the user will receive information regarding a one-time pickup option if the first location is greater than 20 miles from the origin.
      *
      * @return string
@@ -93,25 +95,23 @@ class LocatorResponseSearchResults extends \ArrayObject
         return $this->disclaimer;
     }
     /**
-    * Disclaimer. In the event the user requested Ground and Air service types and the maximum UPS locations list size has not been met, the list of locations will continue with locations that provide either ground or air within the search radius. 
-    
-    The disclaimer will note this deviation from the requested search criteria. The disclaimer is also the location where the user will receive information regarding a one-time pickup option if the first location is greater than 20 miles from the origin.
-    *
-    * @param string $disclaimer
-    *
-    * @return self
-    */
+     * Disclaimer. In the event the user requested Ground and Air service types and the maximum UPS locations list size has not been met, the list of locations will continue with locations that provide either ground or air within the search radius.
+     *
+     * The disclaimer will note this deviation from the requested search criteria. The disclaimer is also the location where the user will receive information regarding a one-time pickup option if the first location is greater than 20 miles from the origin.
+     *
+     * @param string $disclaimer
+     *
+     * @return self
+     */
     public function setDisclaimer(string $disclaimer): self
     {
-        $this->initialized['disclaimer'] = true;
         $this->disclaimer = $disclaimer;
         return $this;
     }
     /**
      * When a location request is submitted with a valid origin address, UPS locations will be returned.
-     * 
+     *
      * **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
-     * 
      *
      * @return list<SearchResultsDropLocation>
      */
@@ -121,7 +121,8 @@ class LocatorResponseSearchResults extends \ArrayObject
     }
     /**
      * When a location request is submitted with a valid origin address, UPS locations will be returned.
-     **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
+     *
+     * **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
      *
      * @param list<SearchResultsDropLocation> $dropLocation
      *
@@ -129,15 +130,13 @@ class LocatorResponseSearchResults extends \ArrayObject
      */
     public function setDropLocation(array $dropLocation): self
     {
-        $this->initialized['dropLocation'] = true;
         $this->dropLocation = $dropLocation;
         return $this;
     }
     /**
      * This container contains the information about the currently existing Retail Locations or Additional Services or Program types.
-     * 
+     *
      * **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
-     * 
      *
      * @return list<SearchResultsAvailableLocationAttributes>
      */
@@ -147,7 +146,8 @@ class LocatorResponseSearchResults extends \ArrayObject
     }
     /**
      * This container contains the information about the currently existing Retail Locations or Additional Services or Program types.
-     **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
+     *
+     * **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
      *
      * @param list<SearchResultsAvailableLocationAttributes> $availableLocationAttributes
      *
@@ -155,13 +155,12 @@ class LocatorResponseSearchResults extends \ArrayObject
      */
     public function setAvailableLocationAttributes(array $availableLocationAttributes): self
     {
-        $this->initialized['availableLocationAttributes'] = true;
         $this->availableLocationAttributes = $availableLocationAttributes;
         return $this;
     }
     /**
      * Indicates whether the country or territory has AccessPoints or not.
-     * 
+     *
      * This tag is populated in the Response only if tag "ExistIndicator" was present in the Locator request.
      *
      * @return string
@@ -171,17 +170,16 @@ class LocatorResponseSearchResults extends \ArrayObject
         return $this->activeAvailableAccessPointIndicator;
     }
     /**
-    * Indicates whether the country or territory has AccessPoints or not. 
-    
-    This tag is populated in the Response only if tag "ExistIndicator" was present in the Locator request.
-    *
-    * @param string $activeAvailableAccessPointIndicator
-    *
-    * @return self
-    */
+     * Indicates whether the country or territory has AccessPoints or not.
+     *
+     * This tag is populated in the Response only if tag "ExistIndicator" was present in the Locator request.
+     *
+     * @param string $activeAvailableAccessPointIndicator
+     *
+     * @return self
+     */
     public function setActiveAvailableAccessPointIndicator(string $activeAvailableAccessPointIndicator): self
     {
-        $this->initialized['activeAvailableAccessPointIndicator'] = true;
         $this->activeAvailableAccessPointIndicator = $activeAvailableAccessPointIndicator;
         return $this;
     }

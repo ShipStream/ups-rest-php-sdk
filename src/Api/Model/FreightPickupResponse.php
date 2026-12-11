@@ -2,28 +2,31 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class FreightPickupResponse extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class FreightPickupResponse implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Response Container.
      *
      * @var FreightPickupResponseResponse
      */
-    protected $response;
+    public FreightPickupResponseResponse $response;
     /**
      * Shipment pickup number.
      *
      * @var string
      */
-    protected $pickupRequestConfirmationNumber;
+    public string $pickupRequestConfirmationNumber;
+    public function definedProperties(): array
+    {
+        return ['response' => 'Response', 'pickupRequestConfirmationNumber' => 'PickupRequestConfirmationNumber'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Response Container.
      *
@@ -42,7 +45,6 @@ class FreightPickupResponse extends \ArrayObject
      */
     public function setResponse(FreightPickupResponseResponse $response): self
     {
-        $this->initialized['response'] = true;
         $this->response = $response;
         return $this;
     }
@@ -64,7 +66,6 @@ class FreightPickupResponse extends \ArrayObject
      */
     public function setPickupRequestConfirmationNumber(string $pickupRequestConfirmationNumber): self
     {
-        $this->initialized['pickupRequestConfirmationNumber'] = true;
         $this->pickupRequestConfirmationNumber = $pickupRequestConfirmationNumber;
         return $this;
     }

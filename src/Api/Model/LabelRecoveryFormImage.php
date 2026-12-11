@@ -2,28 +2,31 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class LabelRecoveryFormImage extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class LabelRecoveryFormImage implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Container tag for the International forms image format information.
      *
      * @var LabelRecoveryImageImageFormat
      */
-    protected $imageFormat;
+    public LabelRecoveryImageImageFormat $imageFormat;
     /**
      * Base 64 encoded International Forms image.
      *
      * @var string
      */
-    protected $graphicImage;
+    public string $graphicImage;
+    public function definedProperties(): array
+    {
+        return ['imageFormat' => 'ImageFormat', 'graphicImage' => 'GraphicImage'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Container tag for the International forms image format information.
      *
@@ -42,7 +45,6 @@ class LabelRecoveryFormImage extends \ArrayObject
      */
     public function setImageFormat(LabelRecoveryImageImageFormat $imageFormat): self
     {
-        $this->initialized['imageFormat'] = true;
         $this->imageFormat = $imageFormat;
         return $this;
     }
@@ -64,7 +66,6 @@ class LabelRecoveryFormImage extends \ArrayObject
      */
     public function setGraphicImage(string $graphicImage): self
     {
-        $this->initialized['graphicImage'] = true;
         $this->graphicImage = $graphicImage;
         return $this;
     }

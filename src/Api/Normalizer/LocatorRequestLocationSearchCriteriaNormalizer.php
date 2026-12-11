@@ -27,50 +27,50 @@ class LocatorRequestLocationSearchCriteriaNormalizer implements DenormalizerInte
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\LocatorRequestLocationSearchCriteria();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
-        }
-        $object = new \ShipStream\Ups\Api\Model\LocatorRequestLocationSearchCriteria();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
         }
         if (\array_key_exists('SearchOption', $data)) {
             $values = [];
             foreach ($data['SearchOption'] as $value) {
                 $values[] = $this->denormalizer->denormalize($value, \ShipStream\Ups\Api\Model\LocationSearchCriteriaSearchOption::class, 'json', $context);
             }
-            $object->setSearchOption($values);
+            $object->searchOption = $values;
             unset($data['SearchOption']);
         }
         if (\array_key_exists('MaximumListSize', $data)) {
-            $object->setMaximumListSize($data['MaximumListSize']);
+            $object->maximumListSize = $data['MaximumListSize'];
             unset($data['MaximumListSize']);
         }
         if (\array_key_exists('SearchRadius', $data)) {
-            $object->setSearchRadius($data['SearchRadius']);
+            $object->searchRadius = $data['SearchRadius'];
             unset($data['SearchRadius']);
         }
         if (\array_key_exists('ServiceSearch', $data)) {
-            $object->setServiceSearch($this->denormalizer->denormalize($data['ServiceSearch'], \ShipStream\Ups\Api\Model\LocationSearchCriteriaServiceSearch::class, 'json', $context));
+            $object->serviceSearch = $this->denormalizer->denormalize($data['ServiceSearch'], \ShipStream\Ups\Api\Model\LocationSearchCriteriaServiceSearch::class, 'json', $context);
             unset($data['ServiceSearch']);
         }
         if (\array_key_exists('FreightWillCallSearch', $data)) {
-            $object->setFreightWillCallSearch($this->denormalizer->denormalize($data['FreightWillCallSearch'], \ShipStream\Ups\Api\Model\LocationSearchCriteriaFreightWillCallSearch::class, 'json', $context));
+            $object->freightWillCallSearch = $this->denormalizer->denormalize($data['FreightWillCallSearch'], \ShipStream\Ups\Api\Model\LocationSearchCriteriaFreightWillCallSearch::class, 'json', $context);
             unset($data['FreightWillCallSearch']);
         }
         if (\array_key_exists('AccessPointSearch', $data)) {
-            $object->setAccessPointSearch($this->denormalizer->denormalize($data['AccessPointSearch'], \ShipStream\Ups\Api\Model\LocationSearchCriteriaAccessPointSearch::class, 'json', $context));
+            $object->accessPointSearch = $this->denormalizer->denormalize($data['AccessPointSearch'], \ShipStream\Ups\Api\Model\LocationSearchCriteriaAccessPointSearch::class, 'json', $context);
             unset($data['AccessPointSearch']);
         }
         if (\array_key_exists('OpenTimeCriteria', $data)) {
-            $object->setOpenTimeCriteria($this->denormalizer->denormalize($data['OpenTimeCriteria'], \ShipStream\Ups\Api\Model\LocationSearchCriteriaOpenTimeCriteria::class, 'json', $context));
+            $object->openTimeCriteria = $this->denormalizer->denormalize($data['OpenTimeCriteria'], \ShipStream\Ups\Api\Model\LocationSearchCriteriaOpenTimeCriteria::class, 'json', $context);
             unset($data['OpenTimeCriteria']);
         }
         if (\array_key_exists('BrexitFilter', $data)) {
-            $object->setBrexitFilter($data['BrexitFilter']);
+            $object->brexitFilter = $data['BrexitFilter'];
             unset($data['BrexitFilter']);
         }
         foreach ($data as $key => $value_1) {
@@ -83,35 +83,40 @@ class LocatorRequestLocationSearchCriteriaNormalizer implements DenormalizerInte
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('searchOption') && null !== $data->getSearchOption()) {
+        if (array_key_exists('searchOption', get_object_vars($data)) && null !== ($data->searchOption ?? null)) {
             $values = [];
-            foreach ($data->getSearchOption() as $value) {
-                $values[] = $this->normalizer->normalize($value, 'json', $context);
+            foreach ($data->searchOption as $value) {
+                $normalized = $value === null ? null : $this->normalizer->normalize($value, 'json', $context);
+                $values[] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
             }
             $dataArray['SearchOption'] = $values;
         }
-        if ($data->isInitialized('maximumListSize') && null !== $data->getMaximumListSize()) {
-            $dataArray['MaximumListSize'] = $data->getMaximumListSize();
+        if (array_key_exists('maximumListSize', get_object_vars($data)) && null !== ($data->maximumListSize ?? null)) {
+            $dataArray['MaximumListSize'] = $data->maximumListSize;
         }
-        if ($data->isInitialized('searchRadius') && null !== $data->getSearchRadius()) {
-            $dataArray['SearchRadius'] = $data->getSearchRadius();
+        if (array_key_exists('searchRadius', get_object_vars($data)) && null !== ($data->searchRadius ?? null)) {
+            $dataArray['SearchRadius'] = $data->searchRadius;
         }
-        if ($data->isInitialized('serviceSearch') && null !== $data->getServiceSearch()) {
-            $dataArray['ServiceSearch'] = $this->normalizer->normalize($data->getServiceSearch(), 'json', $context);
+        if (array_key_exists('serviceSearch', get_object_vars($data)) && null !== ($data->serviceSearch ?? null)) {
+            $normalized_1 = $this->normalizer->normalize($data->serviceSearch, 'json', $context);
+            $dataArray['ServiceSearch'] = \is_iterable($normalized_1) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
-        if ($data->isInitialized('freightWillCallSearch') && null !== $data->getFreightWillCallSearch()) {
-            $dataArray['FreightWillCallSearch'] = $this->normalizer->normalize($data->getFreightWillCallSearch(), 'json', $context);
+        if (array_key_exists('freightWillCallSearch', get_object_vars($data)) && null !== ($data->freightWillCallSearch ?? null)) {
+            $normalized_2 = $this->normalizer->normalize($data->freightWillCallSearch, 'json', $context);
+            $dataArray['FreightWillCallSearch'] = \is_iterable($normalized_2) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_2) : $normalized_2;
         }
-        if ($data->isInitialized('accessPointSearch') && null !== $data->getAccessPointSearch()) {
-            $dataArray['AccessPointSearch'] = $this->normalizer->normalize($data->getAccessPointSearch(), 'json', $context);
+        if (array_key_exists('accessPointSearch', get_object_vars($data)) && null !== ($data->accessPointSearch ?? null)) {
+            $normalized_3 = $this->normalizer->normalize($data->accessPointSearch, 'json', $context);
+            $dataArray['AccessPointSearch'] = \is_iterable($normalized_3) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_3) : $normalized_3;
         }
-        if ($data->isInitialized('openTimeCriteria') && null !== $data->getOpenTimeCriteria()) {
-            $dataArray['OpenTimeCriteria'] = $this->normalizer->normalize($data->getOpenTimeCriteria(), 'json', $context);
+        if (array_key_exists('openTimeCriteria', get_object_vars($data)) && null !== ($data->openTimeCriteria ?? null)) {
+            $normalized_4 = $this->normalizer->normalize($data->openTimeCriteria, 'json', $context);
+            $dataArray['OpenTimeCriteria'] = \is_iterable($normalized_4) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_4) : $normalized_4;
         }
-        if ($data->isInitialized('brexitFilter') && null !== $data->getBrexitFilter()) {
-            $dataArray['BrexitFilter'] = $data->getBrexitFilter();
+        if (array_key_exists('brexitFilter', get_object_vars($data)) && null !== ($data->brexitFilter ?? null)) {
+            $dataArray['BrexitFilter'] = $data->brexitFilter;
         }
-        foreach ($data as $key => $value_1) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value_1;
             }

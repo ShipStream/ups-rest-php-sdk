@@ -2,28 +2,31 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class LabelSpecificationLabelStockSize extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class LabelSpecificationLabelStockSize implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Height of the label image. For IN, use whole inches.  For EPL2, ZPL and SPL Labels. Only valid values are 6 or 8. Note: Label Image will only scale up to 4 X 6, even when requesting 4 X 8.
      *
      * @var string
      */
-    protected $height;
+    public string $height;
     /**
      * Width of the label image. For IN, use whole inches.  For EPL2, ZPL and SPL Labels. Valid value is 4. Note: Label Image will only scale up to 4 X 6, even when requesting 4 X 8.
      *
      * @var string
      */
-    protected $width;
+    public string $width;
+    public function definedProperties(): array
+    {
+        return ['height' => 'Height', 'width' => 'Width'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Height of the label image. For IN, use whole inches.  For EPL2, ZPL and SPL Labels. Only valid values are 6 or 8. Note: Label Image will only scale up to 4 X 6, even when requesting 4 X 8.
      *
@@ -42,7 +45,6 @@ class LabelSpecificationLabelStockSize extends \ArrayObject
      */
     public function setHeight(string $height): self
     {
-        $this->initialized['height'] = true;
         $this->height = $height;
         return $this;
     }
@@ -64,7 +66,6 @@ class LabelSpecificationLabelStockSize extends \ArrayObject
      */
     public function setWidth(string $width): self
     {
-        $this->initialized['width'] = true;
         $this->width = $width;
         return $this;
     }

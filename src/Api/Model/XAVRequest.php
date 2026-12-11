@@ -2,29 +2,24 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class XAVRequest extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class XAVRequest implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * XAV Request Container.
      *
      * @var XAVRequestRequest
      */
-    protected $request;
+    public XAVRequestRequest $request;
     /**
      * If this indicator is present then either the region element or any combination of Political Division 1, Political Division 2, PostcodePrimaryLow and the PostcodeExtendedLow fields will be recognized for validation in addition to the urbanization element.  If this tag is present, US and PR street level address validation will not occur. The default is to provide street level address validation.  Not valid with the address classification request option.
      * 
      *
      * @var string
      */
-    protected $regionalRequestIndicator;
+    public string $regionalRequestIndicator;
     /**
      * The maximum number of Candidates to return for this request.
      * 
@@ -34,11 +29,19 @@ class XAVRequest extends \ArrayObject
      *
      * @var string
      */
-    protected $maximumCandidateListSize;
+    public string $maximumCandidateListSize;
     /**
      * @var list<XAVRequestAddressKeyFormat>
      */
-    protected $addressKeyFormat;
+    public array $addressKeyFormat;
+    public function definedProperties(): array
+    {
+        return ['request' => 'Request', 'regionalRequestIndicator' => 'RegionalRequestIndicator', 'maximumCandidateListSize' => 'MaximumCandidateListSize', 'addressKeyFormat' => 'AddressKeyFormat'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * XAV Request Container.
      *
@@ -57,13 +60,11 @@ class XAVRequest extends \ArrayObject
      */
     public function setRequest(XAVRequestRequest $request): self
     {
-        $this->initialized['request'] = true;
         $this->request = $request;
         return $this;
     }
     /**
      * If this indicator is present then either the region element or any combination of Political Division 1, Political Division 2, PostcodePrimaryLow and the PostcodeExtendedLow fields will be recognized for validation in addition to the urbanization element.  If this tag is present, US and PR street level address validation will not occur. The default is to provide street level address validation.  Not valid with the address classification request option.
-     * 
      *
      * @return string
      */
@@ -80,16 +81,14 @@ class XAVRequest extends \ArrayObject
      */
     public function setRegionalRequestIndicator(string $regionalRequestIndicator): self
     {
-        $this->initialized['regionalRequestIndicator'] = true;
         $this->regionalRequestIndicator = $regionalRequestIndicator;
         return $this;
     }
     /**
      * The maximum number of Candidates to return for this request.
-     * 
+     *
      * - Valid values: 0 - 50
      * - Default: 15
-     * 
      *
      * @return string
      */
@@ -98,19 +97,17 @@ class XAVRequest extends \ArrayObject
         return $this->maximumCandidateListSize;
     }
     /**
-    * The maximum number of Candidates to return for this request.
-    
-    - Valid values: 0 - 50
-    - Default: 15
-    
-    *
-    * @param string $maximumCandidateListSize
-    *
-    * @return self
-    */
+     * The maximum number of Candidates to return for this request.
+     *
+     * - Valid values: 0 - 50
+     * - Default: 15
+     *
+     * @param string $maximumCandidateListSize
+     *
+     * @return self
+     */
     public function setMaximumCandidateListSize(string $maximumCandidateListSize): self
     {
-        $this->initialized['maximumCandidateListSize'] = true;
         $this->maximumCandidateListSize = $maximumCandidateListSize;
         return $this;
     }
@@ -128,7 +125,6 @@ class XAVRequest extends \ArrayObject
      */
     public function setAddressKeyFormat(array $addressKeyFormat): self
     {
-        $this->initialized['addressKeyFormat'] = true;
         $this->addressKeyFormat = $addressKeyFormat;
         return $this;
     }

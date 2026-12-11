@@ -2,52 +2,55 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class PickupGetServiceCenterFacilitiesRequestOriginAddress extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class PickupGetServiceCenterFacilitiesRequestOriginAddress implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Indicates the address of the shipper to allow for the nearest Drop off facility Search.  Conditionally required if proximitySearchIndicator is present.
      *
      * @var string
      */
-    protected $streetAddress;
+    public string $streetAddress;
     /**
      * Indicates the address of the shipper to allow for the nearest Drop off facility Search  Conditionally required if proximitySearchIndicator is present.
      *
      * @var string
      */
-    protected $city;
+    public string $city;
     /**
      * Indicates the address of the shipper to allow for the nearest Drop off facility Search.  Conditionally required if proximitySearchIndicator is present and if country or territory is US/CA/IE/HK.
      *
      * @var string
      */
-    protected $stateProvince;
+    public string $stateProvince;
     /**
      * Indicates the address of the shipper to allow for the nearest Drop off facility Search  Conditionally required if proximitySearchIndicator is present and if country or territory has postal code.It does not apply to non-postal countries such as IE and HK.
      *
      * @var string
      */
-    protected $postalCode;
+    public string $postalCode;
     /**
      * Indicates the address of the shipper to allow for the nearest Drop off facility Search
      *
      * @var string
      */
-    protected $countryCode;
+    public string $countryCode;
     /**
      * Origin Search Criteria Container  Required if Proximity SearchIndicator is present.
      *
      * @var OriginAddressOriginSearchCriteria
      */
-    protected $originSearchCriteria;
+    public OriginAddressOriginSearchCriteria $originSearchCriteria;
+    public function definedProperties(): array
+    {
+        return ['streetAddress' => 'StreetAddress', 'city' => 'City', 'stateProvince' => 'StateProvince', 'postalCode' => 'PostalCode', 'countryCode' => 'CountryCode', 'originSearchCriteria' => 'OriginSearchCriteria'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Indicates the address of the shipper to allow for the nearest Drop off facility Search.  Conditionally required if proximitySearchIndicator is present.
      *
@@ -66,7 +69,6 @@ class PickupGetServiceCenterFacilitiesRequestOriginAddress extends \ArrayObject
      */
     public function setStreetAddress(string $streetAddress): self
     {
-        $this->initialized['streetAddress'] = true;
         $this->streetAddress = $streetAddress;
         return $this;
     }
@@ -88,7 +90,6 @@ class PickupGetServiceCenterFacilitiesRequestOriginAddress extends \ArrayObject
      */
     public function setCity(string $city): self
     {
-        $this->initialized['city'] = true;
         $this->city = $city;
         return $this;
     }
@@ -110,7 +111,6 @@ class PickupGetServiceCenterFacilitiesRequestOriginAddress extends \ArrayObject
      */
     public function setStateProvince(string $stateProvince): self
     {
-        $this->initialized['stateProvince'] = true;
         $this->stateProvince = $stateProvince;
         return $this;
     }
@@ -132,7 +132,6 @@ class PickupGetServiceCenterFacilitiesRequestOriginAddress extends \ArrayObject
      */
     public function setPostalCode(string $postalCode): self
     {
-        $this->initialized['postalCode'] = true;
         $this->postalCode = $postalCode;
         return $this;
     }
@@ -154,7 +153,6 @@ class PickupGetServiceCenterFacilitiesRequestOriginAddress extends \ArrayObject
      */
     public function setCountryCode(string $countryCode): self
     {
-        $this->initialized['countryCode'] = true;
         $this->countryCode = $countryCode;
         return $this;
     }
@@ -176,7 +174,6 @@ class PickupGetServiceCenterFacilitiesRequestOriginAddress extends \ArrayObject
      */
     public function setOriginSearchCriteria(OriginAddressOriginSearchCriteria $originSearchCriteria): self
     {
-        $this->initialized['originSearchCriteria'] = true;
         $this->originSearchCriteria = $originSearchCriteria;
         return $this;
     }

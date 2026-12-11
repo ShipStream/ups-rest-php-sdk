@@ -4,25 +4,24 @@ namespace ShipStream\Ups\Api\Exception;
 
 class ProcessSubscriptionTypeForTrackingNumberTooManyRequestsException extends TooManyRequestsException
 {
-    /**
-     * @var \ShipStream\Ups\Api\Model\TrackSubsServiceErrorResponse
-     */
-    private $trackSubsServiceErrorResponse;
-    /**
-     * @var \Psr\Http\Message\ResponseInterface
-     */
-    private $response;
-    public function __construct(\ShipStream\Ups\Api\Model\TrackSubsServiceErrorResponse $trackSubsServiceErrorResponse, \Psr\Http\Message\ResponseInterface $response)
+    public function __construct(
+        /**
+         * @var \ShipStream\Ups\Api\Model\TrackSubsServiceErrorResponse
+         */
+        private readonly \ShipStream\Ups\Api\Model\TrackSubsServiceErrorResponse $trackSubsServiceErrorResponse,
+        /**
+         * @var \Symfony\Contracts\HttpClient\ResponseInterface
+         */
+        private readonly \Symfony\Contracts\HttpClient\ResponseInterface $response
+    )
     {
         parent::__construct('Rate Limit Exceeded');
-        $this->trackSubsServiceErrorResponse = $trackSubsServiceErrorResponse;
-        $this->response = $response;
     }
     public function getTrackSubsServiceErrorResponse(): \ShipStream\Ups\Api\Model\TrackSubsServiceErrorResponse
     {
         return $this->trackSubsServiceErrorResponse;
     }
-    public function getResponse(): \Psr\Http\Message\ResponseInterface
+    public function getResponse(): \Symfony\Contracts\HttpClient\ResponseInterface
     {
         return $this->response;
     }

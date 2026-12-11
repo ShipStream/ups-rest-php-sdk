@@ -27,22 +27,22 @@ class ShipmentExistingShipmentIDNormalizer implements DenormalizerInterface, Nor
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\ShipmentExistingShipmentID();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\ShipmentExistingShipmentID();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('ShipmentNumber', $data)) {
-            $object->setShipmentNumber($data['ShipmentNumber']);
+            $object->shipmentNumber = $data['ShipmentNumber'];
             unset($data['ShipmentNumber']);
         }
         if (\array_key_exists('ConfirmationNumber', $data)) {
-            $object->setConfirmationNumber($this->denormalizer->denormalize($data['ConfirmationNumber'], \ShipStream\Ups\Api\Model\ExistingShipmentIDConfirmationNumber::class, 'json', $context));
+            $object->confirmationNumber = $this->denormalizer->denormalize($data['ConfirmationNumber'], \ShipStream\Ups\Api\Model\ExistingShipmentIDConfirmationNumber::class, 'json', $context);
             unset($data['ConfirmationNumber']);
         }
         foreach ($data as $key => $value) {
@@ -55,11 +55,12 @@ class ShipmentExistingShipmentIDNormalizer implements DenormalizerInterface, Nor
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['ShipmentNumber'] = $data->getShipmentNumber();
-        if ($data->isInitialized('confirmationNumber') && null !== $data->getConfirmationNumber()) {
-            $dataArray['ConfirmationNumber'] = $this->normalizer->normalize($data->getConfirmationNumber(), 'json', $context);
+        $dataArray['ShipmentNumber'] = $data->shipmentNumber;
+        if (array_key_exists('confirmationNumber', get_object_vars($data)) && null !== ($data->confirmationNumber ?? null)) {
+            $normalized = $this->normalizer->normalize($data->confirmationNumber, 'json', $context);
+            $dataArray['ConfirmationNumber'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

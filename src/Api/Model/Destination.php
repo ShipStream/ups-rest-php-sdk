@@ -2,16 +2,11 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class Destination extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class Destination implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * It is an HTTP-based callback end point that is exposed by the client to receive event notification. This endpoint must be operational arround the clock to ensure no event notifications are missed.
      * If this endpoint is not continuously available, incoming events will be lost.
@@ -19,23 +14,30 @@ class Destination extends \ArrayObject
      *
      * @var string
      */
-    protected $url;
+    public string $url;
     /**
      * It is an open-entry field that indicates type of credentials supported by the client.
      *
      * @var string
      */
-    protected $credentialType;
+    public string $credentialType;
     /**
      * It is an opaque string meant for client authentication. If for any reason this credential changes then any event notification will fail until a new subscription is made.
      *
      * @var string
      */
-    protected $credential;
+    public string $credential;
+    public function definedProperties(): array
+    {
+        return ['url' => 'url', 'credentialType' => 'credentialType', 'credential' => 'credential'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * It is an HTTP-based callback end point that is exposed by the client to receive event notification. This endpoint must be operational arround the clock to ensure no event notifications are missed.
      * If this endpoint is not continuously available, incoming events will be lost.
-     * 
      *
      * @return string
      */
@@ -44,17 +46,15 @@ class Destination extends \ArrayObject
         return $this->url;
     }
     /**
-    * It is an HTTP-based callback end point that is exposed by the client to receive event notification. This endpoint must be operational arround the clock to ensure no event notifications are missed.
-    If this endpoint is not continuously available, incoming events will be lost.
-    
-    *
-    * @param string $url
-    *
-    * @return self
-    */
+     * It is an HTTP-based callback end point that is exposed by the client to receive event notification. This endpoint must be operational arround the clock to ensure no event notifications are missed.
+     * If this endpoint is not continuously available, incoming events will be lost.
+     *
+     * @param string $url
+     *
+     * @return self
+     */
     public function setUrl(string $url): self
     {
-        $this->initialized['url'] = true;
         $this->url = $url;
         return $this;
     }
@@ -76,7 +76,6 @@ class Destination extends \ArrayObject
      */
     public function setCredentialType(string $credentialType): self
     {
-        $this->initialized['credentialType'] = true;
         $this->credentialType = $credentialType;
         return $this;
     }
@@ -98,7 +97,6 @@ class Destination extends \ArrayObject
      */
     public function setCredential(string $credential): self
     {
-        $this->initialized['credential'] = true;
         $this->credential = $credential;
         return $this;
     }

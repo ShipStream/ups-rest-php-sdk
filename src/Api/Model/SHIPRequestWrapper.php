@@ -2,22 +2,25 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class SHIPRequestWrapper extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class SHIPRequestWrapper implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Shipment Request.
      *
      * @var ShipmentRequest
      */
-    protected $shipmentRequest;
+    public ShipmentRequest $shipmentRequest;
+    public function definedProperties(): array
+    {
+        return ['shipmentRequest' => 'ShipmentRequest'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Shipment Request.
      *
@@ -36,7 +39,6 @@ class SHIPRequestWrapper extends \ArrayObject
      */
     public function setShipmentRequest(ShipmentRequest $shipmentRequest): self
     {
-        $this->initialized['shipmentRequest'] = true;
         $this->shipmentRequest = $shipmentRequest;
         return $this;
     }

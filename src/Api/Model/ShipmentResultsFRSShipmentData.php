@@ -2,28 +2,23 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class ShipmentResultsFRSShipmentData extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class ShipmentResultsFRSShipmentData implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Transportation charges container. Ground Freight Pricing transportation charges. These are only returned for Ground Freight Pricing enabled shipper account number when the user includes the FRSShipmentIndicator in the request.
      *
      * @var FRSShipmentDataTransportationCharges
      */
-    protected $transportationCharges;
+    public FRSShipmentDataTransportationCharges $transportationCharges;
     /**
      * FreightDensityRate container for Density based rating.
      *
      * @var FRSShipmentDataFreightDensityRate
      */
-    protected $freightDensityRate;
+    public FRSShipmentDataFreightDensityRate $freightDensityRate;
     /**
      * Handling Unit for Density based rating container.
      * 
@@ -32,7 +27,15 @@ class ShipmentResultsFRSShipmentData extends \ArrayObject
      *
      * @var list<FRSShipmentDataHandlingUnits>
      */
-    protected $handlingUnits;
+    public array $handlingUnits;
+    public function definedProperties(): array
+    {
+        return ['transportationCharges' => 'TransportationCharges', 'freightDensityRate' => 'FreightDensityRate', 'handlingUnits' => 'HandlingUnits'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Transportation charges container. Ground Freight Pricing transportation charges. These are only returned for Ground Freight Pricing enabled shipper account number when the user includes the FRSShipmentIndicator in the request.
      *
@@ -51,7 +54,6 @@ class ShipmentResultsFRSShipmentData extends \ArrayObject
      */
     public function setTransportationCharges(FRSShipmentDataTransportationCharges $transportationCharges): self
     {
-        $this->initialized['transportationCharges'] = true;
         $this->transportationCharges = $transportationCharges;
         return $this;
     }
@@ -73,15 +75,13 @@ class ShipmentResultsFRSShipmentData extends \ArrayObject
      */
     public function setFreightDensityRate(FRSShipmentDataFreightDensityRate $freightDensityRate): self
     {
-        $this->initialized['freightDensityRate'] = true;
         $this->freightDensityRate = $freightDensityRate;
         return $this;
     }
     /**
      * Handling Unit for Density based rating container.
-     * 
+     *
      * **NOTE:** For versions >= v2403, this element will always be returned as an array. For requests using versions < v2403, this element will be returned as an array if there is more than one object and a single object if there is only 1.
-     * 
      *
      * @return list<FRSShipmentDataHandlingUnits>
      */
@@ -91,7 +91,8 @@ class ShipmentResultsFRSShipmentData extends \ArrayObject
     }
     /**
      * Handling Unit for Density based rating container.
-     **NOTE:** For versions >= v2403, this element will always be returned as an array. For requests using versions < v2403, this element will be returned as an array if there is more than one object and a single object if there is only 1.
+     *
+     * **NOTE:** For versions >= v2403, this element will always be returned as an array. For requests using versions < v2403, this element will be returned as an array if there is more than one object and a single object if there is only 1.
      *
      * @param list<FRSShipmentDataHandlingUnits> $handlingUnits
      *
@@ -99,7 +100,6 @@ class ShipmentResultsFRSShipmentData extends \ArrayObject
      */
     public function setHandlingUnits(array $handlingUnits): self
     {
-        $this->initialized['handlingUnits'] = true;
         $this->handlingUnits = $handlingUnits;
         return $this;
     }

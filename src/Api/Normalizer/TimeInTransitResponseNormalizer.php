@@ -27,18 +27,18 @@ class TimeInTransitResponseNormalizer implements DenormalizerInterface, Normaliz
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\TimeInTransitResponse();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\TimeInTransitResponse();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('validationList', $data)) {
-            $object->setValidationList($this->denormalizer->denormalize($data['validationList'], \ShipStream\Ups\Api\Model\ValidationList::class, 'json', $context));
+            $object->validationList = $this->denormalizer->denormalize($data['validationList'], \ShipStream\Ups\Api\Model\ValidationList::class, 'json', $context);
             unset($data['validationList']);
         }
         if (\array_key_exists('destinationPickList', $data)) {
@@ -46,7 +46,7 @@ class TimeInTransitResponseNormalizer implements DenormalizerInterface, Normaliz
             foreach ($data['destinationPickList'] as $value) {
                 $values[] = $this->denormalizer->denormalize($value, \ShipStream\Ups\Api\Model\CandidateAddress::class, 'json', $context);
             }
-            $object->setDestinationPickList($values);
+            $object->destinationPickList = $values;
             unset($data['destinationPickList']);
         }
         if (\array_key_exists('originPickList', $data)) {
@@ -54,11 +54,11 @@ class TimeInTransitResponseNormalizer implements DenormalizerInterface, Normaliz
             foreach ($data['originPickList'] as $value_1) {
                 $values_1[] = $this->denormalizer->denormalize($value_1, \ShipStream\Ups\Api\Model\CandidateAddress::class, 'json', $context);
             }
-            $object->setOriginPickList($values_1);
+            $object->originPickList = $values_1;
             unset($data['originPickList']);
         }
         if (\array_key_exists('emsResponse', $data)) {
-            $object->setEmsResponse($this->denormalizer->denormalize($data['emsResponse'], \ShipStream\Ups\Api\Model\EmsResponse::class, 'json', $context));
+            $object->emsResponse = $this->denormalizer->denormalize($data['emsResponse'], \ShipStream\Ups\Api\Model\EmsResponse::class, 'json', $context);
             unset($data['emsResponse']);
         }
         foreach ($data as $key => $value_2) {
@@ -71,27 +71,31 @@ class TimeInTransitResponseNormalizer implements DenormalizerInterface, Normaliz
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('validationList') && null !== $data->getValidationList()) {
-            $dataArray['validationList'] = $this->normalizer->normalize($data->getValidationList(), 'json', $context);
+        if (array_key_exists('validationList', get_object_vars($data)) && null !== ($data->validationList ?? null)) {
+            $normalized = $this->normalizer->normalize($data->validationList, 'json', $context);
+            $dataArray['validationList'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
         }
-        if ($data->isInitialized('destinationPickList') && null !== $data->getDestinationPickList()) {
+        if (array_key_exists('destinationPickList', get_object_vars($data)) && null !== ($data->destinationPickList ?? null)) {
             $values = [];
-            foreach ($data->getDestinationPickList() as $value) {
-                $values[] = $this->normalizer->normalize($value, 'json', $context);
+            foreach ($data->destinationPickList as $value) {
+                $normalized_1 = $value === null ? null : $this->normalizer->normalize($value, 'json', $context);
+                $values[] = \is_iterable($normalized_1) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
             }
             $dataArray['destinationPickList'] = $values;
         }
-        if ($data->isInitialized('originPickList') && null !== $data->getOriginPickList()) {
+        if (array_key_exists('originPickList', get_object_vars($data)) && null !== ($data->originPickList ?? null)) {
             $values_1 = [];
-            foreach ($data->getOriginPickList() as $value_1) {
-                $values_1[] = $this->normalizer->normalize($value_1, 'json', $context);
+            foreach ($data->originPickList as $value_1) {
+                $normalized_2 = $value_1 === null ? null : $this->normalizer->normalize($value_1, 'json', $context);
+                $values_1[] = \is_iterable($normalized_2) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_2) : $normalized_2;
             }
             $dataArray['originPickList'] = $values_1;
         }
-        if ($data->isInitialized('emsResponse') && null !== $data->getEmsResponse()) {
-            $dataArray['emsResponse'] = $this->normalizer->normalize($data->getEmsResponse(), 'json', $context);
+        if (array_key_exists('emsResponse', get_object_vars($data)) && null !== ($data->emsResponse ?? null)) {
+            $normalized_3 = $this->normalizer->normalize($data->emsResponse, 'json', $context);
+            $dataArray['emsResponse'] = \is_iterable($normalized_3) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_3) : $normalized_3;
         }
-        foreach ($data as $key => $value_2) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_2) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value_2;
             }

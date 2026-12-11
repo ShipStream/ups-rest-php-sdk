@@ -2,22 +2,17 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class InternationalFormsUPSPremiumCareForm extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class InternationalFormsUPSPremiumCareForm implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Shipment Date associated with UPS Premium Care Shipment.   Valid Format: yyyyMMdd
      *
      * @var string
      */
-    protected $shipmentDate;
+    public string $shipmentDate;
     /**
      * Size of UPS Premium Care Form.  Valid values:
      * 01 = A4 Size
@@ -25,7 +20,7 @@ class InternationalFormsUPSPremiumCareForm extends \ArrayObject
      *
      * @var string
      */
-    protected $pageSize;
+    public string $pageSize;
     /**
      * Format of UPS Premium Care Form.  Valid values:
      * 01 = PNG
@@ -33,19 +28,27 @@ class InternationalFormsUPSPremiumCareForm extends \ArrayObject
      *
      * @var string
      */
-    protected $printType;
+    public string $printType;
     /**
      * Number of Copies of UPS Premium Care Form.  Valid value is 02.
      *
      * @var string
      */
-    protected $numOfCopies;
+    public string $numOfCopies;
     /**
      * Container to hold languages in which UPS Premium Care Form is required.
      *
      * @var UPSPremiumCareFormLanguageForUPSPremiumCare
      */
-    protected $languageForUPSPremiumCare;
+    public UPSPremiumCareFormLanguageForUPSPremiumCare $languageForUPSPremiumCare;
+    public function definedProperties(): array
+    {
+        return ['shipmentDate' => 'ShipmentDate', 'pageSize' => 'PageSize', 'printType' => 'PrintType', 'numOfCopies' => 'NumOfCopies', 'languageForUPSPremiumCare' => 'LanguageForUPSPremiumCare'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Shipment Date associated with UPS Premium Care Shipment.   Valid Format: yyyyMMdd
      *
@@ -64,7 +67,6 @@ class InternationalFormsUPSPremiumCareForm extends \ArrayObject
      */
     public function setShipmentDate(string $shipmentDate): self
     {
-        $this->initialized['shipmentDate'] = true;
         $this->shipmentDate = $shipmentDate;
         return $this;
     }
@@ -80,17 +82,16 @@ class InternationalFormsUPSPremiumCareForm extends \ArrayObject
         return $this->pageSize;
     }
     /**
-    * Size of UPS Premium Care Form.  Valid values: 
-    01 = A4 Size
-    02 = Letter Size
-    *
-    * @param string $pageSize
-    *
-    * @return self
-    */
+     * Size of UPS Premium Care Form.  Valid values:
+     * 01 = A4 Size
+     * 02 = Letter Size
+     *
+     * @param string $pageSize
+     *
+     * @return self
+     */
     public function setPageSize(string $pageSize): self
     {
-        $this->initialized['pageSize'] = true;
         $this->pageSize = $pageSize;
         return $this;
     }
@@ -106,17 +107,16 @@ class InternationalFormsUPSPremiumCareForm extends \ArrayObject
         return $this->printType;
     }
     /**
-    * Format of UPS Premium Care Form.  Valid values: 
-    01 = PNG
-    02 = PDF
-    *
-    * @param string $printType
-    *
-    * @return self
-    */
+     * Format of UPS Premium Care Form.  Valid values:
+     * 01 = PNG
+     * 02 = PDF
+     *
+     * @param string $printType
+     *
+     * @return self
+     */
     public function setPrintType(string $printType): self
     {
-        $this->initialized['printType'] = true;
         $this->printType = $printType;
         return $this;
     }
@@ -138,7 +138,6 @@ class InternationalFormsUPSPremiumCareForm extends \ArrayObject
      */
     public function setNumOfCopies(string $numOfCopies): self
     {
-        $this->initialized['numOfCopies'] = true;
         $this->numOfCopies = $numOfCopies;
         return $this;
     }
@@ -160,7 +159,6 @@ class InternationalFormsUPSPremiumCareForm extends \ArrayObject
      */
     public function setLanguageForUPSPremiumCare(UPSPremiumCareFormLanguageForUPSPremiumCare $languageForUPSPremiumCare): self
     {
-        $this->initialized['languageForUPSPremiumCare'] = true;
         $this->languageForUPSPremiumCare = $languageForUPSPremiumCare;
         return $this;
     }

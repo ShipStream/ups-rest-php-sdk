@@ -27,30 +27,30 @@ class LocatorRequestNormalizer implements DenormalizerInterface, NormalizerInter
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\LocatorRequest();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\LocatorRequest();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('Request', $data)) {
-            $object->setRequest($this->denormalizer->denormalize($data['Request'], \ShipStream\Ups\Api\Model\LocatorRequestRequest::class, 'json', $context));
+            $object->request = $this->denormalizer->denormalize($data['Request'], \ShipStream\Ups\Api\Model\LocatorRequestRequest::class, 'json', $context);
             unset($data['Request']);
         }
         if (\array_key_exists('OriginAddress', $data)) {
-            $object->setOriginAddress($this->denormalizer->denormalize($data['OriginAddress'], \ShipStream\Ups\Api\Model\LocatorRequestOriginAddress::class, 'json', $context));
+            $object->originAddress = $this->denormalizer->denormalize($data['OriginAddress'], \ShipStream\Ups\Api\Model\LocatorRequestOriginAddress::class, 'json', $context);
             unset($data['OriginAddress']);
         }
         if (\array_key_exists('Translate', $data)) {
-            $object->setTranslate($this->denormalizer->denormalize($data['Translate'], \ShipStream\Ups\Api\Model\LocatorRequestTranslate::class, 'json', $context));
+            $object->translate = $this->denormalizer->denormalize($data['Translate'], \ShipStream\Ups\Api\Model\LocatorRequestTranslate::class, 'json', $context);
             unset($data['Translate']);
         }
         if (\array_key_exists('UnitOfMeasurement', $data)) {
-            $object->setUnitOfMeasurement($this->denormalizer->denormalize($data['UnitOfMeasurement'], \ShipStream\Ups\Api\Model\LocatorRequestUnitOfMeasurement::class, 'json', $context));
+            $object->unitOfMeasurement = $this->denormalizer->denormalize($data['UnitOfMeasurement'], \ShipStream\Ups\Api\Model\LocatorRequestUnitOfMeasurement::class, 'json', $context);
             unset($data['UnitOfMeasurement']);
         }
         if (\array_key_exists('LocationID', $data)) {
@@ -58,31 +58,31 @@ class LocatorRequestNormalizer implements DenormalizerInterface, NormalizerInter
             foreach ($data['LocationID'] as $value) {
                 $values[] = $value;
             }
-            $object->setLocationID($values);
+            $object->locationID = $values;
             unset($data['LocationID']);
         }
         if (\array_key_exists('LocationSearchCriteria', $data)) {
-            $object->setLocationSearchCriteria($this->denormalizer->denormalize($data['LocationSearchCriteria'], \ShipStream\Ups\Api\Model\LocatorRequestLocationSearchCriteria::class, 'json', $context));
+            $object->locationSearchCriteria = $this->denormalizer->denormalize($data['LocationSearchCriteria'], \ShipStream\Ups\Api\Model\LocatorRequestLocationSearchCriteria::class, 'json', $context);
             unset($data['LocationSearchCriteria']);
         }
         if (\array_key_exists('SortCriteria', $data)) {
-            $object->setSortCriteria($this->denormalizer->denormalize($data['SortCriteria'], \ShipStream\Ups\Api\Model\LocatorRequestSortCriteria::class, 'json', $context));
+            $object->sortCriteria = $this->denormalizer->denormalize($data['SortCriteria'], \ShipStream\Ups\Api\Model\LocatorRequestSortCriteria::class, 'json', $context);
             unset($data['SortCriteria']);
         }
         if (\array_key_exists('AllowAllConfidenceLevels', $data)) {
-            $object->setAllowAllConfidenceLevels($data['AllowAllConfidenceLevels']);
+            $object->allowAllConfidenceLevels = $data['AllowAllConfidenceLevels'];
             unset($data['AllowAllConfidenceLevels']);
         }
         if (\array_key_exists('SearchOptionCode', $data)) {
-            $object->setSearchOptionCode($data['SearchOptionCode']);
+            $object->searchOptionCode = $data['SearchOptionCode'];
             unset($data['SearchOptionCode']);
         }
         if (\array_key_exists('ServiceGeoUnit', $data)) {
-            $object->setServiceGeoUnit($this->denormalizer->denormalize($data['ServiceGeoUnit'], \ShipStream\Ups\Api\Model\LocatorRequestServiceGeoUnit::class, 'json', $context));
+            $object->serviceGeoUnit = $this->denormalizer->denormalize($data['ServiceGeoUnit'], \ShipStream\Ups\Api\Model\LocatorRequestServiceGeoUnit::class, 'json', $context);
             unset($data['ServiceGeoUnit']);
         }
         if (\array_key_exists('FreightIndicator', $data)) {
-            $object->setFreightIndicator($data['FreightIndicator']);
+            $object->freightIndicator = $data['FreightIndicator'];
             unset($data['FreightIndicator']);
         }
         foreach ($data as $key => $value_1) {
@@ -95,38 +95,45 @@ class LocatorRequestNormalizer implements DenormalizerInterface, NormalizerInter
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['Request'] = $this->normalizer->normalize($data->getRequest(), 'json', $context);
-        $dataArray['OriginAddress'] = $this->normalizer->normalize($data->getOriginAddress(), 'json', $context);
-        $dataArray['Translate'] = $this->normalizer->normalize($data->getTranslate(), 'json', $context);
-        if ($data->isInitialized('unitOfMeasurement') && null !== $data->getUnitOfMeasurement()) {
-            $dataArray['UnitOfMeasurement'] = $this->normalizer->normalize($data->getUnitOfMeasurement(), 'json', $context);
+        $normalized = $data->request === null ? null : $this->normalizer->normalize($data->request, 'json', $context);
+        $dataArray['Request'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
+        $normalized_1 = $data->originAddress === null ? null : $this->normalizer->normalize($data->originAddress, 'json', $context);
+        $dataArray['OriginAddress'] = \is_iterable($normalized_1) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
+        $normalized_2 = $data->translate === null ? null : $this->normalizer->normalize($data->translate, 'json', $context);
+        $dataArray['Translate'] = \is_iterable($normalized_2) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_2) : $normalized_2;
+        if (array_key_exists('unitOfMeasurement', get_object_vars($data)) && null !== ($data->unitOfMeasurement ?? null)) {
+            $normalized_3 = $this->normalizer->normalize($data->unitOfMeasurement, 'json', $context);
+            $dataArray['UnitOfMeasurement'] = \is_iterable($normalized_3) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_3) : $normalized_3;
         }
-        if ($data->isInitialized('locationID') && null !== $data->getLocationID()) {
+        if (array_key_exists('locationID', get_object_vars($data)) && null !== ($data->locationID ?? null)) {
             $values = [];
-            foreach ($data->getLocationID() as $value) {
+            foreach ($data->locationID as $value) {
                 $values[] = $value;
             }
             $dataArray['LocationID'] = $values;
         }
-        if ($data->isInitialized('locationSearchCriteria') && null !== $data->getLocationSearchCriteria()) {
-            $dataArray['LocationSearchCriteria'] = $this->normalizer->normalize($data->getLocationSearchCriteria(), 'json', $context);
+        if (array_key_exists('locationSearchCriteria', get_object_vars($data)) && null !== ($data->locationSearchCriteria ?? null)) {
+            $normalized_4 = $this->normalizer->normalize($data->locationSearchCriteria, 'json', $context);
+            $dataArray['LocationSearchCriteria'] = \is_iterable($normalized_4) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_4) : $normalized_4;
         }
-        if ($data->isInitialized('sortCriteria') && null !== $data->getSortCriteria()) {
-            $dataArray['SortCriteria'] = $this->normalizer->normalize($data->getSortCriteria(), 'json', $context);
+        if (array_key_exists('sortCriteria', get_object_vars($data)) && null !== ($data->sortCriteria ?? null)) {
+            $normalized_5 = $this->normalizer->normalize($data->sortCriteria, 'json', $context);
+            $dataArray['SortCriteria'] = \is_iterable($normalized_5) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_5) : $normalized_5;
         }
-        if ($data->isInitialized('allowAllConfidenceLevels') && null !== $data->getAllowAllConfidenceLevels()) {
-            $dataArray['AllowAllConfidenceLevels'] = $data->getAllowAllConfidenceLevels();
+        if (array_key_exists('allowAllConfidenceLevels', get_object_vars($data)) && null !== ($data->allowAllConfidenceLevels ?? null)) {
+            $dataArray['AllowAllConfidenceLevels'] = $data->allowAllConfidenceLevels;
         }
-        if ($data->isInitialized('searchOptionCode') && null !== $data->getSearchOptionCode()) {
-            $dataArray['SearchOptionCode'] = $data->getSearchOptionCode();
+        if (array_key_exists('searchOptionCode', get_object_vars($data)) && null !== ($data->searchOptionCode ?? null)) {
+            $dataArray['SearchOptionCode'] = $data->searchOptionCode;
         }
-        if ($data->isInitialized('serviceGeoUnit') && null !== $data->getServiceGeoUnit()) {
-            $dataArray['ServiceGeoUnit'] = $this->normalizer->normalize($data->getServiceGeoUnit(), 'json', $context);
+        if (array_key_exists('serviceGeoUnit', get_object_vars($data)) && null !== ($data->serviceGeoUnit ?? null)) {
+            $normalized_6 = $this->normalizer->normalize($data->serviceGeoUnit, 'json', $context);
+            $dataArray['ServiceGeoUnit'] = \is_iterable($normalized_6) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_6) : $normalized_6;
         }
-        if ($data->isInitialized('freightIndicator') && null !== $data->getFreightIndicator()) {
-            $dataArray['FreightIndicator'] = $data->getFreightIndicator();
+        if (array_key_exists('freightIndicator', get_object_vars($data)) && null !== ($data->freightIndicator ?? null)) {
+            $dataArray['FreightIndicator'] = $data->freightIndicator;
         }
-        foreach ($data as $key => $value_1) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value_1;
             }

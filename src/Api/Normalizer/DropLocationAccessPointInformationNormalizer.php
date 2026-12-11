@@ -27,42 +27,42 @@ class DropLocationAccessPointInformationNormalizer implements DenormalizerInterf
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\DropLocationAccessPointInformation();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\DropLocationAccessPointInformation();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('PublicAccessPointID', $data)) {
-            $object->setPublicAccessPointID($data['PublicAccessPointID']);
+            $object->publicAccessPointID = $data['PublicAccessPointID'];
             unset($data['PublicAccessPointID']);
         }
         if (\array_key_exists('ImageURL', $data)) {
-            $object->setImageURL($data['ImageURL']);
+            $object->imageURL = $data['ImageURL'];
             unset($data['ImageURL']);
         }
         if (\array_key_exists('BusinessClassificationList', $data)) {
-            $object->setBusinessClassificationList($this->denormalizer->denormalize($data['BusinessClassificationList'], \ShipStream\Ups\Api\Model\AccessPointInformationBusinessClassificationList::class, 'json', $context));
+            $object->businessClassificationList = $this->denormalizer->denormalize($data['BusinessClassificationList'], \ShipStream\Ups\Api\Model\AccessPointInformationBusinessClassificationList::class, 'json', $context);
             unset($data['BusinessClassificationList']);
         }
         if (\array_key_exists('AccessPointStatus', $data)) {
-            $object->setAccessPointStatus($this->denormalizer->denormalize($data['AccessPointStatus'], \ShipStream\Ups\Api\Model\AccessPointInformationAccessPointStatus::class, 'json', $context));
+            $object->accessPointStatus = $this->denormalizer->denormalize($data['AccessPointStatus'], \ShipStream\Ups\Api\Model\AccessPointInformationAccessPointStatus::class, 'json', $context);
             unset($data['AccessPointStatus']);
         }
         if (\array_key_exists('FacilitySLIC', $data)) {
-            $object->setFacilitySLIC($data['FacilitySLIC']);
+            $object->facilitySLIC = $data['FacilitySLIC'];
             unset($data['FacilitySLIC']);
         }
         if (\array_key_exists('PrivateNetworkList', $data)) {
-            $object->setPrivateNetworkList($this->denormalizer->denormalize($data['PrivateNetworkList'], \ShipStream\Ups\Api\Model\AccessPointInformationPrivateNetworkList::class, 'json', $context));
+            $object->privateNetworkList = $this->denormalizer->denormalize($data['PrivateNetworkList'], \ShipStream\Ups\Api\Model\AccessPointInformationPrivateNetworkList::class, 'json', $context);
             unset($data['PrivateNetworkList']);
         }
         if (\array_key_exists('Availability', $data)) {
-            $object->setAvailability($this->denormalizer->denormalize($data['Availability'], \ShipStream\Ups\Api\Model\AccessPointInformationAvailability::class, 'json', $context));
+            $object->availability = $this->denormalizer->denormalize($data['Availability'], \ShipStream\Ups\Api\Model\AccessPointInformationAvailability::class, 'json', $context);
             unset($data['Availability']);
         }
         foreach ($data as $key => $value) {
@@ -75,28 +75,32 @@ class DropLocationAccessPointInformationNormalizer implements DenormalizerInterf
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('publicAccessPointID') && null !== $data->getPublicAccessPointID()) {
-            $dataArray['PublicAccessPointID'] = $data->getPublicAccessPointID();
+        if (array_key_exists('publicAccessPointID', get_object_vars($data)) && null !== ($data->publicAccessPointID ?? null)) {
+            $dataArray['PublicAccessPointID'] = $data->publicAccessPointID;
         }
-        if ($data->isInitialized('imageURL') && null !== $data->getImageURL()) {
-            $dataArray['ImageURL'] = $data->getImageURL();
+        if (array_key_exists('imageURL', get_object_vars($data)) && null !== ($data->imageURL ?? null)) {
+            $dataArray['ImageURL'] = $data->imageURL;
         }
-        if ($data->isInitialized('businessClassificationList') && null !== $data->getBusinessClassificationList()) {
-            $dataArray['BusinessClassificationList'] = $this->normalizer->normalize($data->getBusinessClassificationList(), 'json', $context);
+        if (array_key_exists('businessClassificationList', get_object_vars($data)) && null !== ($data->businessClassificationList ?? null)) {
+            $normalized = $this->normalizer->normalize($data->businessClassificationList, 'json', $context);
+            $dataArray['BusinessClassificationList'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
         }
-        if ($data->isInitialized('accessPointStatus') && null !== $data->getAccessPointStatus()) {
-            $dataArray['AccessPointStatus'] = $this->normalizer->normalize($data->getAccessPointStatus(), 'json', $context);
+        if (array_key_exists('accessPointStatus', get_object_vars($data)) && null !== ($data->accessPointStatus ?? null)) {
+            $normalized_1 = $this->normalizer->normalize($data->accessPointStatus, 'json', $context);
+            $dataArray['AccessPointStatus'] = \is_iterable($normalized_1) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
-        if ($data->isInitialized('facilitySLIC') && null !== $data->getFacilitySLIC()) {
-            $dataArray['FacilitySLIC'] = $data->getFacilitySLIC();
+        if (array_key_exists('facilitySLIC', get_object_vars($data)) && null !== ($data->facilitySLIC ?? null)) {
+            $dataArray['FacilitySLIC'] = $data->facilitySLIC;
         }
-        if ($data->isInitialized('privateNetworkList') && null !== $data->getPrivateNetworkList()) {
-            $dataArray['PrivateNetworkList'] = $this->normalizer->normalize($data->getPrivateNetworkList(), 'json', $context);
+        if (array_key_exists('privateNetworkList', get_object_vars($data)) && null !== ($data->privateNetworkList ?? null)) {
+            $normalized_2 = $this->normalizer->normalize($data->privateNetworkList, 'json', $context);
+            $dataArray['PrivateNetworkList'] = \is_iterable($normalized_2) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_2) : $normalized_2;
         }
-        if ($data->isInitialized('availability') && null !== $data->getAvailability()) {
-            $dataArray['Availability'] = $this->normalizer->normalize($data->getAvailability(), 'json', $context);
+        if (array_key_exists('availability', get_object_vars($data)) && null !== ($data->availability ?? null)) {
+            $normalized_3 = $this->normalizer->normalize($data->availability, 'json', $context);
+            $dataArray['Availability'] = \is_iterable($normalized_3) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_3) : $normalized_3;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

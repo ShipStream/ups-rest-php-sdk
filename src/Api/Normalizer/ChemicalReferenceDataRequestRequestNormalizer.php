@@ -27,30 +27,30 @@ class ChemicalReferenceDataRequestRequestNormalizer implements DenormalizerInter
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\ChemicalReferenceDataRequestRequest();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
-        }
-        $object = new \ShipStream\Ups\Api\Model\ChemicalReferenceDataRequestRequest();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
         }
         if (\array_key_exists('RequestOption', $data)) {
             $values = [];
             foreach ($data['RequestOption'] as $value) {
                 $values[] = $value;
             }
-            $object->setRequestOption($values);
+            $object->requestOption = $values;
             unset($data['RequestOption']);
         }
         if (\array_key_exists('SubVersion', $data)) {
-            $object->setSubVersion($data['SubVersion']);
+            $object->subVersion = $data['SubVersion'];
             unset($data['SubVersion']);
         }
         if (\array_key_exists('TransactionReference', $data)) {
-            $object->setTransactionReference($this->denormalizer->denormalize($data['TransactionReference'], \ShipStream\Ups\Api\Model\RequestTransactionReference::class, 'json', $context));
+            $object->transactionReference = $this->denormalizer->denormalize($data['TransactionReference'], \ShipStream\Ups\Api\Model\RequestTransactionReference::class, 'json', $context);
             unset($data['TransactionReference']);
         }
         foreach ($data as $key => $value_1) {
@@ -63,20 +63,21 @@ class ChemicalReferenceDataRequestRequestNormalizer implements DenormalizerInter
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('requestOption') && null !== $data->getRequestOption()) {
+        if (array_key_exists('requestOption', get_object_vars($data)) && null !== ($data->requestOption ?? null)) {
             $values = [];
-            foreach ($data->getRequestOption() as $value) {
+            foreach ($data->requestOption as $value) {
                 $values[] = $value;
             }
             $dataArray['RequestOption'] = $values;
         }
-        if ($data->isInitialized('subVersion') && null !== $data->getSubVersion()) {
-            $dataArray['SubVersion'] = $data->getSubVersion();
+        if (array_key_exists('subVersion', get_object_vars($data)) && null !== ($data->subVersion ?? null)) {
+            $dataArray['SubVersion'] = $data->subVersion;
         }
-        if ($data->isInitialized('transactionReference') && null !== $data->getTransactionReference()) {
-            $dataArray['TransactionReference'] = $this->normalizer->normalize($data->getTransactionReference(), 'json', $context);
+        if (array_key_exists('transactionReference', get_object_vars($data)) && null !== ($data->transactionReference ?? null)) {
+            $normalized = $this->normalizer->normalize($data->transactionReference, 'json', $context);
+            $dataArray['TransactionReference'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
         }
-        foreach ($data as $key => $value_1) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value_1;
             }

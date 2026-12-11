@@ -2,40 +2,35 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class RateShipmentShipmentServiceOptions extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class RateShipmentShipmentServiceOptions implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * A flag indicating if the shipment requires a Saturday pickup. True if SaturdayPickupIndicator tag exists; false otherwise. Not available for GFP rating requests.  Empty Tag.
      *
      * @var string
      */
-    protected $saturdayPickupIndicator;
+    public string $saturdayPickupIndicator;
     /**
      * A flag indicating if a shipment must be delivered on a Saturday. True if SaturdayDeliveryIndicator tag exists; false otherwise  Empty Tag.
      *
      * @var string
      */
-    protected $saturdayDeliveryIndicator;
+    public string $saturdayDeliveryIndicator;
     /**
      * A flag indicating if a shipment must be delivered on a Sunday. True if SundayDeliveryIndicator tag exists; false otherwise  Empty Tag.
      *
      * @var string
      */
-    protected $sundayDeliveryIndicator;
+    public string $sundayDeliveryIndicator;
     /**
      * If we need diferent available services in response, this option is used for shop request option. SaturdayDeliveryIndicator/ SundayDeliveryIndicator will be ignored in that case.  Valid Values:1- Weekday+Saturday services2- Weekday+Sunday services3- Weekday+Sat services+Sun services
      *
      * @var string
      */
-    protected $availableServicesOption;
+    public string $availableServicesOption;
     /**
      * Access Point COD indicates COD is requested for a shipment.  Valid only for "01 - Hold For Pickup At UPS Access Point" Shipment Indication type. Shipment Access Point COD is valid only for countries or territories within E.U.
      * Not valid with (Shipment) COD.
@@ -43,7 +38,7 @@ class RateShipmentShipmentServiceOptions extends \ArrayObject
      *
      * @var ShipmentServiceOptionsAccessPointCOD
      */
-    protected $accessPointCOD;
+    public ShipmentServiceOptionsAccessPointCOD $accessPointCOD;
     /**
      * Presence/Absence Indicator. Any value inside is ignored.
      * 
@@ -54,7 +49,7 @@ class RateShipmentShipmentServiceOptions extends \ArrayObject
      *
      * @var string
      */
-    protected $deliverToAddresseeOnlyIndicator;
+    public string $deliverToAddresseeOnlyIndicator;
     /**
      * Presence/Absence Indicator. Any value inside is ignored. Direct Delivery Only (DDO) accessorial in a request would ensure that delivery is made only to the Ship To address on the shipping label.  This accessorial is not valid with Shipment Indication Types:
      * - 01 - Hold For Pickup At UPS Access Point
@@ -63,85 +58,85 @@ class RateShipmentShipmentServiceOptions extends \ArrayObject
      *
      * @var string
      */
-    protected $directDeliveryOnlyIndicator;
+    public string $directDeliveryOnlyIndicator;
     /**
      * COD container  Indicates COD is requested. Shipment COD is only available for EU origin countries or territories and for shippers account type Daily Pickup and Drop Shipping. Not available to shipment with return service.
      *
      * @var ShipmentServiceOptionsCOD
      */
-    protected $cOD;
+    public ShipmentServiceOptionsCOD $cOD;
     /**
      * Delivery Confirmation Container.  DeliveryConfirmation and C.O.D. are mutually exclusive. Refer to the Appendix for a list of valid origin-destination country or territory pairs associated with each confirmation type.
      *
      * @var RateShipmentServiceOptionsDeliveryConfirmation
      */
-    protected $deliveryConfirmation;
+    public RateShipmentServiceOptionsDeliveryConfirmation $deliveryConfirmation;
     /**
      * Return of Documents Indicator - If the flag is present, the shipper has requested the ReturnOfDocument accessorial be added to the shipment  Valid for Poland to Poland shipment.
      *
      * @var string
      */
-    protected $returnOfDocumentIndicator;
+    public string $returnOfDocumentIndicator;
     /**
      * UPS carbon neutral indicator. Indicates the shipment will be rated as carbon neutral.
      *
      * @var string
      */
-    protected $uPScarbonneutralIndicator;
+    public string $uPScarbonneutralIndicator;
     /**
      * The empty tag in request indicates that customer would be using UPS prepared SED form.  Valid for UPS World Wide Express Freight shipments.
      *
      * @var string
      */
-    protected $certificateOfOriginIndicator;
+    public string $certificateOfOriginIndicator;
     /**
      * Shipment Service Pickup Options Container.  Valid for UPS Worldwide Express Freight and UPS Worldwide Express Freight Midday shipments.
      *
      * @var ShipmentServiceOptionsPickupOptions
      */
-    protected $pickupOptions;
+    public ShipmentServiceOptionsPickupOptions $pickupOptions;
     /**
      * Shipment Service Delivery Options Container.  Valid for UPS Worldwide Express Freight and UPS Worldwide Express Freight Midday shipments.
      *
      * @var ShipmentServiceOptionsDeliveryOptions
      */
-    protected $deliveryOptions;
+    public ShipmentServiceOptionsDeliveryOptions $deliveryOptions;
     /**
      * Restricted Articles container.  Valid for UPS World Wide Express Freight shipments.
      *
      * @var RateShipmentServiceOptionsRestrictedArticles
      */
-    protected $restrictedArticles;
+    public RateShipmentServiceOptionsRestrictedArticles $restrictedArticles;
     /**
      * The empty tag in request indicates that customer would be using UPS prepared SED form.  Valid for UPS World Wide Express Freight shipments.
      *
      * @var string
      */
-    protected $shipperExportDeclarationIndicator;
+    public string $shipperExportDeclarationIndicator;
     /**
      * Presence/Absence Indicator. Any value inside is ignored. CommercialInvoiceRemovalIndicator - empty tag means indicator is present. CommercialInvoiceRemovalIndicator allows a shipper to dictate that UPS remove the Commercial Invoice from the user's shipment before the shipment is delivered to the ultimate consignee.
      *
      * @var string
      */
-    protected $commercialInvoiceRemovalIndicator;
+    public string $commercialInvoiceRemovalIndicator;
     /**
      * Container for type of Import Control shipments.
      *
      * @var ShipmentServiceOptionsImportControl
      */
-    protected $importControl;
+    public ShipmentServiceOptionsImportControl $importControl;
     /**
      * Container for type of Return Services.
      *
      * @var ShipmentServiceOptionsReturnService
      */
-    protected $returnService;
+    public ShipmentServiceOptionsReturnService $returnService;
     /**
      * Empty Tag means the indicator is present. This field is a flag to indicate if the receiver needs SDL rates in response. True if SDLShipmentIndicator tag exists; false otherwise.  If present, the State Department License (SDL) rates will be returned in the response.This service requires that the account number is enabled for SDL.
      *
      * @var string
      */
-    protected $sDLShipmentIndicator;
+    public string $sDLShipmentIndicator;
     /**
      * For valid values, refer to Rating and Shipping COD Supported Countries or Territories in the Appendix.Presence/Absence Indicator. Any value inside is ignored. This field is a flag to indicate Package Release Code is requested for shipment.
      * 
@@ -150,7 +145,7 @@ class RateShipmentShipmentServiceOptions extends \ArrayObject
      *
      * @var string
      */
-    protected $ePRAIndicator;
+    public string $ePRAIndicator;
     /**
      * Inside Delivery accessory. Valid values:
      * - 01 - White Glove
@@ -160,13 +155,21 @@ class RateShipmentShipmentServiceOptions extends \ArrayObject
      *
      * @var string
      */
-    protected $insideDelivery;
+    public string $insideDelivery;
     /**
      * Presence/Absence Indicator. Any value inside is ignored. If present, indicates that the customer would like items disposed.   Shippers account needs to have a valid contract for Heavy Goods Service.
      *
      * @var string
      */
-    protected $itemDisposalIndicator;
+    public string $itemDisposalIndicator;
+    public function definedProperties(): array
+    {
+        return ['saturdayPickupIndicator' => 'SaturdayPickupIndicator', 'saturdayDeliveryIndicator' => 'SaturdayDeliveryIndicator', 'sundayDeliveryIndicator' => 'SundayDeliveryIndicator', 'availableServicesOption' => 'AvailableServicesOption', 'accessPointCOD' => 'AccessPointCOD', 'deliverToAddresseeOnlyIndicator' => 'DeliverToAddresseeOnlyIndicator', 'directDeliveryOnlyIndicator' => 'DirectDeliveryOnlyIndicator', 'cOD' => 'COD', 'deliveryConfirmation' => 'DeliveryConfirmation', 'returnOfDocumentIndicator' => 'ReturnOfDocumentIndicator', 'uPScarbonneutralIndicator' => 'UPScarbonneutralIndicator', 'certificateOfOriginIndicator' => 'CertificateOfOriginIndicator', 'pickupOptions' => 'PickupOptions', 'deliveryOptions' => 'DeliveryOptions', 'restrictedArticles' => 'RestrictedArticles', 'shipperExportDeclarationIndicator' => 'ShipperExportDeclarationIndicator', 'commercialInvoiceRemovalIndicator' => 'CommercialInvoiceRemovalIndicator', 'importControl' => 'ImportControl', 'returnService' => 'ReturnService', 'sDLShipmentIndicator' => 'SDLShipmentIndicator', 'ePRAIndicator' => 'EPRAIndicator', 'insideDelivery' => 'InsideDelivery', 'itemDisposalIndicator' => 'ItemDisposalIndicator'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * A flag indicating if the shipment requires a Saturday pickup. True if SaturdayPickupIndicator tag exists; false otherwise. Not available for GFP rating requests.  Empty Tag.
      *
@@ -185,7 +188,6 @@ class RateShipmentShipmentServiceOptions extends \ArrayObject
      */
     public function setSaturdayPickupIndicator(string $saturdayPickupIndicator): self
     {
-        $this->initialized['saturdayPickupIndicator'] = true;
         $this->saturdayPickupIndicator = $saturdayPickupIndicator;
         return $this;
     }
@@ -207,7 +209,6 @@ class RateShipmentShipmentServiceOptions extends \ArrayObject
      */
     public function setSaturdayDeliveryIndicator(string $saturdayDeliveryIndicator): self
     {
-        $this->initialized['saturdayDeliveryIndicator'] = true;
         $this->saturdayDeliveryIndicator = $saturdayDeliveryIndicator;
         return $this;
     }
@@ -229,7 +230,6 @@ class RateShipmentShipmentServiceOptions extends \ArrayObject
      */
     public function setSundayDeliveryIndicator(string $sundayDeliveryIndicator): self
     {
-        $this->initialized['sundayDeliveryIndicator'] = true;
         $this->sundayDeliveryIndicator = $sundayDeliveryIndicator;
         return $this;
     }
@@ -251,7 +251,6 @@ class RateShipmentShipmentServiceOptions extends \ArrayObject
      */
     public function setAvailableServicesOption(string $availableServicesOption): self
     {
-        $this->initialized['availableServicesOption'] = true;
         $this->availableServicesOption = $availableServicesOption;
         return $this;
     }
@@ -267,27 +266,25 @@ class RateShipmentShipmentServiceOptions extends \ArrayObject
         return $this->accessPointCOD;
     }
     /**
-    * Access Point COD indicates COD is requested for a shipment.  Valid only for "01 - Hold For Pickup At UPS Access Point" Shipment Indication type. Shipment Access Point COD is valid only for countries or territories within E.U. 
-    Not valid with (Shipment) COD. 
-    Not available to shipment with return service.
-    *
-    * @param ShipmentServiceOptionsAccessPointCOD $accessPointCOD
-    *
-    * @return self
-    */
+     * Access Point COD indicates COD is requested for a shipment.  Valid only for "01 - Hold For Pickup At UPS Access Point" Shipment Indication type. Shipment Access Point COD is valid only for countries or territories within E.U.
+     * Not valid with (Shipment) COD.
+     * Not available to shipment with return service.
+     *
+     * @param ShipmentServiceOptionsAccessPointCOD $accessPointCOD
+     *
+     * @return self
+     */
     public function setAccessPointCOD(ShipmentServiceOptionsAccessPointCOD $accessPointCOD): self
     {
-        $this->initialized['accessPointCOD'] = true;
         $this->accessPointCOD = $accessPointCOD;
         return $this;
     }
     /**
      * Presence/Absence Indicator. Any value inside is ignored.
-     * 
+     *
      * DeliverToAddresseeOnlyIndicator is shipper specified restriction that requires the addressee to be the one who takes final delivery of the "Hold For PickUp at UPS Access Point" package.
-     * 
+     *
      * Presence of indicator means shipper restriction will apply to the shipment.  Only valid for Shipment Indication type "01 - Hold For PickUp at UPS Access Point".
-     * 
      *
      * @return string
      */
@@ -296,20 +293,18 @@ class RateShipmentShipmentServiceOptions extends \ArrayObject
         return $this->deliverToAddresseeOnlyIndicator;
     }
     /**
-    * Presence/Absence Indicator. Any value inside is ignored.
-    
-    DeliverToAddresseeOnlyIndicator is shipper specified restriction that requires the addressee to be the one who takes final delivery of the "Hold For PickUp at UPS Access Point" package.
-    
-    Presence of indicator means shipper restriction will apply to the shipment.  Only valid for Shipment Indication type "01 - Hold For PickUp at UPS Access Point".
-    
-    *
-    * @param string $deliverToAddresseeOnlyIndicator
-    *
-    * @return self
-    */
+     * Presence/Absence Indicator. Any value inside is ignored.
+     *
+     * DeliverToAddresseeOnlyIndicator is shipper specified restriction that requires the addressee to be the one who takes final delivery of the "Hold For PickUp at UPS Access Point" package.
+     *
+     * Presence of indicator means shipper restriction will apply to the shipment.  Only valid for Shipment Indication type "01 - Hold For PickUp at UPS Access Point".
+     *
+     * @param string $deliverToAddresseeOnlyIndicator
+     *
+     * @return self
+     */
     public function setDeliverToAddresseeOnlyIndicator(string $deliverToAddresseeOnlyIndicator): self
     {
-        $this->initialized['deliverToAddresseeOnlyIndicator'] = true;
         $this->deliverToAddresseeOnlyIndicator = $deliverToAddresseeOnlyIndicator;
         return $this;
     }
@@ -317,7 +312,6 @@ class RateShipmentShipmentServiceOptions extends \ArrayObject
      * Presence/Absence Indicator. Any value inside is ignored. Direct Delivery Only (DDO) accessorial in a request would ensure that delivery is made only to the Ship To address on the shipping label.  This accessorial is not valid with Shipment Indication Types:
      * - 01 - Hold For Pickup At UPS Access Point
      * - 02 - UPS Access Point™ Delivery
-     * 
      *
      * @return string
      */
@@ -326,18 +320,16 @@ class RateShipmentShipmentServiceOptions extends \ArrayObject
         return $this->directDeliveryOnlyIndicator;
     }
     /**
-    * Presence/Absence Indicator. Any value inside is ignored. Direct Delivery Only (DDO) accessorial in a request would ensure that delivery is made only to the Ship To address on the shipping label.  This accessorial is not valid with Shipment Indication Types:
-    - 01 - Hold For Pickup At UPS Access Point
-    - 02 - UPS Access Point™ Delivery
-    
-    *
-    * @param string $directDeliveryOnlyIndicator
-    *
-    * @return self
-    */
+     * Presence/Absence Indicator. Any value inside is ignored. Direct Delivery Only (DDO) accessorial in a request would ensure that delivery is made only to the Ship To address on the shipping label.  This accessorial is not valid with Shipment Indication Types:
+     * - 01 - Hold For Pickup At UPS Access Point
+     * - 02 - UPS Access Point™ Delivery
+     *
+     * @param string $directDeliveryOnlyIndicator
+     *
+     * @return self
+     */
     public function setDirectDeliveryOnlyIndicator(string $directDeliveryOnlyIndicator): self
     {
-        $this->initialized['directDeliveryOnlyIndicator'] = true;
         $this->directDeliveryOnlyIndicator = $directDeliveryOnlyIndicator;
         return $this;
     }
@@ -359,7 +351,6 @@ class RateShipmentShipmentServiceOptions extends \ArrayObject
      */
     public function setCOD(ShipmentServiceOptionsCOD $cOD): self
     {
-        $this->initialized['cOD'] = true;
         $this->cOD = $cOD;
         return $this;
     }
@@ -381,7 +372,6 @@ class RateShipmentShipmentServiceOptions extends \ArrayObject
      */
     public function setDeliveryConfirmation(RateShipmentServiceOptionsDeliveryConfirmation $deliveryConfirmation): self
     {
-        $this->initialized['deliveryConfirmation'] = true;
         $this->deliveryConfirmation = $deliveryConfirmation;
         return $this;
     }
@@ -403,7 +393,6 @@ class RateShipmentShipmentServiceOptions extends \ArrayObject
      */
     public function setReturnOfDocumentIndicator(string $returnOfDocumentIndicator): self
     {
-        $this->initialized['returnOfDocumentIndicator'] = true;
         $this->returnOfDocumentIndicator = $returnOfDocumentIndicator;
         return $this;
     }
@@ -425,7 +414,6 @@ class RateShipmentShipmentServiceOptions extends \ArrayObject
      */
     public function setUPScarbonneutralIndicator(string $uPScarbonneutralIndicator): self
     {
-        $this->initialized['uPScarbonneutralIndicator'] = true;
         $this->uPScarbonneutralIndicator = $uPScarbonneutralIndicator;
         return $this;
     }
@@ -447,7 +435,6 @@ class RateShipmentShipmentServiceOptions extends \ArrayObject
      */
     public function setCertificateOfOriginIndicator(string $certificateOfOriginIndicator): self
     {
-        $this->initialized['certificateOfOriginIndicator'] = true;
         $this->certificateOfOriginIndicator = $certificateOfOriginIndicator;
         return $this;
     }
@@ -469,7 +456,6 @@ class RateShipmentShipmentServiceOptions extends \ArrayObject
      */
     public function setPickupOptions(ShipmentServiceOptionsPickupOptions $pickupOptions): self
     {
-        $this->initialized['pickupOptions'] = true;
         $this->pickupOptions = $pickupOptions;
         return $this;
     }
@@ -491,7 +477,6 @@ class RateShipmentShipmentServiceOptions extends \ArrayObject
      */
     public function setDeliveryOptions(ShipmentServiceOptionsDeliveryOptions $deliveryOptions): self
     {
-        $this->initialized['deliveryOptions'] = true;
         $this->deliveryOptions = $deliveryOptions;
         return $this;
     }
@@ -513,7 +498,6 @@ class RateShipmentShipmentServiceOptions extends \ArrayObject
      */
     public function setRestrictedArticles(RateShipmentServiceOptionsRestrictedArticles $restrictedArticles): self
     {
-        $this->initialized['restrictedArticles'] = true;
         $this->restrictedArticles = $restrictedArticles;
         return $this;
     }
@@ -535,7 +519,6 @@ class RateShipmentShipmentServiceOptions extends \ArrayObject
      */
     public function setShipperExportDeclarationIndicator(string $shipperExportDeclarationIndicator): self
     {
-        $this->initialized['shipperExportDeclarationIndicator'] = true;
         $this->shipperExportDeclarationIndicator = $shipperExportDeclarationIndicator;
         return $this;
     }
@@ -557,7 +540,6 @@ class RateShipmentShipmentServiceOptions extends \ArrayObject
      */
     public function setCommercialInvoiceRemovalIndicator(string $commercialInvoiceRemovalIndicator): self
     {
-        $this->initialized['commercialInvoiceRemovalIndicator'] = true;
         $this->commercialInvoiceRemovalIndicator = $commercialInvoiceRemovalIndicator;
         return $this;
     }
@@ -579,7 +561,6 @@ class RateShipmentShipmentServiceOptions extends \ArrayObject
      */
     public function setImportControl(ShipmentServiceOptionsImportControl $importControl): self
     {
-        $this->initialized['importControl'] = true;
         $this->importControl = $importControl;
         return $this;
     }
@@ -601,7 +582,6 @@ class RateShipmentShipmentServiceOptions extends \ArrayObject
      */
     public function setReturnService(ShipmentServiceOptionsReturnService $returnService): self
     {
-        $this->initialized['returnService'] = true;
         $this->returnService = $returnService;
         return $this;
     }
@@ -623,15 +603,13 @@ class RateShipmentShipmentServiceOptions extends \ArrayObject
      */
     public function setSDLShipmentIndicator(string $sDLShipmentIndicator): self
     {
-        $this->initialized['sDLShipmentIndicator'] = true;
         $this->sDLShipmentIndicator = $sDLShipmentIndicator;
         return $this;
     }
     /**
      * For valid values, refer to Rating and Shipping COD Supported Countries or Territories in the Appendix.Presence/Absence Indicator. Any value inside is ignored. This field is a flag to indicate Package Release Code is requested for shipment.
-     * 
+     *
      * This accessorial is only valid with ShipmentIndicationType '01' - Hold for Pickup at UPS Access Point™.
-     * 
      *
      * @return string
      */
@@ -640,18 +618,16 @@ class RateShipmentShipmentServiceOptions extends \ArrayObject
         return $this->ePRAIndicator;
     }
     /**
-    * For valid values, refer to Rating and Shipping COD Supported Countries or Territories in the Appendix.Presence/Absence Indicator. Any value inside is ignored. This field is a flag to indicate Package Release Code is requested for shipment.
-    
-    This accessorial is only valid with ShipmentIndicationType '01' - Hold for Pickup at UPS Access Point™.
-    
-    *
-    * @param string $ePRAIndicator
-    *
-    * @return self
-    */
+     * For valid values, refer to Rating and Shipping COD Supported Countries or Territories in the Appendix.Presence/Absence Indicator. Any value inside is ignored. This field is a flag to indicate Package Release Code is requested for shipment.
+     *
+     * This accessorial is only valid with ShipmentIndicationType '01' - Hold for Pickup at UPS Access Point™.
+     *
+     * @param string $ePRAIndicator
+     *
+     * @return self
+     */
     public function setEPRAIndicator(string $ePRAIndicator): self
     {
-        $this->initialized['ePRAIndicator'] = true;
         $this->ePRAIndicator = $ePRAIndicator;
         return $this;
     }
@@ -660,7 +636,6 @@ class RateShipmentShipmentServiceOptions extends \ArrayObject
      * - 01 - White Glove
      * - 02 - Room of Choice
      * - 03 - Installation  Shippers account needs to have a valid contract for Heavy Goods Service.
-     * 
      *
      * @return string
      */
@@ -669,19 +644,17 @@ class RateShipmentShipmentServiceOptions extends \ArrayObject
         return $this->insideDelivery;
     }
     /**
-    * Inside Delivery accessory. Valid values:
-    - 01 - White Glove
-    - 02 - Room of Choice
-    - 03 - Installation  Shippers account needs to have a valid contract for Heavy Goods Service.
-    
-    *
-    * @param string $insideDelivery
-    *
-    * @return self
-    */
+     * Inside Delivery accessory. Valid values:
+     * - 01 - White Glove
+     * - 02 - Room of Choice
+     * - 03 - Installation  Shippers account needs to have a valid contract for Heavy Goods Service.
+     *
+     * @param string $insideDelivery
+     *
+     * @return self
+     */
     public function setInsideDelivery(string $insideDelivery): self
     {
-        $this->initialized['insideDelivery'] = true;
         $this->insideDelivery = $insideDelivery;
         return $this;
     }
@@ -703,7 +676,6 @@ class RateShipmentShipmentServiceOptions extends \ArrayObject
      */
     public function setItemDisposalIndicator(string $itemDisposalIndicator): self
     {
-        $this->initialized['itemDisposalIndicator'] = true;
         $this->itemDisposalIndicator = $itemDisposalIndicator;
         return $this;
     }

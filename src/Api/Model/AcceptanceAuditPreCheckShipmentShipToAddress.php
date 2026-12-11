@@ -2,46 +2,49 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class AcceptanceAuditPreCheckShipmentShipToAddress extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class AcceptanceAuditPreCheckShipmentShipToAddress implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * The Ship To street address including name and number (when applicable).
      *
      * @var string
      */
-    protected $addressLine;
+    public string $addressLine;
     /**
      * The Ship To city.
      *
      * @var string
      */
-    protected $city;
+    public string $city;
     /**
      * The Ship To locations state or province code.
      *
      * @var string
      */
-    protected $stateProvinceCode;
+    public string $stateProvinceCode;
     /**
      * The Ship To locations postal code. 9 characters are accepted.
      *
      * @var string
      */
-    protected $postalCode;
+    public string $postalCode;
     /**
      * The Ship To locations country or territory code.
      *
      * @var string
      */
-    protected $countryCode;
+    public string $countryCode;
+    public function definedProperties(): array
+    {
+        return ['addressLine' => 'AddressLine', 'city' => 'City', 'stateProvinceCode' => 'StateProvinceCode', 'postalCode' => 'PostalCode', 'countryCode' => 'CountryCode'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * The Ship To street address including name and number (when applicable).
      *
@@ -60,7 +63,6 @@ class AcceptanceAuditPreCheckShipmentShipToAddress extends \ArrayObject
      */
     public function setAddressLine(string $addressLine): self
     {
-        $this->initialized['addressLine'] = true;
         $this->addressLine = $addressLine;
         return $this;
     }
@@ -82,7 +84,6 @@ class AcceptanceAuditPreCheckShipmentShipToAddress extends \ArrayObject
      */
     public function setCity(string $city): self
     {
-        $this->initialized['city'] = true;
         $this->city = $city;
         return $this;
     }
@@ -104,7 +105,6 @@ class AcceptanceAuditPreCheckShipmentShipToAddress extends \ArrayObject
      */
     public function setStateProvinceCode(string $stateProvinceCode): self
     {
-        $this->initialized['stateProvinceCode'] = true;
         $this->stateProvinceCode = $stateProvinceCode;
         return $this;
     }
@@ -126,7 +126,6 @@ class AcceptanceAuditPreCheckShipmentShipToAddress extends \ArrayObject
      */
     public function setPostalCode(string $postalCode): self
     {
-        $this->initialized['postalCode'] = true;
         $this->postalCode = $postalCode;
         return $this;
     }
@@ -148,7 +147,6 @@ class AcceptanceAuditPreCheckShipmentShipToAddress extends \ArrayObject
      */
     public function setCountryCode(string $countryCode): self
     {
-        $this->initialized['countryCode'] = true;
         $this->countryCode = $countryCode;
         return $this;
     }

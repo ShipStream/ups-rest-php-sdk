@@ -27,26 +27,26 @@ class AccessPointSearchIncludeCriteriaNormalizer implements DenormalizerInterfac
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\AccessPointSearchIncludeCriteria();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\AccessPointSearchIncludeCriteria();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('MerchantAccountNumberList', $data)) {
-            $object->setMerchantAccountNumberList($this->denormalizer->denormalize($data['MerchantAccountNumberList'], \ShipStream\Ups\Api\Model\IncludeCriteriaMerchantAccountNumberList::class, 'json', $context));
+            $object->merchantAccountNumberList = $this->denormalizer->denormalize($data['MerchantAccountNumberList'], \ShipStream\Ups\Api\Model\IncludeCriteriaMerchantAccountNumberList::class, 'json', $context);
             unset($data['MerchantAccountNumberList']);
         }
         if (\array_key_exists('SearchFilter', $data)) {
-            $object->setSearchFilter($this->denormalizer->denormalize($data['SearchFilter'], \ShipStream\Ups\Api\Model\IncludeCriteriaSearchFilter::class, 'json', $context));
+            $object->searchFilter = $this->denormalizer->denormalize($data['SearchFilter'], \ShipStream\Ups\Api\Model\IncludeCriteriaSearchFilter::class, 'json', $context);
             unset($data['SearchFilter']);
         }
         if (\array_key_exists('ServiceOfferingList', $data)) {
-            $object->setServiceOfferingList($this->denormalizer->denormalize($data['ServiceOfferingList'], \ShipStream\Ups\Api\Model\IncludeCriteriaServiceOfferingList::class, 'json', $context));
+            $object->serviceOfferingList = $this->denormalizer->denormalize($data['ServiceOfferingList'], \ShipStream\Ups\Api\Model\IncludeCriteriaServiceOfferingList::class, 'json', $context);
             unset($data['ServiceOfferingList']);
         }
         foreach ($data as $key => $value) {
@@ -59,16 +59,19 @@ class AccessPointSearchIncludeCriteriaNormalizer implements DenormalizerInterfac
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('merchantAccountNumberList') && null !== $data->getMerchantAccountNumberList()) {
-            $dataArray['MerchantAccountNumberList'] = $this->normalizer->normalize($data->getMerchantAccountNumberList(), 'json', $context);
+        if (array_key_exists('merchantAccountNumberList', get_object_vars($data)) && null !== ($data->merchantAccountNumberList ?? null)) {
+            $normalized = $this->normalizer->normalize($data->merchantAccountNumberList, 'json', $context);
+            $dataArray['MerchantAccountNumberList'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
         }
-        if ($data->isInitialized('searchFilter') && null !== $data->getSearchFilter()) {
-            $dataArray['SearchFilter'] = $this->normalizer->normalize($data->getSearchFilter(), 'json', $context);
+        if (array_key_exists('searchFilter', get_object_vars($data)) && null !== ($data->searchFilter ?? null)) {
+            $normalized_1 = $this->normalizer->normalize($data->searchFilter, 'json', $context);
+            $dataArray['SearchFilter'] = \is_iterable($normalized_1) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
-        if ($data->isInitialized('serviceOfferingList') && null !== $data->getServiceOfferingList()) {
-            $dataArray['ServiceOfferingList'] = $this->normalizer->normalize($data->getServiceOfferingList(), 'json', $context);
+        if (array_key_exists('serviceOfferingList', get_object_vars($data)) && null !== ($data->serviceOfferingList ?? null)) {
+            $normalized_2 = $this->normalizer->normalize($data->serviceOfferingList, 'json', $context);
+            $dataArray['ServiceOfferingList'] = \is_iterable($normalized_2) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_2) : $normalized_2;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

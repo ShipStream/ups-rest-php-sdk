@@ -2,28 +2,31 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class FreightShipShipmentPaymentInformation extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class FreightShipShipmentPaymentInformation implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Payer Container.
      *
      * @var PaymentInformationPayer
      */
-    protected $payer;
+    public PaymentInformationPayer $payer;
     /**
      * ShipmentBillingOption Container.
      *
      * @var PaymentInformationShipmentBillingOption
      */
-    protected $shipmentBillingOption;
+    public PaymentInformationShipmentBillingOption $shipmentBillingOption;
+    public function definedProperties(): array
+    {
+        return ['payer' => 'Payer', 'shipmentBillingOption' => 'ShipmentBillingOption'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Payer Container.
      *
@@ -42,7 +45,6 @@ class FreightShipShipmentPaymentInformation extends \ArrayObject
      */
     public function setPayer(PaymentInformationPayer $payer): self
     {
-        $this->initialized['payer'] = true;
         $this->payer = $payer;
         return $this;
     }
@@ -64,7 +66,6 @@ class FreightShipShipmentPaymentInformation extends \ArrayObject
      */
     public function setShipmentBillingOption(PaymentInformationShipmentBillingOption $shipmentBillingOption): self
     {
-        $this->initialized['shipmentBillingOption'] = true;
         $this->shipmentBillingOption = $shipmentBillingOption;
         return $this;
     }

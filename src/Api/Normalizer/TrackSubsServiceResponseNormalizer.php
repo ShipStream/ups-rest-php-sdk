@@ -27,22 +27,22 @@ class TrackSubsServiceResponseNormalizer implements DenormalizerInterface, Norma
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\TrackSubsServiceResponse();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
-        }
-        $object = new \ShipStream\Ups\Api\Model\TrackSubsServiceResponse();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
         }
         if (\array_key_exists('validTrackingNumbers', $data)) {
             $values = [];
             foreach ($data['validTrackingNumbers'] as $value) {
                 $values[] = $value;
             }
-            $object->setValidTrackingNumbers($values);
+            $object->validTrackingNumbers = $values;
             unset($data['validTrackingNumbers']);
         }
         if (\array_key_exists('invalidTrackingNumbers', $data)) {
@@ -50,7 +50,7 @@ class TrackSubsServiceResponseNormalizer implements DenormalizerInterface, Norma
             foreach ($data['invalidTrackingNumbers'] as $value_1) {
                 $values_1[] = $value_1;
             }
-            $object->setInvalidTrackingNumbers($values_1);
+            $object->invalidTrackingNumbers = $values_1;
             unset($data['invalidTrackingNumbers']);
         }
         foreach ($data as $key => $value_2) {
@@ -63,21 +63,21 @@ class TrackSubsServiceResponseNormalizer implements DenormalizerInterface, Norma
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('validTrackingNumbers') && null !== $data->getValidTrackingNumbers()) {
+        if (array_key_exists('validTrackingNumbers', get_object_vars($data)) && null !== ($data->validTrackingNumbers ?? null)) {
             $values = [];
-            foreach ($data->getValidTrackingNumbers() as $value) {
+            foreach ($data->validTrackingNumbers as $value) {
                 $values[] = $value;
             }
             $dataArray['validTrackingNumbers'] = $values;
         }
-        if ($data->isInitialized('invalidTrackingNumbers') && null !== $data->getInvalidTrackingNumbers()) {
+        if (array_key_exists('invalidTrackingNumbers', get_object_vars($data)) && null !== ($data->invalidTrackingNumbers ?? null)) {
             $values_1 = [];
-            foreach ($data->getInvalidTrackingNumbers() as $value_1) {
+            foreach ($data->invalidTrackingNumbers as $value_1) {
                 $values_1[] = $value_1;
             }
             $dataArray['invalidTrackingNumbers'] = $values_1;
         }
-        foreach ($data as $key => $value_2) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_2) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value_2;
             }

@@ -27,18 +27,18 @@ class DropLocationLocationAttributeNormalizer implements DenormalizerInterface, 
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\DropLocationLocationAttribute();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\DropLocationLocationAttribute();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('OptionType', $data)) {
-            $object->setOptionType($this->denormalizer->denormalize($data['OptionType'], \ShipStream\Ups\Api\Model\LocationAttributeOptionType::class, 'json', $context));
+            $object->optionType = $this->denormalizer->denormalize($data['OptionType'], \ShipStream\Ups\Api\Model\LocationAttributeOptionType::class, 'json', $context);
             unset($data['OptionType']);
         }
         if (\array_key_exists('OptionCode', $data)) {
@@ -46,7 +46,7 @@ class DropLocationLocationAttributeNormalizer implements DenormalizerInterface, 
             foreach ($data['OptionCode'] as $value) {
                 $values[] = $this->denormalizer->denormalize($value, \ShipStream\Ups\Api\Model\LocationAttributeOptionCode::class, 'json', $context);
             }
-            $object->setOptionCode($values);
+            $object->optionCode = $values;
             unset($data['OptionCode']);
         }
         foreach ($data as $key => $value_1) {
@@ -59,13 +59,18 @@ class DropLocationLocationAttributeNormalizer implements DenormalizerInterface, 
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['OptionType'] = $this->normalizer->normalize($data->getOptionType(), 'json', $context);
-        $values = [];
-        foreach ($data->getOptionCode() as $value) {
-            $values[] = $this->normalizer->normalize($value, 'json', $context);
+        $normalized = $data->optionType === null ? null : $this->normalizer->normalize($data->optionType, 'json', $context);
+        $dataArray['OptionType'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
+        $values = null;
+        if (null !== $data->optionCode) {
+            $values = [];
+            foreach ($data->optionCode as $value) {
+                $normalized_1 = $value === null ? null : $this->normalizer->normalize($value, 'json', $context);
+                $values[] = \is_iterable($normalized_1) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
+            }
         }
         $dataArray['OptionCode'] = $values;
-        foreach ($data as $key => $value_1) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value_1;
             }

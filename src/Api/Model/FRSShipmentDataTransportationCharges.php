@@ -2,40 +2,43 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class FRSShipmentDataTransportationCharges extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class FRSShipmentDataTransportationCharges implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Gross Charges container. It indicates the shipment level gross Ground Freight Pricing transportation charges.
      *
      * @var TransportationChargesGrossCharge
      */
-    protected $grossCharge;
+    public TransportationChargesGrossCharge $grossCharge;
     /**
      * Discount Amount container. It indicates the shipment level Ground Freight Pricing discount amount for transportation charges
      *
      * @var TransportationChargesDiscountAmount
      */
-    protected $discountAmount;
+    public TransportationChargesDiscountAmount $discountAmount;
     /**
      * It indicates the shipment level discount percentage for transportation charges.
      *
      * @var string
      */
-    protected $discountPercentage;
+    public string $discountPercentage;
     /**
      * Net Charges container. It indicates the shipment level net Ground Freight Pricing transportation charges.
      *
      * @var TransportationChargesNetCharge
      */
-    protected $netCharge;
+    public TransportationChargesNetCharge $netCharge;
+    public function definedProperties(): array
+    {
+        return ['grossCharge' => 'GrossCharge', 'discountAmount' => 'DiscountAmount', 'discountPercentage' => 'DiscountPercentage', 'netCharge' => 'NetCharge'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Gross Charges container. It indicates the shipment level gross Ground Freight Pricing transportation charges.
      *
@@ -54,7 +57,6 @@ class FRSShipmentDataTransportationCharges extends \ArrayObject
      */
     public function setGrossCharge(TransportationChargesGrossCharge $grossCharge): self
     {
-        $this->initialized['grossCharge'] = true;
         $this->grossCharge = $grossCharge;
         return $this;
     }
@@ -76,7 +78,6 @@ class FRSShipmentDataTransportationCharges extends \ArrayObject
      */
     public function setDiscountAmount(TransportationChargesDiscountAmount $discountAmount): self
     {
-        $this->initialized['discountAmount'] = true;
         $this->discountAmount = $discountAmount;
         return $this;
     }
@@ -98,7 +99,6 @@ class FRSShipmentDataTransportationCharges extends \ArrayObject
      */
     public function setDiscountPercentage(string $discountPercentage): self
     {
-        $this->initialized['discountPercentage'] = true;
         $this->discountPercentage = $discountPercentage;
         return $this;
     }
@@ -120,7 +120,6 @@ class FRSShipmentDataTransportationCharges extends \ArrayObject
      */
     public function setNetCharge(TransportationChargesNetCharge $netCharge): self
     {
-        $this->initialized['netCharge'] = true;
         $this->netCharge = $netCharge;
         return $this;
     }

@@ -27,25 +27,26 @@ class LocationNormalizer implements DenormalizerInterface, NormalizerInterface, 
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\Location();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\Location();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('address', $data) && $data['address'] !== null) {
-            $object->setAddress($this->denormalizer->denormalize($data['address'], \ShipStream\Ups\Api\Model\Address::class, 'json', $context));
+            $object->address = $this->denormalizer->denormalize($data['address'], \ShipStream\Ups\Api\Model\Address::class, 'json', $context);
             unset($data['address']);
         }
-        elseif (\array_key_exists('address', $data) && $data['address'] === null) {
-            $object->setAddress(null);
+        elseif (\array_key_exists('address', $data)) {
+            $object->address = null;
+            unset($data['address']);
         }
         if (\array_key_exists('slic', $data)) {
-            $object->setSlic($data['slic']);
+            $object->slic = $data['slic'];
             unset($data['slic']);
         }
         foreach ($data as $key => $value) {
@@ -58,13 +59,14 @@ class LocationNormalizer implements DenormalizerInterface, NormalizerInterface, 
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('address')) {
-            $dataArray['address'] = $this->normalizer->normalize($data->getAddress(), 'json', $context);
+        if (array_key_exists('address', get_object_vars($data)) && null !== ($data->address ?? null)) {
+            $normalized = $this->normalizer->normalize($data->address, 'json', $context);
+            $dataArray['address'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
         }
-        if ($data->isInitialized('slic') && null !== $data->getSlic()) {
-            $dataArray['slic'] = $data->getSlic();
+        if (array_key_exists('slic', get_object_vars($data)) && null !== ($data->slic ?? null)) {
+            $dataArray['slic'] = $data->slic;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

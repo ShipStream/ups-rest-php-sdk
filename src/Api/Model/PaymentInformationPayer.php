@@ -2,59 +2,62 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class PaymentInformationPayer extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class PaymentInformationPayer implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Payer�s company name
      *
      * @var string
      */
-    protected $name;
+    public string $name;
     /**
      * Address Container.
      *
      * @var FreightShipPayerAddress
      */
-    protected $address;
+    public FreightShipPayerAddress $address;
     /**
      * Payer�s account number.
      * User�s 6 digit UPS account number or 9 digit SCS account number.
      *
      * @var string
      */
-    protected $shipperNumber;
+    public string $shipperNumber;
     /**
      * Contact name at the payer�s location.
      *
      * @var string
      */
-    protected $attentionName;
+    public string $attentionName;
     /**
      * Phone Container.
      *
      * @var PayerPhone
      */
-    protected $phone;
+    public PayerPhone $phone;
     /**
      * Payer�s fax number.
      *
      * @var string
      */
-    protected $faxNumber;
+    public string $faxNumber;
     /**
      * Payer�s email address.
      *
      * @var string
      */
-    protected $eMailAddress;
+    public string $eMailAddress;
+    public function definedProperties(): array
+    {
+        return ['name' => 'Name', 'address' => 'Address', 'shipperNumber' => 'ShipperNumber', 'attentionName' => 'AttentionName', 'phone' => 'Phone', 'faxNumber' => 'FaxNumber', 'eMailAddress' => 'EMailAddress'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Payer�s company name
      *
@@ -73,7 +76,6 @@ class PaymentInformationPayer extends \ArrayObject
      */
     public function setName(string $name): self
     {
-        $this->initialized['name'] = true;
         $this->name = $name;
         return $this;
     }
@@ -95,7 +97,6 @@ class PaymentInformationPayer extends \ArrayObject
      */
     public function setAddress(FreightShipPayerAddress $address): self
     {
-        $this->initialized['address'] = true;
         $this->address = $address;
         return $this;
     }
@@ -110,16 +111,15 @@ class PaymentInformationPayer extends \ArrayObject
         return $this->shipperNumber;
     }
     /**
-    * Payer�s account number.
-    User�s 6 digit UPS account number or 9 digit SCS account number.
-    *
-    * @param string $shipperNumber
-    *
-    * @return self
-    */
+     * Payer�s account number.
+     * User�s 6 digit UPS account number or 9 digit SCS account number.
+     *
+     * @param string $shipperNumber
+     *
+     * @return self
+     */
     public function setShipperNumber(string $shipperNumber): self
     {
-        $this->initialized['shipperNumber'] = true;
         $this->shipperNumber = $shipperNumber;
         return $this;
     }
@@ -141,7 +141,6 @@ class PaymentInformationPayer extends \ArrayObject
      */
     public function setAttentionName(string $attentionName): self
     {
-        $this->initialized['attentionName'] = true;
         $this->attentionName = $attentionName;
         return $this;
     }
@@ -163,7 +162,6 @@ class PaymentInformationPayer extends \ArrayObject
      */
     public function setPhone(PayerPhone $phone): self
     {
-        $this->initialized['phone'] = true;
         $this->phone = $phone;
         return $this;
     }
@@ -185,7 +183,6 @@ class PaymentInformationPayer extends \ArrayObject
      */
     public function setFaxNumber(string $faxNumber): self
     {
-        $this->initialized['faxNumber'] = true;
         $this->faxNumber = $faxNumber;
         return $this;
     }
@@ -207,7 +204,6 @@ class PaymentInformationPayer extends \ArrayObject
      */
     public function setEMailAddress(string $eMailAddress): self
     {
-        $this->initialized['eMailAddress'] = true;
         $this->eMailAddress = $eMailAddress;
         return $this;
     }

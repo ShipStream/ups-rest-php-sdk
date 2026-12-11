@@ -2,28 +2,31 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class PushToImageRepositoryResponse extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class PushToImageRepositoryResponse implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Response container.
      *
      * @var PushToImageRepositoryResponseResponse
      */
-    protected $response;
+    public PushToImageRepositoryResponseResponse $response;
     /**
      * FormsGroupID is a consolidated ID representing one or multiple DocumentID(s).
      *
      * @var string
      */
-    protected $formsGroupID;
+    public string $formsGroupID;
+    public function definedProperties(): array
+    {
+        return ['response' => 'Response', 'formsGroupID' => 'FormsGroupID'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Response container.
      *
@@ -42,7 +45,6 @@ class PushToImageRepositoryResponse extends \ArrayObject
      */
     public function setResponse(PushToImageRepositoryResponseResponse $response): self
     {
-        $this->initialized['response'] = true;
         $this->response = $response;
         return $this;
     }
@@ -64,7 +66,6 @@ class PushToImageRepositoryResponse extends \ArrayObject
      */
     public function setFormsGroupID(string $formsGroupID): self
     {
-        $this->initialized['formsGroupID'] = true;
         $this->formsGroupID = $formsGroupID;
         return $this;
     }

@@ -2,22 +2,17 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class ContactsForwardAgent extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class ContactsForwardAgent implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Company Name or the Individual name of the Forwarding agent.  Applicable for EEI form only.
      *
      * @var string
      */
-    protected $companyName;
+    public string $companyName;
     /**
      * Tax ID of the Forwarding agent.
      * Valid Values: (Below values are applicable for EEIFilingOption Code =3)
@@ -27,13 +22,21 @@ class ContactsForwardAgent extends \ArrayObject
      *
      * @var string
      */
-    protected $taxIdentificationNumber;
+    public string $taxIdentificationNumber;
     /**
      * Address information of the Forwarding agent.  Applicable for EEI form only.
      *
      * @var ForwardAgentAddress
      */
-    protected $address;
+    public ForwardAgentAddress $address;
+    public function definedProperties(): array
+    {
+        return ['companyName' => 'CompanyName', 'taxIdentificationNumber' => 'TaxIdentificationNumber', 'address' => 'Address'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Company Name or the Individual name of the Forwarding agent.  Applicable for EEI form only.
      *
@@ -52,7 +55,6 @@ class ContactsForwardAgent extends \ArrayObject
      */
     public function setCompanyName(string $companyName): self
     {
-        $this->initialized['companyName'] = true;
         $this->companyName = $companyName;
         return $this;
     }
@@ -70,19 +72,18 @@ class ContactsForwardAgent extends \ArrayObject
         return $this->taxIdentificationNumber;
     }
     /**
-    * Tax ID of the Forwarding agent.
-    Valid Values: (Below values are applicable for EEIFilingOption Code =3)
-    94-308351500 
-    13-168669100  
-     Applicable for EEI form only.
-    *
-    * @param string $taxIdentificationNumber
-    *
-    * @return self
-    */
+     * Tax ID of the Forwarding agent.
+     * Valid Values: (Below values are applicable for EEIFilingOption Code =3)
+     * 94-308351500
+     * 13-168669100
+     *   Applicable for EEI form only.
+     *
+     * @param string $taxIdentificationNumber
+     *
+     * @return self
+     */
     public function setTaxIdentificationNumber(string $taxIdentificationNumber): self
     {
-        $this->initialized['taxIdentificationNumber'] = true;
         $this->taxIdentificationNumber = $taxIdentificationNumber;
         return $this;
     }
@@ -104,7 +105,6 @@ class ContactsForwardAgent extends \ArrayObject
      */
     public function setAddress(ForwardAgentAddress $address): self
     {
-        $this->initialized['address'] = true;
         $this->address = $address;
         return $this;
     }

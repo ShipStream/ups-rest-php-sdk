@@ -2,22 +2,25 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class PICKUPPendingResponseWrapper extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class PICKUPPendingResponseWrapper implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * The response of the pending status for on-callpickup.
      *
      * @var PickupPendingStatusResponse
      */
-    protected $pickupPendingStatusResponse;
+    public PickupPendingStatusResponse $pickupPendingStatusResponse;
+    public function definedProperties(): array
+    {
+        return ['pickupPendingStatusResponse' => 'PickupPendingStatusResponse'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * The response of the pending status for on-callpickup.
      *
@@ -36,7 +39,6 @@ class PICKUPPendingResponseWrapper extends \ArrayObject
      */
     public function setPickupPendingStatusResponse(PickupPendingStatusResponse $pickupPendingStatusResponse): self
     {
-        $this->initialized['pickupPendingStatusResponse'] = true;
         $this->pickupPendingStatusResponse = $pickupPendingStatusResponse;
         return $this;
     }

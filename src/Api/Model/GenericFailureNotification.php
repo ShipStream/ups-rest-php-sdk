@@ -2,28 +2,31 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class GenericFailureNotification extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class GenericFailureNotification implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Email address that failed when an attempt was made to send email to the customer
      *
      * @var string
      */
-    protected $failedEmailAddress;
+    public string $failedEmailAddress;
     /**
      * Failure notification code information describing code.
      *
      * @var FailureNotificationFailureNotificationCode
      */
-    protected $failureNotificationCode;
+    public FailureNotificationFailureNotificationCode $failureNotificationCode;
+    public function definedProperties(): array
+    {
+        return ['failedEmailAddress' => 'FailedEmailAddress', 'failureNotificationCode' => 'FailureNotificationCode'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Email address that failed when an attempt was made to send email to the customer
      *
@@ -42,7 +45,6 @@ class GenericFailureNotification extends \ArrayObject
      */
     public function setFailedEmailAddress(string $failedEmailAddress): self
     {
-        $this->initialized['failedEmailAddress'] = true;
         $this->failedEmailAddress = $failedEmailAddress;
         return $this;
     }
@@ -64,7 +66,6 @@ class GenericFailureNotification extends \ArrayObject
      */
     public function setFailureNotificationCode(FailureNotificationFailureNotificationCode $failureNotificationCode): self
     {
-        $this->initialized['failureNotificationCode'] = true;
         $this->failureNotificationCode = $failureNotificationCode;
         return $this;
     }

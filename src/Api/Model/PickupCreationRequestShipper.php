@@ -2,29 +2,32 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class PickupCreationRequestShipper extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class PickupCreationRequestShipper implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Shipper account information.
      * Must provide when choose to pay the pickup by shipper account number
      *
      * @var ShipperAccount
      */
-    protected $account;
+    public ShipperAccount $account;
     /**
      * Container for Charge Card payment method  Required if Payment method is 03. Credit/Charge card payment is valid for US, CA, PR and GB origin pickups.
      *
      * @var ShipperChargeCard
      */
-    protected $chargeCard;
+    public ShipperChargeCard $chargeCard;
+    public function definedProperties(): array
+    {
+        return ['account' => 'Account', 'chargeCard' => 'ChargeCard'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Shipper account information.
      * Must provide when choose to pay the pickup by shipper account number
@@ -36,16 +39,15 @@ class PickupCreationRequestShipper extends \ArrayObject
         return $this->account;
     }
     /**
-    * Shipper account information. 
-    Must provide when choose to pay the pickup by shipper account number
-    *
-    * @param ShipperAccount $account
-    *
-    * @return self
-    */
+     * Shipper account information.
+     * Must provide when choose to pay the pickup by shipper account number
+     *
+     * @param ShipperAccount $account
+     *
+     * @return self
+     */
     public function setAccount(ShipperAccount $account): self
     {
-        $this->initialized['account'] = true;
         $this->account = $account;
         return $this;
     }
@@ -67,7 +69,6 @@ class PickupCreationRequestShipper extends \ArrayObject
      */
     public function setChargeCard(ShipperChargeCard $chargeCard): self
     {
-        $this->initialized['chargeCard'] = true;
         $this->chargeCard = $chargeCard;
         return $this;
     }

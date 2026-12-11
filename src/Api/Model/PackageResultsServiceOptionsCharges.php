@@ -2,22 +2,17 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class PackageResultsServiceOptionsCharges extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class PackageResultsServiceOptionsCharges implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Package accessorial charges currency code type. The currency code used in the Shipment request is returned.
      *
      * @var string
      */
-    protected $currencyCode;
+    public string $currencyCode;
     /**
      * Package accessorial charges value amount.
      * 
@@ -25,7 +20,15 @@ class PackageResultsServiceOptionsCharges extends \ArrayObject
      *
      * @var string
      */
-    protected $monetaryValue;
+    public string $monetaryValue;
+    public function definedProperties(): array
+    {
+        return ['currencyCode' => 'CurrencyCode', 'monetaryValue' => 'MonetaryValue'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Package accessorial charges currency code type. The currency code used in the Shipment request is returned.
      *
@@ -44,13 +47,12 @@ class PackageResultsServiceOptionsCharges extends \ArrayObject
      */
     public function setCurrencyCode(string $currencyCode): self
     {
-        $this->initialized['currencyCode'] = true;
         $this->currencyCode = $currencyCode;
         return $this;
     }
     /**
      * Package accessorial charges value amount.
-     * 
+     *
      * Valid values are from 0 to 99999999999999.99
      *
      * @return string
@@ -60,17 +62,16 @@ class PackageResultsServiceOptionsCharges extends \ArrayObject
         return $this->monetaryValue;
     }
     /**
-    * Package accessorial charges value amount.
-    
-    Valid values are from 0 to 99999999999999.99
-    *
-    * @param string $monetaryValue
-    *
-    * @return self
-    */
+     * Package accessorial charges value amount.
+     *
+     * Valid values are from 0 to 99999999999999.99
+     *
+     * @param string $monetaryValue
+     *
+     * @return self
+     */
     public function setMonetaryValue(string $monetaryValue): self
     {
-        $this->initialized['monetaryValue'] = true;
         $this->monetaryValue = $monetaryValue;
         return $this;
     }

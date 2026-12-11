@@ -27,22 +27,22 @@ class LocatorResponseGeocodeNormalizer implements DenormalizerInterface, Normali
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\LocatorResponseGeocode();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\LocatorResponseGeocode();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('Latitude', $data)) {
-            $object->setLatitude($data['Latitude']);
+            $object->latitude = $data['Latitude'];
             unset($data['Latitude']);
         }
         if (\array_key_exists('Longitude', $data)) {
-            $object->setLongitude($data['Longitude']);
+            $object->longitude = $data['Longitude'];
             unset($data['Longitude']);
         }
         foreach ($data as $key => $value) {
@@ -55,9 +55,9 @@ class LocatorResponseGeocodeNormalizer implements DenormalizerInterface, Normali
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['Latitude'] = $data->getLatitude();
-        $dataArray['Longitude'] = $data->getLongitude();
-        foreach ($data as $key => $value) {
+        $dataArray['Latitude'] = $data->latitude;
+        $dataArray['Longitude'] = $data->longitude;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

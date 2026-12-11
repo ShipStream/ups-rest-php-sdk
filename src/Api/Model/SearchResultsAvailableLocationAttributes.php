@@ -2,28 +2,31 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class SearchResultsAvailableLocationAttributes extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class SearchResultsAvailableLocationAttributes implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * OptionType is a container that indicates the type of the location attribute that are available. For example if the Option Type is RetailLocation the list of all available retail locations will be returned in 1 or many corresponding OptionCodes.
      *
      * @var AvailableLocationAttributesOptionType
      */
-    protected $optionType;
+    public AvailableLocationAttributesOptionType $optionType;
     /**
      * Option code is a container that contains the information of a particular retail location type or additional service or program type that is available currently. One or more of this container will be returned to give all the available codes for Retail Type or Additional Services or Program Type.
      *
      * @var AvailableLocationAttributesOptionCode
      */
-    protected $optionCode;
+    public AvailableLocationAttributesOptionCode $optionCode;
+    public function definedProperties(): array
+    {
+        return ['optionType' => 'OptionType', 'optionCode' => 'OptionCode'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * OptionType is a container that indicates the type of the location attribute that are available. For example if the Option Type is RetailLocation the list of all available retail locations will be returned in 1 or many corresponding OptionCodes.
      *
@@ -42,7 +45,6 @@ class SearchResultsAvailableLocationAttributes extends \ArrayObject
      */
     public function setOptionType(AvailableLocationAttributesOptionType $optionType): self
     {
-        $this->initialized['optionType'] = true;
         $this->optionType = $optionType;
         return $this;
     }
@@ -64,7 +66,6 @@ class SearchResultsAvailableLocationAttributes extends \ArrayObject
      */
     public function setOptionCode(AvailableLocationAttributesOptionCode $optionCode): self
     {
-        $this->initialized['optionCode'] = true;
         $this->optionCode = $optionCode;
         return $this;
     }

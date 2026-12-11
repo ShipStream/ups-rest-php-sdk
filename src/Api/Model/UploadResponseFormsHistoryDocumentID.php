@@ -2,16 +2,11 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class UploadResponseFormsHistoryDocumentID extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class UploadResponseFormsHistoryDocumentID implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * DocumentID represents a document uploaded to Forms History.
      * 
@@ -20,12 +15,19 @@ class UploadResponseFormsHistoryDocumentID extends \ArrayObject
      *
      * @var list<string>
      */
-    protected $documentID;
+    public array $documentID;
+    public function definedProperties(): array
+    {
+        return ['documentID' => 'DocumentID'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * DocumentID represents a document uploaded to Forms History.
-     * 
+     *
      * **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
-     * 
      *
      * @return list<string>
      */
@@ -35,7 +37,8 @@ class UploadResponseFormsHistoryDocumentID extends \ArrayObject
     }
     /**
      * DocumentID represents a document uploaded to Forms History.
-     **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
+     *
+     * **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
      *
      * @param list<string> $documentID
      *
@@ -43,7 +46,6 @@ class UploadResponseFormsHistoryDocumentID extends \ArrayObject
      */
     public function setDocumentID(array $documentID): self
     {
-        $this->initialized['documentID'] = true;
         $this->documentID = $documentID;
         return $this;
     }

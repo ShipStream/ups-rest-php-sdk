@@ -27,26 +27,26 @@ class ShipFromVendorInfoNormalizer implements DenormalizerInterface, NormalizerI
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\ShipFromVendorInfo();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\ShipFromVendorInfo();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('VendorCollectIDTypeCode', $data)) {
-            $object->setVendorCollectIDTypeCode($data['VendorCollectIDTypeCode']);
+            $object->vendorCollectIDTypeCode = $data['VendorCollectIDTypeCode'];
             unset($data['VendorCollectIDTypeCode']);
         }
         if (\array_key_exists('VendorCollectIDNumber', $data)) {
-            $object->setVendorCollectIDNumber($data['VendorCollectIDNumber']);
+            $object->vendorCollectIDNumber = $data['VendorCollectIDNumber'];
             unset($data['VendorCollectIDNumber']);
         }
         if (\array_key_exists('ConsigneeType', $data)) {
-            $object->setConsigneeType($data['ConsigneeType']);
+            $object->consigneeType = $data['ConsigneeType'];
             unset($data['ConsigneeType']);
         }
         foreach ($data as $key => $value) {
@@ -59,12 +59,12 @@ class ShipFromVendorInfoNormalizer implements DenormalizerInterface, NormalizerI
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['VendorCollectIDTypeCode'] = $data->getVendorCollectIDTypeCode();
-        $dataArray['VendorCollectIDNumber'] = $data->getVendorCollectIDNumber();
-        if ($data->isInitialized('consigneeType') && null !== $data->getConsigneeType()) {
-            $dataArray['ConsigneeType'] = $data->getConsigneeType();
+        $dataArray['VendorCollectIDTypeCode'] = $data->vendorCollectIDTypeCode;
+        $dataArray['VendorCollectIDNumber'] = $data->vendorCollectIDNumber;
+        if (array_key_exists('consigneeType', get_object_vars($data)) && null !== ($data->consigneeType ?? null)) {
+            $dataArray['ConsigneeType'] = $data->consigneeType;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

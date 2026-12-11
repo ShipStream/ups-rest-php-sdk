@@ -27,26 +27,26 @@ class LocationSearchCriteriaOpenTimeCriteriaNormalizer implements DenormalizerIn
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\LocationSearchCriteriaOpenTimeCriteria();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\LocationSearchCriteriaOpenTimeCriteria();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('DayOfWeekCode', $data)) {
-            $object->setDayOfWeekCode($data['DayOfWeekCode']);
+            $object->dayOfWeekCode = $data['DayOfWeekCode'];
             unset($data['DayOfWeekCode']);
         }
         if (\array_key_exists('FromTime', $data)) {
-            $object->setFromTime($data['FromTime']);
+            $object->fromTime = $data['FromTime'];
             unset($data['FromTime']);
         }
         if (\array_key_exists('ToTime', $data)) {
-            $object->setToTime($data['ToTime']);
+            $object->toTime = $data['ToTime'];
             unset($data['ToTime']);
         }
         foreach ($data as $key => $value) {
@@ -59,16 +59,16 @@ class LocationSearchCriteriaOpenTimeCriteriaNormalizer implements DenormalizerIn
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('dayOfWeekCode') && null !== $data->getDayOfWeekCode()) {
-            $dataArray['DayOfWeekCode'] = $data->getDayOfWeekCode();
+        if (array_key_exists('dayOfWeekCode', get_object_vars($data)) && null !== ($data->dayOfWeekCode ?? null)) {
+            $dataArray['DayOfWeekCode'] = $data->dayOfWeekCode;
         }
-        if ($data->isInitialized('fromTime') && null !== $data->getFromTime()) {
-            $dataArray['FromTime'] = $data->getFromTime();
+        if (array_key_exists('fromTime', get_object_vars($data)) && null !== ($data->fromTime ?? null)) {
+            $dataArray['FromTime'] = $data->fromTime;
         }
-        if ($data->isInitialized('toTime') && null !== $data->getToTime()) {
-            $dataArray['ToTime'] = $data->getToTime();
+        if (array_key_exists('toTime', get_object_vars($data)) && null !== ($data->toTime ?? null)) {
+            $dataArray['ToTime'] = $data->toTime;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

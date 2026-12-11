@@ -2,16 +2,11 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class ShipperPhone extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class ShipperPhone implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Shipper's phone Number.  Valid values are 0 - 9.
      * 
@@ -26,24 +21,31 @@ class ShipperPhone extends \ArrayObject
      *
      * @var string
      */
-    protected $number;
+    public string $number;
     /**
      * Shipper's phone extension.
      *
      * @var string
      */
-    protected $extension;
+    public string $extension;
+    public function definedProperties(): array
+    {
+        return ['number' => 'Number', 'extension' => 'Extension'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Shipper's phone Number.  Valid values are 0 - 9.
-     * 
+     *
      * If Shipper country or territory is US, PR, CA, and VI, the layout is:
      * area code, 7 digit PhoneNumber or
      * area code, 7 digit PhoneNumber, 4 digit extension number.
-     * 
+     *
      * For other countries or territories, the layout is: country or territory code, area code, 7 digit number.
-     * 
+     *
      * A phone number is required if destination is international.
-     * 
      *
      * @return string
      */
@@ -52,24 +54,22 @@ class ShipperPhone extends \ArrayObject
         return $this->number;
     }
     /**
-    * Shipper's phone Number.  Valid values are 0 - 9.
-    
-    If Shipper country or territory is US, PR, CA, and VI, the layout is:
-    area code, 7 digit PhoneNumber or
-    area code, 7 digit PhoneNumber, 4 digit extension number.
-    
-    For other countries or territories, the layout is: country or territory code, area code, 7 digit number.
-    
-    A phone number is required if destination is international.
-    
-    *
-    * @param string $number
-    *
-    * @return self
-    */
+     * Shipper's phone Number.  Valid values are 0 - 9.
+     *
+     * If Shipper country or territory is US, PR, CA, and VI, the layout is:
+     * area code, 7 digit PhoneNumber or
+     * area code, 7 digit PhoneNumber, 4 digit extension number.
+     *
+     * For other countries or territories, the layout is: country or territory code, area code, 7 digit number.
+     *
+     * A phone number is required if destination is international.
+     *
+     * @param string $number
+     *
+     * @return self
+     */
     public function setNumber(string $number): self
     {
-        $this->initialized['number'] = true;
         $this->number = $number;
         return $this;
     }
@@ -91,7 +91,6 @@ class ShipperPhone extends \ArrayObject
      */
     public function setExtension(string $extension): self
     {
-        $this->initialized['extension'] = true;
         $this->extension = $extension;
         return $this;
     }

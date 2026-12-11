@@ -15,20 +15,20 @@ class DeprecatedVoidShipment extends \ShipStream\Ups\Api\Runtime\Client\BaseEndp
     * @param string $shipmentidentificationnumber The shipment's identification number 
     Alpha-numeric. Must pass 1Z rules. Must be 
     upper case. Length 18
-    * @param array $queryParameters {
-    *     @var string $trackingnumber The package's tracking number. You may have
-    up to 20 different tracking numbers listed.
-    If more than one tracking number, pass this
-    value as: trackingnumber=
-    ["1ZISUS010330563105","1ZISUS01033056310
-    8"] with a coma separating each number.
-    Alpha-numeric. Must pass 1Z rules. Must be
-    upper case. Length 18
-    * }
-    * @param array $headerParameters {
-    *     @var string $transId An identifier unique to the request. Length 32
-    *     @var string $transactionSrc An identifier of the client/source application that is making the request.Length 512
-    * }
+    * @param array{
+    *    "trackingnumber"?: string, //The package's tracking number. You may have
+    *                               //up to 20 different tracking numbers listed.
+    *                               //If more than one tracking number, pass this
+    *                               //value as: trackingnumber=
+    *                               //["1ZISUS010330563105","1ZISUS01033056310
+    *                               //8"] with a coma separating each number.
+    *                               //Alpha-numeric. Must pass 1Z rules. Must be
+    *                               //upper case. Length 18
+    * } $queryParameters
+    * @param array{
+    *    "transId"?: string, //An identifier unique to the request. Length 32
+    *    "transactionSrc"?: string, //An identifier of the client/source application that is making the request.Length 512
+    * } $headerParameters
     */
     public function __construct(string $deprecatedVersion, string $shipmentidentificationnumber, array $queryParameters = [], array $headerParameters = [])
     {
@@ -44,9 +44,9 @@ class DeprecatedVoidShipment extends \ShipStream\Ups\Api\Runtime\Client\BaseEndp
     }
     public function getUri(): string
     {
-        return str_replace(['{deprecatedVersion}', '{shipmentidentificationnumber}'], [$this->deprecatedVersion, $this->shipmentidentificationnumber], '/shipments/{deprecatedVersion}/void/cancel/{shipmentidentificationnumber}');
+        return str_replace(['{deprecatedVersion}', '{shipmentidentificationnumber}'], [rawurlencode($this->deprecatedVersion), rawurlencode($this->shipmentidentificationnumber)], '/shipments/{deprecatedVersion}/void/cancel/{shipmentidentificationnumber}');
     }
-    public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer, $streamFactory = null): array
+    public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
         return [[], null];
     }
@@ -80,33 +80,41 @@ class DeprecatedVoidShipment extends \ShipStream\Ups\Api\Runtime\Client\BaseEndp
      * @throws \ShipStream\Ups\Api\Exception\DeprecatedVoidShipmentUnauthorizedException
      * @throws \ShipStream\Ups\Api\Exception\DeprecatedVoidShipmentForbiddenException
      * @throws \ShipStream\Ups\Api\Exception\DeprecatedVoidShipmentTooManyRequestsException
-     * @throws \ShipStream\Ups\Api\Exception\UnexpectedStatusCodeException
+     * @throws \ShipStream\Ups\Api\Exception\BadResponseException
      *
      * @return \ShipStream\Ups\Api\Model\VOIDSHIPMENTResponseWrapper
      */
-    protected function transformResponseBody(\Psr\Http\Message\ResponseInterface $response, \Symfony\Component\Serializer\SerializerInterface $serializer, ?string $contentType = null)
+    protected function transformResponseBody(\Symfony\Contracts\HttpClient\ResponseInterface $response, \Symfony\Component\Serializer\SerializerInterface $serializer, ?string $contentType = null)
     {
         $status = $response->getStatusCode();
-        $body = (string) $response->getBody();
-        if (is_null($contentType) === false && (200 === $status && mb_strpos(strtolower($contentType), 'application/json') !== false)) {
+        $body = $response->getContent(false);
+        if ($contentType !== null && (200 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
             return $serializer->deserialize($body, 'ShipStream\Ups\Api\Model\VOIDSHIPMENTResponseWrapper', 'json');
         }
-        if (is_null($contentType) === false && (400 === $status && mb_strpos(strtolower($contentType), 'application/json') !== false)) {
+        if ($contentType !== null && (400 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
             throw new \ShipStream\Ups\Api\Exception\DeprecatedVoidShipmentBadRequestException($serializer->deserialize($body, 'ShipStream\Ups\Api\Model\ErrorResponse', 'json'), $response);
         }
-        if (is_null($contentType) === false && (401 === $status && mb_strpos(strtolower($contentType), 'application/json') !== false)) {
+        if ($contentType !== null && (401 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
             throw new \ShipStream\Ups\Api\Exception\DeprecatedVoidShipmentUnauthorizedException($serializer->deserialize($body, 'ShipStream\Ups\Api\Model\ErrorResponse', 'json'), $response);
         }
-        if (is_null($contentType) === false && (403 === $status && mb_strpos(strtolower($contentType), 'application/json') !== false)) {
+        if ($contentType !== null && (403 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
             throw new \ShipStream\Ups\Api\Exception\DeprecatedVoidShipmentForbiddenException($serializer->deserialize($body, 'ShipStream\Ups\Api\Model\ErrorResponse', 'json'), $response);
         }
-        if (is_null($contentType) === false && (429 === $status && mb_strpos(strtolower($contentType), 'application/json') !== false)) {
+        if ($contentType !== null && (429 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
             throw new \ShipStream\Ups\Api\Exception\DeprecatedVoidShipmentTooManyRequestsException($serializer->deserialize($body, 'ShipStream\Ups\Api\Model\ErrorResponse', 'json'), $response);
         }
-        throw new \ShipStream\Ups\Api\Exception\UnexpectedStatusCodeException($status, $body);
+        throw new \ShipStream\Ups\Api\Exception\BadResponseException($status, $body, $response);
     }
     public function getAuthenticationScopes(): array
     {
         return ['oauth2'];
+    }
+    public function getFetchMode(): string
+    {
+        return \Jane\Component\OpenApiRuntime\Client\FetchMode::Eager->value;
+    }
+    public function getTargetClass(): ?string
+    {
+        return null;
     }
 }

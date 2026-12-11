@@ -27,26 +27,26 @@ class OriginAddressOriginSearchCriteriaNormalizer implements DenormalizerInterfa
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\OriginAddressOriginSearchCriteria();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\OriginAddressOriginSearchCriteria();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('SearchRadius', $data)) {
-            $object->setSearchRadius($data['SearchRadius']);
+            $object->searchRadius = $data['SearchRadius'];
             unset($data['SearchRadius']);
         }
         if (\array_key_exists('DistanceUnitOfMeasure', $data)) {
-            $object->setDistanceUnitOfMeasure($data['DistanceUnitOfMeasure']);
+            $object->distanceUnitOfMeasure = $data['DistanceUnitOfMeasure'];
             unset($data['DistanceUnitOfMeasure']);
         }
         if (\array_key_exists('MaximumLocation', $data)) {
-            $object->setMaximumLocation($data['MaximumLocation']);
+            $object->maximumLocation = $data['MaximumLocation'];
             unset($data['MaximumLocation']);
         }
         foreach ($data as $key => $value) {
@@ -59,14 +59,14 @@ class OriginAddressOriginSearchCriteriaNormalizer implements DenormalizerInterfa
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('searchRadius') && null !== $data->getSearchRadius()) {
-            $dataArray['SearchRadius'] = $data->getSearchRadius();
+        if (array_key_exists('searchRadius', get_object_vars($data)) && null !== ($data->searchRadius ?? null)) {
+            $dataArray['SearchRadius'] = $data->searchRadius;
         }
-        $dataArray['DistanceUnitOfMeasure'] = $data->getDistanceUnitOfMeasure();
-        if ($data->isInitialized('maximumLocation') && null !== $data->getMaximumLocation()) {
-            $dataArray['MaximumLocation'] = $data->getMaximumLocation();
+        $dataArray['DistanceUnitOfMeasure'] = $data->distanceUnitOfMeasure;
+        if (array_key_exists('maximumLocation', get_object_vars($data)) && null !== ($data->maximumLocation ?? null)) {
+            $dataArray['MaximumLocation'] = $data->maximumLocation;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

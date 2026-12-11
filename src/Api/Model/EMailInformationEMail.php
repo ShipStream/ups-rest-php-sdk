@@ -2,42 +2,45 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class EMailInformationEMail extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class EMailInformationEMail implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Email address where the notification is sent.
      *
      * @var string
      */
-    protected $eMailAddress;
+    public string $eMailAddress;
     /**
      * Contents of the email to be sent.
      * Only used for BOL Email Types. Otherwise ignored.
      *
      * @var string
      */
-    protected $eMailText;
+    public string $eMailText;
     /**
      * The address where an undeliverable email message is sent if the email with the notification is undeliverable.
      *
      * @var string
      */
-    protected $undeliverableEMailAddress;
+    public string $undeliverableEMailAddress;
     /**
      * Email subject line.
      * Only used for BOL Email Types. Otherwise ignored.
      *
      * @var string
      */
-    protected $subject;
+    public string $subject;
+    public function definedProperties(): array
+    {
+        return ['eMailAddress' => 'EMailAddress', 'eMailText' => 'EMailText', 'undeliverableEMailAddress' => 'UndeliverableEMailAddress', 'subject' => 'Subject'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Email address where the notification is sent.
      *
@@ -56,7 +59,6 @@ class EMailInformationEMail extends \ArrayObject
      */
     public function setEMailAddress(string $eMailAddress): self
     {
-        $this->initialized['eMailAddress'] = true;
         $this->eMailAddress = $eMailAddress;
         return $this;
     }
@@ -71,16 +73,15 @@ class EMailInformationEMail extends \ArrayObject
         return $this->eMailText;
     }
     /**
-    * Contents of the email to be sent.
-    Only used for BOL Email Types. Otherwise ignored.
-    *
-    * @param string $eMailText
-    *
-    * @return self
-    */
+     * Contents of the email to be sent.
+     * Only used for BOL Email Types. Otherwise ignored.
+     *
+     * @param string $eMailText
+     *
+     * @return self
+     */
     public function setEMailText(string $eMailText): self
     {
-        $this->initialized['eMailText'] = true;
         $this->eMailText = $eMailText;
         return $this;
     }
@@ -102,7 +103,6 @@ class EMailInformationEMail extends \ArrayObject
      */
     public function setUndeliverableEMailAddress(string $undeliverableEMailAddress): self
     {
-        $this->initialized['undeliverableEMailAddress'] = true;
         $this->undeliverableEMailAddress = $undeliverableEMailAddress;
         return $this;
     }
@@ -117,16 +117,15 @@ class EMailInformationEMail extends \ArrayObject
         return $this->subject;
     }
     /**
-    * Email subject line.
-    Only used for BOL Email Types. Otherwise ignored.
-    *
-    * @param string $subject
-    *
-    * @return self
-    */
+     * Email subject line.
+     * Only used for BOL Email Types. Otherwise ignored.
+     *
+     * @param string $subject
+     *
+     * @return self
+     */
     public function setSubject(string $subject): self
     {
-        $this->initialized['subject'] = true;
         $this->subject = $subject;
         return $this;
     }

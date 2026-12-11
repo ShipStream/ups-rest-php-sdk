@@ -2,28 +2,31 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class CODTurnInPageImage extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class CODTurnInPageImage implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * The container for format of COD Turn In Page.
      *
      * @var CODTurnInPageImageImageFormat
      */
-    protected $imageFormat;
+    public CODTurnInPageImageImageFormat $imageFormat;
     /**
      * Base 64 encoded html browser image rendering software
      *
      * @var string
      */
-    protected $graphicImage;
+    public string $graphicImage;
+    public function definedProperties(): array
+    {
+        return ['imageFormat' => 'ImageFormat', 'graphicImage' => 'GraphicImage'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * The container for format of COD Turn In Page.
      *
@@ -42,7 +45,6 @@ class CODTurnInPageImage extends \ArrayObject
      */
     public function setImageFormat(CODTurnInPageImageImageFormat $imageFormat): self
     {
-        $this->initialized['imageFormat'] = true;
         $this->imageFormat = $imageFormat;
         return $this;
     }
@@ -64,7 +66,6 @@ class CODTurnInPageImage extends \ArrayObject
      */
     public function setGraphicImage(string $graphicImage): self
     {
-        $this->initialized['graphicImage'] = true;
         $this->graphicImage = $graphicImage;
         return $this;
     }

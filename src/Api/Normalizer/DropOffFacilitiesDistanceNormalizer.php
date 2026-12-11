@@ -27,22 +27,22 @@ class DropOffFacilitiesDistanceNormalizer implements DenormalizerInterface, Norm
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\DropOffFacilitiesDistance();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\DropOffFacilitiesDistance();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('Value', $data)) {
-            $object->setValue($data['Value']);
+            $object->value = $data['Value'];
             unset($data['Value']);
         }
         if (\array_key_exists('UnitOfMeasurement', $data)) {
-            $object->setUnitOfMeasurement($data['UnitOfMeasurement']);
+            $object->unitOfMeasurement = $data['UnitOfMeasurement'];
             unset($data['UnitOfMeasurement']);
         }
         foreach ($data as $key => $value) {
@@ -55,13 +55,13 @@ class DropOffFacilitiesDistanceNormalizer implements DenormalizerInterface, Norm
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('value') && null !== $data->getValue()) {
-            $dataArray['Value'] = $data->getValue();
+        if (array_key_exists('value', get_object_vars($data)) && null !== ($data->value ?? null)) {
+            $dataArray['Value'] = $data->value;
         }
-        if ($data->isInitialized('unitOfMeasurement') && null !== $data->getUnitOfMeasurement()) {
-            $dataArray['UnitOfMeasurement'] = $data->getUnitOfMeasurement();
+        if (array_key_exists('unitOfMeasurement', get_object_vars($data)) && null !== ($data->unitOfMeasurement ?? null)) {
+            $dataArray['UnitOfMeasurement'] = $data->unitOfMeasurement;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

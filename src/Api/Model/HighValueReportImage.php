@@ -2,28 +2,31 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class HighValueReportImage extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class HighValueReportImage implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Container for the High Value Report image format information for Import Control Shipments.
      *
      * @var HighValueReportImageImageFormat
      */
-    protected $imageFormat;
+    public HighValueReportImageImageFormat $imageFormat;
     /**
      * Base 64 encoded High Value Report image.
      *
      * @var string
      */
-    protected $graphicImage;
+    public string $graphicImage;
+    public function definedProperties(): array
+    {
+        return ['imageFormat' => 'ImageFormat', 'graphicImage' => 'GraphicImage'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Container for the High Value Report image format information for Import Control Shipments.
      *
@@ -42,7 +45,6 @@ class HighValueReportImage extends \ArrayObject
      */
     public function setImageFormat(HighValueReportImageImageFormat $imageFormat): self
     {
-        $this->initialized['imageFormat'] = true;
         $this->imageFormat = $imageFormat;
         return $this;
     }
@@ -64,7 +66,6 @@ class HighValueReportImage extends \ArrayObject
      */
     public function setGraphicImage(string $graphicImage): self
     {
-        $this->initialized['graphicImage'] = true;
         $this->graphicImage = $graphicImage;
         return $this;
     }

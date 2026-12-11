@@ -2,83 +2,86 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class ShipmentCommodity extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class ShipmentCommodity implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Unique identifier for the commodity.
      *
      * @var string
      */
-    protected $commodityID;
+    public string $commodityID;
     /**
      * Description of articles, special marks, freight codes.
      *
      * @var string
      */
-    protected $description;
+    public string $description;
     /**
      * Weight of the package.
      *
      * @var string
      */
-    protected $weight;
+    public string $weight;
     /**
      * Dimensions Container.
      *
      * @var FreightShipCommodityDimensions
      */
-    protected $dimensions;
+    public FreightShipCommodityDimensions $dimensions;
     /**
      * Number of Pieces.
      *
      * @var string
      */
-    protected $numberOfPieces;
+    public string $numberOfPieces;
     /**
      * PackagingType Container.
      *
      * @var CommodityPackagingType
      */
-    protected $packagingType;
+    public CommodityPackagingType $packagingType;
     /**
      * Hazmat Indicator.
      *
      * @var string
      */
-    protected $dangerousGoodsIndicator;
+    public string $dangerousGoodsIndicator;
     /**
      * Unit price of the commodity.
      *
      * @var string
      */
-    protected $commodityValue;
+    public string $commodityValue;
     /**
      * Class.
      *
      * @var string
      */
-    protected $freightClass;
+    public string $freightClass;
     /**
      * NMFC.
      *
      * @var string
      */
-    protected $nMFCCommodityCode;
+    public string $nMFCCommodityCode;
     /**
      * Container for National Motor Freight Classification Commodity.  This Container is for customers who choose to send the NMFC Prime and sub code as two different fields.
      * This container is mutually exclusive with NMFCCommodityCode element above.
      *
      * @var CommodityNMFCCommodity
      */
-    protected $nMFCCommodity;
+    public CommodityNMFCCommodity $nMFCCommodity;
+    public function definedProperties(): array
+    {
+        return ['commodityID' => 'CommodityID', 'description' => 'Description', 'weight' => 'Weight', 'dimensions' => 'Dimensions', 'numberOfPieces' => 'NumberOfPieces', 'packagingType' => 'PackagingType', 'dangerousGoodsIndicator' => 'DangerousGoodsIndicator', 'commodityValue' => 'CommodityValue', 'freightClass' => 'FreightClass', 'nMFCCommodityCode' => 'NMFCCommodityCode', 'nMFCCommodity' => 'NMFCCommodity'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Unique identifier for the commodity.
      *
@@ -97,7 +100,6 @@ class ShipmentCommodity extends \ArrayObject
      */
     public function setCommodityID(string $commodityID): self
     {
-        $this->initialized['commodityID'] = true;
         $this->commodityID = $commodityID;
         return $this;
     }
@@ -119,7 +121,6 @@ class ShipmentCommodity extends \ArrayObject
      */
     public function setDescription(string $description): self
     {
-        $this->initialized['description'] = true;
         $this->description = $description;
         return $this;
     }
@@ -141,7 +142,6 @@ class ShipmentCommodity extends \ArrayObject
      */
     public function setWeight(string $weight): self
     {
-        $this->initialized['weight'] = true;
         $this->weight = $weight;
         return $this;
     }
@@ -163,7 +163,6 @@ class ShipmentCommodity extends \ArrayObject
      */
     public function setDimensions(FreightShipCommodityDimensions $dimensions): self
     {
-        $this->initialized['dimensions'] = true;
         $this->dimensions = $dimensions;
         return $this;
     }
@@ -185,7 +184,6 @@ class ShipmentCommodity extends \ArrayObject
      */
     public function setNumberOfPieces(string $numberOfPieces): self
     {
-        $this->initialized['numberOfPieces'] = true;
         $this->numberOfPieces = $numberOfPieces;
         return $this;
     }
@@ -207,7 +205,6 @@ class ShipmentCommodity extends \ArrayObject
      */
     public function setPackagingType(CommodityPackagingType $packagingType): self
     {
-        $this->initialized['packagingType'] = true;
         $this->packagingType = $packagingType;
         return $this;
     }
@@ -229,7 +226,6 @@ class ShipmentCommodity extends \ArrayObject
      */
     public function setDangerousGoodsIndicator(string $dangerousGoodsIndicator): self
     {
-        $this->initialized['dangerousGoodsIndicator'] = true;
         $this->dangerousGoodsIndicator = $dangerousGoodsIndicator;
         return $this;
     }
@@ -251,7 +247,6 @@ class ShipmentCommodity extends \ArrayObject
      */
     public function setCommodityValue(string $commodityValue): self
     {
-        $this->initialized['commodityValue'] = true;
         $this->commodityValue = $commodityValue;
         return $this;
     }
@@ -273,7 +268,6 @@ class ShipmentCommodity extends \ArrayObject
      */
     public function setFreightClass(string $freightClass): self
     {
-        $this->initialized['freightClass'] = true;
         $this->freightClass = $freightClass;
         return $this;
     }
@@ -295,7 +289,6 @@ class ShipmentCommodity extends \ArrayObject
      */
     public function setNMFCCommodityCode(string $nMFCCommodityCode): self
     {
-        $this->initialized['nMFCCommodityCode'] = true;
         $this->nMFCCommodityCode = $nMFCCommodityCode;
         return $this;
     }
@@ -310,16 +303,15 @@ class ShipmentCommodity extends \ArrayObject
         return $this->nMFCCommodity;
     }
     /**
-    * Container for National Motor Freight Classification Commodity.  This Container is for customers who choose to send the NMFC Prime and sub code as two different fields.
-    This container is mutually exclusive with NMFCCommodityCode element above.
-    *
-    * @param CommodityNMFCCommodity $nMFCCommodity
-    *
-    * @return self
-    */
+     * Container for National Motor Freight Classification Commodity.  This Container is for customers who choose to send the NMFC Prime and sub code as two different fields.
+     * This container is mutually exclusive with NMFCCommodityCode element above.
+     *
+     * @param CommodityNMFCCommodity $nMFCCommodity
+     *
+     * @return self
+     */
     public function setNMFCCommodity(CommodityNMFCCommodity $nMFCCommodity): self
     {
-        $this->initialized['nMFCCommodity'] = true;
         $this->nMFCCommodity = $nMFCCommodity;
         return $this;
     }

@@ -27,29 +27,30 @@ class XAVResponseCandidateNormalizer implements DenormalizerInterface, Normalize
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\XAVResponseCandidate();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\XAVResponseCandidate();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('AddressClassification', $data) && $data['AddressClassification'] !== null) {
-            $object->setAddressClassification($this->denormalizer->denormalize($data['AddressClassification'], \ShipStream\Ups\Api\Model\CandidateAddressClassification::class, 'json', $context));
+            $object->addressClassification = $this->denormalizer->denormalize($data['AddressClassification'], \ShipStream\Ups\Api\Model\CandidateAddressClassification::class, 'json', $context);
             unset($data['AddressClassification']);
         }
-        elseif (\array_key_exists('AddressClassification', $data) && $data['AddressClassification'] === null) {
-            $object->setAddressClassification(null);
+        elseif (\array_key_exists('AddressClassification', $data)) {
+            $object->addressClassification = null;
+            unset($data['AddressClassification']);
         }
         if (\array_key_exists('AddressKeyFormat', $data)) {
             $values = [];
             foreach ($data['AddressKeyFormat'] as $value) {
                 $values[] = $this->denormalizer->denormalize($value, \ShipStream\Ups\Api\Model\CandidateAddressKeyFormat::class, 'json', $context);
             }
-            $object->setAddressKeyFormat($values);
+            $object->addressKeyFormat = $values;
             unset($data['AddressKeyFormat']);
         }
         foreach ($data as $key => $value_1) {
@@ -62,15 +63,20 @@ class XAVResponseCandidateNormalizer implements DenormalizerInterface, Normalize
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('addressClassification')) {
-            $dataArray['AddressClassification'] = $this->normalizer->normalize($data->getAddressClassification(), 'json', $context);
+        if (array_key_exists('addressClassification', get_object_vars($data)) && null !== ($data->addressClassification ?? null)) {
+            $normalized = $this->normalizer->normalize($data->addressClassification, 'json', $context);
+            $dataArray['AddressClassification'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
         }
-        $values = [];
-        foreach ($data->getAddressKeyFormat() as $value) {
-            $values[] = $this->normalizer->normalize($value, 'json', $context);
+        $values = null;
+        if (null !== $data->addressKeyFormat) {
+            $values = [];
+            foreach ($data->addressKeyFormat as $value) {
+                $normalized_1 = $value === null ? null : $this->normalizer->normalize($value, 'json', $context);
+                $values[] = \is_iterable($normalized_1) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
+            }
         }
         $dataArray['AddressKeyFormat'] = $values;
-        foreach ($data as $key => $value_1) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value_1;
             }

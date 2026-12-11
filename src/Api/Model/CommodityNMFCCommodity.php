@@ -2,16 +2,11 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class CommodityNMFCCommodity extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class CommodityNMFCCommodity implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * National Motor Freight Classification Commodity prime code.
      * Must be 6 digits representing the NMFC prime code.
@@ -19,7 +14,7 @@ class CommodityNMFCCommodity extends \ArrayObject
      *
      * @var string
      */
-    protected $primeCode;
+    public string $primeCode;
     /**
      * National Motor Freight Classification Commodity sub code.
      * Must be 2 digits representing the NMFC sub code.
@@ -27,7 +22,15 @@ class CommodityNMFCCommodity extends \ArrayObject
      *
      * @var string
      */
-    protected $subCode;
+    public string $subCode;
+    public function definedProperties(): array
+    {
+        return ['primeCode' => 'PrimeCode', 'subCode' => 'SubCode'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * National Motor Freight Classification Commodity prime code.
      * Must be 6 digits representing the NMFC prime code.
@@ -40,17 +43,16 @@ class CommodityNMFCCommodity extends \ArrayObject
         return $this->primeCode;
     }
     /**
-    * National Motor Freight Classification Commodity prime code.
-    Must be 6 digits representing the NMFC prime code. 
-    This field is required if NMFCCommodity/SubCode is supplied.
-    *
-    * @param string $primeCode
-    *
-    * @return self
-    */
+     * National Motor Freight Classification Commodity prime code.
+     * Must be 6 digits representing the NMFC prime code.
+     * This field is required if NMFCCommodity/SubCode is supplied.
+     *
+     * @param string $primeCode
+     *
+     * @return self
+     */
     public function setPrimeCode(string $primeCode): self
     {
-        $this->initialized['primeCode'] = true;
         $this->primeCode = $primeCode;
         return $this;
     }
@@ -66,17 +68,16 @@ class CommodityNMFCCommodity extends \ArrayObject
         return $this->subCode;
     }
     /**
-    * National Motor Freight Classification Commodity sub code.
-    Must be 2 digits representing the NMFC sub code.
-    If this field is supplied, NMFCCommodity/PrimeCode also has to be supplied.
-    *
-    * @param string $subCode
-    *
-    * @return self
-    */
+     * National Motor Freight Classification Commodity sub code.
+     * Must be 2 digits representing the NMFC sub code.
+     * If this field is supplied, NMFCCommodity/PrimeCode also has to be supplied.
+     *
+     * @param string $subCode
+     *
+     * @return self
+     */
     public function setSubCode(string $subCode): self
     {
-        $this->initialized['subCode'] = true;
         $this->subCode = $subCode;
         return $this;
     }

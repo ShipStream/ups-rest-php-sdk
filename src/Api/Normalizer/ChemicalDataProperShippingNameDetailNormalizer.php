@@ -27,18 +27,18 @@ class ChemicalDataProperShippingNameDetailNormalizer implements DenormalizerInte
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\ChemicalDataProperShippingNameDetail();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\ChemicalDataProperShippingNameDetail();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('ProperShippingName', $data)) {
-            $object->setProperShippingName($data['ProperShippingName']);
+            $object->properShippingName = $data['ProperShippingName'];
             unset($data['ProperShippingName']);
         }
         foreach ($data as $key => $value) {
@@ -51,8 +51,8 @@ class ChemicalDataProperShippingNameDetailNormalizer implements DenormalizerInte
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['ProperShippingName'] = $data->getProperShippingName();
-        foreach ($data as $key => $value) {
+        $dataArray['ProperShippingName'] = $data->properShippingName;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

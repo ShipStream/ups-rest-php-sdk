@@ -27,22 +27,22 @@ class PickupCreationResponseWeekendServiceTerritoryNormalizer implements Denorma
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\PickupCreationResponseWeekendServiceTerritory();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\PickupCreationResponseWeekendServiceTerritory();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('SatWST', $data)) {
-            $object->setSatWST($data['SatWST']);
+            $object->satWST = $data['SatWST'];
             unset($data['SatWST']);
         }
         if (\array_key_exists('SunWST', $data)) {
-            $object->setSunWST($data['SunWST']);
+            $object->sunWST = $data['SunWST'];
             unset($data['SunWST']);
         }
         foreach ($data as $key => $value) {
@@ -55,9 +55,9 @@ class PickupCreationResponseWeekendServiceTerritoryNormalizer implements Denorma
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['SatWST'] = $data->getSatWST();
-        $dataArray['SunWST'] = $data->getSunWST();
-        foreach ($data as $key => $value) {
+        $dataArray['SatWST'] = $data->satWST;
+        $dataArray['SunWST'] = $data->sunWST;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

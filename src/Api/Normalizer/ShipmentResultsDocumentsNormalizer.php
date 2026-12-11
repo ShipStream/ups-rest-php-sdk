@@ -27,22 +27,22 @@ class ShipmentResultsDocumentsNormalizer implements DenormalizerInterface, Norma
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\ShipmentResultsDocuments();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
-        }
-        $object = new \ShipStream\Ups\Api\Model\ShipmentResultsDocuments();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
         }
         if (\array_key_exists('Image', $data)) {
             $values = [];
             foreach ($data['Image'] as $value) {
                 $values[] = $this->denormalizer->denormalize($value, \ShipStream\Ups\Api\Model\DocumentsImage::class, 'json', $context);
             }
-            $object->setImage($values);
+            $object->image = $values;
             unset($data['Image']);
         }
         if (\array_key_exists('Forms', $data)) {
@@ -50,7 +50,7 @@ class ShipmentResultsDocumentsNormalizer implements DenormalizerInterface, Norma
             foreach ($data['Forms'] as $value_1) {
                 $values_1[] = $this->denormalizer->denormalize($value_1, \ShipStream\Ups\Api\Model\DocumentsForms::class, 'json', $context);
             }
-            $object->setForms($values_1);
+            $object->forms = $values_1;
             unset($data['Forms']);
         }
         foreach ($data as $key => $value_2) {
@@ -63,21 +63,23 @@ class ShipmentResultsDocumentsNormalizer implements DenormalizerInterface, Norma
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('image') && null !== $data->getImage()) {
+        if (array_key_exists('image', get_object_vars($data)) && null !== ($data->image ?? null)) {
             $values = [];
-            foreach ($data->getImage() as $value) {
-                $values[] = $this->normalizer->normalize($value, 'json', $context);
+            foreach ($data->image as $value) {
+                $normalized = $value === null ? null : $this->normalizer->normalize($value, 'json', $context);
+                $values[] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
             }
             $dataArray['Image'] = $values;
         }
-        if ($data->isInitialized('forms') && null !== $data->getForms()) {
+        if (array_key_exists('forms', get_object_vars($data)) && null !== ($data->forms ?? null)) {
             $values_1 = [];
-            foreach ($data->getForms() as $value_1) {
-                $values_1[] = $this->normalizer->normalize($value_1, 'json', $context);
+            foreach ($data->forms as $value_1) {
+                $normalized_1 = $value_1 === null ? null : $this->normalizer->normalize($value_1, 'json', $context);
+                $values_1[] = \is_iterable($normalized_1) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
             }
             $dataArray['Forms'] = $values_1;
         }
-        foreach ($data as $key => $value_2) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_2) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value_2;
             }

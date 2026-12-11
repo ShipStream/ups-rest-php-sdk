@@ -2,46 +2,49 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class FreightPickupRequestShipFrom extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class FreightPickupRequestShipFrom implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Contact name at the ship from location.
      *
      * @var string
      */
-    protected $attentionName;
+    public string $attentionName;
     /**
      * The ship from locations name or company name.
      *
      * @var string
      */
-    protected $name;
+    public string $name;
     /**
      * Address Container.
      *
      * @var ShipFromAddress
      */
-    protected $address;
+    public ShipFromAddress $address;
     /**
      * Phone Container
      *
      * @var ShipFromPhone
      */
-    protected $phone;
+    public ShipFromPhone $phone;
     /**
      * Ship from email address.
      *
      * @var string
      */
-    protected $eMailAddress;
+    public string $eMailAddress;
+    public function definedProperties(): array
+    {
+        return ['attentionName' => 'AttentionName', 'name' => 'Name', 'address' => 'Address', 'phone' => 'Phone', 'eMailAddress' => 'EMailAddress'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Contact name at the ship from location.
      *
@@ -60,7 +63,6 @@ class FreightPickupRequestShipFrom extends \ArrayObject
      */
     public function setAttentionName(string $attentionName): self
     {
-        $this->initialized['attentionName'] = true;
         $this->attentionName = $attentionName;
         return $this;
     }
@@ -82,7 +84,6 @@ class FreightPickupRequestShipFrom extends \ArrayObject
      */
     public function setName(string $name): self
     {
-        $this->initialized['name'] = true;
         $this->name = $name;
         return $this;
     }
@@ -104,7 +105,6 @@ class FreightPickupRequestShipFrom extends \ArrayObject
      */
     public function setAddress(ShipFromAddress $address): self
     {
-        $this->initialized['address'] = true;
         $this->address = $address;
         return $this;
     }
@@ -126,7 +126,6 @@ class FreightPickupRequestShipFrom extends \ArrayObject
      */
     public function setPhone(ShipFromPhone $phone): self
     {
-        $this->initialized['phone'] = true;
         $this->phone = $phone;
         return $this;
     }
@@ -148,7 +147,6 @@ class FreightPickupRequestShipFrom extends \ArrayObject
      */
     public function setEMailAddress(string $eMailAddress): self
     {
-        $this->initialized['eMailAddress'] = true;
         $this->eMailAddress = $eMailAddress;
         return $this;
     }

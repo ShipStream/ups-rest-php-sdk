@@ -27,22 +27,22 @@ class FreightPickupResponseNormalizer implements DenormalizerInterface, Normaliz
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\FreightPickupResponse();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\FreightPickupResponse();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('Response', $data)) {
-            $object->setResponse($this->denormalizer->denormalize($data['Response'], \ShipStream\Ups\Api\Model\FreightPickupResponseResponse::class, 'json', $context));
+            $object->response = $this->denormalizer->denormalize($data['Response'], \ShipStream\Ups\Api\Model\FreightPickupResponseResponse::class, 'json', $context);
             unset($data['Response']);
         }
         if (\array_key_exists('PickupRequestConfirmationNumber', $data)) {
-            $object->setPickupRequestConfirmationNumber($data['PickupRequestConfirmationNumber']);
+            $object->pickupRequestConfirmationNumber = $data['PickupRequestConfirmationNumber'];
             unset($data['PickupRequestConfirmationNumber']);
         }
         foreach ($data as $key => $value) {
@@ -55,9 +55,10 @@ class FreightPickupResponseNormalizer implements DenormalizerInterface, Normaliz
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['Response'] = $this->normalizer->normalize($data->getResponse(), 'json', $context);
-        $dataArray['PickupRequestConfirmationNumber'] = $data->getPickupRequestConfirmationNumber();
-        foreach ($data as $key => $value) {
+        $normalized = $data->response === null ? null : $this->normalizer->normalize($data->response, 'json', $context);
+        $dataArray['Response'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
+        $dataArray['PickupRequestConfirmationNumber'] = $data->pickupRequestConfirmationNumber;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

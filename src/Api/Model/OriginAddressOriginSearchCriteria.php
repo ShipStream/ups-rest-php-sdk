@@ -2,16 +2,11 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class OriginAddressOriginSearchCriteria extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class OriginAddressOriginSearchCriteria implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Search Request range. Valied values:
      * - 1 to 200
@@ -20,13 +15,13 @@ class OriginAddressOriginSearchCriteria extends \ArrayObject
      *
      * @var string
      */
-    protected $searchRadius;
+    public string $searchRadius;
     /**
      * Unit of Measure  Required if ProximitySearchIndicator is present. Example: MI or KM
      *
      * @var string
      */
-    protected $distanceUnitOfMeasure;
+    public string $distanceUnitOfMeasure;
     /**
      * Maximum Number of locations. Valied values:
      * - 1 to 100
@@ -35,11 +30,19 @@ class OriginAddressOriginSearchCriteria extends \ArrayObject
      *
      * @var string
      */
-    protected $maximumLocation;
+    public string $maximumLocation;
+    public function definedProperties(): array
+    {
+        return ['searchRadius' => 'SearchRadius', 'distanceUnitOfMeasure' => 'DistanceUnitOfMeasure', 'maximumLocation' => 'MaximumLocation'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Search Request range. Valied values:
      * - 1 to 200
-     * 
+     *
      * Default: 200
      *
      * @return string
@@ -49,18 +52,17 @@ class OriginAddressOriginSearchCriteria extends \ArrayObject
         return $this->searchRadius;
     }
     /**
-    * Search Request range. Valied values:
-    - 1 to 200
-    
-    Default: 200
-    *
-    * @param string $searchRadius
-    *
-    * @return self
-    */
+     * Search Request range. Valied values:
+     * - 1 to 200
+     *
+     * Default: 200
+     *
+     * @param string $searchRadius
+     *
+     * @return self
+     */
     public function setSearchRadius(string $searchRadius): self
     {
-        $this->initialized['searchRadius'] = true;
         $this->searchRadius = $searchRadius;
         return $this;
     }
@@ -82,14 +84,13 @@ class OriginAddressOriginSearchCriteria extends \ArrayObject
      */
     public function setDistanceUnitOfMeasure(string $distanceUnitOfMeasure): self
     {
-        $this->initialized['distanceUnitOfMeasure'] = true;
         $this->distanceUnitOfMeasure = $distanceUnitOfMeasure;
         return $this;
     }
     /**
      * Maximum Number of locations. Valied values:
      * - 1 to 100
-     * 
+     *
      * Default: 100
      *
      * @return string
@@ -99,18 +100,17 @@ class OriginAddressOriginSearchCriteria extends \ArrayObject
         return $this->maximumLocation;
     }
     /**
-    * Maximum Number of locations. Valied values:
-    - 1 to 100
-    
-    Default: 100
-    *
-    * @param string $maximumLocation
-    *
-    * @return self
-    */
+     * Maximum Number of locations. Valied values:
+     * - 1 to 100
+     *
+     * Default: 100
+     *
+     * @param string $maximumLocation
+     *
+     * @return self
+     */
     public function setMaximumLocation(string $maximumLocation): self
     {
-        $this->initialized['maximumLocation'] = true;
         $this->maximumLocation = $maximumLocation;
         return $this;
     }

@@ -2,40 +2,43 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class DeliveryDeliveryLocation extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class DeliveryDeliveryLocation implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Information that specifies a physical location where package is delivered.
      *
      * @var DeliveryLocationAddressArtifactFormat
      */
-    protected $addressArtifactFormat;
+    public DeliveryLocationAddressArtifactFormat $addressArtifactFormat;
     /**
      * Location Code for delivered package.
      *
      * @var string
      */
-    protected $code;
+    public string $code;
     /**
      * Description of the location where package is delivered.
      *
      * @var string
      */
-    protected $description;
+    public string $description;
     /**
      * The person who signed for the package.
      *
      * @var string
      */
-    protected $signedForByName;
+    public string $signedForByName;
+    public function definedProperties(): array
+    {
+        return ['addressArtifactFormat' => 'AddressArtifactFormat', 'code' => 'Code', 'description' => 'Description', 'signedForByName' => 'SignedForByName'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Information that specifies a physical location where package is delivered.
      *
@@ -54,7 +57,6 @@ class DeliveryDeliveryLocation extends \ArrayObject
      */
     public function setAddressArtifactFormat(DeliveryLocationAddressArtifactFormat $addressArtifactFormat): self
     {
-        $this->initialized['addressArtifactFormat'] = true;
         $this->addressArtifactFormat = $addressArtifactFormat;
         return $this;
     }
@@ -76,7 +78,6 @@ class DeliveryDeliveryLocation extends \ArrayObject
      */
     public function setCode(string $code): self
     {
-        $this->initialized['code'] = true;
         $this->code = $code;
         return $this;
     }
@@ -98,7 +99,6 @@ class DeliveryDeliveryLocation extends \ArrayObject
      */
     public function setDescription(string $description): self
     {
-        $this->initialized['description'] = true;
         $this->description = $description;
         return $this;
     }
@@ -120,7 +120,6 @@ class DeliveryDeliveryLocation extends \ArrayObject
      */
     public function setSignedForByName(string $signedForByName): self
     {
-        $this->initialized['signedForByName'] = true;
         $this->signedForByName = $signedForByName;
         return $this;
     }

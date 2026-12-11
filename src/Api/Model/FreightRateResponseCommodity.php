@@ -2,40 +2,43 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class FreightRateResponseCommodity extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class FreightRateResponseCommodity implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Unique identifier for the commodity.
      *
      * @var string
      */
-    protected $commodityID;
+    public string $commodityID;
     /**
      * Description of the line item.
      *
      * @var string
      */
-    protected $description;
+    public string $description;
     /**
      * Commodity Weight Container.
      *
      * @var CommodityWeight
      */
-    protected $weight;
+    public CommodityWeight $weight;
     /**
      * Adjusted Weight Container.
      *
      * @var CommodityAdjustedWeight
      */
-    protected $adjustedWeight;
+    public CommodityAdjustedWeight $adjustedWeight;
+    public function definedProperties(): array
+    {
+        return ['commodityID' => 'CommodityID', 'description' => 'Description', 'weight' => 'Weight', 'adjustedWeight' => 'AdjustedWeight'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Unique identifier for the commodity.
      *
@@ -54,7 +57,6 @@ class FreightRateResponseCommodity extends \ArrayObject
      */
     public function setCommodityID(string $commodityID): self
     {
-        $this->initialized['commodityID'] = true;
         $this->commodityID = $commodityID;
         return $this;
     }
@@ -76,7 +78,6 @@ class FreightRateResponseCommodity extends \ArrayObject
      */
     public function setDescription(string $description): self
     {
-        $this->initialized['description'] = true;
         $this->description = $description;
         return $this;
     }
@@ -98,7 +99,6 @@ class FreightRateResponseCommodity extends \ArrayObject
      */
     public function setWeight(CommodityWeight $weight): self
     {
-        $this->initialized['weight'] = true;
         $this->weight = $weight;
         return $this;
     }
@@ -120,7 +120,6 @@ class FreightRateResponseCommodity extends \ArrayObject
      */
     public function setAdjustedWeight(CommodityAdjustedWeight $adjustedWeight): self
     {
-        $this->initialized['adjustedWeight'] = true;
         $this->adjustedWeight = $adjustedWeight;
         return $this;
     }

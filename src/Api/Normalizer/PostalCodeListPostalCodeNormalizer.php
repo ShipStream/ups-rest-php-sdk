@@ -27,22 +27,22 @@ class PostalCodeListPostalCodeNormalizer implements DenormalizerInterface, Norma
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\PostalCodeListPostalCode();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\PostalCodeListPostalCode();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('PrimaryPostalCode', $data)) {
-            $object->setPrimaryPostalCode($data['PrimaryPostalCode']);
+            $object->primaryPostalCode = $data['PrimaryPostalCode'];
             unset($data['PrimaryPostalCode']);
         }
         if (\array_key_exists('SecondaryPostalCode', $data)) {
-            $object->setSecondaryPostalCode($data['SecondaryPostalCode']);
+            $object->secondaryPostalCode = $data['SecondaryPostalCode'];
             unset($data['SecondaryPostalCode']);
         }
         foreach ($data as $key => $value) {
@@ -55,11 +55,11 @@ class PostalCodeListPostalCodeNormalizer implements DenormalizerInterface, Norma
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['PrimaryPostalCode'] = $data->getPrimaryPostalCode();
-        if ($data->isInitialized('secondaryPostalCode') && null !== $data->getSecondaryPostalCode()) {
-            $dataArray['SecondaryPostalCode'] = $data->getSecondaryPostalCode();
+        $dataArray['PrimaryPostalCode'] = $data->primaryPostalCode;
+        if (array_key_exists('secondaryPostalCode', get_object_vars($data)) && null !== ($data->secondaryPostalCode ?? null)) {
+            $dataArray['SecondaryPostalCode'] = $data->secondaryPostalCode;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

@@ -27,22 +27,22 @@ class DropLocationOperatingHoursNormalizer implements DenormalizerInterface, Nor
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\DropLocationOperatingHours();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
-        }
-        $object = new \ShipStream\Ups\Api\Model\DropLocationOperatingHours();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
         }
         if (\array_key_exists('StandardHours', $data)) {
             $values = [];
             foreach ($data['StandardHours'] as $value) {
                 $values[] = $this->denormalizer->denormalize($value, \ShipStream\Ups\Api\Model\OperatingHoursStandardHours::class, 'json', $context);
             }
-            $object->setStandardHours($values);
+            $object->standardHours = $values;
             unset($data['StandardHours']);
         }
         foreach ($data as $key => $value_1) {
@@ -55,14 +55,15 @@ class DropLocationOperatingHoursNormalizer implements DenormalizerInterface, Nor
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('standardHours') && null !== $data->getStandardHours()) {
+        if (array_key_exists('standardHours', get_object_vars($data)) && null !== ($data->standardHours ?? null)) {
             $values = [];
-            foreach ($data->getStandardHours() as $value) {
-                $values[] = $this->normalizer->normalize($value, 'json', $context);
+            foreach ($data->standardHours as $value) {
+                $normalized = $value === null ? null : $this->normalizer->normalize($value, 'json', $context);
+                $values[] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
             }
             $dataArray['StandardHours'] = $values;
         }
-        foreach ($data as $key => $value_1) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value_1;
             }

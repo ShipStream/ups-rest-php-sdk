@@ -2,32 +2,35 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class FreightShipmentInformationFreightDensityInfo extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class FreightShipmentInformationFreightDensityInfo implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * The presence of the AdjustedHeightIndicator indicates that allow the height reduction adjustment for density based rate request.
      *
      * @var string
      */
-    protected $adjustedHeightIndicator;
+    public string $adjustedHeightIndicator;
     /**
      * Container for the adjusted height.  Required if AdjustedHeightIndicator is present.
      *
      * @var FreightDensityInfoAdjustedHeight
      */
-    protected $adjustedHeight;
+    public FreightDensityInfoAdjustedHeight $adjustedHeight;
     /**
      * @var list<FreightDensityInfoHandlingUnits>
      */
-    protected $handlingUnits;
+    public array $handlingUnits;
+    public function definedProperties(): array
+    {
+        return ['adjustedHeightIndicator' => 'AdjustedHeightIndicator', 'adjustedHeight' => 'AdjustedHeight', 'handlingUnits' => 'HandlingUnits'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * The presence of the AdjustedHeightIndicator indicates that allow the height reduction adjustment for density based rate request.
      *
@@ -46,7 +49,6 @@ class FreightShipmentInformationFreightDensityInfo extends \ArrayObject
      */
     public function setAdjustedHeightIndicator(string $adjustedHeightIndicator): self
     {
-        $this->initialized['adjustedHeightIndicator'] = true;
         $this->adjustedHeightIndicator = $adjustedHeightIndicator;
         return $this;
     }
@@ -68,7 +70,6 @@ class FreightShipmentInformationFreightDensityInfo extends \ArrayObject
      */
     public function setAdjustedHeight(FreightDensityInfoAdjustedHeight $adjustedHeight): self
     {
-        $this->initialized['adjustedHeight'] = true;
         $this->adjustedHeight = $adjustedHeight;
         return $this;
     }
@@ -86,7 +87,6 @@ class FreightShipmentInformationFreightDensityInfo extends \ArrayObject
      */
     public function setHandlingUnits(array $handlingUnits): self
     {
-        $this->initialized['handlingUnits'] = true;
         $this->handlingUnits = $handlingUnits;
         return $this;
     }

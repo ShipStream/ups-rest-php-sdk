@@ -27,26 +27,26 @@ class LabelResultsReceiptNormalizer implements DenormalizerInterface, Normalizer
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\LabelResultsReceipt();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\LabelResultsReceipt();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('HTMLImage', $data)) {
-            $object->setHTMLImage($data['HTMLImage']);
+            $object->hTMLImage = $data['HTMLImage'];
             unset($data['HTMLImage']);
         }
         if (\array_key_exists('Image', $data)) {
-            $object->setImage($this->denormalizer->denormalize($data['Image'], \ShipStream\Ups\Api\Model\ReceiptImage::class, 'json', $context));
+            $object->image = $this->denormalizer->denormalize($data['Image'], \ShipStream\Ups\Api\Model\ReceiptImage::class, 'json', $context);
             unset($data['Image']);
         }
         if (\array_key_exists('URL', $data)) {
-            $object->setURL($data['URL']);
+            $object->uRL = $data['URL'];
             unset($data['URL']);
         }
         foreach ($data as $key => $value) {
@@ -59,16 +59,17 @@ class LabelResultsReceiptNormalizer implements DenormalizerInterface, Normalizer
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('hTMLImage') && null !== $data->getHTMLImage()) {
-            $dataArray['HTMLImage'] = $data->getHTMLImage();
+        if (array_key_exists('hTMLImage', get_object_vars($data)) && null !== ($data->hTMLImage ?? null)) {
+            $dataArray['HTMLImage'] = $data->hTMLImage;
         }
-        if ($data->isInitialized('image') && null !== $data->getImage()) {
-            $dataArray['Image'] = $this->normalizer->normalize($data->getImage(), 'json', $context);
+        if (array_key_exists('image', get_object_vars($data)) && null !== ($data->image ?? null)) {
+            $normalized = $this->normalizer->normalize($data->image, 'json', $context);
+            $dataArray['Image'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
         }
-        if ($data->isInitialized('uRL') && null !== $data->getURL()) {
-            $dataArray['URL'] = $data->getURL();
+        if (array_key_exists('uRL', get_object_vars($data)) && null !== ($data->uRL ?? null)) {
+            $dataArray['URL'] = $data->uRL;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

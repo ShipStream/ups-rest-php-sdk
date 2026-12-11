@@ -2,16 +2,11 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class ShipmentTotalWeightUnitOfMeasurement extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class ShipmentTotalWeightUnitOfMeasurement implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Code representing the unit of measure associated with the package weight.
      * 
@@ -22,20 +17,27 @@ class ShipmentTotalWeightUnitOfMeasurement extends \ArrayObject
      *
      * @var string
      */
-    protected $code;
+    public string $code;
     /**
      * Text description of the code representing the unit of measure associated with the shipment weight.
      *
      * @var string
      */
-    protected $description;
+    public string $description;
+    public function definedProperties(): array
+    {
+        return ['code' => 'Code', 'description' => 'Description'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Code representing the unit of measure associated with the package weight.
-     * 
+     *
      * Valid values:
      * - LBS = Pounds
      * - KGS = Kilograms.
-     * 
      *
      * @return string
      */
@@ -44,20 +46,18 @@ class ShipmentTotalWeightUnitOfMeasurement extends \ArrayObject
         return $this->code;
     }
     /**
-    * Code representing the unit of measure associated with the package weight.
-    
-    Valid values:
-    - LBS = Pounds
-    - KGS = Kilograms.
-    
-    *
-    * @param string $code
-    *
-    * @return self
-    */
+     * Code representing the unit of measure associated with the package weight.
+     *
+     * Valid values:
+     * - LBS = Pounds
+     * - KGS = Kilograms.
+     *
+     * @param string $code
+     *
+     * @return self
+     */
     public function setCode(string $code): self
     {
-        $this->initialized['code'] = true;
         $this->code = $code;
         return $this;
     }
@@ -79,7 +79,6 @@ class ShipmentTotalWeightUnitOfMeasurement extends \ArrayObject
      */
     public function setDescription(string $description): self
     {
-        $this->initialized['description'] = true;
         $this->description = $description;
         return $this;
     }

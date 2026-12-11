@@ -27,18 +27,18 @@ class FREIGHTPICKUPResponseWrapperNormalizer implements DenormalizerInterface, N
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\FREIGHTPICKUPResponseWrapper();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\FREIGHTPICKUPResponseWrapper();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('FreightPickupResponse', $data)) {
-            $object->setFreightPickupResponse($this->denormalizer->denormalize($data['FreightPickupResponse'], \ShipStream\Ups\Api\Model\FreightPickupResponse::class, 'json', $context));
+            $object->freightPickupResponse = $this->denormalizer->denormalize($data['FreightPickupResponse'], \ShipStream\Ups\Api\Model\FreightPickupResponse::class, 'json', $context);
             unset($data['FreightPickupResponse']);
         }
         foreach ($data as $key => $value) {
@@ -51,8 +51,9 @@ class FREIGHTPICKUPResponseWrapperNormalizer implements DenormalizerInterface, N
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['FreightPickupResponse'] = $this->normalizer->normalize($data->getFreightPickupResponse(), 'json', $context);
-        foreach ($data as $key => $value) {
+        $normalized = $data->freightPickupResponse === null ? null : $this->normalizer->normalize($data->freightPickupResponse, 'json', $context);
+        $dataArray['FreightPickupResponse'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

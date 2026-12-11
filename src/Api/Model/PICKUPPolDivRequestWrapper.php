@@ -2,22 +2,25 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class PICKUPPolDivRequestWrapper extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class PICKUPPolDivRequestWrapper implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * This request is for client to get a list of valid Political Division 1s/State field for a specific country or territory
      *
      * @var PickupGetPoliticalDivision1ListRequest
      */
-    protected $pickupGetPoliticalDivision1ListRequest;
+    public PickupGetPoliticalDivision1ListRequest $pickupGetPoliticalDivision1ListRequest;
+    public function definedProperties(): array
+    {
+        return ['pickupGetPoliticalDivision1ListRequest' => 'PickupGetPoliticalDivision1ListRequest'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * This request is for client to get a list of valid Political Division 1s/State field for a specific country or territory
      *
@@ -36,7 +39,6 @@ class PICKUPPolDivRequestWrapper extends \ArrayObject
      */
     public function setPickupGetPoliticalDivision1ListRequest(PickupGetPoliticalDivision1ListRequest $pickupGetPoliticalDivision1ListRequest): self
     {
-        $this->initialized['pickupGetPoliticalDivision1ListRequest'] = true;
         $this->pickupGetPoliticalDivision1ListRequest = $pickupGetPoliticalDivision1ListRequest;
         return $this;
     }

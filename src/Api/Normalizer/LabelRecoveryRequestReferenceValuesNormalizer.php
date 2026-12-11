@@ -27,22 +27,22 @@ class LabelRecoveryRequestReferenceValuesNormalizer implements DenormalizerInter
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\LabelRecoveryRequestReferenceValues();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\LabelRecoveryRequestReferenceValues();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('ReferenceNumber', $data)) {
-            $object->setReferenceNumber($this->denormalizer->denormalize($data['ReferenceNumber'], \ShipStream\Ups\Api\Model\ReferenceValuesReferenceNumber::class, 'json', $context));
+            $object->referenceNumber = $this->denormalizer->denormalize($data['ReferenceNumber'], \ShipStream\Ups\Api\Model\ReferenceValuesReferenceNumber::class, 'json', $context);
             unset($data['ReferenceNumber']);
         }
         if (\array_key_exists('ShipperNumber', $data)) {
-            $object->setShipperNumber($data['ShipperNumber']);
+            $object->shipperNumber = $data['ShipperNumber'];
             unset($data['ShipperNumber']);
         }
         foreach ($data as $key => $value) {
@@ -55,9 +55,10 @@ class LabelRecoveryRequestReferenceValuesNormalizer implements DenormalizerInter
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['ReferenceNumber'] = $this->normalizer->normalize($data->getReferenceNumber(), 'json', $context);
-        $dataArray['ShipperNumber'] = $data->getShipperNumber();
-        foreach ($data as $key => $value) {
+        $normalized = $data->referenceNumber === null ? null : $this->normalizer->normalize($data->referenceNumber, 'json', $context);
+        $dataArray['ReferenceNumber'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
+        $dataArray['ShipperNumber'] = $data->shipperNumber;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

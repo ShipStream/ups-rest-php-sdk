@@ -2,16 +2,11 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class SubscriptionFileDelivery extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class SubscriptionFileDelivery implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Package-level reference number.
      * 
@@ -20,7 +15,7 @@ class SubscriptionFileDelivery extends \ArrayObject
      *
      * @var list<DeliveryPackageReferenceNumber>
      */
-    protected $packageReferenceNumber;
+    public array $packageReferenceNumber;
     /**
      * Container tag for shipment reference number.
      * 
@@ -29,78 +24,85 @@ class SubscriptionFileDelivery extends \ArrayObject
      *
      * @var list<DeliveryShipmentReferenceNumber>
      */
-    protected $shipmentReferenceNumber;
+    public array $shipmentReferenceNumber;
     /**
      * Shipper's six digit alphanumeric account number.
      *
      * @var string
      */
-    protected $shipperNumber;
+    public string $shipperNumber;
     /**
      * Package's 1Z tracking number.
      *
      * @var string
      */
-    protected $trackingNumber;
+    public string $trackingNumber;
     /**
      * Date that the package is delivered. Date format is YYYYMMDD.
      *
      * @var string
      */
-    protected $date;
+    public string $date;
     /**
      * Time that the package is delivered. Time format is HHMMSS
      *
      * @var string
      */
-    protected $time;
+    public string $time;
     /**
      * Information about driver release note / signature.
      *
      * @var string
      */
-    protected $driverRelease;
+    public string $driverRelease;
     /**
      * Geographic location where an activity occurred during a movement of a package or shipment. (ActivityLocation in Delivery is identical to the one in Manifest. But all elements in Delivery/ActivityLocation/AddressArtifactFormat are populated in this release. Refer to Manifest for remaining unpopulated elements.)
      *
      * @var DeliveryActivityLocation
      */
-    protected $activityLocation;
+    public DeliveryActivityLocation $activityLocation;
     /**
      * Information about the location where package is delivered.
      *
      * @var DeliveryDeliveryLocation
      */
-    protected $deliveryLocation;
+    public DeliveryDeliveryLocation $deliveryLocation;
     /**
      * Container for cash on delivery (COD) information.
      *
      * @var DeliveryCOD
      */
-    protected $cOD;
+    public DeliveryCOD $cOD;
     /**
      * The information provided within this container identifies the shipper number and billing option the user specified to view during the subscription process.
      *
      * @var DeliveryBillToAccount
      */
-    protected $billToAccount;
+    public DeliveryBillToAccount $billToAccount;
     /**
      * Last pickup by Date from the UPS Access Point Location.
      *
      * @var string
      */
-    protected $lastPickupDate;
+    public string $lastPickupDate;
     /**
      * UPS Access Point Location ID.
      *
      * @var string
      */
-    protected $accessPointLocationID;
+    public string $accessPointLocationID;
+    public function definedProperties(): array
+    {
+        return ['packageReferenceNumber' => 'PackageReferenceNumber', 'shipmentReferenceNumber' => 'ShipmentReferenceNumber', 'shipperNumber' => 'ShipperNumber', 'trackingNumber' => 'TrackingNumber', 'date' => 'Date', 'time' => 'Time', 'driverRelease' => 'DriverRelease', 'activityLocation' => 'ActivityLocation', 'deliveryLocation' => 'DeliveryLocation', 'cOD' => 'COD', 'billToAccount' => 'BillToAccount', 'lastPickupDate' => 'LastPickupDate', 'accessPointLocationID' => 'AccessPointLocationID'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Package-level reference number.
-     * 
+     *
      * **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
-     * 
      *
      * @return list<DeliveryPackageReferenceNumber>
      */
@@ -110,7 +112,8 @@ class SubscriptionFileDelivery extends \ArrayObject
     }
     /**
      * Package-level reference number.
-     **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
+     *
+     * **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
      *
      * @param list<DeliveryPackageReferenceNumber> $packageReferenceNumber
      *
@@ -118,15 +121,13 @@ class SubscriptionFileDelivery extends \ArrayObject
      */
     public function setPackageReferenceNumber(array $packageReferenceNumber): self
     {
-        $this->initialized['packageReferenceNumber'] = true;
         $this->packageReferenceNumber = $packageReferenceNumber;
         return $this;
     }
     /**
      * Container tag for shipment reference number.
-     * 
+     *
      * **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
-     * 
      *
      * @return list<DeliveryShipmentReferenceNumber>
      */
@@ -136,7 +137,8 @@ class SubscriptionFileDelivery extends \ArrayObject
     }
     /**
      * Container tag for shipment reference number.
-     **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
+     *
+     * **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
      *
      * @param list<DeliveryShipmentReferenceNumber> $shipmentReferenceNumber
      *
@@ -144,7 +146,6 @@ class SubscriptionFileDelivery extends \ArrayObject
      */
     public function setShipmentReferenceNumber(array $shipmentReferenceNumber): self
     {
-        $this->initialized['shipmentReferenceNumber'] = true;
         $this->shipmentReferenceNumber = $shipmentReferenceNumber;
         return $this;
     }
@@ -166,7 +167,6 @@ class SubscriptionFileDelivery extends \ArrayObject
      */
     public function setShipperNumber(string $shipperNumber): self
     {
-        $this->initialized['shipperNumber'] = true;
         $this->shipperNumber = $shipperNumber;
         return $this;
     }
@@ -188,7 +188,6 @@ class SubscriptionFileDelivery extends \ArrayObject
      */
     public function setTrackingNumber(string $trackingNumber): self
     {
-        $this->initialized['trackingNumber'] = true;
         $this->trackingNumber = $trackingNumber;
         return $this;
     }
@@ -210,7 +209,6 @@ class SubscriptionFileDelivery extends \ArrayObject
      */
     public function setDate(string $date): self
     {
-        $this->initialized['date'] = true;
         $this->date = $date;
         return $this;
     }
@@ -232,7 +230,6 @@ class SubscriptionFileDelivery extends \ArrayObject
      */
     public function setTime(string $time): self
     {
-        $this->initialized['time'] = true;
         $this->time = $time;
         return $this;
     }
@@ -254,7 +251,6 @@ class SubscriptionFileDelivery extends \ArrayObject
      */
     public function setDriverRelease(string $driverRelease): self
     {
-        $this->initialized['driverRelease'] = true;
         $this->driverRelease = $driverRelease;
         return $this;
     }
@@ -276,7 +272,6 @@ class SubscriptionFileDelivery extends \ArrayObject
      */
     public function setActivityLocation(DeliveryActivityLocation $activityLocation): self
     {
-        $this->initialized['activityLocation'] = true;
         $this->activityLocation = $activityLocation;
         return $this;
     }
@@ -298,7 +293,6 @@ class SubscriptionFileDelivery extends \ArrayObject
      */
     public function setDeliveryLocation(DeliveryDeliveryLocation $deliveryLocation): self
     {
-        $this->initialized['deliveryLocation'] = true;
         $this->deliveryLocation = $deliveryLocation;
         return $this;
     }
@@ -320,7 +314,6 @@ class SubscriptionFileDelivery extends \ArrayObject
      */
     public function setCOD(DeliveryCOD $cOD): self
     {
-        $this->initialized['cOD'] = true;
         $this->cOD = $cOD;
         return $this;
     }
@@ -342,7 +335,6 @@ class SubscriptionFileDelivery extends \ArrayObject
      */
     public function setBillToAccount(DeliveryBillToAccount $billToAccount): self
     {
-        $this->initialized['billToAccount'] = true;
         $this->billToAccount = $billToAccount;
         return $this;
     }
@@ -364,7 +356,6 @@ class SubscriptionFileDelivery extends \ArrayObject
      */
     public function setLastPickupDate(string $lastPickupDate): self
     {
-        $this->initialized['lastPickupDate'] = true;
         $this->lastPickupDate = $lastPickupDate;
         return $this;
     }
@@ -386,7 +377,6 @@ class SubscriptionFileDelivery extends \ArrayObject
      */
     public function setAccessPointLocationID(string $accessPointLocationID): self
     {
-        $this->initialized['accessPointLocationID'] = true;
         $this->accessPointLocationID = $accessPointLocationID;
         return $this;
     }

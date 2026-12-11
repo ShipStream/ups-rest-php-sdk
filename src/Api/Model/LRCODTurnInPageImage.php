@@ -2,28 +2,31 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class LRCODTurnInPageImage extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class LRCODTurnInPageImage implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Container for the format of image.
      *
      * @var LRCODTurnInPageImageImageFormat
      */
-    protected $imageFormat;
+    public LRCODTurnInPageImageImageFormat $imageFormat;
     /**
      * Base64 Encoded COD Turnin Page image.
      *
      * @var string
      */
-    protected $graphicImage;
+    public string $graphicImage;
+    public function definedProperties(): array
+    {
+        return ['imageFormat' => 'ImageFormat', 'graphicImage' => 'GraphicImage'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Container for the format of image.
      *
@@ -42,7 +45,6 @@ class LRCODTurnInPageImage extends \ArrayObject
      */
     public function setImageFormat(LRCODTurnInPageImageImageFormat $imageFormat): self
     {
-        $this->initialized['imageFormat'] = true;
         $this->imageFormat = $imageFormat;
         return $this;
     }
@@ -64,7 +66,6 @@ class LRCODTurnInPageImage extends \ArrayObject
      */
     public function setGraphicImage(string $graphicImage): self
     {
-        $this->initialized['graphicImage'] = true;
         $this->graphicImage = $graphicImage;
         return $this;
     }

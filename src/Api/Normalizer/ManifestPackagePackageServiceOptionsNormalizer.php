@@ -27,38 +27,38 @@ class ManifestPackagePackageServiceOptionsNormalizer implements DenormalizerInte
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\ManifestPackagePackageServiceOptions();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\ManifestPackagePackageServiceOptions();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('COD', $data)) {
-            $object->setCOD($this->denormalizer->denormalize($data['COD'], \ShipStream\Ups\Api\Model\ManifestPackageServiceOptionsCOD::class, 'json', $context));
+            $object->cOD = $this->denormalizer->denormalize($data['COD'], \ShipStream\Ups\Api\Model\ManifestPackageServiceOptionsCOD::class, 'json', $context);
             unset($data['COD']);
         }
         if (\array_key_exists('InsuredValue', $data)) {
-            $object->setInsuredValue($this->denormalizer->denormalize($data['InsuredValue'], \ShipStream\Ups\Api\Model\PackageServiceOptionsInsuredValue::class, 'json', $context));
+            $object->insuredValue = $this->denormalizer->denormalize($data['InsuredValue'], \ShipStream\Ups\Api\Model\PackageServiceOptionsInsuredValue::class, 'json', $context);
             unset($data['InsuredValue']);
         }
         if (\array_key_exists('EarliestDeliveryTime', $data)) {
-            $object->setEarliestDeliveryTime($data['EarliestDeliveryTime']);
+            $object->earliestDeliveryTime = $data['EarliestDeliveryTime'];
             unset($data['EarliestDeliveryTime']);
         }
         if (\array_key_exists('HazardousMaterialsCode', $data)) {
-            $object->setHazardousMaterialsCode($data['HazardousMaterialsCode']);
+            $object->hazardousMaterialsCode = $data['HazardousMaterialsCode'];
             unset($data['HazardousMaterialsCode']);
         }
         if (\array_key_exists('HoldForPickup', $data)) {
-            $object->setHoldForPickup($data['HoldForPickup']);
+            $object->holdForPickup = $data['HoldForPickup'];
             unset($data['HoldForPickup']);
         }
         if (\array_key_exists('AddShippingChargesToCODIndicator', $data)) {
-            $object->setAddShippingChargesToCODIndicator($data['AddShippingChargesToCODIndicator']);
+            $object->addShippingChargesToCODIndicator = $data['AddShippingChargesToCODIndicator'];
             unset($data['AddShippingChargesToCODIndicator']);
         }
         foreach ($data as $key => $value) {
@@ -71,23 +71,25 @@ class ManifestPackagePackageServiceOptionsNormalizer implements DenormalizerInte
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('cOD') && null !== $data->getCOD()) {
-            $dataArray['COD'] = $this->normalizer->normalize($data->getCOD(), 'json', $context);
+        if (array_key_exists('cOD', get_object_vars($data)) && null !== ($data->cOD ?? null)) {
+            $normalized = $this->normalizer->normalize($data->cOD, 'json', $context);
+            $dataArray['COD'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
         }
-        if ($data->isInitialized('insuredValue') && null !== $data->getInsuredValue()) {
-            $dataArray['InsuredValue'] = $this->normalizer->normalize($data->getInsuredValue(), 'json', $context);
+        if (array_key_exists('insuredValue', get_object_vars($data)) && null !== ($data->insuredValue ?? null)) {
+            $normalized_1 = $this->normalizer->normalize($data->insuredValue, 'json', $context);
+            $dataArray['InsuredValue'] = \is_iterable($normalized_1) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
-        if ($data->isInitialized('earliestDeliveryTime') && null !== $data->getEarliestDeliveryTime()) {
-            $dataArray['EarliestDeliveryTime'] = $data->getEarliestDeliveryTime();
+        if (array_key_exists('earliestDeliveryTime', get_object_vars($data)) && null !== ($data->earliestDeliveryTime ?? null)) {
+            $dataArray['EarliestDeliveryTime'] = $data->earliestDeliveryTime;
         }
-        if ($data->isInitialized('hazardousMaterialsCode') && null !== $data->getHazardousMaterialsCode()) {
-            $dataArray['HazardousMaterialsCode'] = $data->getHazardousMaterialsCode();
+        if (array_key_exists('hazardousMaterialsCode', get_object_vars($data)) && null !== ($data->hazardousMaterialsCode ?? null)) {
+            $dataArray['HazardousMaterialsCode'] = $data->hazardousMaterialsCode;
         }
-        $dataArray['HoldForPickup'] = $data->getHoldForPickup();
-        if ($data->isInitialized('addShippingChargesToCODIndicator') && null !== $data->getAddShippingChargesToCODIndicator()) {
-            $dataArray['AddShippingChargesToCODIndicator'] = $data->getAddShippingChargesToCODIndicator();
+        $dataArray['HoldForPickup'] = $data->holdForPickup;
+        if (array_key_exists('addShippingChargesToCODIndicator', get_object_vars($data)) && null !== ($data->addShippingChargesToCODIndicator ?? null)) {
+            $dataArray['AddShippingChargesToCODIndicator'] = $data->addShippingChargesToCODIndicator;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

@@ -2,22 +2,25 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class ShipmentServiceOptionsSortingAndSegregating extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class ShipmentServiceOptionsSortingAndSegregating implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Quantity of units to be sorted/segregated.
      *
      * @var string
      */
-    protected $quantity;
+    public string $quantity;
+    public function definedProperties(): array
+    {
+        return ['quantity' => 'Quantity'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Quantity of units to be sorted/segregated.
      *
@@ -36,7 +39,6 @@ class ShipmentServiceOptionsSortingAndSegregating extends \ArrayObject
      */
     public function setQuantity(string $quantity): self
     {
-        $this->initialized['quantity'] = true;
         $this->quantity = $quantity;
         return $this;
     }

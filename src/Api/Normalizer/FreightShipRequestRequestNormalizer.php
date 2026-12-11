@@ -27,26 +27,26 @@ class FreightShipRequestRequestNormalizer implements DenormalizerInterface, Norm
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\FreightShipRequestRequest();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\FreightShipRequestRequest();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('RequestOption', $data)) {
-            $object->setRequestOption($data['RequestOption']);
+            $object->requestOption = $data['RequestOption'];
             unset($data['RequestOption']);
         }
         if (\array_key_exists('SubVersion', $data)) {
-            $object->setSubVersion($data['SubVersion']);
+            $object->subVersion = $data['SubVersion'];
             unset($data['SubVersion']);
         }
         if (\array_key_exists('TransactionReference', $data)) {
-            $object->setTransactionReference($this->denormalizer->denormalize($data['TransactionReference'], \ShipStream\Ups\Api\Model\RequestTransactionReference::class, 'json', $context));
+            $object->transactionReference = $this->denormalizer->denormalize($data['TransactionReference'], \ShipStream\Ups\Api\Model\RequestTransactionReference::class, 'json', $context);
             unset($data['TransactionReference']);
         }
         foreach ($data as $key => $value) {
@@ -59,14 +59,15 @@ class FreightShipRequestRequestNormalizer implements DenormalizerInterface, Norm
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['RequestOption'] = $data->getRequestOption();
-        if ($data->isInitialized('subVersion') && null !== $data->getSubVersion()) {
-            $dataArray['SubVersion'] = $data->getSubVersion();
+        $dataArray['RequestOption'] = $data->requestOption;
+        if (array_key_exists('subVersion', get_object_vars($data)) && null !== ($data->subVersion ?? null)) {
+            $dataArray['SubVersion'] = $data->subVersion;
         }
-        if ($data->isInitialized('transactionReference') && null !== $data->getTransactionReference()) {
-            $dataArray['TransactionReference'] = $this->normalizer->normalize($data->getTransactionReference(), 'json', $context);
+        if (array_key_exists('transactionReference', get_object_vars($data)) && null !== ($data->transactionReference ?? null)) {
+            $normalized = $this->normalizer->normalize($data->transactionReference, 'json', $context);
+            $dataArray['TransactionReference'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

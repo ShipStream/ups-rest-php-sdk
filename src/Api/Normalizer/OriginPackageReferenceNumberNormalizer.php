@@ -27,30 +27,30 @@ class OriginPackageReferenceNumberNormalizer implements DenormalizerInterface, N
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\OriginPackageReferenceNumber();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\OriginPackageReferenceNumber();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('BarCodeIndicator', $data)) {
-            $object->setBarCodeIndicator($data['BarCodeIndicator']);
+            $object->barCodeIndicator = $data['BarCodeIndicator'];
             unset($data['BarCodeIndicator']);
         }
         if (\array_key_exists('Number', $data)) {
-            $object->setNumber($data['Number']);
+            $object->number = $data['Number'];
             unset($data['Number']);
         }
         if (\array_key_exists('Code', $data)) {
-            $object->setCode($data['Code']);
+            $object->code = $data['Code'];
             unset($data['Code']);
         }
         if (\array_key_exists('Value', $data)) {
-            $object->setValue($data['Value']);
+            $object->value = $data['Value'];
             unset($data['Value']);
         }
         foreach ($data as $key => $value) {
@@ -63,17 +63,17 @@ class OriginPackageReferenceNumberNormalizer implements DenormalizerInterface, N
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('barCodeIndicator') && null !== $data->getBarCodeIndicator()) {
-            $dataArray['BarCodeIndicator'] = $data->getBarCodeIndicator();
+        if (array_key_exists('barCodeIndicator', get_object_vars($data)) && null !== ($data->barCodeIndicator ?? null)) {
+            $dataArray['BarCodeIndicator'] = $data->barCodeIndicator;
         }
-        if ($data->isInitialized('number') && null !== $data->getNumber()) {
-            $dataArray['Number'] = $data->getNumber();
+        if (array_key_exists('number', get_object_vars($data)) && null !== ($data->number ?? null)) {
+            $dataArray['Number'] = $data->number;
         }
-        if ($data->isInitialized('code') && null !== $data->getCode()) {
-            $dataArray['Code'] = $data->getCode();
+        if (array_key_exists('code', get_object_vars($data)) && null !== ($data->code ?? null)) {
+            $dataArray['Code'] = $data->code;
         }
-        $dataArray['Value'] = $data->getValue();
-        foreach ($data as $key => $value) {
+        $dataArray['Value'] = $data->value;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

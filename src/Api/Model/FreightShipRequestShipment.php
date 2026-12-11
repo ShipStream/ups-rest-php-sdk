@@ -2,129 +2,132 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class FreightShipRequestShipment extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class FreightShipRequestShipment implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * ShipFrom Container.
      *
      * @var FreightShipShipmentShipFrom
      */
-    protected $shipFrom;
+    public FreightShipShipmentShipFrom $shipFrom;
     /**
      * Shipper�s six digit account number.
      * Size must be six alphanumeric characters. Must be associated with the User Id specified in the Access Request XML.
      *
      * @var string
      */
-    protected $shipperNumber;
+    public string $shipperNumber;
     /**
      * ShipTo Container.
      *
      * @var FreightShipShipmentShipTo
      */
-    protected $shipTo;
+    public FreightShipShipmentShipTo $shipTo;
     /**
      * Payment Information Container.
      *
      * @var FreightShipShipmentPaymentInformation
      */
-    protected $paymentInformation;
+    public FreightShipShipmentPaymentInformation $paymentInformation;
     /**
      * Service Container.
      *
      * @var ShipmentService
      */
-    protected $service;
+    public ShipmentService $service;
     /**
      * HandlingUnit Container.
      * Required for Ground Shipments.
      *
      * @var ShipmentHandlingUnitOne
      */
-    protected $handlingUnitOne;
+    public ShipmentHandlingUnitOne $handlingUnitOne;
     /**
      * HandlingUnit Container.
      *
      * @var ShipmentHandlingUnitTwo
      */
-    protected $handlingUnitTwo;
+    public ShipmentHandlingUnitTwo $handlingUnitTwo;
     /**
      * ExistingShipmentID Container.
      *
      * @var ShipmentExistingShipmentID
      */
-    protected $existingShipmentID;
+    public ShipmentExistingShipmentID $existingShipmentID;
     /**
      * General purpose instructions to the driver.
      * Example: Call 30 minutes before
      *
      * @var string
      */
-    protected $handlingInstructions;
+    public string $handlingInstructions;
     /**
      * Delivery Instructions.
      *
      * @var string
      */
-    protected $deliveryInstructions;
+    public string $deliveryInstructions;
     /**
      * Pickup Instructions.
      *
      * @var string
      */
-    protected $pickupInstructions;
+    public string $pickupInstructions;
     /**
      * @var list<ShipmentCommodity>
      */
-    protected $commodity;
+    public array $commodity;
     /**
      * @var list<ShipmentReference>
      */
-    protected $reference;
+    public array $reference;
     /**
      * ShipmentServiceOptions Container.
      *
      * @var FreightShipShipmentShipmentServiceOptions
      */
-    protected $shipmentServiceOptions;
+    public FreightShipShipmentShipmentServiceOptions $shipmentServiceOptions;
     /**
      * PickupRequest Container.
      *
      * @var ShipmentPickupRequest
      */
-    protected $pickupRequest;
+    public ShipmentPickupRequest $pickupRequest;
     /**
      * Documents Container.
      *
      * @var ShipmentDocuments
      */
-    protected $documents;
+    public ShipmentDocuments $documents;
     /**
      * Presence of the tag indicates Time in Transit information is requested and will be returned if available.
      *
      * @var string
      */
-    protected $timeInTransitIndicator;
+    public string $timeInTransitIndicator;
     /**
      * Handling Unit for Density based Rating.
      *
      * @var ShipmentHandlingUnits
      */
-    protected $handlingUnits;
+    public ShipmentHandlingUnits $handlingUnits;
     /**
      * The presence of the tag DensityEligibleIndicator indicates that the density based rate is requested.
      *
      * @var string
      */
-    protected $densityEligibleIndicator;
+    public string $densityEligibleIndicator;
+    public function definedProperties(): array
+    {
+        return ['shipFrom' => 'ShipFrom', 'shipperNumber' => 'ShipperNumber', 'shipTo' => 'ShipTo', 'paymentInformation' => 'PaymentInformation', 'service' => 'Service', 'handlingUnitOne' => 'HandlingUnitOne', 'handlingUnitTwo' => 'HandlingUnitTwo', 'existingShipmentID' => 'ExistingShipmentID', 'handlingInstructions' => 'HandlingInstructions', 'deliveryInstructions' => 'DeliveryInstructions', 'pickupInstructions' => 'PickupInstructions', 'commodity' => 'Commodity', 'reference' => 'Reference', 'shipmentServiceOptions' => 'ShipmentServiceOptions', 'pickupRequest' => 'PickupRequest', 'documents' => 'Documents', 'timeInTransitIndicator' => 'TimeInTransitIndicator', 'handlingUnits' => 'HandlingUnits', 'densityEligibleIndicator' => 'DensityEligibleIndicator'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * ShipFrom Container.
      *
@@ -143,7 +146,6 @@ class FreightShipRequestShipment extends \ArrayObject
      */
     public function setShipFrom(FreightShipShipmentShipFrom $shipFrom): self
     {
-        $this->initialized['shipFrom'] = true;
         $this->shipFrom = $shipFrom;
         return $this;
     }
@@ -158,16 +160,15 @@ class FreightShipRequestShipment extends \ArrayObject
         return $this->shipperNumber;
     }
     /**
-    * Shipper�s six digit account number.
-    Size must be six alphanumeric characters. Must be associated with the User Id specified in the Access Request XML.
-    *
-    * @param string $shipperNumber
-    *
-    * @return self
-    */
+     * Shipper�s six digit account number.
+     * Size must be six alphanumeric characters. Must be associated with the User Id specified in the Access Request XML.
+     *
+     * @param string $shipperNumber
+     *
+     * @return self
+     */
     public function setShipperNumber(string $shipperNumber): self
     {
-        $this->initialized['shipperNumber'] = true;
         $this->shipperNumber = $shipperNumber;
         return $this;
     }
@@ -189,7 +190,6 @@ class FreightShipRequestShipment extends \ArrayObject
      */
     public function setShipTo(FreightShipShipmentShipTo $shipTo): self
     {
-        $this->initialized['shipTo'] = true;
         $this->shipTo = $shipTo;
         return $this;
     }
@@ -211,7 +211,6 @@ class FreightShipRequestShipment extends \ArrayObject
      */
     public function setPaymentInformation(FreightShipShipmentPaymentInformation $paymentInformation): self
     {
-        $this->initialized['paymentInformation'] = true;
         $this->paymentInformation = $paymentInformation;
         return $this;
     }
@@ -233,7 +232,6 @@ class FreightShipRequestShipment extends \ArrayObject
      */
     public function setService(ShipmentService $service): self
     {
-        $this->initialized['service'] = true;
         $this->service = $service;
         return $this;
     }
@@ -248,16 +246,15 @@ class FreightShipRequestShipment extends \ArrayObject
         return $this->handlingUnitOne;
     }
     /**
-    * HandlingUnit Container.
-    Required for Ground Shipments.
-    *
-    * @param ShipmentHandlingUnitOne $handlingUnitOne
-    *
-    * @return self
-    */
+     * HandlingUnit Container.
+     * Required for Ground Shipments.
+     *
+     * @param ShipmentHandlingUnitOne $handlingUnitOne
+     *
+     * @return self
+     */
     public function setHandlingUnitOne(ShipmentHandlingUnitOne $handlingUnitOne): self
     {
-        $this->initialized['handlingUnitOne'] = true;
         $this->handlingUnitOne = $handlingUnitOne;
         return $this;
     }
@@ -279,7 +276,6 @@ class FreightShipRequestShipment extends \ArrayObject
      */
     public function setHandlingUnitTwo(ShipmentHandlingUnitTwo $handlingUnitTwo): self
     {
-        $this->initialized['handlingUnitTwo'] = true;
         $this->handlingUnitTwo = $handlingUnitTwo;
         return $this;
     }
@@ -301,7 +297,6 @@ class FreightShipRequestShipment extends \ArrayObject
      */
     public function setExistingShipmentID(ShipmentExistingShipmentID $existingShipmentID): self
     {
-        $this->initialized['existingShipmentID'] = true;
         $this->existingShipmentID = $existingShipmentID;
         return $this;
     }
@@ -316,16 +311,15 @@ class FreightShipRequestShipment extends \ArrayObject
         return $this->handlingInstructions;
     }
     /**
-    * General purpose instructions to the driver.  
-    Example: Call 30 minutes before
-    *
-    * @param string $handlingInstructions
-    *
-    * @return self
-    */
+     * General purpose instructions to the driver.
+     * Example: Call 30 minutes before
+     *
+     * @param string $handlingInstructions
+     *
+     * @return self
+     */
     public function setHandlingInstructions(string $handlingInstructions): self
     {
-        $this->initialized['handlingInstructions'] = true;
         $this->handlingInstructions = $handlingInstructions;
         return $this;
     }
@@ -347,7 +341,6 @@ class FreightShipRequestShipment extends \ArrayObject
      */
     public function setDeliveryInstructions(string $deliveryInstructions): self
     {
-        $this->initialized['deliveryInstructions'] = true;
         $this->deliveryInstructions = $deliveryInstructions;
         return $this;
     }
@@ -369,7 +362,6 @@ class FreightShipRequestShipment extends \ArrayObject
      */
     public function setPickupInstructions(string $pickupInstructions): self
     {
-        $this->initialized['pickupInstructions'] = true;
         $this->pickupInstructions = $pickupInstructions;
         return $this;
     }
@@ -387,7 +379,6 @@ class FreightShipRequestShipment extends \ArrayObject
      */
     public function setCommodity(array $commodity): self
     {
-        $this->initialized['commodity'] = true;
         $this->commodity = $commodity;
         return $this;
     }
@@ -405,7 +396,6 @@ class FreightShipRequestShipment extends \ArrayObject
      */
     public function setReference(array $reference): self
     {
-        $this->initialized['reference'] = true;
         $this->reference = $reference;
         return $this;
     }
@@ -427,7 +417,6 @@ class FreightShipRequestShipment extends \ArrayObject
      */
     public function setShipmentServiceOptions(FreightShipShipmentShipmentServiceOptions $shipmentServiceOptions): self
     {
-        $this->initialized['shipmentServiceOptions'] = true;
         $this->shipmentServiceOptions = $shipmentServiceOptions;
         return $this;
     }
@@ -449,7 +438,6 @@ class FreightShipRequestShipment extends \ArrayObject
      */
     public function setPickupRequest(ShipmentPickupRequest $pickupRequest): self
     {
-        $this->initialized['pickupRequest'] = true;
         $this->pickupRequest = $pickupRequest;
         return $this;
     }
@@ -471,7 +459,6 @@ class FreightShipRequestShipment extends \ArrayObject
      */
     public function setDocuments(ShipmentDocuments $documents): self
     {
-        $this->initialized['documents'] = true;
         $this->documents = $documents;
         return $this;
     }
@@ -493,7 +480,6 @@ class FreightShipRequestShipment extends \ArrayObject
      */
     public function setTimeInTransitIndicator(string $timeInTransitIndicator): self
     {
-        $this->initialized['timeInTransitIndicator'] = true;
         $this->timeInTransitIndicator = $timeInTransitIndicator;
         return $this;
     }
@@ -515,7 +501,6 @@ class FreightShipRequestShipment extends \ArrayObject
      */
     public function setHandlingUnits(ShipmentHandlingUnits $handlingUnits): self
     {
-        $this->initialized['handlingUnits'] = true;
         $this->handlingUnits = $handlingUnits;
         return $this;
     }
@@ -537,7 +522,6 @@ class FreightShipRequestShipment extends \ArrayObject
      */
     public function setDensityEligibleIndicator(string $densityEligibleIndicator): self
     {
-        $this->initialized['densityEligibleIndicator'] = true;
         $this->densityEligibleIndicator = $densityEligibleIndicator;
         return $this;
     }

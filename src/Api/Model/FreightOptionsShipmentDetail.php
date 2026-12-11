@@ -2,28 +2,31 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class FreightOptionsShipmentDetail extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class FreightOptionsShipmentDetail implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Indicates hazardous materials
      *
      * @var string
      */
-    protected $hazmatIndicator;
+    public string $hazmatIndicator;
     /**
      * Pallet Details.
      *
      * @var ShipmentDetailPalletInformation
      */
-    protected $palletInformation;
+    public ShipmentDetailPalletInformation $palletInformation;
+    public function definedProperties(): array
+    {
+        return ['hazmatIndicator' => 'HazmatIndicator', 'palletInformation' => 'PalletInformation'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Indicates hazardous materials
      *
@@ -42,7 +45,6 @@ class FreightOptionsShipmentDetail extends \ArrayObject
      */
     public function setHazmatIndicator(string $hazmatIndicator): self
     {
-        $this->initialized['hazmatIndicator'] = true;
         $this->hazmatIndicator = $hazmatIndicator;
         return $this;
     }
@@ -64,7 +66,6 @@ class FreightOptionsShipmentDetail extends \ArrayObject
      */
     public function setPalletInformation(ShipmentDetailPalletInformation $palletInformation): self
     {
-        $this->initialized['palletInformation'] = true;
         $this->palletInformation = $palletInformation;
         return $this;
     }

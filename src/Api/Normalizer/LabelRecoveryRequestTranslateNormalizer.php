@@ -27,26 +27,26 @@ class LabelRecoveryRequestTranslateNormalizer implements DenormalizerInterface, 
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\LabelRecoveryRequestTranslate();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\LabelRecoveryRequestTranslate();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('LanguageCode', $data)) {
-            $object->setLanguageCode($data['LanguageCode']);
+            $object->languageCode = $data['LanguageCode'];
             unset($data['LanguageCode']);
         }
         if (\array_key_exists('DialectCode', $data)) {
-            $object->setDialectCode($data['DialectCode']);
+            $object->dialectCode = $data['DialectCode'];
             unset($data['DialectCode']);
         }
         if (\array_key_exists('Code', $data)) {
-            $object->setCode($data['Code']);
+            $object->code = $data['Code'];
             unset($data['Code']);
         }
         foreach ($data as $key => $value) {
@@ -59,10 +59,10 @@ class LabelRecoveryRequestTranslateNormalizer implements DenormalizerInterface, 
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['LanguageCode'] = $data->getLanguageCode();
-        $dataArray['DialectCode'] = $data->getDialectCode();
-        $dataArray['Code'] = $data->getCode();
-        foreach ($data as $key => $value) {
+        $dataArray['LanguageCode'] = $data->languageCode;
+        $dataArray['DialectCode'] = $data->dialectCode;
+        $dataArray['Code'] = $data->code;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

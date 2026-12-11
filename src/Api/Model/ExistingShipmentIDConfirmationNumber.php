@@ -2,30 +2,33 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class ExistingShipmentIDConfirmationNumber extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class ExistingShipmentIDConfirmationNumber implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Container for the type of unique pickup confirmation number.
      * Required only for Shipment Updates.
      *
      * @var ConfirmationNumberType
      */
-    protected $type;
+    public ConfirmationNumberType $type;
     /**
      * The unique pickup confirmation number or BOLID value.
      * Required only for Shipment Updates.
      *
      * @var string
      */
-    protected $value;
+    public string $value;
+    public function definedProperties(): array
+    {
+        return ['type' => 'Type', 'value' => 'Value'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Container for the type of unique pickup confirmation number.
      * Required only for Shipment Updates.
@@ -37,16 +40,15 @@ class ExistingShipmentIDConfirmationNumber extends \ArrayObject
         return $this->type;
     }
     /**
-    * Container for the type of unique pickup confirmation number.
-    Required only for Shipment Updates.
-    *
-    * @param ConfirmationNumberType $type
-    *
-    * @return self
-    */
+     * Container for the type of unique pickup confirmation number.
+     * Required only for Shipment Updates.
+     *
+     * @param ConfirmationNumberType $type
+     *
+     * @return self
+     */
     public function setType(ConfirmationNumberType $type): self
     {
-        $this->initialized['type'] = true;
         $this->type = $type;
         return $this;
     }
@@ -61,16 +63,15 @@ class ExistingShipmentIDConfirmationNumber extends \ArrayObject
         return $this->value;
     }
     /**
-    * The unique pickup confirmation number or BOLID value.
-    Required only for Shipment Updates.
-    *
-    * @param string $value
-    *
-    * @return self
-    */
+     * The unique pickup confirmation number or BOLID value.
+     * Required only for Shipment Updates.
+     *
+     * @param string $value
+     *
+     * @return self
+     */
     public function setValue(string $value): self
     {
-        $this->initialized['value'] = true;
         $this->value = $value;
         return $this;
     }

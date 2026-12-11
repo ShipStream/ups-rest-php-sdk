@@ -27,42 +27,42 @@ class ActivityNormalizer implements DenormalizerInterface, NormalizerInterface, 
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\Activity();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\Activity();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('date', $data)) {
-            $object->setDate($data['date']);
+            $object->date = $data['date'];
             unset($data['date']);
         }
         if (\array_key_exists('gmtDate', $data)) {
-            $object->setGmtDate($data['gmtDate']);
+            $object->gmtDate = $data['gmtDate'];
             unset($data['gmtDate']);
         }
         if (\array_key_exists('gmtOffset', $data)) {
-            $object->setGmtOffset($data['gmtOffset']);
+            $object->gmtOffset = $data['gmtOffset'];
             unset($data['gmtOffset']);
         }
         if (\array_key_exists('gmtTime', $data)) {
-            $object->setGmtTime($data['gmtTime']);
+            $object->gmtTime = $data['gmtTime'];
             unset($data['gmtTime']);
         }
         if (\array_key_exists('location', $data)) {
-            $object->setLocation($this->denormalizer->denormalize($data['location'], \ShipStream\Ups\Api\Model\Location::class, 'json', $context));
+            $object->location = $this->denormalizer->denormalize($data['location'], \ShipStream\Ups\Api\Model\Location::class, 'json', $context);
             unset($data['location']);
         }
         if (\array_key_exists('status', $data)) {
-            $object->setStatus($this->denormalizer->denormalize($data['status'], \ShipStream\Ups\Api\Model\Status::class, 'json', $context));
+            $object->status = $this->denormalizer->denormalize($data['status'], \ShipStream\Ups\Api\Model\Status::class, 'json', $context);
             unset($data['status']);
         }
         if (\array_key_exists('time', $data)) {
-            $object->setTime($data['time']);
+            $object->time = $data['time'];
             unset($data['time']);
         }
         foreach ($data as $key => $value) {
@@ -75,28 +75,30 @@ class ActivityNormalizer implements DenormalizerInterface, NormalizerInterface, 
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('date') && null !== $data->getDate()) {
-            $dataArray['date'] = $data->getDate();
+        if (array_key_exists('date', get_object_vars($data)) && null !== ($data->date ?? null)) {
+            $dataArray['date'] = $data->date;
         }
-        if ($data->isInitialized('gmtDate') && null !== $data->getGmtDate()) {
-            $dataArray['gmtDate'] = $data->getGmtDate();
+        if (array_key_exists('gmtDate', get_object_vars($data)) && null !== ($data->gmtDate ?? null)) {
+            $dataArray['gmtDate'] = $data->gmtDate;
         }
-        if ($data->isInitialized('gmtOffset') && null !== $data->getGmtOffset()) {
-            $dataArray['gmtOffset'] = $data->getGmtOffset();
+        if (array_key_exists('gmtOffset', get_object_vars($data)) && null !== ($data->gmtOffset ?? null)) {
+            $dataArray['gmtOffset'] = $data->gmtOffset;
         }
-        if ($data->isInitialized('gmtTime') && null !== $data->getGmtTime()) {
-            $dataArray['gmtTime'] = $data->getGmtTime();
+        if (array_key_exists('gmtTime', get_object_vars($data)) && null !== ($data->gmtTime ?? null)) {
+            $dataArray['gmtTime'] = $data->gmtTime;
         }
-        if ($data->isInitialized('location') && null !== $data->getLocation()) {
-            $dataArray['location'] = $this->normalizer->normalize($data->getLocation(), 'json', $context);
+        if (array_key_exists('location', get_object_vars($data)) && null !== ($data->location ?? null)) {
+            $normalized = $this->normalizer->normalize($data->location, 'json', $context);
+            $dataArray['location'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
         }
-        if ($data->isInitialized('status') && null !== $data->getStatus()) {
-            $dataArray['status'] = $this->normalizer->normalize($data->getStatus(), 'json', $context);
+        if (array_key_exists('status', get_object_vars($data)) && null !== ($data->status ?? null)) {
+            $normalized_1 = $this->normalizer->normalize($data->status, 'json', $context);
+            $dataArray['status'] = \is_iterable($normalized_1) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
-        if ($data->isInitialized('time') && null !== $data->getTime()) {
-            $dataArray['time'] = $data->getTime();
+        if (array_key_exists('time', get_object_vars($data)) && null !== ($data->time ?? null)) {
+            $dataArray['time'] = $data->time;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

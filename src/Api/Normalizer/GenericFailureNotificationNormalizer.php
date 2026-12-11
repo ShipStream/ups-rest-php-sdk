@@ -27,22 +27,22 @@ class GenericFailureNotificationNormalizer implements DenormalizerInterface, Nor
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\GenericFailureNotification();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\GenericFailureNotification();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('FailedEmailAddress', $data)) {
-            $object->setFailedEmailAddress($data['FailedEmailAddress']);
+            $object->failedEmailAddress = $data['FailedEmailAddress'];
             unset($data['FailedEmailAddress']);
         }
         if (\array_key_exists('FailureNotificationCode', $data)) {
-            $object->setFailureNotificationCode($this->denormalizer->denormalize($data['FailureNotificationCode'], \ShipStream\Ups\Api\Model\FailureNotificationFailureNotificationCode::class, 'json', $context));
+            $object->failureNotificationCode = $this->denormalizer->denormalize($data['FailureNotificationCode'], \ShipStream\Ups\Api\Model\FailureNotificationFailureNotificationCode::class, 'json', $context);
             unset($data['FailureNotificationCode']);
         }
         foreach ($data as $key => $value) {
@@ -55,13 +55,14 @@ class GenericFailureNotificationNormalizer implements DenormalizerInterface, Nor
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('failedEmailAddress') && null !== $data->getFailedEmailAddress()) {
-            $dataArray['FailedEmailAddress'] = $data->getFailedEmailAddress();
+        if (array_key_exists('failedEmailAddress', get_object_vars($data)) && null !== ($data->failedEmailAddress ?? null)) {
+            $dataArray['FailedEmailAddress'] = $data->failedEmailAddress;
         }
-        if ($data->isInitialized('failureNotificationCode') && null !== $data->getFailureNotificationCode()) {
-            $dataArray['FailureNotificationCode'] = $this->normalizer->normalize($data->getFailureNotificationCode(), 'json', $context);
+        if (array_key_exists('failureNotificationCode', get_object_vars($data)) && null !== ($data->failureNotificationCode ?? null)) {
+            $normalized = $this->normalizer->normalize($data->failureNotificationCode, 'json', $context);
+            $dataArray['FailureNotificationCode'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

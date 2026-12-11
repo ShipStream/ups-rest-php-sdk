@@ -2,22 +2,25 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class ShipmentResultsCODTurnInPage extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class ShipmentResultsCODTurnInPage implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * The container of the image for COD Turn In Page.
      *
      * @var CODTurnInPageImage
      */
-    protected $image;
+    public CODTurnInPageImage $image;
+    public function definedProperties(): array
+    {
+        return ['image' => 'Image'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * The container of the image for COD Turn In Page.
      *
@@ -36,7 +39,6 @@ class ShipmentResultsCODTurnInPage extends \ArrayObject
      */
     public function setImage(CODTurnInPageImage $image): self
     {
-        $this->initialized['image'] = true;
         $this->image = $image;
         return $this;
     }

@@ -27,22 +27,22 @@ class LabelRecoveryResponseNormalizer implements DenormalizerInterface, Normaliz
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\LabelRecoveryResponse();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\LabelRecoveryResponse();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('Response', $data)) {
-            $object->setResponse($this->denormalizer->denormalize($data['Response'], \ShipStream\Ups\Api\Model\LabelRecoveryResponseResponse::class, 'json', $context));
+            $object->response = $this->denormalizer->denormalize($data['Response'], \ShipStream\Ups\Api\Model\LabelRecoveryResponseResponse::class, 'json', $context);
             unset($data['Response']);
         }
         if (\array_key_exists('ShipmentIdentificationNumber', $data)) {
-            $object->setShipmentIdentificationNumber($data['ShipmentIdentificationNumber']);
+            $object->shipmentIdentificationNumber = $data['ShipmentIdentificationNumber'];
             unset($data['ShipmentIdentificationNumber']);
         }
         if (\array_key_exists('LabelResults', $data)) {
@@ -50,19 +50,19 @@ class LabelRecoveryResponseNormalizer implements DenormalizerInterface, Normaliz
             foreach ($data['LabelResults'] as $value) {
                 $values[] = $this->denormalizer->denormalize($value, \ShipStream\Ups\Api\Model\LabelRecoveryResponseLabelResults::class, 'json', $context);
             }
-            $object->setLabelResults($values);
+            $object->labelResults = $values;
             unset($data['LabelResults']);
         }
         if (\array_key_exists('CODTurnInPage', $data)) {
-            $object->setCODTurnInPage($this->denormalizer->denormalize($data['CODTurnInPage'], \ShipStream\Ups\Api\Model\LabelRecoveryResponseCODTurnInPage::class, 'json', $context));
+            $object->cODTurnInPage = $this->denormalizer->denormalize($data['CODTurnInPage'], \ShipStream\Ups\Api\Model\LabelRecoveryResponseCODTurnInPage::class, 'json', $context);
             unset($data['CODTurnInPage']);
         }
         if (\array_key_exists('Form', $data)) {
-            $object->setForm($this->denormalizer->denormalize($data['Form'], \ShipStream\Ups\Api\Model\LabelRecoveryResponseForm::class, 'json', $context));
+            $object->form = $this->denormalizer->denormalize($data['Form'], \ShipStream\Ups\Api\Model\LabelRecoveryResponseForm::class, 'json', $context);
             unset($data['Form']);
         }
         if (\array_key_exists('HighValueReport', $data)) {
-            $object->setHighValueReport($this->denormalizer->denormalize($data['HighValueReport'], \ShipStream\Ups\Api\Model\LabelRecoveryResponseHighValueReport::class, 'json', $context));
+            $object->highValueReport = $this->denormalizer->denormalize($data['HighValueReport'], \ShipStream\Ups\Api\Model\LabelRecoveryResponseHighValueReport::class, 'json', $context);
             unset($data['HighValueReport']);
         }
         if (\array_key_exists('TrackingCandidate', $data)) {
@@ -70,7 +70,7 @@ class LabelRecoveryResponseNormalizer implements DenormalizerInterface, Normaliz
             foreach ($data['TrackingCandidate'] as $value_1) {
                 $values_1[] = $this->denormalizer->denormalize($value_1, \ShipStream\Ups\Api\Model\LabelRecoveryResponseTrackingCandidate::class, 'json', $context);
             }
-            $object->setTrackingCandidate($values_1);
+            $object->trackingCandidate = $values_1;
             unset($data['TrackingCandidate']);
         }
         foreach ($data as $key => $value_2) {
@@ -83,32 +83,41 @@ class LabelRecoveryResponseNormalizer implements DenormalizerInterface, Normaliz
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['Response'] = $this->normalizer->normalize($data->getResponse(), 'json', $context);
-        if ($data->isInitialized('shipmentIdentificationNumber') && null !== $data->getShipmentIdentificationNumber()) {
-            $dataArray['ShipmentIdentificationNumber'] = $data->getShipmentIdentificationNumber();
+        $normalized = $data->response === null ? null : $this->normalizer->normalize($data->response, 'json', $context);
+        $dataArray['Response'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
+        if (array_key_exists('shipmentIdentificationNumber', get_object_vars($data)) && null !== ($data->shipmentIdentificationNumber ?? null)) {
+            $dataArray['ShipmentIdentificationNumber'] = $data->shipmentIdentificationNumber;
         }
-        $values = [];
-        foreach ($data->getLabelResults() as $value) {
-            $values[] = $this->normalizer->normalize($value, 'json', $context);
+        $values = null;
+        if (null !== $data->labelResults) {
+            $values = [];
+            foreach ($data->labelResults as $value) {
+                $normalized_1 = $value === null ? null : $this->normalizer->normalize($value, 'json', $context);
+                $values[] = \is_iterable($normalized_1) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
+            }
         }
         $dataArray['LabelResults'] = $values;
-        if ($data->isInitialized('cODTurnInPage') && null !== $data->getCODTurnInPage()) {
-            $dataArray['CODTurnInPage'] = $this->normalizer->normalize($data->getCODTurnInPage(), 'json', $context);
+        if (array_key_exists('cODTurnInPage', get_object_vars($data)) && null !== ($data->cODTurnInPage ?? null)) {
+            $normalized_2 = $this->normalizer->normalize($data->cODTurnInPage, 'json', $context);
+            $dataArray['CODTurnInPage'] = \is_iterable($normalized_2) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_2) : $normalized_2;
         }
-        if ($data->isInitialized('form') && null !== $data->getForm()) {
-            $dataArray['Form'] = $this->normalizer->normalize($data->getForm(), 'json', $context);
+        if (array_key_exists('form', get_object_vars($data)) && null !== ($data->form ?? null)) {
+            $normalized_3 = $this->normalizer->normalize($data->form, 'json', $context);
+            $dataArray['Form'] = \is_iterable($normalized_3) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_3) : $normalized_3;
         }
-        if ($data->isInitialized('highValueReport') && null !== $data->getHighValueReport()) {
-            $dataArray['HighValueReport'] = $this->normalizer->normalize($data->getHighValueReport(), 'json', $context);
+        if (array_key_exists('highValueReport', get_object_vars($data)) && null !== ($data->highValueReport ?? null)) {
+            $normalized_4 = $this->normalizer->normalize($data->highValueReport, 'json', $context);
+            $dataArray['HighValueReport'] = \is_iterable($normalized_4) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_4) : $normalized_4;
         }
-        if ($data->isInitialized('trackingCandidate') && null !== $data->getTrackingCandidate()) {
+        if (array_key_exists('trackingCandidate', get_object_vars($data)) && null !== ($data->trackingCandidate ?? null)) {
             $values_1 = [];
-            foreach ($data->getTrackingCandidate() as $value_1) {
-                $values_1[] = $this->normalizer->normalize($value_1, 'json', $context);
+            foreach ($data->trackingCandidate as $value_1) {
+                $normalized_5 = $value_1 === null ? null : $this->normalizer->normalize($value_1, 'json', $context);
+                $values_1[] = \is_iterable($normalized_5) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_5) : $normalized_5;
             }
             $dataArray['TrackingCandidate'] = $values_1;
         }
-        foreach ($data as $key => $value_2) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_2) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value_2;
             }

@@ -2,40 +2,43 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class FreightShipmentServiceOptionsCOD extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class FreightShipmentServiceOptionsCOD implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * CODValue Container.
      *
      * @var CODCODValue
      */
-    protected $cODValue;
+    public CODCODValue $cODValue;
     /**
      * CODPaymentMethod Container.
      *
      * @var CODCODPaymentMethod
      */
-    protected $cODPaymentMethod;
+    public CODCODPaymentMethod $cODPaymentMethod;
     /**
      * CODBillingOption Container.
      *
      * @var CODCODBillingOption
      */
-    protected $cODBillingOption;
+    public CODCODBillingOption $cODBillingOption;
     /**
      * RemitTo Container.
      *
      * @var CODRemitTo
      */
-    protected $remitTo;
+    public CODRemitTo $remitTo;
+    public function definedProperties(): array
+    {
+        return ['cODValue' => 'CODValue', 'cODPaymentMethod' => 'CODPaymentMethod', 'cODBillingOption' => 'CODBillingOption', 'remitTo' => 'RemitTo'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * CODValue Container.
      *
@@ -54,7 +57,6 @@ class FreightShipmentServiceOptionsCOD extends \ArrayObject
      */
     public function setCODValue(CODCODValue $cODValue): self
     {
-        $this->initialized['cODValue'] = true;
         $this->cODValue = $cODValue;
         return $this;
     }
@@ -76,7 +78,6 @@ class FreightShipmentServiceOptionsCOD extends \ArrayObject
      */
     public function setCODPaymentMethod(CODCODPaymentMethod $cODPaymentMethod): self
     {
-        $this->initialized['cODPaymentMethod'] = true;
         $this->cODPaymentMethod = $cODPaymentMethod;
         return $this;
     }
@@ -98,7 +99,6 @@ class FreightShipmentServiceOptionsCOD extends \ArrayObject
      */
     public function setCODBillingOption(CODCODBillingOption $cODBillingOption): self
     {
-        $this->initialized['cODBillingOption'] = true;
         $this->cODBillingOption = $cODBillingOption;
         return $this;
     }
@@ -120,7 +120,6 @@ class FreightShipmentServiceOptionsCOD extends \ArrayObject
      */
     public function setRemitTo(CODRemitTo $remitTo): self
     {
-        $this->initialized['remitTo'] = true;
         $this->remitTo = $remitTo;
         return $this;
     }

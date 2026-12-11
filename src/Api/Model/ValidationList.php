@@ -2,36 +2,39 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class ValidationList extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class ValidationList implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * @var list<string>
      */
-    protected $invalidFieldList;
+    public array $invalidFieldList;
     /**
      * @var list<string>
      */
-    protected $invalidFieldListCodes;
+    public array $invalidFieldListCodes;
     /**
      * Returned as true when destination address has a candidate list
      *
      * @var bool
      */
-    protected $destinationAmbiguous;
+    public bool $destinationAmbiguous;
     /**
      * Returned as true when original address has a candidate list.
      *
      * @var bool
      */
-    protected $originAmbiguous;
+    public bool $originAmbiguous;
+    public function definedProperties(): array
+    {
+        return ['invalidFieldList' => 'invalidFieldList', 'invalidFieldListCodes' => 'invalidFieldListCodes', 'destinationAmbiguous' => 'destinationAmbiguous', 'originAmbiguous' => 'originAmbiguous'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * @return list<string>
      */
@@ -46,7 +49,6 @@ class ValidationList extends \ArrayObject
      */
     public function setInvalidFieldList(array $invalidFieldList): self
     {
-        $this->initialized['invalidFieldList'] = true;
         $this->invalidFieldList = $invalidFieldList;
         return $this;
     }
@@ -64,7 +66,6 @@ class ValidationList extends \ArrayObject
      */
     public function setInvalidFieldListCodes(array $invalidFieldListCodes): self
     {
-        $this->initialized['invalidFieldListCodes'] = true;
         $this->invalidFieldListCodes = $invalidFieldListCodes;
         return $this;
     }
@@ -86,7 +87,6 @@ class ValidationList extends \ArrayObject
      */
     public function setDestinationAmbiguous(bool $destinationAmbiguous): self
     {
-        $this->initialized['destinationAmbiguous'] = true;
         $this->destinationAmbiguous = $destinationAmbiguous;
         return $this;
     }
@@ -108,7 +108,6 @@ class ValidationList extends \ArrayObject
      */
     public function setOriginAmbiguous(bool $originAmbiguous): self
     {
-        $this->initialized['originAmbiguous'] = true;
         $this->originAmbiguous = $originAmbiguous;
         return $this;
     }

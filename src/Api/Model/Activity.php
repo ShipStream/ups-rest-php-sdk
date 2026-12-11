@@ -2,56 +2,59 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class Activity extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class Activity implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * The date of the activity. Format: YYYYMMDD
      *
      * @var string
      */
-    protected $date;
+    public string $date;
     /**
      * gmtDate
      *
      * @var string
      */
-    protected $gmtDate;
+    public string $gmtDate;
     /**
      * gmtOffset
      *
      * @var string
      */
-    protected $gmtOffset;
+    public string $gmtOffset;
     /**
      * gmtTime
      *
      * @var string
      */
-    protected $gmtTime;
+    public string $gmtTime;
     /**
      * @var Location
      */
-    protected $location;
+    public Location $location;
     /**
      * The container which has the current package status
      *
      * @var Status
      */
-    protected $status;
+    public Status $status;
     /**
      * The time of the activity. Format: HHMMSS (24 hr)
      *
      * @var string
      */
-    protected $time;
+    public string $time;
+    public function definedProperties(): array
+    {
+        return ['date' => 'date', 'gmtDate' => 'gmtDate', 'gmtOffset' => 'gmtOffset', 'gmtTime' => 'gmtTime', 'location' => 'location', 'status' => 'status', 'time' => 'time'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * The date of the activity. Format: YYYYMMDD
      *
@@ -70,7 +73,6 @@ class Activity extends \ArrayObject
      */
     public function setDate(string $date): self
     {
-        $this->initialized['date'] = true;
         $this->date = $date;
         return $this;
     }
@@ -92,7 +94,6 @@ class Activity extends \ArrayObject
      */
     public function setGmtDate(string $gmtDate): self
     {
-        $this->initialized['gmtDate'] = true;
         $this->gmtDate = $gmtDate;
         return $this;
     }
@@ -114,7 +115,6 @@ class Activity extends \ArrayObject
      */
     public function setGmtOffset(string $gmtOffset): self
     {
-        $this->initialized['gmtOffset'] = true;
         $this->gmtOffset = $gmtOffset;
         return $this;
     }
@@ -136,7 +136,6 @@ class Activity extends \ArrayObject
      */
     public function setGmtTime(string $gmtTime): self
     {
-        $this->initialized['gmtTime'] = true;
         $this->gmtTime = $gmtTime;
         return $this;
     }
@@ -154,7 +153,6 @@ class Activity extends \ArrayObject
      */
     public function setLocation(Location $location): self
     {
-        $this->initialized['location'] = true;
         $this->location = $location;
         return $this;
     }
@@ -176,7 +174,6 @@ class Activity extends \ArrayObject
      */
     public function setStatus(Status $status): self
     {
-        $this->initialized['status'] = true;
         $this->status = $status;
         return $this;
     }
@@ -198,7 +195,6 @@ class Activity extends \ArrayObject
      */
     public function setTime(string $time): self
     {
-        $this->initialized['time'] = true;
         $this->time = $time;
         return $this;
     }

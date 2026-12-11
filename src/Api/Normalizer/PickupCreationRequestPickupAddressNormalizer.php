@@ -27,22 +27,22 @@ class PickupCreationRequestPickupAddressNormalizer implements DenormalizerInterf
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\PickupCreationRequestPickupAddress();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\PickupCreationRequestPickupAddress();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('CompanyName', $data)) {
-            $object->setCompanyName($data['CompanyName']);
+            $object->companyName = $data['CompanyName'];
             unset($data['CompanyName']);
         }
         if (\array_key_exists('ContactName', $data)) {
-            $object->setContactName($data['ContactName']);
+            $object->contactName = $data['ContactName'];
             unset($data['ContactName']);
         }
         if (\array_key_exists('AddressLine', $data)) {
@@ -50,47 +50,47 @@ class PickupCreationRequestPickupAddressNormalizer implements DenormalizerInterf
             foreach ($data['AddressLine'] as $value) {
                 $values[] = $value;
             }
-            $object->setAddressLine($values);
+            $object->addressLine = $values;
             unset($data['AddressLine']);
         }
         if (\array_key_exists('Room', $data)) {
-            $object->setRoom($data['Room']);
+            $object->room = $data['Room'];
             unset($data['Room']);
         }
         if (\array_key_exists('Floor', $data)) {
-            $object->setFloor($data['Floor']);
+            $object->floor = $data['Floor'];
             unset($data['Floor']);
         }
         if (\array_key_exists('City', $data)) {
-            $object->setCity($data['City']);
+            $object->city = $data['City'];
             unset($data['City']);
         }
         if (\array_key_exists('StateProvince', $data)) {
-            $object->setStateProvince($data['StateProvince']);
+            $object->stateProvince = $data['StateProvince'];
             unset($data['StateProvince']);
         }
         if (\array_key_exists('Urbanization', $data)) {
-            $object->setUrbanization($data['Urbanization']);
+            $object->urbanization = $data['Urbanization'];
             unset($data['Urbanization']);
         }
         if (\array_key_exists('PostalCode', $data)) {
-            $object->setPostalCode($data['PostalCode']);
+            $object->postalCode = $data['PostalCode'];
             unset($data['PostalCode']);
         }
         if (\array_key_exists('CountryCode', $data)) {
-            $object->setCountryCode($data['CountryCode']);
+            $object->countryCode = $data['CountryCode'];
             unset($data['CountryCode']);
         }
         if (\array_key_exists('ResidentialIndicator', $data)) {
-            $object->setResidentialIndicator($data['ResidentialIndicator']);
+            $object->residentialIndicator = $data['ResidentialIndicator'];
             unset($data['ResidentialIndicator']);
         }
         if (\array_key_exists('PickupPoint', $data)) {
-            $object->setPickupPoint($data['PickupPoint']);
+            $object->pickupPoint = $data['PickupPoint'];
             unset($data['PickupPoint']);
         }
         if (\array_key_exists('Phone', $data)) {
-            $object->setPhone($this->denormalizer->denormalize($data['Phone'], \ShipStream\Ups\Api\Model\PickupAddressPhone::class, 'json', $context));
+            $object->phone = $this->denormalizer->denormalize($data['Phone'], \ShipStream\Ups\Api\Model\PickupAddressPhone::class, 'json', $context);
             unset($data['Phone']);
         }
         foreach ($data as $key => $value_1) {
@@ -103,36 +103,40 @@ class PickupCreationRequestPickupAddressNormalizer implements DenormalizerInterf
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['CompanyName'] = $data->getCompanyName();
-        $dataArray['ContactName'] = $data->getContactName();
-        $values = [];
-        foreach ($data->getAddressLine() as $value) {
-            $values[] = $value;
+        $dataArray['CompanyName'] = $data->companyName;
+        $dataArray['ContactName'] = $data->contactName;
+        $values = null;
+        if (null !== $data->addressLine) {
+            $values = [];
+            foreach ($data->addressLine as $value) {
+                $values[] = $value;
+            }
         }
         $dataArray['AddressLine'] = $values;
-        if ($data->isInitialized('room') && null !== $data->getRoom()) {
-            $dataArray['Room'] = $data->getRoom();
+        if (array_key_exists('room', get_object_vars($data)) && null !== ($data->room ?? null)) {
+            $dataArray['Room'] = $data->room;
         }
-        if ($data->isInitialized('floor') && null !== $data->getFloor()) {
-            $dataArray['Floor'] = $data->getFloor();
+        if (array_key_exists('floor', get_object_vars($data)) && null !== ($data->floor ?? null)) {
+            $dataArray['Floor'] = $data->floor;
         }
-        $dataArray['City'] = $data->getCity();
-        if ($data->isInitialized('stateProvince') && null !== $data->getStateProvince()) {
-            $dataArray['StateProvince'] = $data->getStateProvince();
+        $dataArray['City'] = $data->city;
+        if (array_key_exists('stateProvince', get_object_vars($data)) && null !== ($data->stateProvince ?? null)) {
+            $dataArray['StateProvince'] = $data->stateProvince;
         }
-        if ($data->isInitialized('urbanization') && null !== $data->getUrbanization()) {
-            $dataArray['Urbanization'] = $data->getUrbanization();
+        if (array_key_exists('urbanization', get_object_vars($data)) && null !== ($data->urbanization ?? null)) {
+            $dataArray['Urbanization'] = $data->urbanization;
         }
-        if ($data->isInitialized('postalCode') && null !== $data->getPostalCode()) {
-            $dataArray['PostalCode'] = $data->getPostalCode();
+        if (array_key_exists('postalCode', get_object_vars($data)) && null !== ($data->postalCode ?? null)) {
+            $dataArray['PostalCode'] = $data->postalCode;
         }
-        $dataArray['CountryCode'] = $data->getCountryCode();
-        $dataArray['ResidentialIndicator'] = $data->getResidentialIndicator();
-        if ($data->isInitialized('pickupPoint') && null !== $data->getPickupPoint()) {
-            $dataArray['PickupPoint'] = $data->getPickupPoint();
+        $dataArray['CountryCode'] = $data->countryCode;
+        $dataArray['ResidentialIndicator'] = $data->residentialIndicator;
+        if (array_key_exists('pickupPoint', get_object_vars($data)) && null !== ($data->pickupPoint ?? null)) {
+            $dataArray['PickupPoint'] = $data->pickupPoint;
         }
-        $dataArray['Phone'] = $this->normalizer->normalize($data->getPhone(), 'json', $context);
-        foreach ($data as $key => $value_1) {
+        $normalized = $data->phone === null ? null : $this->normalizer->normalize($data->phone, 'json', $context);
+        $dataArray['Phone'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
+        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value_1;
             }

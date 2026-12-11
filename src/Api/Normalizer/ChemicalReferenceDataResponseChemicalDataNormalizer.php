@@ -27,22 +27,22 @@ class ChemicalReferenceDataResponseChemicalDataNormalizer implements Denormalize
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\ChemicalReferenceDataResponseChemicalData();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\ChemicalReferenceDataResponseChemicalData();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('ChemicalDetail', $data)) {
-            $object->setChemicalDetail($this->denormalizer->denormalize($data['ChemicalDetail'], \ShipStream\Ups\Api\Model\ChemicalDataChemicalDetail::class, 'json', $context));
+            $object->chemicalDetail = $this->denormalizer->denormalize($data['ChemicalDetail'], \ShipStream\Ups\Api\Model\ChemicalDataChemicalDetail::class, 'json', $context);
             unset($data['ChemicalDetail']);
         }
         if (\array_key_exists('ProperShippingNameDetail', $data)) {
-            $object->setProperShippingNameDetail($this->denormalizer->denormalize($data['ProperShippingNameDetail'], \ShipStream\Ups\Api\Model\ChemicalDataProperShippingNameDetail::class, 'json', $context));
+            $object->properShippingNameDetail = $this->denormalizer->denormalize($data['ProperShippingNameDetail'], \ShipStream\Ups\Api\Model\ChemicalDataProperShippingNameDetail::class, 'json', $context);
             unset($data['ProperShippingNameDetail']);
         }
         if (\array_key_exists('PackageQuantityLimitDetail', $data)) {
@@ -50,7 +50,7 @@ class ChemicalReferenceDataResponseChemicalDataNormalizer implements Denormalize
             foreach ($data['PackageQuantityLimitDetail'] as $value) {
                 $values[] = $this->denormalizer->denormalize($value, \ShipStream\Ups\Api\Model\ChemicalDataPackageQuantityLimitDetail::class, 'json', $context);
             }
-            $object->setPackageQuantityLimitDetail($values);
+            $object->packageQuantityLimitDetail = $values;
             unset($data['PackageQuantityLimitDetail']);
         }
         foreach ($data as $key => $value_1) {
@@ -63,20 +63,23 @@ class ChemicalReferenceDataResponseChemicalDataNormalizer implements Denormalize
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('chemicalDetail') && null !== $data->getChemicalDetail()) {
-            $dataArray['ChemicalDetail'] = $this->normalizer->normalize($data->getChemicalDetail(), 'json', $context);
+        if (array_key_exists('chemicalDetail', get_object_vars($data)) && null !== ($data->chemicalDetail ?? null)) {
+            $normalized = $this->normalizer->normalize($data->chemicalDetail, 'json', $context);
+            $dataArray['ChemicalDetail'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
         }
-        if ($data->isInitialized('properShippingNameDetail') && null !== $data->getProperShippingNameDetail()) {
-            $dataArray['ProperShippingNameDetail'] = $this->normalizer->normalize($data->getProperShippingNameDetail(), 'json', $context);
+        if (array_key_exists('properShippingNameDetail', get_object_vars($data)) && null !== ($data->properShippingNameDetail ?? null)) {
+            $normalized_1 = $this->normalizer->normalize($data->properShippingNameDetail, 'json', $context);
+            $dataArray['ProperShippingNameDetail'] = \is_iterable($normalized_1) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
-        if ($data->isInitialized('packageQuantityLimitDetail') && null !== $data->getPackageQuantityLimitDetail()) {
+        if (array_key_exists('packageQuantityLimitDetail', get_object_vars($data)) && null !== ($data->packageQuantityLimitDetail ?? null)) {
             $values = [];
-            foreach ($data->getPackageQuantityLimitDetail() as $value) {
-                $values[] = $this->normalizer->normalize($value, 'json', $context);
+            foreach ($data->packageQuantityLimitDetail as $value) {
+                $normalized_2 = $value === null ? null : $this->normalizer->normalize($value, 'json', $context);
+                $values[] = \is_iterable($normalized_2) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_2) : $normalized_2;
             }
             $dataArray['PackageQuantityLimitDetail'] = $values;
         }
-        foreach ($data as $key => $value_1) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value_1;
             }

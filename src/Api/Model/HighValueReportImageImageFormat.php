@@ -2,16 +2,11 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class HighValueReportImageImageFormat extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class HighValueReportImageImageFormat implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Code representing the format in which the High Value Report is generated.
      * 
@@ -21,19 +16,26 @@ class HighValueReportImageImageFormat extends \ArrayObject
      *
      * @var string
      */
-    protected $code;
+    public string $code;
     /**
      * Description of the High Value Report image format code.
      *
      * @var string
      */
-    protected $description;
+    public string $description;
+    public function definedProperties(): array
+    {
+        return ['code' => 'Code', 'description' => 'Description'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Code representing the format in which the High Value Report is generated.
-     * 
+     *
      * Valid values:
      * - PDF = pdf.
-     * 
      *
      * @return string
      */
@@ -42,19 +44,17 @@ class HighValueReportImageImageFormat extends \ArrayObject
         return $this->code;
     }
     /**
-    * Code representing the format in which the High Value Report is generated.
-    
-    Valid values:
-    - PDF = pdf.
-    
-    *
-    * @param string $code
-    *
-    * @return self
-    */
+     * Code representing the format in which the High Value Report is generated.
+     *
+     * Valid values:
+     * - PDF = pdf.
+     *
+     * @param string $code
+     *
+     * @return self
+     */
     public function setCode(string $code): self
     {
-        $this->initialized['code'] = true;
         $this->code = $code;
         return $this;
     }
@@ -76,7 +76,6 @@ class HighValueReportImageImageFormat extends \ArrayObject
      */
     public function setDescription(string $description): self
     {
-        $this->initialized['description'] = true;
         $this->description = $description;
         return $this;
     }

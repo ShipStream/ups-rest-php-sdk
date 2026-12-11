@@ -2,66 +2,61 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class FreightPickupRequest extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class FreightPickupRequest implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Freight Pickup Request Container.
      *
      * @var FreightPickupRequestRequest
      */
-    protected $request;
+    public FreightPickupRequestRequest $request;
     /**
      * Confirmation number of pickup ground freight shipment to modify.� Only use if requesting a pickup modification.
      * If this element is populated, it must contain a valid confirmation number and all previously supplied populated elements in the original request must be present.
      *
      * @var string
      */
-    protected $pickupRequestConfirmationNumber;
+    public string $pickupRequestConfirmationNumber;
     /**
      * Destinations postal code.
      *
      * @var string
      */
-    protected $destinationPostalCode;
+    public string $destinationPostalCode;
     /**
      * Destinations country code.
      *
      * @var string
      */
-    protected $destinationCountryCode;
+    public string $destinationCountryCode;
     /**
      * Requester Container. Also referred to as caller.
      *
      * @var FreightPickupRequestRequester
      */
-    protected $requester;
+    public FreightPickupRequestRequester $requester;
     /**
      * ShipFrom Container.
      *
      * @var FreightPickupRequestShipFrom
      */
-    protected $shipFrom;
+    public FreightPickupRequestShipFrom $shipFrom;
     /**
      * ShipTo Container.  Must be populated if request is a Pickup Notifications for LTL request and BOLID does not exist in the request.
      *
      * @var FreightPickupRequestShipTo
      */
-    protected $shipTo;
+    public FreightPickupRequestShipTo $shipTo;
     /**
      * Date of the Pickup.
      * Format:YYYYMMDD
      *
      * @var string
      */
-    protected $pickupDate;
+    public string $pickupDate;
     /**
      * The earliest time a shipment is ready to be picked up.
      * The time is on a 24 hour clock.
@@ -71,7 +66,7 @@ class FreightPickupRequest extends \ArrayObject
      *
      * @var string
      */
-    protected $earliestTimeReady;
+    public string $earliestTimeReady;
     /**
      * The latest time a shipment can be picked up. Can be also referred as the Closing Time for a pickup time window.
      * The time is on a 24 hour clock.
@@ -81,61 +76,69 @@ class FreightPickupRequest extends \ArrayObject
      *
      * @var string
      */
-    protected $latestTimeReady;
+    public string $latestTimeReady;
     /**
      * ShipmentServiceOptions container.
      *
      * @var FreightPickupRequestShipmentServiceOptions
      */
-    protected $shipmentServiceOptions;
+    public FreightPickupRequestShipmentServiceOptions $shipmentServiceOptions;
     /**
      * @var list<FreightPickupRequestShipmentDetail>
      */
-    protected $shipmentDetail;
+    public array $shipmentDetail;
     /**
      * ExistingShipmentID Container.
      * Request will contain either ShipmentDetail or ExistingShipmentID container. Not both.
      *
      * @var FreightPickupRequestExistingShipmentID
      */
-    protected $existingShipmentID;
+    public FreightPickupRequestExistingShipmentID $existingShipmentID;
     /**
      * An identifier associated to the pickup request when the user elects to include Pickup Notifications for LTL.
      *
      * @var FreightPickupRequestPOM
      */
-    protected $pOM;
+    public FreightPickupRequestPOM $pOM;
     /**
      * Pickup Instructions.
      *
      * @var string
      */
-    protected $pickupInstructions;
+    public string $pickupInstructions;
     /**
      * The location of the freight.
      * Example: Loading Dock A
      *
      * @var string
      */
-    protected $additionalComments;
+    public string $additionalComments;
     /**
      * Handling Instructions text
      *
      * @var string
      */
-    protected $handlingInstructions;
+    public string $handlingInstructions;
     /**
      * Special Instructions text
      *
      * @var string
      */
-    protected $specialInstructions;
+    public string $specialInstructions;
     /**
      * Delivery Instructions text
      *
      * @var string
      */
-    protected $deliveryInstructions;
+    public string $deliveryInstructions;
+    public function definedProperties(): array
+    {
+        return ['request' => 'Request', 'pickupRequestConfirmationNumber' => 'PickupRequestConfirmationNumber', 'destinationPostalCode' => 'DestinationPostalCode', 'destinationCountryCode' => 'DestinationCountryCode', 'requester' => 'Requester', 'shipFrom' => 'ShipFrom', 'shipTo' => 'ShipTo', 'pickupDate' => 'PickupDate', 'earliestTimeReady' => 'EarliestTimeReady', 'latestTimeReady' => 'LatestTimeReady', 'shipmentServiceOptions' => 'ShipmentServiceOptions', 'shipmentDetail' => 'ShipmentDetail', 'existingShipmentID' => 'ExistingShipmentID', 'pOM' => 'POM', 'pickupInstructions' => 'PickupInstructions', 'additionalComments' => 'AdditionalComments', 'handlingInstructions' => 'HandlingInstructions', 'specialInstructions' => 'SpecialInstructions', 'deliveryInstructions' => 'DeliveryInstructions'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Freight Pickup Request Container.
      *
@@ -154,7 +157,6 @@ class FreightPickupRequest extends \ArrayObject
      */
     public function setRequest(FreightPickupRequestRequest $request): self
     {
-        $this->initialized['request'] = true;
         $this->request = $request;
         return $this;
     }
@@ -169,16 +171,15 @@ class FreightPickupRequest extends \ArrayObject
         return $this->pickupRequestConfirmationNumber;
     }
     /**
-    * Confirmation number of pickup ground freight shipment to modify.� Only use if requesting a pickup modification.
-    If this element is populated, it must contain a valid confirmation number and all previously supplied populated elements in the original request must be present.
-    *
-    * @param string $pickupRequestConfirmationNumber
-    *
-    * @return self
-    */
+     * Confirmation number of pickup ground freight shipment to modify.� Only use if requesting a pickup modification.
+     * If this element is populated, it must contain a valid confirmation number and all previously supplied populated elements in the original request must be present.
+     *
+     * @param string $pickupRequestConfirmationNumber
+     *
+     * @return self
+     */
     public function setPickupRequestConfirmationNumber(string $pickupRequestConfirmationNumber): self
     {
-        $this->initialized['pickupRequestConfirmationNumber'] = true;
         $this->pickupRequestConfirmationNumber = $pickupRequestConfirmationNumber;
         return $this;
     }
@@ -200,7 +201,6 @@ class FreightPickupRequest extends \ArrayObject
      */
     public function setDestinationPostalCode(string $destinationPostalCode): self
     {
-        $this->initialized['destinationPostalCode'] = true;
         $this->destinationPostalCode = $destinationPostalCode;
         return $this;
     }
@@ -222,7 +222,6 @@ class FreightPickupRequest extends \ArrayObject
      */
     public function setDestinationCountryCode(string $destinationCountryCode): self
     {
-        $this->initialized['destinationCountryCode'] = true;
         $this->destinationCountryCode = $destinationCountryCode;
         return $this;
     }
@@ -244,7 +243,6 @@ class FreightPickupRequest extends \ArrayObject
      */
     public function setRequester(FreightPickupRequestRequester $requester): self
     {
-        $this->initialized['requester'] = true;
         $this->requester = $requester;
         return $this;
     }
@@ -266,7 +264,6 @@ class FreightPickupRequest extends \ArrayObject
      */
     public function setShipFrom(FreightPickupRequestShipFrom $shipFrom): self
     {
-        $this->initialized['shipFrom'] = true;
         $this->shipFrom = $shipFrom;
         return $this;
     }
@@ -288,7 +285,6 @@ class FreightPickupRequest extends \ArrayObject
      */
     public function setShipTo(FreightPickupRequestShipTo $shipTo): self
     {
-        $this->initialized['shipTo'] = true;
         $this->shipTo = $shipTo;
         return $this;
     }
@@ -303,16 +299,15 @@ class FreightPickupRequest extends \ArrayObject
         return $this->pickupDate;
     }
     /**
-    * Date of the Pickup. 
-    Format:YYYYMMDD
-    *
-    * @param string $pickupDate
-    *
-    * @return self
-    */
+     * Date of the Pickup.
+     * Format:YYYYMMDD
+     *
+     * @param string $pickupDate
+     *
+     * @return self
+     */
     public function setPickupDate(string $pickupDate): self
     {
-        $this->initialized['pickupDate'] = true;
         $this->pickupDate = $pickupDate;
         return $this;
     }
@@ -330,19 +325,18 @@ class FreightPickupRequest extends \ArrayObject
         return $this->earliestTimeReady;
     }
     /**
-    * The earliest time a shipment is ready to be picked up.
-    The time is on a 24 hour clock. 
-    Format: HHMM
-    HH = Hour values 00 to 23
-    MM = Minute values 00 to 59
-    *
-    * @param string $earliestTimeReady
-    *
-    * @return self
-    */
+     * The earliest time a shipment is ready to be picked up.
+     * The time is on a 24 hour clock.
+     * Format: HHMM
+     * HH = Hour values 00 to 23
+     * MM = Minute values 00 to 59
+     *
+     * @param string $earliestTimeReady
+     *
+     * @return self
+     */
     public function setEarliestTimeReady(string $earliestTimeReady): self
     {
-        $this->initialized['earliestTimeReady'] = true;
         $this->earliestTimeReady = $earliestTimeReady;
         return $this;
     }
@@ -360,19 +354,18 @@ class FreightPickupRequest extends \ArrayObject
         return $this->latestTimeReady;
     }
     /**
-    * The latest time a shipment can be picked up. Can be also referred as the Closing Time for a pickup time window.
-    The time is on a 24 hour clock. 
-    Format: HHMM
-    HH = Hour values 00 to 23
-    MM = Minute values 00 to 59
-    *
-    * @param string $latestTimeReady
-    *
-    * @return self
-    */
+     * The latest time a shipment can be picked up. Can be also referred as the Closing Time for a pickup time window.
+     * The time is on a 24 hour clock.
+     * Format: HHMM
+     * HH = Hour values 00 to 23
+     * MM = Minute values 00 to 59
+     *
+     * @param string $latestTimeReady
+     *
+     * @return self
+     */
     public function setLatestTimeReady(string $latestTimeReady): self
     {
-        $this->initialized['latestTimeReady'] = true;
         $this->latestTimeReady = $latestTimeReady;
         return $this;
     }
@@ -394,7 +387,6 @@ class FreightPickupRequest extends \ArrayObject
      */
     public function setShipmentServiceOptions(FreightPickupRequestShipmentServiceOptions $shipmentServiceOptions): self
     {
-        $this->initialized['shipmentServiceOptions'] = true;
         $this->shipmentServiceOptions = $shipmentServiceOptions;
         return $this;
     }
@@ -412,7 +404,6 @@ class FreightPickupRequest extends \ArrayObject
      */
     public function setShipmentDetail(array $shipmentDetail): self
     {
-        $this->initialized['shipmentDetail'] = true;
         $this->shipmentDetail = $shipmentDetail;
         return $this;
     }
@@ -427,16 +418,15 @@ class FreightPickupRequest extends \ArrayObject
         return $this->existingShipmentID;
     }
     /**
-    * ExistingShipmentID Container.
-    Request will contain either ShipmentDetail or ExistingShipmentID container. Not both.
-    *
-    * @param FreightPickupRequestExistingShipmentID $existingShipmentID
-    *
-    * @return self
-    */
+     * ExistingShipmentID Container.
+     * Request will contain either ShipmentDetail or ExistingShipmentID container. Not both.
+     *
+     * @param FreightPickupRequestExistingShipmentID $existingShipmentID
+     *
+     * @return self
+     */
     public function setExistingShipmentID(FreightPickupRequestExistingShipmentID $existingShipmentID): self
     {
-        $this->initialized['existingShipmentID'] = true;
         $this->existingShipmentID = $existingShipmentID;
         return $this;
     }
@@ -458,7 +448,6 @@ class FreightPickupRequest extends \ArrayObject
      */
     public function setPOM(FreightPickupRequestPOM $pOM): self
     {
-        $this->initialized['pOM'] = true;
         $this->pOM = $pOM;
         return $this;
     }
@@ -480,7 +469,6 @@ class FreightPickupRequest extends \ArrayObject
      */
     public function setPickupInstructions(string $pickupInstructions): self
     {
-        $this->initialized['pickupInstructions'] = true;
         $this->pickupInstructions = $pickupInstructions;
         return $this;
     }
@@ -495,16 +483,15 @@ class FreightPickupRequest extends \ArrayObject
         return $this->additionalComments;
     }
     /**
-    * The location of the freight.
-    Example: Loading Dock A
-    *
-    * @param string $additionalComments
-    *
-    * @return self
-    */
+     * The location of the freight.
+     * Example: Loading Dock A
+     *
+     * @param string $additionalComments
+     *
+     * @return self
+     */
     public function setAdditionalComments(string $additionalComments): self
     {
-        $this->initialized['additionalComments'] = true;
         $this->additionalComments = $additionalComments;
         return $this;
     }
@@ -526,7 +513,6 @@ class FreightPickupRequest extends \ArrayObject
      */
     public function setHandlingInstructions(string $handlingInstructions): self
     {
-        $this->initialized['handlingInstructions'] = true;
         $this->handlingInstructions = $handlingInstructions;
         return $this;
     }
@@ -548,7 +534,6 @@ class FreightPickupRequest extends \ArrayObject
      */
     public function setSpecialInstructions(string $specialInstructions): self
     {
-        $this->initialized['specialInstructions'] = true;
         $this->specialInstructions = $specialInstructions;
         return $this;
     }
@@ -570,7 +555,6 @@ class FreightPickupRequest extends \ArrayObject
      */
     public function setDeliveryInstructions(string $deliveryInstructions): self
     {
-        $this->initialized['deliveryInstructions'] = true;
         $this->deliveryInstructions = $deliveryInstructions;
         return $this;
     }

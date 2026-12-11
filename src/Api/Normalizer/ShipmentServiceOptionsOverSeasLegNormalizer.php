@@ -27,22 +27,22 @@ class ShipmentServiceOptionsOverSeasLegNormalizer implements DenormalizerInterfa
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\ShipmentServiceOptionsOverSeasLeg();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\ShipmentServiceOptionsOverSeasLeg();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('Dimensions', $data)) {
-            $object->setDimensions($this->denormalizer->denormalize($data['Dimensions'], \ShipStream\Ups\Api\Model\OverSeasLegDimensions::class, 'json', $context));
+            $object->dimensions = $this->denormalizer->denormalize($data['Dimensions'], \ShipStream\Ups\Api\Model\OverSeasLegDimensions::class, 'json', $context);
             unset($data['Dimensions']);
         }
         if (\array_key_exists('Value', $data)) {
-            $object->setValue($this->denormalizer->denormalize($data['Value'], \ShipStream\Ups\Api\Model\OverSeasLegValue::class, 'json', $context));
+            $object->value = $this->denormalizer->denormalize($data['Value'], \ShipStream\Ups\Api\Model\OverSeasLegValue::class, 'json', $context);
             unset($data['Value']);
         }
         foreach ($data as $key => $value) {
@@ -55,9 +55,11 @@ class ShipmentServiceOptionsOverSeasLegNormalizer implements DenormalizerInterfa
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['Dimensions'] = $this->normalizer->normalize($data->getDimensions(), 'json', $context);
-        $dataArray['Value'] = $this->normalizer->normalize($data->getValue(), 'json', $context);
-        foreach ($data as $key => $value) {
+        $normalized = $data->dimensions === null ? null : $this->normalizer->normalize($data->dimensions, 'json', $context);
+        $dataArray['Dimensions'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
+        $normalized_1 = $data->value === null ? null : $this->normalizer->normalize($data->value, 'json', $context);
+        $dataArray['Value'] = \is_iterable($normalized_1) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

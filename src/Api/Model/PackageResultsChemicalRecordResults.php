@@ -2,47 +2,50 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class PackageResultsChemicalRecordResults extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class PackageResultsChemicalRecordResults implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Identifies the Chemical Record.
      *
      * @var string
      */
-    protected $chemicalRecordIdentifier;
+    public string $chemicalRecordIdentifier;
     /**
      * Total points for the chemical records.
      *
      * @var string
      */
-    protected $aDRPoints;
+    public string $aDRPoints;
     /**
      * Transport Category.  Valid values: 0 to 4
      *
      * @var string
      */
-    protected $transportCategory;
+    public string $transportCategory;
     /**
      * Defines what is restricted to pass through a tunnel.
      *
      * @var string
      */
-    protected $tunnelRestrictionCode;
+    public string $tunnelRestrictionCode;
     /**
      * Number of ADR Units (Liters/Kg)
      * Format: 9999.99
      *
      * @var string
      */
-    protected $aDRUnits;
+    public string $aDRUnits;
+    public function definedProperties(): array
+    {
+        return ['chemicalRecordIdentifier' => 'ChemicalRecordIdentifier', 'aDRPoints' => 'ADRPoints', 'transportCategory' => 'TransportCategory', 'tunnelRestrictionCode' => 'TunnelRestrictionCode', 'aDRUnits' => 'ADRUnits'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Identifies the Chemical Record.
      *
@@ -61,7 +64,6 @@ class PackageResultsChemicalRecordResults extends \ArrayObject
      */
     public function setChemicalRecordIdentifier(string $chemicalRecordIdentifier): self
     {
-        $this->initialized['chemicalRecordIdentifier'] = true;
         $this->chemicalRecordIdentifier = $chemicalRecordIdentifier;
         return $this;
     }
@@ -83,7 +85,6 @@ class PackageResultsChemicalRecordResults extends \ArrayObject
      */
     public function setADRPoints(string $aDRPoints): self
     {
-        $this->initialized['aDRPoints'] = true;
         $this->aDRPoints = $aDRPoints;
         return $this;
     }
@@ -105,7 +106,6 @@ class PackageResultsChemicalRecordResults extends \ArrayObject
      */
     public function setTransportCategory(string $transportCategory): self
     {
-        $this->initialized['transportCategory'] = true;
         $this->transportCategory = $transportCategory;
         return $this;
     }
@@ -127,7 +127,6 @@ class PackageResultsChemicalRecordResults extends \ArrayObject
      */
     public function setTunnelRestrictionCode(string $tunnelRestrictionCode): self
     {
-        $this->initialized['tunnelRestrictionCode'] = true;
         $this->tunnelRestrictionCode = $tunnelRestrictionCode;
         return $this;
     }
@@ -142,16 +141,15 @@ class PackageResultsChemicalRecordResults extends \ArrayObject
         return $this->aDRUnits;
     }
     /**
-    * Number of ADR Units (Liters/Kg)
-    Format: 9999.99
-    *
-    * @param string $aDRUnits
-    *
-    * @return self
-    */
+     * Number of ADR Units (Liters/Kg)
+     * Format: 9999.99
+     *
+     * @param string $aDRUnits
+     *
+     * @return self
+     */
     public function setADRUnits(string $aDRUnits): self
     {
-        $this->initialized['aDRUnits'] = true;
         $this->aDRUnits = $aDRUnits;
         return $this;
     }

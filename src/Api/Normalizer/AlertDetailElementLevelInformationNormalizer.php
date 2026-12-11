@@ -27,18 +27,18 @@ class AlertDetailElementLevelInformationNormalizer implements DenormalizerInterf
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\AlertDetailElementLevelInformation();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\AlertDetailElementLevelInformation();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('Level', $data)) {
-            $object->setLevel($data['Level']);
+            $object->level = $data['Level'];
             unset($data['Level']);
         }
         if (\array_key_exists('ElementIdentifier', $data)) {
@@ -46,7 +46,7 @@ class AlertDetailElementLevelInformationNormalizer implements DenormalizerInterf
             foreach ($data['ElementIdentifier'] as $value) {
                 $values[] = $this->denormalizer->denormalize($value, \ShipStream\Ups\Api\Model\ElementLevelInformationElementIdentifier::class, 'json', $context);
             }
-            $object->setElementIdentifier($values);
+            $object->elementIdentifier = $values;
             unset($data['ElementIdentifier']);
         }
         foreach ($data as $key => $value_1) {
@@ -59,15 +59,16 @@ class AlertDetailElementLevelInformationNormalizer implements DenormalizerInterf
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['Level'] = $data->getLevel();
-        if ($data->isInitialized('elementIdentifier') && null !== $data->getElementIdentifier()) {
+        $dataArray['Level'] = $data->level;
+        if (array_key_exists('elementIdentifier', get_object_vars($data)) && null !== ($data->elementIdentifier ?? null)) {
             $values = [];
-            foreach ($data->getElementIdentifier() as $value) {
-                $values[] = $this->normalizer->normalize($value, 'json', $context);
+            foreach ($data->elementIdentifier as $value) {
+                $normalized = $value === null ? null : $this->normalizer->normalize($value, 'json', $context);
+                $values[] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
             }
             $dataArray['ElementIdentifier'] = $values;
         }
-        foreach ($data as $key => $value_1) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value_1;
             }

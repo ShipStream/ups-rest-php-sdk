@@ -2,35 +2,38 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class PickupCancelResponse extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class PickupCancelResponse implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Response Container
      *
      * @var PickupCancelResponseResponse
      */
-    protected $response;
+    public PickupCancelResponseResponse $response;
     /**
      * The type of pickup that has been cancelled.
      * - 01 = On-Call Pickup
      *
      * @var string
      */
-    protected $pickupType;
+    public string $pickupType;
     /**
      * The status of Smart Pickup that has been cancelled.
      *
      * @var PickupCancelResponseGWNStatus
      */
-    protected $gWNStatus;
+    public PickupCancelResponseGWNStatus $gWNStatus;
+    public function definedProperties(): array
+    {
+        return ['response' => 'Response', 'pickupType' => 'PickupType', 'gWNStatus' => 'GWNStatus'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Response Container
      *
@@ -49,7 +52,6 @@ class PickupCancelResponse extends \ArrayObject
      */
     public function setResponse(PickupCancelResponseResponse $response): self
     {
-        $this->initialized['response'] = true;
         $this->response = $response;
         return $this;
     }
@@ -64,16 +66,15 @@ class PickupCancelResponse extends \ArrayObject
         return $this->pickupType;
     }
     /**
-    * The type of pickup that has been cancelled.
-    - 01 = On-Call Pickup
-    *
-    * @param string $pickupType
-    *
-    * @return self
-    */
+     * The type of pickup that has been cancelled.
+     * - 01 = On-Call Pickup
+     *
+     * @param string $pickupType
+     *
+     * @return self
+     */
     public function setPickupType(string $pickupType): self
     {
-        $this->initialized['pickupType'] = true;
         $this->pickupType = $pickupType;
         return $this;
     }
@@ -95,7 +96,6 @@ class PickupCancelResponse extends \ArrayObject
      */
     public function setGWNStatus(PickupCancelResponseGWNStatus $gWNStatus): self
     {
-        $this->initialized['gWNStatus'] = true;
         $this->gWNStatus = $gWNStatus;
         return $this;
     }

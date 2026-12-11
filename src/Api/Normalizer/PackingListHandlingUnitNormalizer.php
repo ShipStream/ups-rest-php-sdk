@@ -27,42 +27,42 @@ class PackingListHandlingUnitNormalizer implements DenormalizerInterface, Normal
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\PackingListHandlingUnit();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
-        }
-        $object = new \ShipStream\Ups\Api\Model\PackingListHandlingUnit();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
         }
         if (\array_key_exists('Commodity', $data)) {
             $values = [];
             foreach ($data['Commodity'] as $value) {
                 $values[] = $this->denormalizer->denormalize($value, \ShipStream\Ups\Api\Model\HandlingUnitCommodity::class, 'json', $context);
             }
-            $object->setCommodity($values);
+            $object->commodity = $values;
             unset($data['Commodity']);
         }
         if (\array_key_exists('SpecialInstructions', $data)) {
-            $object->setSpecialInstructions($data['SpecialInstructions']);
+            $object->specialInstructions = $data['SpecialInstructions'];
             unset($data['SpecialInstructions']);
         }
         if (\array_key_exists('TotalNumberOfPieces', $data)) {
-            $object->setTotalNumberOfPieces($data['TotalNumberOfPieces']);
+            $object->totalNumberOfPieces = $data['TotalNumberOfPieces'];
             unset($data['TotalNumberOfPieces']);
         }
         if (\array_key_exists('TotalWeight', $data)) {
-            $object->setTotalWeight($data['TotalWeight']);
+            $object->totalWeight = $data['TotalWeight'];
             unset($data['TotalWeight']);
         }
         if (\array_key_exists('UnitOfMeasurement', $data)) {
-            $object->setUnitOfMeasurement($this->denormalizer->denormalize($data['UnitOfMeasurement'], \ShipStream\Ups\Api\Model\HandlingUnitUnitOfMeasurement::class, 'json', $context));
+            $object->unitOfMeasurement = $this->denormalizer->denormalize($data['UnitOfMeasurement'], \ShipStream\Ups\Api\Model\HandlingUnitUnitOfMeasurement::class, 'json', $context);
             unset($data['UnitOfMeasurement']);
         }
         if (\array_key_exists('CurrencyCode', $data)) {
-            $object->setCurrencyCode($data['CurrencyCode']);
+            $object->currencyCode = $data['CurrencyCode'];
             unset($data['CurrencyCode']);
         }
         foreach ($data as $key => $value_1) {
@@ -75,29 +75,31 @@ class PackingListHandlingUnitNormalizer implements DenormalizerInterface, Normal
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('commodity') && null !== $data->getCommodity()) {
+        if (array_key_exists('commodity', get_object_vars($data)) && null !== ($data->commodity ?? null)) {
             $values = [];
-            foreach ($data->getCommodity() as $value) {
-                $values[] = $this->normalizer->normalize($value, 'json', $context);
+            foreach ($data->commodity as $value) {
+                $normalized = $value === null ? null : $this->normalizer->normalize($value, 'json', $context);
+                $values[] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
             }
             $dataArray['Commodity'] = $values;
         }
-        if ($data->isInitialized('specialInstructions') && null !== $data->getSpecialInstructions()) {
-            $dataArray['SpecialInstructions'] = $data->getSpecialInstructions();
+        if (array_key_exists('specialInstructions', get_object_vars($data)) && null !== ($data->specialInstructions ?? null)) {
+            $dataArray['SpecialInstructions'] = $data->specialInstructions;
         }
-        if ($data->isInitialized('totalNumberOfPieces') && null !== $data->getTotalNumberOfPieces()) {
-            $dataArray['TotalNumberOfPieces'] = $data->getTotalNumberOfPieces();
+        if (array_key_exists('totalNumberOfPieces', get_object_vars($data)) && null !== ($data->totalNumberOfPieces ?? null)) {
+            $dataArray['TotalNumberOfPieces'] = $data->totalNumberOfPieces;
         }
-        if ($data->isInitialized('totalWeight') && null !== $data->getTotalWeight()) {
-            $dataArray['TotalWeight'] = $data->getTotalWeight();
+        if (array_key_exists('totalWeight', get_object_vars($data)) && null !== ($data->totalWeight ?? null)) {
+            $dataArray['TotalWeight'] = $data->totalWeight;
         }
-        if ($data->isInitialized('unitOfMeasurement') && null !== $data->getUnitOfMeasurement()) {
-            $dataArray['UnitOfMeasurement'] = $this->normalizer->normalize($data->getUnitOfMeasurement(), 'json', $context);
+        if (array_key_exists('unitOfMeasurement', get_object_vars($data)) && null !== ($data->unitOfMeasurement ?? null)) {
+            $normalized_1 = $this->normalizer->normalize($data->unitOfMeasurement, 'json', $context);
+            $dataArray['UnitOfMeasurement'] = \is_iterable($normalized_1) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
-        if ($data->isInitialized('currencyCode') && null !== $data->getCurrencyCode()) {
-            $dataArray['CurrencyCode'] = $data->getCurrencyCode();
+        if (array_key_exists('currencyCode', get_object_vars($data)) && null !== ($data->currencyCode ?? null)) {
+            $dataArray['CurrencyCode'] = $data->currencyCode;
         }
-        foreach ($data as $key => $value_1) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value_1;
             }

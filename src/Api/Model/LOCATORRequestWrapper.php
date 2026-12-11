@@ -2,22 +2,25 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class LOCATORRequestWrapper extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class LOCATORRequestWrapper implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * N/A
      *
      * @var LocatorRequest
      */
-    protected $locatorRequest;
+    public LocatorRequest $locatorRequest;
+    public function definedProperties(): array
+    {
+        return ['locatorRequest' => 'LocatorRequest'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * N/A
      *
@@ -36,7 +39,6 @@ class LOCATORRequestWrapper extends \ArrayObject
      */
     public function setLocatorRequest(LocatorRequest $locatorRequest): self
     {
-        $this->initialized['locatorRequest'] = true;
         $this->locatorRequest = $locatorRequest;
         return $this;
     }

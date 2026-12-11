@@ -27,22 +27,22 @@ class ShipmentServiceOptionsHandlingChargeNormalizer implements DenormalizerInte
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\ShipmentServiceOptionsHandlingCharge();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\ShipmentServiceOptionsHandlingCharge();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('Percentage', $data)) {
-            $object->setPercentage($data['Percentage']);
+            $object->percentage = $data['Percentage'];
             unset($data['Percentage']);
         }
         if (\array_key_exists('Amount', $data)) {
-            $object->setAmount($this->denormalizer->denormalize($data['Amount'], \ShipStream\Ups\Api\Model\HandlingChargeAmount::class, 'json', $context));
+            $object->amount = $this->denormalizer->denormalize($data['Amount'], \ShipStream\Ups\Api\Model\HandlingChargeAmount::class, 'json', $context);
             unset($data['Amount']);
         }
         foreach ($data as $key => $value) {
@@ -55,13 +55,14 @@ class ShipmentServiceOptionsHandlingChargeNormalizer implements DenormalizerInte
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('percentage') && null !== $data->getPercentage()) {
-            $dataArray['Percentage'] = $data->getPercentage();
+        if (array_key_exists('percentage', get_object_vars($data)) && null !== ($data->percentage ?? null)) {
+            $dataArray['Percentage'] = $data->percentage;
         }
-        if ($data->isInitialized('amount') && null !== $data->getAmount()) {
-            $dataArray['Amount'] = $this->normalizer->normalize($data->getAmount(), 'json', $context);
+        if (array_key_exists('amount', get_object_vars($data)) && null !== ($data->amount ?? null)) {
+            $normalized = $this->normalizer->normalize($data->amount, 'json', $context);
+            $dataArray['Amount'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

@@ -27,38 +27,38 @@ class PackingListShipToNormalizer implements DenormalizerInterface, NormalizerIn
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\PackingListShipTo();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\PackingListShipTo();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('Name', $data)) {
-            $object->setName($data['Name']);
+            $object->name = $data['Name'];
             unset($data['Name']);
         }
         if (\array_key_exists('AttentionName', $data)) {
-            $object->setAttentionName($data['AttentionName']);
+            $object->attentionName = $data['AttentionName'];
             unset($data['AttentionName']);
         }
         if (\array_key_exists('Address', $data)) {
-            $object->setAddress($this->denormalizer->denormalize($data['Address'], \ShipStream\Ups\Api\Model\FreightShipShipToAddress::class, 'json', $context));
+            $object->address = $this->denormalizer->denormalize($data['Address'], \ShipStream\Ups\Api\Model\FreightShipShipToAddress::class, 'json', $context);
             unset($data['Address']);
         }
         if (\array_key_exists('PhoneNumber', $data)) {
-            $object->setPhoneNumber($data['PhoneNumber']);
+            $object->phoneNumber = $data['PhoneNumber'];
             unset($data['PhoneNumber']);
         }
         if (\array_key_exists('EMailAddress', $data)) {
-            $object->setEMailAddress($data['EMailAddress']);
+            $object->eMailAddress = $data['EMailAddress'];
             unset($data['EMailAddress']);
         }
         if (\array_key_exists('PhoneExtension', $data)) {
-            $object->setPhoneExtension($data['PhoneExtension']);
+            $object->phoneExtension = $data['PhoneExtension'];
             unset($data['PhoneExtension']);
         }
         foreach ($data as $key => $value) {
@@ -71,23 +71,24 @@ class PackingListShipToNormalizer implements DenormalizerInterface, NormalizerIn
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['Name'] = $data->getName();
-        if ($data->isInitialized('attentionName') && null !== $data->getAttentionName()) {
-            $dataArray['AttentionName'] = $data->getAttentionName();
+        $dataArray['Name'] = $data->name;
+        if (array_key_exists('attentionName', get_object_vars($data)) && null !== ($data->attentionName ?? null)) {
+            $dataArray['AttentionName'] = $data->attentionName;
         }
-        if ($data->isInitialized('address') && null !== $data->getAddress()) {
-            $dataArray['Address'] = $this->normalizer->normalize($data->getAddress(), 'json', $context);
+        if (array_key_exists('address', get_object_vars($data)) && null !== ($data->address ?? null)) {
+            $normalized = $this->normalizer->normalize($data->address, 'json', $context);
+            $dataArray['Address'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
         }
-        if ($data->isInitialized('phoneNumber') && null !== $data->getPhoneNumber()) {
-            $dataArray['PhoneNumber'] = $data->getPhoneNumber();
+        if (array_key_exists('phoneNumber', get_object_vars($data)) && null !== ($data->phoneNumber ?? null)) {
+            $dataArray['PhoneNumber'] = $data->phoneNumber;
         }
-        if ($data->isInitialized('eMailAddress') && null !== $data->getEMailAddress()) {
-            $dataArray['EMailAddress'] = $data->getEMailAddress();
+        if (array_key_exists('eMailAddress', get_object_vars($data)) && null !== ($data->eMailAddress ?? null)) {
+            $dataArray['EMailAddress'] = $data->eMailAddress;
         }
-        if ($data->isInitialized('phoneExtension') && null !== $data->getPhoneExtension()) {
-            $dataArray['PhoneExtension'] = $data->getPhoneExtension();
+        if (array_key_exists('phoneExtension', get_object_vars($data)) && null !== ($data->phoneExtension ?? null)) {
+            $dataArray['PhoneExtension'] = $data->phoneExtension;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

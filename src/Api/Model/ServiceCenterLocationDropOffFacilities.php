@@ -2,40 +2,35 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class ServiceCenterLocationDropOffFacilities extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class ServiceCenterLocationDropOffFacilities implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Name of the Facility.
      *
      * @var string
      */
-    protected $name;
+    public string $name;
     /**
      * Address of the facility.
      *
      * @var DropOffFacilitiesAddress
      */
-    protected $address;
+    public DropOffFacilitiesAddress $address;
     /**
      * SLIC code for the UPS Drop off facility.
      *
      * @var string
      */
-    protected $sLIC;
+    public string $sLIC;
     /**
      * FRT for Freight or PKG for Package
      *
      * @var string
      */
-    protected $type;
+    public string $type;
     /**
      * Facility's Timezone. Format:
      * - America/New_York
@@ -44,41 +39,49 @@ class ServiceCenterLocationDropOffFacilities extends \ArrayObject
      *
      * @var string
      */
-    protected $timezone;
+    public string $timezone;
     /**
      * Phone Number of the Drop off Facility
      *
      * @var string
      */
-    protected $phone;
+    public string $phone;
     /**
      * Drop off Facilities Fax Number
      *
      * @var string
      */
-    protected $fax;
+    public string $fax;
     /**
      * Facility Time Container
      *
      * @var DropOffFacilitiesFacilityTime
      */
-    protected $facilityTime;
+    public DropOffFacilitiesFacilityTime $facilityTime;
     /**
      * Type of Facility.
      *
      * @var string
      */
-    protected $originOrDestination;
+    public string $originOrDestination;
     /**
      * @var list<DropOffFacilitiesLocalizedInstruction>
      */
-    protected $localizedInstruction;
+    public array $localizedInstruction;
     /**
      * Distance from origin  Distance will be retuned for drop off location search by proximity order.
      *
      * @var DropOffFacilitiesDistance
      */
-    protected $distance;
+    public DropOffFacilitiesDistance $distance;
+    public function definedProperties(): array
+    {
+        return ['name' => 'Name', 'address' => 'Address', 'sLIC' => 'SLIC', 'type' => 'Type', 'timezone' => 'Timezone', 'phone' => 'Phone', 'fax' => 'Fax', 'facilityTime' => 'FacilityTime', 'originOrDestination' => 'OriginOrDestination', 'localizedInstruction' => 'LocalizedInstruction', 'distance' => 'Distance'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Name of the Facility.
      *
@@ -97,7 +100,6 @@ class ServiceCenterLocationDropOffFacilities extends \ArrayObject
      */
     public function setName(string $name): self
     {
-        $this->initialized['name'] = true;
         $this->name = $name;
         return $this;
     }
@@ -119,7 +121,6 @@ class ServiceCenterLocationDropOffFacilities extends \ArrayObject
      */
     public function setAddress(DropOffFacilitiesAddress $address): self
     {
-        $this->initialized['address'] = true;
         $this->address = $address;
         return $this;
     }
@@ -141,7 +142,6 @@ class ServiceCenterLocationDropOffFacilities extends \ArrayObject
      */
     public function setSLIC(string $sLIC): self
     {
-        $this->initialized['sLIC'] = true;
         $this->sLIC = $sLIC;
         return $this;
     }
@@ -163,7 +163,6 @@ class ServiceCenterLocationDropOffFacilities extends \ArrayObject
      */
     public function setType(string $type): self
     {
-        $this->initialized['type'] = true;
         $this->type = $type;
         return $this;
     }
@@ -180,18 +179,17 @@ class ServiceCenterLocationDropOffFacilities extends \ArrayObject
         return $this->timezone;
     }
     /**
-    * Facility's Timezone. Format:
-    - America/New_York
-    - Asia/Hong_Kong
-    - Europe/London
-    *
-    * @param string $timezone
-    *
-    * @return self
-    */
+     * Facility's Timezone. Format:
+     * - America/New_York
+     * - Asia/Hong_Kong
+     * - Europe/London
+     *
+     * @param string $timezone
+     *
+     * @return self
+     */
     public function setTimezone(string $timezone): self
     {
-        $this->initialized['timezone'] = true;
         $this->timezone = $timezone;
         return $this;
     }
@@ -213,7 +211,6 @@ class ServiceCenterLocationDropOffFacilities extends \ArrayObject
      */
     public function setPhone(string $phone): self
     {
-        $this->initialized['phone'] = true;
         $this->phone = $phone;
         return $this;
     }
@@ -235,7 +232,6 @@ class ServiceCenterLocationDropOffFacilities extends \ArrayObject
      */
     public function setFax(string $fax): self
     {
-        $this->initialized['fax'] = true;
         $this->fax = $fax;
         return $this;
     }
@@ -257,7 +253,6 @@ class ServiceCenterLocationDropOffFacilities extends \ArrayObject
      */
     public function setFacilityTime(DropOffFacilitiesFacilityTime $facilityTime): self
     {
-        $this->initialized['facilityTime'] = true;
         $this->facilityTime = $facilityTime;
         return $this;
     }
@@ -279,7 +274,6 @@ class ServiceCenterLocationDropOffFacilities extends \ArrayObject
      */
     public function setOriginOrDestination(string $originOrDestination): self
     {
-        $this->initialized['originOrDestination'] = true;
         $this->originOrDestination = $originOrDestination;
         return $this;
     }
@@ -297,7 +291,6 @@ class ServiceCenterLocationDropOffFacilities extends \ArrayObject
      */
     public function setLocalizedInstruction(array $localizedInstruction): self
     {
-        $this->initialized['localizedInstruction'] = true;
         $this->localizedInstruction = $localizedInstruction;
         return $this;
     }
@@ -319,7 +312,6 @@ class ServiceCenterLocationDropOffFacilities extends \ArrayObject
      */
     public function setDistance(DropOffFacilitiesDistance $distance): self
     {
-        $this->initialized['distance'] = true;
         $this->distance = $distance;
         return $this;
     }

@@ -27,42 +27,42 @@ class PreNotificationRequestShipmentNormalizer implements DenormalizerInterface,
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\PreNotificationRequestShipment();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\PreNotificationRequestShipment();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('ShipperNumber', $data)) {
-            $object->setShipperNumber($data['ShipperNumber']);
+            $object->shipperNumber = $data['ShipperNumber'];
             unset($data['ShipperNumber']);
         }
         if (\array_key_exists('ShipmentIdentificationNumber', $data)) {
-            $object->setShipmentIdentificationNumber($data['ShipmentIdentificationNumber']);
+            $object->shipmentIdentificationNumber = $data['ShipmentIdentificationNumber'];
             unset($data['ShipmentIdentificationNumber']);
         }
         if (\array_key_exists('ShipToAddress', $data)) {
-            $object->setShipToAddress($this->denormalizer->denormalize($data['ShipToAddress'], \ShipStream\Ups\Api\Model\PreNotificationShipmentShipToAddress::class, 'json', $context));
+            $object->shipToAddress = $this->denormalizer->denormalize($data['ShipToAddress'], \ShipStream\Ups\Api\Model\PreNotificationShipmentShipToAddress::class, 'json', $context);
             unset($data['ShipToAddress']);
         }
         if (\array_key_exists('ShipFromAddress', $data)) {
-            $object->setShipFromAddress($this->denormalizer->denormalize($data['ShipFromAddress'], \ShipStream\Ups\Api\Model\PreNotificationShipmentShipFromAddress::class, 'json', $context));
+            $object->shipFromAddress = $this->denormalizer->denormalize($data['ShipFromAddress'], \ShipStream\Ups\Api\Model\PreNotificationShipmentShipFromAddress::class, 'json', $context);
             unset($data['ShipFromAddress']);
         }
         if (\array_key_exists('PickupDate', $data)) {
-            $object->setPickupDate($data['PickupDate']);
+            $object->pickupDate = $data['PickupDate'];
             unset($data['PickupDate']);
         }
         if (\array_key_exists('Service', $data)) {
-            $object->setService($this->denormalizer->denormalize($data['Service'], \ShipStream\Ups\Api\Model\ShipmentService::class, 'json', $context));
+            $object->service = $this->denormalizer->denormalize($data['Service'], \ShipStream\Ups\Api\Model\ShipmentService::class, 'json', $context);
             unset($data['Service']);
         }
         if (\array_key_exists('RegulationSet', $data)) {
-            $object->setRegulationSet($data['RegulationSet']);
+            $object->regulationSet = $data['RegulationSet'];
             unset($data['RegulationSet']);
         }
         if (\array_key_exists('Package', $data)) {
@@ -70,7 +70,7 @@ class PreNotificationRequestShipmentNormalizer implements DenormalizerInterface,
             foreach ($data['Package'] as $value) {
                 $values[] = $this->denormalizer->denormalize($value, \ShipStream\Ups\Api\Model\PreNotificationShipmentPackage::class, 'json', $context);
             }
-            $object->setPackage($values);
+            $object->package = $values;
             unset($data['Package']);
         }
         foreach ($data as $key => $value_1) {
@@ -83,19 +83,26 @@ class PreNotificationRequestShipmentNormalizer implements DenormalizerInterface,
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['ShipperNumber'] = $data->getShipperNumber();
-        $dataArray['ShipmentIdentificationNumber'] = $data->getShipmentIdentificationNumber();
-        $dataArray['ShipToAddress'] = $this->normalizer->normalize($data->getShipToAddress(), 'json', $context);
-        $dataArray['ShipFromAddress'] = $this->normalizer->normalize($data->getShipFromAddress(), 'json', $context);
-        $dataArray['PickupDate'] = $data->getPickupDate();
-        $dataArray['Service'] = $this->normalizer->normalize($data->getService(), 'json', $context);
-        $dataArray['RegulationSet'] = $data->getRegulationSet();
-        $values = [];
-        foreach ($data->getPackage() as $value) {
-            $values[] = $this->normalizer->normalize($value, 'json', $context);
+        $dataArray['ShipperNumber'] = $data->shipperNumber;
+        $dataArray['ShipmentIdentificationNumber'] = $data->shipmentIdentificationNumber;
+        $normalized = $data->shipToAddress === null ? null : $this->normalizer->normalize($data->shipToAddress, 'json', $context);
+        $dataArray['ShipToAddress'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
+        $normalized_1 = $data->shipFromAddress === null ? null : $this->normalizer->normalize($data->shipFromAddress, 'json', $context);
+        $dataArray['ShipFromAddress'] = \is_iterable($normalized_1) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
+        $dataArray['PickupDate'] = $data->pickupDate;
+        $normalized_2 = $data->service === null ? null : $this->normalizer->normalize($data->service, 'json', $context);
+        $dataArray['Service'] = \is_iterable($normalized_2) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_2) : $normalized_2;
+        $dataArray['RegulationSet'] = $data->regulationSet;
+        $values = null;
+        if (null !== $data->package) {
+            $values = [];
+            foreach ($data->package as $value) {
+                $normalized_3 = $value === null ? null : $this->normalizer->normalize($value, 'json', $context);
+                $values[] = \is_iterable($normalized_3) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_3) : $normalized_3;
+            }
         }
         $dataArray['Package'] = $values;
-        foreach ($data as $key => $value_1) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value_1;
             }

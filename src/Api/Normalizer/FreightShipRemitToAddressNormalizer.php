@@ -27,38 +27,38 @@ class FreightShipRemitToAddressNormalizer implements DenormalizerInterface, Norm
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\FreightShipRemitToAddress();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\FreightShipRemitToAddress();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('AddressLine', $data)) {
-            $object->setAddressLine($data['AddressLine']);
+            $object->addressLine = $data['AddressLine'];
             unset($data['AddressLine']);
         }
         if (\array_key_exists('City', $data)) {
-            $object->setCity($data['City']);
+            $object->city = $data['City'];
             unset($data['City']);
         }
         if (\array_key_exists('StateProvinceCode', $data)) {
-            $object->setStateProvinceCode($data['StateProvinceCode']);
+            $object->stateProvinceCode = $data['StateProvinceCode'];
             unset($data['StateProvinceCode']);
         }
         if (\array_key_exists('Town', $data)) {
-            $object->setTown($data['Town']);
+            $object->town = $data['Town'];
             unset($data['Town']);
         }
         if (\array_key_exists('PostalCode', $data)) {
-            $object->setPostalCode($data['PostalCode']);
+            $object->postalCode = $data['PostalCode'];
             unset($data['PostalCode']);
         }
         if (\array_key_exists('CountryCode', $data)) {
-            $object->setCountryCode($data['CountryCode']);
+            $object->countryCode = $data['CountryCode'];
             unset($data['CountryCode']);
         }
         foreach ($data as $key => $value) {
@@ -71,19 +71,19 @@ class FreightShipRemitToAddressNormalizer implements DenormalizerInterface, Norm
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['AddressLine'] = $data->getAddressLine();
-        $dataArray['City'] = $data->getCity();
-        if ($data->isInitialized('stateProvinceCode') && null !== $data->getStateProvinceCode()) {
-            $dataArray['StateProvinceCode'] = $data->getStateProvinceCode();
+        $dataArray['AddressLine'] = $data->addressLine;
+        $dataArray['City'] = $data->city;
+        if (array_key_exists('stateProvinceCode', get_object_vars($data)) && null !== ($data->stateProvinceCode ?? null)) {
+            $dataArray['StateProvinceCode'] = $data->stateProvinceCode;
         }
-        if ($data->isInitialized('town') && null !== $data->getTown()) {
-            $dataArray['Town'] = $data->getTown();
+        if (array_key_exists('town', get_object_vars($data)) && null !== ($data->town ?? null)) {
+            $dataArray['Town'] = $data->town;
         }
-        if ($data->isInitialized('postalCode') && null !== $data->getPostalCode()) {
-            $dataArray['PostalCode'] = $data->getPostalCode();
+        if (array_key_exists('postalCode', get_object_vars($data)) && null !== ($data->postalCode ?? null)) {
+            $dataArray['PostalCode'] = $data->postalCode;
         }
-        $dataArray['CountryCode'] = $data->getCountryCode();
-        foreach ($data as $key => $value) {
+        $dataArray['CountryCode'] = $data->countryCode;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

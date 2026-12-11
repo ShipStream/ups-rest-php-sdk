@@ -27,22 +27,22 @@ class LabelRecoveryRequestLabelDeliveryNormalizer implements DenormalizerInterfa
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\LabelRecoveryRequestLabelDelivery();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\LabelRecoveryRequestLabelDelivery();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('LabelLinkIndicator', $data)) {
-            $object->setLabelLinkIndicator($data['LabelLinkIndicator']);
+            $object->labelLinkIndicator = $data['LabelLinkIndicator'];
             unset($data['LabelLinkIndicator']);
         }
         if (\array_key_exists('ResendEMailIndicator', $data)) {
-            $object->setResendEMailIndicator($data['ResendEMailIndicator']);
+            $object->resendEMailIndicator = $data['ResendEMailIndicator'];
             unset($data['ResendEMailIndicator']);
         }
         foreach ($data as $key => $value) {
@@ -55,13 +55,13 @@ class LabelRecoveryRequestLabelDeliveryNormalizer implements DenormalizerInterfa
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('labelLinkIndicator') && null !== $data->getLabelLinkIndicator()) {
-            $dataArray['LabelLinkIndicator'] = $data->getLabelLinkIndicator();
+        if (array_key_exists('labelLinkIndicator', get_object_vars($data)) && null !== ($data->labelLinkIndicator ?? null)) {
+            $dataArray['LabelLinkIndicator'] = $data->labelLinkIndicator;
         }
-        if ($data->isInitialized('resendEMailIndicator') && null !== $data->getResendEMailIndicator()) {
-            $dataArray['ResendEMailIndicator'] = $data->getResendEMailIndicator();
+        if (array_key_exists('resendEMailIndicator', get_object_vars($data)) && null !== ($data->resendEMailIndicator ?? null)) {
+            $dataArray['ResendEMailIndicator'] = $data->resendEMailIndicator;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

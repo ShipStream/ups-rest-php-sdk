@@ -2,50 +2,53 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class PackingListHandlingUnit extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class PackingListHandlingUnit implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * @var list<HandlingUnitCommodity>
      */
-    protected $commodity;
+    public array $commodity;
     /**
      * Special instructions or special memo.
      *
      * @var string
      */
-    protected $specialInstructions;
+    public string $specialInstructions;
     /**
      * Total number of pieces.
      *
      * @var string
      */
-    protected $totalNumberOfPieces;
+    public string $totalNumberOfPieces;
     /**
      * Total weight of all the commodities.
      *
      * @var string
      */
-    protected $totalWeight;
+    public string $totalWeight;
     /**
      * UnitOfMeasurement Container.
      *
      * @var HandlingUnitUnitOfMeasurement
      */
-    protected $unitOfMeasurement;
+    public HandlingUnitUnitOfMeasurement $unitOfMeasurement;
     /**
      * Currency code. This value applies to the unit price of all the commodities.
      *
      * @var string
      */
-    protected $currencyCode;
+    public string $currencyCode;
+    public function definedProperties(): array
+    {
+        return ['commodity' => 'Commodity', 'specialInstructions' => 'SpecialInstructions', 'totalNumberOfPieces' => 'TotalNumberOfPieces', 'totalWeight' => 'TotalWeight', 'unitOfMeasurement' => 'UnitOfMeasurement', 'currencyCode' => 'CurrencyCode'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * @return list<HandlingUnitCommodity>
      */
@@ -60,7 +63,6 @@ class PackingListHandlingUnit extends \ArrayObject
      */
     public function setCommodity(array $commodity): self
     {
-        $this->initialized['commodity'] = true;
         $this->commodity = $commodity;
         return $this;
     }
@@ -82,7 +84,6 @@ class PackingListHandlingUnit extends \ArrayObject
      */
     public function setSpecialInstructions(string $specialInstructions): self
     {
-        $this->initialized['specialInstructions'] = true;
         $this->specialInstructions = $specialInstructions;
         return $this;
     }
@@ -104,7 +105,6 @@ class PackingListHandlingUnit extends \ArrayObject
      */
     public function setTotalNumberOfPieces(string $totalNumberOfPieces): self
     {
-        $this->initialized['totalNumberOfPieces'] = true;
         $this->totalNumberOfPieces = $totalNumberOfPieces;
         return $this;
     }
@@ -126,7 +126,6 @@ class PackingListHandlingUnit extends \ArrayObject
      */
     public function setTotalWeight(string $totalWeight): self
     {
-        $this->initialized['totalWeight'] = true;
         $this->totalWeight = $totalWeight;
         return $this;
     }
@@ -148,7 +147,6 @@ class PackingListHandlingUnit extends \ArrayObject
      */
     public function setUnitOfMeasurement(HandlingUnitUnitOfMeasurement $unitOfMeasurement): self
     {
-        $this->initialized['unitOfMeasurement'] = true;
         $this->unitOfMeasurement = $unitOfMeasurement;
         return $this;
     }
@@ -170,7 +168,6 @@ class PackingListHandlingUnit extends \ArrayObject
      */
     public function setCurrencyCode(string $currencyCode): self
     {
-        $this->initialized['currencyCode'] = true;
         $this->currencyCode = $currencyCode;
         return $this;
     }

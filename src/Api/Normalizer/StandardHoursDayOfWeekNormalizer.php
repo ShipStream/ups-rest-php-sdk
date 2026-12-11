@@ -27,18 +27,18 @@ class StandardHoursDayOfWeekNormalizer implements DenormalizerInterface, Normali
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\StandardHoursDayOfWeek();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\StandardHoursDayOfWeek();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('Day', $data)) {
-            $object->setDay($data['Day']);
+            $object->day = $data['Day'];
             unset($data['Day']);
         }
         if (\array_key_exists('OpenHours', $data) && $data['OpenHours'] !== null) {
@@ -46,37 +46,39 @@ class StandardHoursDayOfWeekNormalizer implements DenormalizerInterface, Normali
             foreach ($data['OpenHours'] as $value) {
                 $values[] = $value;
             }
-            $object->setOpenHours($values);
+            $object->openHours = $values;
             unset($data['OpenHours']);
         }
-        elseif (\array_key_exists('OpenHours', $data) && $data['OpenHours'] === null) {
-            $object->setOpenHours(null);
+        elseif (\array_key_exists('OpenHours', $data)) {
+            $object->openHours = null;
+            unset($data['OpenHours']);
         }
         if (\array_key_exists('CloseHours', $data) && $data['CloseHours'] !== null) {
             $values_1 = [];
             foreach ($data['CloseHours'] as $value_1) {
                 $values_1[] = $value_1;
             }
-            $object->setCloseHours($values_1);
+            $object->closeHours = $values_1;
             unset($data['CloseHours']);
         }
-        elseif (\array_key_exists('CloseHours', $data) && $data['CloseHours'] === null) {
-            $object->setCloseHours(null);
+        elseif (\array_key_exists('CloseHours', $data)) {
+            $object->closeHours = null;
+            unset($data['CloseHours']);
         }
         if (\array_key_exists('LatestDropOffHours', $data)) {
-            $object->setLatestDropOffHours($data['LatestDropOffHours']);
+            $object->latestDropOffHours = $data['LatestDropOffHours'];
             unset($data['LatestDropOffHours']);
         }
         if (\array_key_exists('PrepHours', $data)) {
-            $object->setPrepHours($data['PrepHours']);
+            $object->prepHours = $data['PrepHours'];
             unset($data['PrepHours']);
         }
         if (\array_key_exists('ClosedIndicator', $data)) {
-            $object->setClosedIndicator($data['ClosedIndicator']);
+            $object->closedIndicator = $data['ClosedIndicator'];
             unset($data['ClosedIndicator']);
         }
         if (\array_key_exists('Open24HoursIndicator', $data)) {
-            $object->setOpen24HoursIndicator($data['Open24HoursIndicator']);
+            $object->open24HoursIndicator = $data['Open24HoursIndicator'];
             unset($data['Open24HoursIndicator']);
         }
         foreach ($data as $key => $value_2) {
@@ -89,34 +91,34 @@ class StandardHoursDayOfWeekNormalizer implements DenormalizerInterface, Normali
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['Day'] = $data->getDay();
-        if ($data->isInitialized('openHours')) {
+        $dataArray['Day'] = $data->day;
+        if (array_key_exists('openHours', get_object_vars($data)) && null !== ($data->openHours ?? null)) {
             $values = [];
-            foreach ($data->getOpenHours() as $value) {
+            foreach ($data->openHours as $value) {
                 $values[] = $value;
             }
             $dataArray['OpenHours'] = $values;
         }
-        if ($data->isInitialized('closeHours')) {
+        if (array_key_exists('closeHours', get_object_vars($data)) && null !== ($data->closeHours ?? null)) {
             $values_1 = [];
-            foreach ($data->getCloseHours() as $value_1) {
+            foreach ($data->closeHours as $value_1) {
                 $values_1[] = $value_1;
             }
             $dataArray['CloseHours'] = $values_1;
         }
-        if ($data->isInitialized('latestDropOffHours') && null !== $data->getLatestDropOffHours()) {
-            $dataArray['LatestDropOffHours'] = $data->getLatestDropOffHours();
+        if (array_key_exists('latestDropOffHours', get_object_vars($data)) && null !== ($data->latestDropOffHours ?? null)) {
+            $dataArray['LatestDropOffHours'] = $data->latestDropOffHours;
         }
-        if ($data->isInitialized('prepHours') && null !== $data->getPrepHours()) {
-            $dataArray['PrepHours'] = $data->getPrepHours();
+        if (array_key_exists('prepHours', get_object_vars($data)) && null !== ($data->prepHours ?? null)) {
+            $dataArray['PrepHours'] = $data->prepHours;
         }
-        if ($data->isInitialized('closedIndicator') && null !== $data->getClosedIndicator()) {
-            $dataArray['ClosedIndicator'] = $data->getClosedIndicator();
+        if (array_key_exists('closedIndicator', get_object_vars($data)) && null !== ($data->closedIndicator ?? null)) {
+            $dataArray['ClosedIndicator'] = $data->closedIndicator;
         }
-        if ($data->isInitialized('open24HoursIndicator') && null !== $data->getOpen24HoursIndicator()) {
-            $dataArray['Open24HoursIndicator'] = $data->getOpen24HoursIndicator();
+        if (array_key_exists('open24HoursIndicator', get_object_vars($data)) && null !== ($data->open24HoursIndicator ?? null)) {
+            $dataArray['Open24HoursIndicator'] = $data->open24HoursIndicator;
         }
-        foreach ($data as $key => $value_2) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_2) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value_2;
             }

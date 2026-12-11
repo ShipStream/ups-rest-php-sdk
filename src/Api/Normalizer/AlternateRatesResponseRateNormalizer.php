@@ -27,26 +27,26 @@ class AlternateRatesResponseRateNormalizer implements DenormalizerInterface, Nor
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\AlternateRatesResponseRate();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\AlternateRatesResponseRate();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('Type', $data)) {
-            $object->setType($this->denormalizer->denormalize($data['Type'], \ShipStream\Ups\Api\Model\RateType::class, 'json', $context));
+            $object->type = $this->denormalizer->denormalize($data['Type'], \ShipStream\Ups\Api\Model\RateType::class, 'json', $context);
             unset($data['Type']);
         }
         if (\array_key_exists('SubTypeCode', $data)) {
-            $object->setSubTypeCode($data['SubTypeCode']);
+            $object->subTypeCode = $data['SubTypeCode'];
             unset($data['SubTypeCode']);
         }
         if (\array_key_exists('Factor', $data)) {
-            $object->setFactor($this->denormalizer->denormalize($data['Factor'], \ShipStream\Ups\Api\Model\RateFactor::class, 'json', $context));
+            $object->factor = $this->denormalizer->denormalize($data['Factor'], \ShipStream\Ups\Api\Model\RateFactor::class, 'json', $context);
             unset($data['Factor']);
         }
         foreach ($data as $key => $value) {
@@ -59,12 +59,14 @@ class AlternateRatesResponseRateNormalizer implements DenormalizerInterface, Nor
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['Type'] = $this->normalizer->normalize($data->getType(), 'json', $context);
-        if ($data->isInitialized('subTypeCode') && null !== $data->getSubTypeCode()) {
-            $dataArray['SubTypeCode'] = $data->getSubTypeCode();
+        $normalized = $data->type === null ? null : $this->normalizer->normalize($data->type, 'json', $context);
+        $dataArray['Type'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
+        if (array_key_exists('subTypeCode', get_object_vars($data)) && null !== ($data->subTypeCode ?? null)) {
+            $dataArray['SubTypeCode'] = $data->subTypeCode;
         }
-        $dataArray['Factor'] = $this->normalizer->normalize($data->getFactor(), 'json', $context);
-        foreach ($data as $key => $value) {
+        $normalized_1 = $data->factor === null ? null : $this->normalizer->normalize($data->factor, 'json', $context);
+        $dataArray['Factor'] = \is_iterable($normalized_1) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

@@ -27,22 +27,22 @@ class RatedShipmentTaxChargesNormalizer implements DenormalizerInterface, Normal
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\RatedShipmentTaxCharges();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\RatedShipmentTaxCharges();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('Type', $data)) {
-            $object->setType($data['Type']);
+            $object->type = $data['Type'];
             unset($data['Type']);
         }
         if (\array_key_exists('MonetaryValue', $data)) {
-            $object->setMonetaryValue($data['MonetaryValue']);
+            $object->monetaryValue = $data['MonetaryValue'];
             unset($data['MonetaryValue']);
         }
         foreach ($data as $key => $value) {
@@ -55,9 +55,9 @@ class RatedShipmentTaxChargesNormalizer implements DenormalizerInterface, Normal
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['Type'] = $data->getType();
-        $dataArray['MonetaryValue'] = $data->getMonetaryValue();
-        foreach ($data as $key => $value) {
+        $dataArray['Type'] = $data->type;
+        $dataArray['MonetaryValue'] = $data->monetaryValue;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

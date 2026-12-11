@@ -27,22 +27,22 @@ class QuantumViewRequestSubscriptionRequestNormalizer implements DenormalizerInt
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\QuantumViewRequestSubscriptionRequest();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\QuantumViewRequestSubscriptionRequest();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('Name', $data)) {
-            $object->setName($data['Name']);
+            $object->name = $data['Name'];
             unset($data['Name']);
         }
         if (\array_key_exists('DateTimeRange', $data)) {
-            $object->setDateTimeRange($this->denormalizer->denormalize($data['DateTimeRange'], \ShipStream\Ups\Api\Model\SubscriptionRequestDateTimeRange::class, 'json', $context));
+            $object->dateTimeRange = $this->denormalizer->denormalize($data['DateTimeRange'], \ShipStream\Ups\Api\Model\SubscriptionRequestDateTimeRange::class, 'json', $context);
             unset($data['DateTimeRange']);
         }
         if (\array_key_exists('FileName', $data)) {
@@ -50,7 +50,7 @@ class QuantumViewRequestSubscriptionRequestNormalizer implements DenormalizerInt
             foreach ($data['FileName'] as $value) {
                 $values[] = $value;
             }
-            $object->setFileName($values);
+            $object->fileName = $values;
             unset($data['FileName']);
         }
         foreach ($data as $key => $value_1) {
@@ -63,20 +63,21 @@ class QuantumViewRequestSubscriptionRequestNormalizer implements DenormalizerInt
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('name') && null !== $data->getName()) {
-            $dataArray['Name'] = $data->getName();
+        if (array_key_exists('name', get_object_vars($data)) && null !== ($data->name ?? null)) {
+            $dataArray['Name'] = $data->name;
         }
-        if ($data->isInitialized('dateTimeRange') && null !== $data->getDateTimeRange()) {
-            $dataArray['DateTimeRange'] = $this->normalizer->normalize($data->getDateTimeRange(), 'json', $context);
+        if (array_key_exists('dateTimeRange', get_object_vars($data)) && null !== ($data->dateTimeRange ?? null)) {
+            $normalized = $this->normalizer->normalize($data->dateTimeRange, 'json', $context);
+            $dataArray['DateTimeRange'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
         }
-        if ($data->isInitialized('fileName') && null !== $data->getFileName()) {
+        if (array_key_exists('fileName', get_object_vars($data)) && null !== ($data->fileName ?? null)) {
             $values = [];
-            foreach ($data->getFileName() as $value) {
+            foreach ($data->fileName as $value) {
                 $values[] = $value;
             }
             $dataArray['FileName'] = $values;
         }
-        foreach ($data as $key => $value_1) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value_1;
             }

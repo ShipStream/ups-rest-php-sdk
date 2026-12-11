@@ -27,18 +27,18 @@ class DANGEROUSGOODSUTILITYRequestWrapperNormalizer implements DenormalizerInter
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\DANGEROUSGOODSUTILITYRequestWrapper();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\DANGEROUSGOODSUTILITYRequestWrapper();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('ChemicalReferenceDataRequest', $data)) {
-            $object->setChemicalReferenceDataRequest($this->denormalizer->denormalize($data['ChemicalReferenceDataRequest'], \ShipStream\Ups\Api\Model\ChemicalReferenceDataRequest::class, 'json', $context));
+            $object->chemicalReferenceDataRequest = $this->denormalizer->denormalize($data['ChemicalReferenceDataRequest'], \ShipStream\Ups\Api\Model\ChemicalReferenceDataRequest::class, 'json', $context);
             unset($data['ChemicalReferenceDataRequest']);
         }
         foreach ($data as $key => $value) {
@@ -51,8 +51,9 @@ class DANGEROUSGOODSUTILITYRequestWrapperNormalizer implements DenormalizerInter
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['ChemicalReferenceDataRequest'] = $this->normalizer->normalize($data->getChemicalReferenceDataRequest(), 'json', $context);
-        foreach ($data as $key => $value) {
+        $normalized = $data->chemicalReferenceDataRequest === null ? null : $this->normalizer->normalize($data->chemicalReferenceDataRequest, 'json', $context);
+        $dataArray['ChemicalReferenceDataRequest'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

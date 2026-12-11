@@ -27,46 +27,46 @@ class ManifestShipToAddressNormalizer implements DenormalizerInterface, Normaliz
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\ManifestShipToAddress();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\ManifestShipToAddress();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('ConsigneeName', $data)) {
-            $object->setConsigneeName($data['ConsigneeName']);
+            $object->consigneeName = $data['ConsigneeName'];
             unset($data['ConsigneeName']);
         }
         if (\array_key_exists('AddressLine1', $data)) {
-            $object->setAddressLine1($data['AddressLine1']);
+            $object->addressLine1 = $data['AddressLine1'];
             unset($data['AddressLine1']);
         }
         if (\array_key_exists('AddressLine2', $data)) {
-            $object->setAddressLine2($data['AddressLine2']);
+            $object->addressLine2 = $data['AddressLine2'];
             unset($data['AddressLine2']);
         }
         if (\array_key_exists('AddressLine3', $data)) {
-            $object->setAddressLine3($data['AddressLine3']);
+            $object->addressLine3 = $data['AddressLine3'];
             unset($data['AddressLine3']);
         }
         if (\array_key_exists('City', $data)) {
-            $object->setCity($data['City']);
+            $object->city = $data['City'];
             unset($data['City']);
         }
         if (\array_key_exists('StateProvinceCode', $data)) {
-            $object->setStateProvinceCode($data['StateProvinceCode']);
+            $object->stateProvinceCode = $data['StateProvinceCode'];
             unset($data['StateProvinceCode']);
         }
         if (\array_key_exists('PostalCode', $data)) {
-            $object->setPostalCode($data['PostalCode']);
+            $object->postalCode = $data['PostalCode'];
             unset($data['PostalCode']);
         }
         if (\array_key_exists('CountryCode', $data)) {
-            $object->setCountryCode($data['CountryCode']);
+            $object->countryCode = $data['CountryCode'];
             unset($data['CountryCode']);
         }
         foreach ($data as $key => $value) {
@@ -79,31 +79,31 @@ class ManifestShipToAddressNormalizer implements DenormalizerInterface, Normaliz
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('consigneeName') && null !== $data->getConsigneeName()) {
-            $dataArray['ConsigneeName'] = $data->getConsigneeName();
+        if (array_key_exists('consigneeName', get_object_vars($data)) && null !== ($data->consigneeName ?? null)) {
+            $dataArray['ConsigneeName'] = $data->consigneeName;
         }
-        if ($data->isInitialized('addressLine1') && null !== $data->getAddressLine1()) {
-            $dataArray['AddressLine1'] = $data->getAddressLine1();
+        if (array_key_exists('addressLine1', get_object_vars($data)) && null !== ($data->addressLine1 ?? null)) {
+            $dataArray['AddressLine1'] = $data->addressLine1;
         }
-        if ($data->isInitialized('addressLine2') && null !== $data->getAddressLine2()) {
-            $dataArray['AddressLine2'] = $data->getAddressLine2();
+        if (array_key_exists('addressLine2', get_object_vars($data)) && null !== ($data->addressLine2 ?? null)) {
+            $dataArray['AddressLine2'] = $data->addressLine2;
         }
-        if ($data->isInitialized('addressLine3') && null !== $data->getAddressLine3()) {
-            $dataArray['AddressLine3'] = $data->getAddressLine3();
+        if (array_key_exists('addressLine3', get_object_vars($data)) && null !== ($data->addressLine3 ?? null)) {
+            $dataArray['AddressLine3'] = $data->addressLine3;
         }
-        if ($data->isInitialized('city') && null !== $data->getCity()) {
-            $dataArray['City'] = $data->getCity();
+        if (array_key_exists('city', get_object_vars($data)) && null !== ($data->city ?? null)) {
+            $dataArray['City'] = $data->city;
         }
-        if ($data->isInitialized('stateProvinceCode') && null !== $data->getStateProvinceCode()) {
-            $dataArray['StateProvinceCode'] = $data->getStateProvinceCode();
+        if (array_key_exists('stateProvinceCode', get_object_vars($data)) && null !== ($data->stateProvinceCode ?? null)) {
+            $dataArray['StateProvinceCode'] = $data->stateProvinceCode;
         }
-        if ($data->isInitialized('postalCode') && null !== $data->getPostalCode()) {
-            $dataArray['PostalCode'] = $data->getPostalCode();
+        if (array_key_exists('postalCode', get_object_vars($data)) && null !== ($data->postalCode ?? null)) {
+            $dataArray['PostalCode'] = $data->postalCode;
         }
-        if ($data->isInitialized('countryCode') && null !== $data->getCountryCode()) {
-            $dataArray['CountryCode'] = $data->getCountryCode();
+        if (array_key_exists('countryCode', get_object_vars($data)) && null !== ($data->countryCode ?? null)) {
+            $dataArray['CountryCode'] = $data->countryCode;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

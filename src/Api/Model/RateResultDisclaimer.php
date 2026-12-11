@@ -2,15 +2,36 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class RateResultDisclaimer extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class RateResultDisclaimer implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
-     * @var array
+     * Disclaimer code. Valid values:
+     * - 01 = Taxes are included in the shipping cost and apply to the transportation charges but additional duties/taxes may apply and are not reflected in the total amount due.
+     * - 02 = Additional duties/taxes may apply and are not reflected in the total amount due.
+     * - 03 = Additional duties/taxes may apply and are not reflected in the total amount due.
+     * - 04 = Taxes were unable to be determined and may apply to the shipment.
+     * - 05 = Rate excludes VAT. Rate includes a fuel surcharge, but excludes taxes, duties and other charges that may apply to the shipment.
+     * 
+     *
+     * @var string
      */
-    protected $initialized = [];
-    public function isInitialized($property): bool
+    public string $code;
+    /**
+     * Description of Disclaimer.
+     *
+     * @var string
+     */
+    public string $description;
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
+        return ['code' => 'Code', 'description' => 'Description'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
     }
     /**
      * Disclaimer code. Valid values:
@@ -19,25 +40,6 @@ class RateResultDisclaimer extends \ArrayObject
      * - 03 = Additional duties/taxes may apply and are not reflected in the total amount due.
      * - 04 = Taxes were unable to be determined and may apply to the shipment.
      * - 05 = Rate excludes VAT. Rate includes a fuel surcharge, but excludes taxes, duties and other charges that may apply to the shipment.
-     * 
-     *
-     * @var string
-     */
-    protected $code;
-    /**
-     * Description of Disclaimer.
-     *
-     * @var string
-     */
-    protected $description;
-    /**
-     * Disclaimer code. Valid values:
-     * - 01 = Taxes are included in the shipping cost and apply to the transportation charges but additional duties/taxes may apply and are not reflected in the total amount due.
-     * - 02 = Additional duties/taxes may apply and are not reflected in the total amount due.
-     * - 03 = Additional duties/taxes may apply and are not reflected in the total amount due.
-     * - 04 = Taxes were unable to be determined and may apply to the shipment.
-     * - 05 = Rate excludes VAT. Rate includes a fuel surcharge, but excludes taxes, duties and other charges that may apply to the shipment.
-     * 
      *
      * @return string
      */
@@ -46,21 +48,19 @@ class RateResultDisclaimer extends \ArrayObject
         return $this->code;
     }
     /**
-    * Disclaimer code. Valid values:
-    - 01 = Taxes are included in the shipping cost and apply to the transportation charges but additional duties/taxes may apply and are not reflected in the total amount due.
-    - 02 = Additional duties/taxes may apply and are not reflected in the total amount due.
-    - 03 = Additional duties/taxes may apply and are not reflected in the total amount due.
-    - 04 = Taxes were unable to be determined and may apply to the shipment.
-    - 05 = Rate excludes VAT. Rate includes a fuel surcharge, but excludes taxes, duties and other charges that may apply to the shipment.
-    
-    *
-    * @param string $code
-    *
-    * @return self
-    */
+     * Disclaimer code. Valid values:
+     * - 01 = Taxes are included in the shipping cost and apply to the transportation charges but additional duties/taxes may apply and are not reflected in the total amount due.
+     * - 02 = Additional duties/taxes may apply and are not reflected in the total amount due.
+     * - 03 = Additional duties/taxes may apply and are not reflected in the total amount due.
+     * - 04 = Taxes were unable to be determined and may apply to the shipment.
+     * - 05 = Rate excludes VAT. Rate includes a fuel surcharge, but excludes taxes, duties and other charges that may apply to the shipment.
+     *
+     * @param string $code
+     *
+     * @return self
+     */
     public function setCode(string $code): self
     {
-        $this->initialized['code'] = true;
         $this->code = $code;
         return $this;
     }
@@ -82,7 +82,6 @@ class RateResultDisclaimer extends \ArrayObject
      */
     public function setDescription(string $description): self
     {
-        $this->initialized['description'] = true;
         $this->description = $description;
         return $this;
     }

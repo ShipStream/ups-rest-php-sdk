@@ -2,16 +2,11 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class ShipmentRequestShipment extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class ShipmentRequestShipment implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * The Description of Goods for the shipment. Applies to international and domestic shipments.
      * 
@@ -22,13 +17,13 @@ class ShipmentRequestShipment extends \ArrayObject
      *
      * @var string
      */
-    protected $description;
+    public string $description;
     /**
      * Type of Return service. When this container exists, the shipment is a return shipment.
      *
      * @var ShipmentReturnService
      */
-    protected $returnService;
+    public ShipmentReturnService $returnService;
     /**
      * Indicates a shipment contains written, typed, or printed communication of no commercial value.
      * 
@@ -40,25 +35,25 @@ class ShipmentRequestShipment extends \ArrayObject
      *
      * @var string
      */
-    protected $documentsOnlyIndicator;
+    public string $documentsOnlyIndicator;
     /**
      * Container for the Shipper's information.
      *
      * @var ShipmentShipper
      */
-    protected $shipper;
+    public ShipmentShipper $shipper;
     /**
      * Ship To Container.
      *
      * @var ShipmentShipTo
      */
-    protected $shipTo;
+    public ShipmentShipTo $shipTo;
     /**
      * AlternateDeliveryAddress Container.  Alternate Delivery Address (UPS Access Point Address) required if ShipmentIndicationType is 01 or 02.
      *
      * @var ShipmentAlternateDeliveryAddress
      */
-    protected $alternateDeliveryAddress;
+    public ShipmentAlternateDeliveryAddress $alternateDeliveryAddress;
     /**
      * Ship From Container.  Required for return shipment.
      * 
@@ -66,77 +61,77 @@ class ShipmentRequestShipment extends \ArrayObject
      *
      * @var ShipmentShipFrom
      */
-    protected $shipFrom;
+    public ShipmentShipFrom $shipFrom;
     /**
      * Payment information container for detailed shipment charges. The two shipment charges that are available for specification are Transportation charges and Duties and Taxes.  It is required for non-Ground Freight Pricing shipments only.
      *
      * @var ShipmentPaymentInformation
      */
-    protected $paymentInformation;
+    public ShipmentPaymentInformation $paymentInformation;
     /**
      * Container to hold the Payment information for the Ground Freight Pricing Shipments.  Required for Ground Freight Pricing Shipments only.
      *
      * @var ShipmentFRSPaymentInformation
      */
-    protected $fRSPaymentInformation;
+    public ShipmentFRSPaymentInformation $fRSPaymentInformation;
     /**
      * Container to hold Freight Shipment information.
      *
      * @var ShipmentFreightShipmentInformation
      */
-    protected $freightShipmentInformation;
+    public ShipmentFreightShipmentInformation $freightShipmentInformation;
     /**
      * Goods Not In Free Circulation indicator.  This is an empty tag, any value inside is ignored. This indicator is invalid for a package type of UPS Letter and DocumentsOnly.
      *
      * @var string
      */
-    protected $goodsNotInFreeCirculationIndicator;
+    public string $goodsNotInFreeCirculationIndicator;
     /**
      * PromotionalDiscountInformation container. This container contains discount information that the customer wants to request each time while placing a shipment.
      *
      * @var ShipmentPromotionalDiscountInformation
      */
-    protected $promotionalDiscountInformation;
+    public ShipmentPromotionalDiscountInformation $promotionalDiscountInformation;
     /**
      * DGSignatoryInfo Container  DGPaperImage will be returned if DGSignatoryInfo container present
      *
      * @var ShipmentDGSignatoryInfo
      */
-    protected $dGSignatoryInfo;
+    public ShipmentDGSignatoryInfo $dGSignatoryInfo;
     /**
      * ShipmentRatingOptions container.
      *
      * @var ShipmentShipmentRatingOptions
      */
-    protected $shipmentRatingOptions;
+    public ShipmentShipmentRatingOptions $shipmentRatingOptions;
     /**
      * Movement Reference Number (MRN) information.  Must contain alphanumeric characters only. Must be a length of 18 characters. The 3rd and 4th Characters must be the Shipper country or territory ISO Code.
      *
      * @var string
      */
-    protected $movementReferenceNumber;
+    public string $movementReferenceNumber;
     /**
      * @var list<ShipmentReferenceNumber>
      */
-    protected $referenceNumber;
+    public array $referenceNumber;
     /**
      * Service Container.
      *
      * @var ShipmentService
      */
-    protected $service;
+    public ShipmentService $service;
     /**
      * Container to hold InvoiceLineTotal Information.  Required for forward shipments whose origin is the US and destination is Puerto Rico or Canada. Not available for any other shipments. FOR OTHER DESTINATIONS the InvoiceLineTotal in the International Forms Container must be used.
      *
      * @var ShipmentInvoiceLineTotal
      */
-    protected $invoiceLineTotal;
+    public ShipmentInvoiceLineTotal $invoiceLineTotal;
     /**
      * Total number of pieces in all pallets in a UPS Worldwide Express Freight Shipment.  It is required for UPS Worldwide Express Freight and UPS Worldwide Express Freight Midday Shipment. Valid values are 1 to 99999.
      *
      * @var string
      */
-    protected $numOfPiecesInShipment;
+    public string $numOfPiecesInShipment;
     /**
      * USPS Endorsement.
      * Valid values:
@@ -149,13 +144,13 @@ class ShipmentRequestShipment extends \ArrayObject
      *
      * @var string
      */
-    protected $uSPSEndorsement;
+    public string $uSPSEndorsement;
     /**
      * Indicates single label with both MI label and CN22 form.  International CN22 form is required.
      *
      * @var string
      */
-    protected $mILabelCN22Indicator;
+    public string $mILabelCN22Indicator;
     /**
      * A component encoded on the barcode of the Mail Innovations label.   Valid values:
      * IR = Irregular
@@ -164,7 +159,7 @@ class ShipmentRequestShipment extends \ArrayObject
      *
      * @var string
      */
-    protected $subClassification;
+    public string $subClassification;
     /**
      * Customer assigned identifier for report and billing summarization displays to the right of the Cost Center title.  Required for Mail Innovations Return shipments. It is shown on the bottom of the shipping label as reference 2.
      * 
@@ -174,25 +169,25 @@ class ShipmentRequestShipment extends \ArrayObject
      *
      * @var string
      */
-    protected $costCenter;
+    public string $costCenter;
     /**
      * Presence/Absence indicator. Presence of this indicator means that the customer is requesting for the CostCenter field to be barcoded at the bottom of the label.
      *
      * @var string
      */
-    protected $costCenterBarcodeIndicator;
+    public string $costCenterBarcodeIndicator;
     /**
      * Customer-assigned unique piece identifier that returns visibility events.  Required only for Mail Innovations forward shipments. Alpha numeric values only. It is shown on the bottom of the shipping label as reference 1.
      *
      * @var string
      */
-    protected $packageID;
+    public string $packageID;
     /**
      * Presence/Absence indicator. Presence of this indicator means that the customer is requesting for the PackageID field to be barcoded at the bottom of the label.
      *
      * @var string
      */
-    protected $packageIDBarcodeIndicator;
+    public string $packageIDBarcodeIndicator;
     /**
      * Mail classification defined by the USPS.   Valid values:
      * 1 = Balloon
@@ -201,11 +196,11 @@ class ShipmentRequestShipment extends \ArrayObject
      *
      * @var string
      */
-    protected $irregularIndicator;
+    public string $irregularIndicator;
     /**
      * @var list<ShipmentShipmentIndicationType>
      */
-    protected $shipmentIndicationType;
+    public array $shipmentIndicationType;
     /**
      * MIDualReturnShipmentKey is unique key required to process Mail Innovations Dual Return Shipment.
      * 
@@ -226,7 +221,7 @@ class ShipmentRequestShipment extends \ArrayObject
      *
      * @var string
      */
-    protected $mIDualReturnShipmentKey;
+    public string $mIDualReturnShipmentKey;
     /**
      * MIDualReturnShipmentIndicator is an indicator to identify a Package Shipment is part of UPS Mail Innovations Dual Label Shipment.
      * 
@@ -236,26 +231,26 @@ class ShipmentRequestShipment extends \ArrayObject
      *
      * @var string
      */
-    protected $mIDualReturnShipmentIndicator;
+    public string $mIDualReturnShipmentIndicator;
     /**
      * Presence/Absence Indicator. Any value inside is ignored. RatingMethodRequestedIndicator is an indicator.
      * If present, Billable Weight Calculation method information and Rating Method information would be returned in response.
      *
      * @var string
      */
-    protected $ratingMethodRequestedIndicator;
+    public string $ratingMethodRequestedIndicator;
     /**
      * Presence/Absence Indicator. Any value inside is ignored. TaxInformationIndicator is an indicator. If present, any taxes that may be applicable to a shipment would be returned in response. If this indicator is requested with NegotiatedRatesIndicator, Tax related information, if applicable, would be returned only for Negotiated Rates and not for Published Rates. The Tax related information includes any type of Taxes, corresponding Monetary Values, Total Charges with Taxes and disclaimers (if applicable) would be returned in response.
      *
      * @var string
      */
-    protected $taxInformationIndicator;
+    public string $taxInformationIndicator;
     /**
      * Container for Shipment Service Options.
      *
      * @var ShipmentShipmentServiceOptions
      */
-    protected $shipmentServiceOptions;
+    public ShipmentShipmentServiceOptions $shipmentServiceOptions;
     /**
      * Represents 5 character ISO Locale that allows the user to request Reference Number Code on Label, Label instructions and Receipt instructions (if applicable) in desired language.
      * Locale is specified by the combination of language code and country or territory code - 2 character language code and 2 character country or territory code seperated by an underscore ('_') character.  If Locale element is requested along with LabelLinksIndicator, the URL to retrieve Label and Receipts (if applicable) will be returned in the requested Locale. Please note only LabelURL and ReceiptURL (if applicable) will be returned. LocalLanguageLabelURL and LocalLanguageReceiptURL will not be returned if Locale element is present in request.
@@ -263,42 +258,50 @@ class ShipmentRequestShipment extends \ArrayObject
      *
      * @var string
      */
-    protected $locale;
+    public string $locale;
     /**
      * Shipment Value Threshold Code. 01 = Shipment value is below or equals to threshold value
      * 02 = Shipment value is above threshold value.     NA = Not Applicable
      *
      * @var string
      */
-    protected $shipmentValueThresholdCode;
+    public string $shipmentValueThresholdCode;
     /**
      * Master Carton ID. If Economy Service (17 or 72) : Economy Shipment will be associated with given Master Carton ID. If Non-Economy Service: Master Carton Shipment will be created for given Master Carton ID.
      *
      * @var string
      */
-    protected $masterCartonID;
+    public string $masterCartonID;
     /**
      * Master Carton Indicator. Presence of the indicator means Master Carton ID will be created and returned to client.
      * This is an empty tag, any value inside is ignored.                                                                  MasterCartonIndicator is only valid with Econmoy Shipment (Service Code 17 or 72). Will be ignored if master carton id present.
      *
      * @var string
      */
-    protected $masterCartonIndicator;
+    public string $masterCartonIndicator;
     /**
      * User can send up to 7 days in the future with current date as day zero. Format: YYYYMMDD
      *
      * @var string
      */
-    protected $shipmentDate;
+    public string $shipmentDate;
     /**
      * @var list<ShipmentPackage>
      */
-    protected $package;
+    public array $package;
+    public function definedProperties(): array
+    {
+        return ['description' => 'Description', 'returnService' => 'ReturnService', 'documentsOnlyIndicator' => 'DocumentsOnlyIndicator', 'shipper' => 'Shipper', 'shipTo' => 'ShipTo', 'alternateDeliveryAddress' => 'AlternateDeliveryAddress', 'shipFrom' => 'ShipFrom', 'paymentInformation' => 'PaymentInformation', 'fRSPaymentInformation' => 'FRSPaymentInformation', 'freightShipmentInformation' => 'FreightShipmentInformation', 'goodsNotInFreeCirculationIndicator' => 'GoodsNotInFreeCirculationIndicator', 'promotionalDiscountInformation' => 'PromotionalDiscountInformation', 'dGSignatoryInfo' => 'DGSignatoryInfo', 'shipmentRatingOptions' => 'ShipmentRatingOptions', 'movementReferenceNumber' => 'MovementReferenceNumber', 'referenceNumber' => 'ReferenceNumber', 'service' => 'Service', 'invoiceLineTotal' => 'InvoiceLineTotal', 'numOfPiecesInShipment' => 'NumOfPiecesInShipment', 'uSPSEndorsement' => 'USPSEndorsement', 'mILabelCN22Indicator' => 'MILabelCN22Indicator', 'subClassification' => 'SubClassification', 'costCenter' => 'CostCenter', 'costCenterBarcodeIndicator' => 'CostCenterBarcodeIndicator', 'packageID' => 'PackageID', 'packageIDBarcodeIndicator' => 'PackageIDBarcodeIndicator', 'irregularIndicator' => 'IrregularIndicator', 'shipmentIndicationType' => 'ShipmentIndicationType', 'mIDualReturnShipmentKey' => 'MIDualReturnShipmentKey', 'mIDualReturnShipmentIndicator' => 'MIDualReturnShipmentIndicator', 'ratingMethodRequestedIndicator' => 'RatingMethodRequestedIndicator', 'taxInformationIndicator' => 'TaxInformationIndicator', 'shipmentServiceOptions' => 'ShipmentServiceOptions', 'locale' => 'Locale', 'shipmentValueThresholdCode' => 'ShipmentValueThresholdCode', 'masterCartonID' => 'MasterCartonID', 'masterCartonIndicator' => 'MasterCartonIndicator', 'shipmentDate' => 'ShipmentDate', 'package' => 'Package'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * The Description of Goods for the shipment. Applies to international and domestic shipments.
-     * 
+     *
      * Provide a detailed description of items being shipped for documents and non-documents.
-     * 
+     *
      * Examples: "annual reports" and "9 mm steel screws".  Required if all of the listed conditions are true:
      * ShipFrom and ShipTo countries or territories are not the same; The packaging type is not UPS Letter; The ShipFrom and or ShipTo countries or territories are not in the European Union or the ShipFrom and ShipTo countries or territories are both in the European Union and the shipments service type is not UPS Standard.
      *
@@ -309,20 +312,19 @@ class ShipmentRequestShipment extends \ArrayObject
         return $this->description;
     }
     /**
-    * The Description of Goods for the shipment. Applies to international and domestic shipments. 
-    
-    Provide a detailed description of items being shipped for documents and non-documents. 
-    
-    Examples: "annual reports" and "9 mm steel screws".  Required if all of the listed conditions are true: 
-    ShipFrom and ShipTo countries or territories are not the same; The packaging type is not UPS Letter; The ShipFrom and or ShipTo countries or territories are not in the European Union or the ShipFrom and ShipTo countries or territories are both in the European Union and the shipments service type is not UPS Standard.
-    *
-    * @param string $description
-    *
-    * @return self
-    */
+     * The Description of Goods for the shipment. Applies to international and domestic shipments.
+     *
+     * Provide a detailed description of items being shipped for documents and non-documents.
+     *
+     * Examples: "annual reports" and "9 mm steel screws".  Required if all of the listed conditions are true:
+     * ShipFrom and ShipTo countries or territories are not the same; The packaging type is not UPS Letter; The ShipFrom and or ShipTo countries or territories are not in the European Union or the ShipFrom and ShipTo countries or territories are both in the European Union and the shipments service type is not UPS Standard.
+     *
+     * @param string $description
+     *
+     * @return self
+     */
     public function setDescription(string $description): self
     {
-        $this->initialized['description'] = true;
         $this->description = $description;
         return $this;
     }
@@ -344,17 +346,16 @@ class ShipmentRequestShipment extends \ArrayObject
      */
     public function setReturnService(ShipmentReturnService $returnService): self
     {
-        $this->initialized['returnService'] = true;
         $this->returnService = $returnService;
         return $this;
     }
     /**
      * Indicates a shipment contains written, typed, or printed communication of no commercial value.
-     * 
+     *
      * If DocumentsOnly is not specified then it implies that the shipment contains non documents or documents of commercial value.
-     * 
+     *
      * Default is a shipment contains non- documents or documents of commercial value.  This is an empty tag, any value inside is ignored.
-     * 
+     *
      * Valid only for shipments with different origin and destination countries or territories. The origin country or territory is not US, and the destination country or territory is not CA, PR or MX.
      *
      * @return string
@@ -364,21 +365,20 @@ class ShipmentRequestShipment extends \ArrayObject
         return $this->documentsOnlyIndicator;
     }
     /**
-    * Indicates a shipment contains written, typed, or printed communication of no commercial value. 
-    
-    If DocumentsOnly is not specified then it implies that the shipment contains non documents or documents of commercial value. 
-    
-    Default is a shipment contains non- documents or documents of commercial value.  This is an empty tag, any value inside is ignored. 
-    
-    Valid only for shipments with different origin and destination countries or territories. The origin country or territory is not US, and the destination country or territory is not CA, PR or MX.
-    *
-    * @param string $documentsOnlyIndicator
-    *
-    * @return self
-    */
+     * Indicates a shipment contains written, typed, or printed communication of no commercial value.
+     *
+     * If DocumentsOnly is not specified then it implies that the shipment contains non documents or documents of commercial value.
+     *
+     * Default is a shipment contains non- documents or documents of commercial value.  This is an empty tag, any value inside is ignored.
+     *
+     * Valid only for shipments with different origin and destination countries or territories. The origin country or territory is not US, and the destination country or territory is not CA, PR or MX.
+     *
+     * @param string $documentsOnlyIndicator
+     *
+     * @return self
+     */
     public function setDocumentsOnlyIndicator(string $documentsOnlyIndicator): self
     {
-        $this->initialized['documentsOnlyIndicator'] = true;
         $this->documentsOnlyIndicator = $documentsOnlyIndicator;
         return $this;
     }
@@ -400,7 +400,6 @@ class ShipmentRequestShipment extends \ArrayObject
      */
     public function setShipper(ShipmentShipper $shipper): self
     {
-        $this->initialized['shipper'] = true;
         $this->shipper = $shipper;
         return $this;
     }
@@ -422,7 +421,6 @@ class ShipmentRequestShipment extends \ArrayObject
      */
     public function setShipTo(ShipmentShipTo $shipTo): self
     {
-        $this->initialized['shipTo'] = true;
         $this->shipTo = $shipTo;
         return $this;
     }
@@ -444,13 +442,12 @@ class ShipmentRequestShipment extends \ArrayObject
      */
     public function setAlternateDeliveryAddress(ShipmentAlternateDeliveryAddress $alternateDeliveryAddress): self
     {
-        $this->initialized['alternateDeliveryAddress'] = true;
         $this->alternateDeliveryAddress = $alternateDeliveryAddress;
         return $this;
     }
     /**
      * Ship From Container.  Required for return shipment.
-     * 
+     *
      * Required if pickup location is different from the shipper's address.
      *
      * @return ShipmentShipFrom
@@ -460,17 +457,16 @@ class ShipmentRequestShipment extends \ArrayObject
         return $this->shipFrom;
     }
     /**
-    * Ship From Container.  Required for return shipment. 
-    
-    Required if pickup location is different from the shipper's address.
-    *
-    * @param ShipmentShipFrom $shipFrom
-    *
-    * @return self
-    */
+     * Ship From Container.  Required for return shipment.
+     *
+     * Required if pickup location is different from the shipper's address.
+     *
+     * @param ShipmentShipFrom $shipFrom
+     *
+     * @return self
+     */
     public function setShipFrom(ShipmentShipFrom $shipFrom): self
     {
-        $this->initialized['shipFrom'] = true;
         $this->shipFrom = $shipFrom;
         return $this;
     }
@@ -492,7 +488,6 @@ class ShipmentRequestShipment extends \ArrayObject
      */
     public function setPaymentInformation(ShipmentPaymentInformation $paymentInformation): self
     {
-        $this->initialized['paymentInformation'] = true;
         $this->paymentInformation = $paymentInformation;
         return $this;
     }
@@ -514,7 +509,6 @@ class ShipmentRequestShipment extends \ArrayObject
      */
     public function setFRSPaymentInformation(ShipmentFRSPaymentInformation $fRSPaymentInformation): self
     {
-        $this->initialized['fRSPaymentInformation'] = true;
         $this->fRSPaymentInformation = $fRSPaymentInformation;
         return $this;
     }
@@ -536,7 +530,6 @@ class ShipmentRequestShipment extends \ArrayObject
      */
     public function setFreightShipmentInformation(ShipmentFreightShipmentInformation $freightShipmentInformation): self
     {
-        $this->initialized['freightShipmentInformation'] = true;
         $this->freightShipmentInformation = $freightShipmentInformation;
         return $this;
     }
@@ -558,7 +551,6 @@ class ShipmentRequestShipment extends \ArrayObject
      */
     public function setGoodsNotInFreeCirculationIndicator(string $goodsNotInFreeCirculationIndicator): self
     {
-        $this->initialized['goodsNotInFreeCirculationIndicator'] = true;
         $this->goodsNotInFreeCirculationIndicator = $goodsNotInFreeCirculationIndicator;
         return $this;
     }
@@ -580,7 +572,6 @@ class ShipmentRequestShipment extends \ArrayObject
      */
     public function setPromotionalDiscountInformation(ShipmentPromotionalDiscountInformation $promotionalDiscountInformation): self
     {
-        $this->initialized['promotionalDiscountInformation'] = true;
         $this->promotionalDiscountInformation = $promotionalDiscountInformation;
         return $this;
     }
@@ -602,7 +593,6 @@ class ShipmentRequestShipment extends \ArrayObject
      */
     public function setDGSignatoryInfo(ShipmentDGSignatoryInfo $dGSignatoryInfo): self
     {
-        $this->initialized['dGSignatoryInfo'] = true;
         $this->dGSignatoryInfo = $dGSignatoryInfo;
         return $this;
     }
@@ -624,7 +614,6 @@ class ShipmentRequestShipment extends \ArrayObject
      */
     public function setShipmentRatingOptions(ShipmentShipmentRatingOptions $shipmentRatingOptions): self
     {
-        $this->initialized['shipmentRatingOptions'] = true;
         $this->shipmentRatingOptions = $shipmentRatingOptions;
         return $this;
     }
@@ -646,7 +635,6 @@ class ShipmentRequestShipment extends \ArrayObject
      */
     public function setMovementReferenceNumber(string $movementReferenceNumber): self
     {
-        $this->initialized['movementReferenceNumber'] = true;
         $this->movementReferenceNumber = $movementReferenceNumber;
         return $this;
     }
@@ -664,7 +652,6 @@ class ShipmentRequestShipment extends \ArrayObject
      */
     public function setReferenceNumber(array $referenceNumber): self
     {
-        $this->initialized['referenceNumber'] = true;
         $this->referenceNumber = $referenceNumber;
         return $this;
     }
@@ -686,7 +673,6 @@ class ShipmentRequestShipment extends \ArrayObject
      */
     public function setService(ShipmentService $service): self
     {
-        $this->initialized['service'] = true;
         $this->service = $service;
         return $this;
     }
@@ -708,7 +694,6 @@ class ShipmentRequestShipment extends \ArrayObject
      */
     public function setInvoiceLineTotal(ShipmentInvoiceLineTotal $invoiceLineTotal): self
     {
-        $this->initialized['invoiceLineTotal'] = true;
         $this->invoiceLineTotal = $invoiceLineTotal;
         return $this;
     }
@@ -730,7 +715,6 @@ class ShipmentRequestShipment extends \ArrayObject
      */
     public function setNumOfPiecesInShipment(string $numOfPiecesInShipment): self
     {
-        $this->initialized['numOfPiecesInShipment'] = true;
         $this->numOfPiecesInShipment = $numOfPiecesInShipment;
         return $this;
     }
@@ -751,22 +735,21 @@ class ShipmentRequestShipment extends \ArrayObject
         return $this->uSPSEndorsement;
     }
     /**
-    * USPS Endorsement.
-    Valid values: 
-    1 = Return Service Requested 
-    2 = Forwarding Service Requested 
-    3 = Address Service Requested 
-    4 = Change Service Requested and 
-    5 = No Service Selected. 
-    Note: For International Mail Innovations shipments use No Service Selected. International Mail Innovations shipments are applicable for Priority Mail Innovations and Mail Innovations Economy Mail Innovations services only.  Required for Mail Innovations forward shipments.
-    *
-    * @param string $uSPSEndorsement
-    *
-    * @return self
-    */
+     * USPS Endorsement.
+     * Valid values:
+     * 1 = Return Service Requested
+     * 2 = Forwarding Service Requested
+     * 3 = Address Service Requested
+     * 4 = Change Service Requested and
+     * 5 = No Service Selected.
+     * Note: For International Mail Innovations shipments use No Service Selected. International Mail Innovations shipments are applicable for Priority Mail Innovations and Mail Innovations Economy Mail Innovations services only.  Required for Mail Innovations forward shipments.
+     *
+     * @param string $uSPSEndorsement
+     *
+     * @return self
+     */
     public function setUSPSEndorsement(string $uSPSEndorsement): self
     {
-        $this->initialized['uSPSEndorsement'] = true;
         $this->uSPSEndorsement = $uSPSEndorsement;
         return $this;
     }
@@ -788,7 +771,6 @@ class ShipmentRequestShipment extends \ArrayObject
      */
     public function setMILabelCN22Indicator(string $mILabelCN22Indicator): self
     {
-        $this->initialized['mILabelCN22Indicator'] = true;
         $this->mILabelCN22Indicator = $mILabelCN22Indicator;
         return $this;
     }
@@ -805,26 +787,25 @@ class ShipmentRequestShipment extends \ArrayObject
         return $this->subClassification;
     }
     /**
-    * A component encoded on the barcode of the Mail Innovations label.   Valid values: 
-    IR = Irregular
-    MA = Machineable
-    SubClass is only required if the customer's contract have them subclass the package not UPS.
-    *
-    * @param string $subClassification
-    *
-    * @return self
-    */
+     * A component encoded on the barcode of the Mail Innovations label.   Valid values:
+     * IR = Irregular
+     * MA = Machineable
+     * SubClass is only required if the customer's contract have them subclass the package not UPS.
+     *
+     * @param string $subClassification
+     *
+     * @return self
+     */
     public function setSubClassification(string $subClassification): self
     {
-        $this->initialized['subClassification'] = true;
         $this->subClassification = $subClassification;
         return $this;
     }
     /**
      * Customer assigned identifier for report and billing summarization displays to the right of the Cost Center title.  Required for Mail Innovations Return shipments. It is shown on the bottom of the shipping label as reference 2.
-     * 
+     *
      * Cost Center length is alphanumeric with a max length of 30 for Mail Innovations forward shipments.
-     * 
+     *
      * Cost Center length is numeric with a max length of 4 for Mail Innovations Return shipments.
      *
      * @return string
@@ -834,19 +815,18 @@ class ShipmentRequestShipment extends \ArrayObject
         return $this->costCenter;
     }
     /**
-    * Customer assigned identifier for report and billing summarization displays to the right of the Cost Center title.  Required for Mail Innovations Return shipments. It is shown on the bottom of the shipping label as reference 2.
-    
-    Cost Center length is alphanumeric with a max length of 30 for Mail Innovations forward shipments.
-    
-    Cost Center length is numeric with a max length of 4 for Mail Innovations Return shipments.
-    *
-    * @param string $costCenter
-    *
-    * @return self
-    */
+     * Customer assigned identifier for report and billing summarization displays to the right of the Cost Center title.  Required for Mail Innovations Return shipments. It is shown on the bottom of the shipping label as reference 2.
+     *
+     * Cost Center length is alphanumeric with a max length of 30 for Mail Innovations forward shipments.
+     *
+     * Cost Center length is numeric with a max length of 4 for Mail Innovations Return shipments.
+     *
+     * @param string $costCenter
+     *
+     * @return self
+     */
     public function setCostCenter(string $costCenter): self
     {
-        $this->initialized['costCenter'] = true;
         $this->costCenter = $costCenter;
         return $this;
     }
@@ -868,7 +848,6 @@ class ShipmentRequestShipment extends \ArrayObject
      */
     public function setCostCenterBarcodeIndicator(string $costCenterBarcodeIndicator): self
     {
-        $this->initialized['costCenterBarcodeIndicator'] = true;
         $this->costCenterBarcodeIndicator = $costCenterBarcodeIndicator;
         return $this;
     }
@@ -890,7 +869,6 @@ class ShipmentRequestShipment extends \ArrayObject
      */
     public function setPackageID(string $packageID): self
     {
-        $this->initialized['packageID'] = true;
         $this->packageID = $packageID;
         return $this;
     }
@@ -912,7 +890,6 @@ class ShipmentRequestShipment extends \ArrayObject
      */
     public function setPackageIDBarcodeIndicator(string $packageIDBarcodeIndicator): self
     {
-        $this->initialized['packageIDBarcodeIndicator'] = true;
         $this->packageIDBarcodeIndicator = $packageIDBarcodeIndicator;
         return $this;
     }
@@ -929,18 +906,17 @@ class ShipmentRequestShipment extends \ArrayObject
         return $this->irregularIndicator;
     }
     /**
-    * Mail classification defined by the USPS.   Valid values: 
-    1 = Balloon
-    2 = Oversize
-    3 = Not Applicable
-    *
-    * @param string $irregularIndicator
-    *
-    * @return self
-    */
+     * Mail classification defined by the USPS.   Valid values:
+     * 1 = Balloon
+     * 2 = Oversize
+     * 3 = Not Applicable
+     *
+     * @param string $irregularIndicator
+     *
+     * @return self
+     */
     public function setIrregularIndicator(string $irregularIndicator): self
     {
-        $this->initialized['irregularIndicator'] = true;
         $this->irregularIndicator = $irregularIndicator;
         return $this;
     }
@@ -958,26 +934,25 @@ class ShipmentRequestShipment extends \ArrayObject
      */
     public function setShipmentIndicationType(array $shipmentIndicationType): self
     {
-        $this->initialized['shipmentIndicationType'] = true;
         $this->shipmentIndicationType = $shipmentIndicationType;
         return $this;
     }
     /**
      * MIDualReturnShipmentKey is unique key required to process Mail Innovations Dual Return Shipment.
-     * 
+     *
      * The unique identifier (key) would be returned in response of first phase of Mail Innovations Dual Return Shipments.
-     * 
+     *
      * This unique identifier (key) would be part of request for second phase of Mail Innovations Dual Return Shipments.
-     * 
+     *
      * Format:
      * For Package return shipments, the package tracking number is concatenated with the system time (YYYY-MM-DDHH.MM.SS.NNN), followed by service code.
-     * 
+     *
      * For MI Return shipments, the Mail Manifest ID (MMI) is concatenated with the system time.  The unique identifier (key) is required to link the package and the Mail Innovations portion of Dual Return shipment.
-     * 
+     *
      * If unique identifier (key) is empty in the request for UPS Mail Innovations Return Service, the request will be treated as the first phase of the Mail Innovations Dual Returns Request.
-     * 
+     *
      * If the MIDualReturnShipmentIndicator is present with empty or null MIDualReturnShipmentKey in UPS Package Return Shipment, the request will be treated as the first phase of Dual MI Return Label Shipment.
-     * 
+     *
      * This field would be ignored if MIDualReturnShipmentIndicator is not present in UPS Package Return Shipment request.
      *
      * @return string
@@ -987,38 +962,37 @@ class ShipmentRequestShipment extends \ArrayObject
         return $this->mIDualReturnShipmentKey;
     }
     /**
-    * MIDualReturnShipmentKey is unique key required to process Mail Innovations Dual Return Shipment. 
-    
-    The unique identifier (key) would be returned in response of first phase of Mail Innovations Dual Return Shipments. 
-    
-    This unique identifier (key) would be part of request for second phase of Mail Innovations Dual Return Shipments.
-    
-    Format: 
-    For Package return shipments, the package tracking number is concatenated with the system time (YYYY-MM-DDHH.MM.SS.NNN), followed by service code. 
-    
-    For MI Return shipments, the Mail Manifest ID (MMI) is concatenated with the system time.  The unique identifier (key) is required to link the package and the Mail Innovations portion of Dual Return shipment. 
-    
-    If unique identifier (key) is empty in the request for UPS Mail Innovations Return Service, the request will be treated as the first phase of the Mail Innovations Dual Returns Request. 
-    
-    If the MIDualReturnShipmentIndicator is present with empty or null MIDualReturnShipmentKey in UPS Package Return Shipment, the request will be treated as the first phase of Dual MI Return Label Shipment. 
-    
-    This field would be ignored if MIDualReturnShipmentIndicator is not present in UPS Package Return Shipment request.
-    *
-    * @param string $mIDualReturnShipmentKey
-    *
-    * @return self
-    */
+     * MIDualReturnShipmentKey is unique key required to process Mail Innovations Dual Return Shipment.
+     *
+     * The unique identifier (key) would be returned in response of first phase of Mail Innovations Dual Return Shipments.
+     *
+     * This unique identifier (key) would be part of request for second phase of Mail Innovations Dual Return Shipments.
+     *
+     * Format:
+     * For Package return shipments, the package tracking number is concatenated with the system time (YYYY-MM-DDHH.MM.SS.NNN), followed by service code.
+     *
+     * For MI Return shipments, the Mail Manifest ID (MMI) is concatenated with the system time.  The unique identifier (key) is required to link the package and the Mail Innovations portion of Dual Return shipment.
+     *
+     * If unique identifier (key) is empty in the request for UPS Mail Innovations Return Service, the request will be treated as the first phase of the Mail Innovations Dual Returns Request.
+     *
+     * If the MIDualReturnShipmentIndicator is present with empty or null MIDualReturnShipmentKey in UPS Package Return Shipment, the request will be treated as the first phase of Dual MI Return Label Shipment.
+     *
+     * This field would be ignored if MIDualReturnShipmentIndicator is not present in UPS Package Return Shipment request.
+     *
+     * @param string $mIDualReturnShipmentKey
+     *
+     * @return self
+     */
     public function setMIDualReturnShipmentKey(string $mIDualReturnShipmentKey): self
     {
-        $this->initialized['mIDualReturnShipmentKey'] = true;
         $this->mIDualReturnShipmentKey = $mIDualReturnShipmentKey;
         return $this;
     }
     /**
      * MIDualReturnShipmentIndicator is an indicator to identify a Package Shipment is part of UPS Mail Innovations Dual Label Shipment.
-     * 
+     *
      * Its presence means Package Shipment is part of UPS Mail Innovations Dual Label shipment.  If the indicator is present in Package Shipment request, shipment would be considered as part of a Dual Mail Innovations Returns.
-     * 
+     *
      * This indicator is not valid with UPS Mail Innovations Returns Service code.
      *
      * @return string
@@ -1028,19 +1002,18 @@ class ShipmentRequestShipment extends \ArrayObject
         return $this->mIDualReturnShipmentIndicator;
     }
     /**
-    * MIDualReturnShipmentIndicator is an indicator to identify a Package Shipment is part of UPS Mail Innovations Dual Label Shipment. 
-    
-    Its presence means Package Shipment is part of UPS Mail Innovations Dual Label shipment.  If the indicator is present in Package Shipment request, shipment would be considered as part of a Dual Mail Innovations Returns. 
-    
-    This indicator is not valid with UPS Mail Innovations Returns Service code.
-    *
-    * @param string $mIDualReturnShipmentIndicator
-    *
-    * @return self
-    */
+     * MIDualReturnShipmentIndicator is an indicator to identify a Package Shipment is part of UPS Mail Innovations Dual Label Shipment.
+     *
+     * Its presence means Package Shipment is part of UPS Mail Innovations Dual Label shipment.  If the indicator is present in Package Shipment request, shipment would be considered as part of a Dual Mail Innovations Returns.
+     *
+     * This indicator is not valid with UPS Mail Innovations Returns Service code.
+     *
+     * @param string $mIDualReturnShipmentIndicator
+     *
+     * @return self
+     */
     public function setMIDualReturnShipmentIndicator(string $mIDualReturnShipmentIndicator): self
     {
-        $this->initialized['mIDualReturnShipmentIndicator'] = true;
         $this->mIDualReturnShipmentIndicator = $mIDualReturnShipmentIndicator;
         return $this;
     }
@@ -1055,16 +1028,15 @@ class ShipmentRequestShipment extends \ArrayObject
         return $this->ratingMethodRequestedIndicator;
     }
     /**
-    * Presence/Absence Indicator. Any value inside is ignored. RatingMethodRequestedIndicator is an indicator.
-    If present, Billable Weight Calculation method information and Rating Method information would be returned in response.
-    *
-    * @param string $ratingMethodRequestedIndicator
-    *
-    * @return self
-    */
+     * Presence/Absence Indicator. Any value inside is ignored. RatingMethodRequestedIndicator is an indicator.
+     * If present, Billable Weight Calculation method information and Rating Method information would be returned in response.
+     *
+     * @param string $ratingMethodRequestedIndicator
+     *
+     * @return self
+     */
     public function setRatingMethodRequestedIndicator(string $ratingMethodRequestedIndicator): self
     {
-        $this->initialized['ratingMethodRequestedIndicator'] = true;
         $this->ratingMethodRequestedIndicator = $ratingMethodRequestedIndicator;
         return $this;
     }
@@ -1086,7 +1058,6 @@ class ShipmentRequestShipment extends \ArrayObject
      */
     public function setTaxInformationIndicator(string $taxInformationIndicator): self
     {
-        $this->initialized['taxInformationIndicator'] = true;
         $this->taxInformationIndicator = $taxInformationIndicator;
         return $this;
     }
@@ -1108,7 +1079,6 @@ class ShipmentRequestShipment extends \ArrayObject
      */
     public function setShipmentServiceOptions(ShipmentShipmentServiceOptions $shipmentServiceOptions): self
     {
-        $this->initialized['shipmentServiceOptions'] = true;
         $this->shipmentServiceOptions = $shipmentServiceOptions;
         return $this;
     }
@@ -1124,17 +1094,16 @@ class ShipmentRequestShipment extends \ArrayObject
         return $this->locale;
     }
     /**
-    * Represents 5 character ISO Locale that allows the user to request Reference Number Code on Label, Label instructions and Receipt instructions (if applicable) in desired language. 
-    Locale is specified by the combination of language code and country or territory code - 2 character language code and 2 character country or territory code seperated by an underscore ('_') character.  If Locale element is requested along with LabelLinksIndicator, the URL to retrieve Label and Receipts (if applicable) will be returned in the requested Locale. Please note only LabelURL and ReceiptURL (if applicable) will be returned. LocalLanguageLabelURL and LocalLanguageReceiptURL will not be returned if Locale element is present in request.
-    Queen's English (en_GB) is the default
-    *
-    * @param string $locale
-    *
-    * @return self
-    */
+     * Represents 5 character ISO Locale that allows the user to request Reference Number Code on Label, Label instructions and Receipt instructions (if applicable) in desired language.
+     * Locale is specified by the combination of language code and country or territory code - 2 character language code and 2 character country or territory code seperated by an underscore ('_') character.  If Locale element is requested along with LabelLinksIndicator, the URL to retrieve Label and Receipts (if applicable) will be returned in the requested Locale. Please note only LabelURL and ReceiptURL (if applicable) will be returned. LocalLanguageLabelURL and LocalLanguageReceiptURL will not be returned if Locale element is present in request.
+     * Queen's English (en_GB) is the default
+     *
+     * @param string $locale
+     *
+     * @return self
+     */
     public function setLocale(string $locale): self
     {
-        $this->initialized['locale'] = true;
         $this->locale = $locale;
         return $this;
     }
@@ -1149,16 +1118,15 @@ class ShipmentRequestShipment extends \ArrayObject
         return $this->shipmentValueThresholdCode;
     }
     /**
-    * Shipment Value Threshold Code. 01 = Shipment value is below or equals to threshold value
-    02 = Shipment value is above threshold value.     NA = Not Applicable
-    *
-    * @param string $shipmentValueThresholdCode
-    *
-    * @return self
-    */
+     * Shipment Value Threshold Code. 01 = Shipment value is below or equals to threshold value
+     * 02 = Shipment value is above threshold value.     NA = Not Applicable
+     *
+     * @param string $shipmentValueThresholdCode
+     *
+     * @return self
+     */
     public function setShipmentValueThresholdCode(string $shipmentValueThresholdCode): self
     {
-        $this->initialized['shipmentValueThresholdCode'] = true;
         $this->shipmentValueThresholdCode = $shipmentValueThresholdCode;
         return $this;
     }
@@ -1180,7 +1148,6 @@ class ShipmentRequestShipment extends \ArrayObject
      */
     public function setMasterCartonID(string $masterCartonID): self
     {
-        $this->initialized['masterCartonID'] = true;
         $this->masterCartonID = $masterCartonID;
         return $this;
     }
@@ -1195,16 +1162,15 @@ class ShipmentRequestShipment extends \ArrayObject
         return $this->masterCartonIndicator;
     }
     /**
-    * Master Carton Indicator. Presence of the indicator means Master Carton ID will be created and returned to client. 
-    This is an empty tag, any value inside is ignored.                                                                  MasterCartonIndicator is only valid with Econmoy Shipment (Service Code 17 or 72). Will be ignored if master carton id present.
-    *
-    * @param string $masterCartonIndicator
-    *
-    * @return self
-    */
+     * Master Carton Indicator. Presence of the indicator means Master Carton ID will be created and returned to client.
+     * This is an empty tag, any value inside is ignored.                                                                  MasterCartonIndicator is only valid with Econmoy Shipment (Service Code 17 or 72). Will be ignored if master carton id present.
+     *
+     * @param string $masterCartonIndicator
+     *
+     * @return self
+     */
     public function setMasterCartonIndicator(string $masterCartonIndicator): self
     {
-        $this->initialized['masterCartonIndicator'] = true;
         $this->masterCartonIndicator = $masterCartonIndicator;
         return $this;
     }
@@ -1226,7 +1192,6 @@ class ShipmentRequestShipment extends \ArrayObject
      */
     public function setShipmentDate(string $shipmentDate): self
     {
-        $this->initialized['shipmentDate'] = true;
         $this->shipmentDate = $shipmentDate;
         return $this;
     }
@@ -1244,7 +1209,6 @@ class ShipmentRequestShipment extends \ArrayObject
      */
     public function setPackage(array $package): self
     {
-        $this->initialized['package'] = true;
         $this->package = $package;
         return $this;
     }

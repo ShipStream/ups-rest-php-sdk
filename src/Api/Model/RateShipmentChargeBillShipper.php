@@ -2,22 +2,25 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class RateShipmentChargeBillShipper extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class RateShipmentChargeBillShipper implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * UPS account number  Must be the same UPS account number as the one provided in Shipper/ShipperNumber.
      *
      * @var string
      */
-    protected $accountNumber;
+    public string $accountNumber;
+    public function definedProperties(): array
+    {
+        return ['accountNumber' => 'AccountNumber'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * UPS account number  Must be the same UPS account number as the one provided in Shipper/ShipperNumber.
      *
@@ -36,7 +39,6 @@ class RateShipmentChargeBillShipper extends \ArrayObject
      */
     public function setAccountNumber(string $accountNumber): self
     {
-        $this->initialized['accountNumber'] = true;
         $this->accountNumber = $accountNumber;
         return $this;
     }

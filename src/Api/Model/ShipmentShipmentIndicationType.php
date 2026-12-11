@@ -2,16 +2,11 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class ShipmentShipmentIndicationType extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class ShipmentShipmentIndicationType implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Valid values:
      * - '01' - Hold for Pickup at UPS Access Point aka Direct to Retail (D2R)
@@ -20,18 +15,25 @@ class ShipmentShipmentIndicationType extends \ArrayObject
      *
      * @var string
      */
-    protected $code;
+    public string $code;
     /**
      * Description for the code.
      *
      * @var string
      */
-    protected $description;
+    public string $description;
+    public function definedProperties(): array
+    {
+        return ['code' => 'Code', 'description' => 'Description'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Valid values:
      * - '01' - Hold for Pickup at UPS Access Point aka Direct to Retail (D2R)
      * - '02' - UPS Access Point™ Delivery aka Retail to Retail (R2R)  If '01' code is present indicates shipment will be send to Retail location where it is held to consignee to claim.
-     * 
      *
      * @return string
      */
@@ -40,18 +42,16 @@ class ShipmentShipmentIndicationType extends \ArrayObject
         return $this->code;
     }
     /**
-    * Valid values:
-    - '01' - Hold for Pickup at UPS Access Point aka Direct to Retail (D2R)
-    - '02' - UPS Access Point™ Delivery aka Retail to Retail (R2R)  If '01' code is present indicates shipment will be send to Retail location where it is held to consignee to claim.
-    
-    *
-    * @param string $code
-    *
-    * @return self
-    */
+     * Valid values:
+     * - '01' - Hold for Pickup at UPS Access Point aka Direct to Retail (D2R)
+     * - '02' - UPS Access Point™ Delivery aka Retail to Retail (R2R)  If '01' code is present indicates shipment will be send to Retail location where it is held to consignee to claim.
+     *
+     * @param string $code
+     *
+     * @return self
+     */
     public function setCode(string $code): self
     {
-        $this->initialized['code'] = true;
         $this->code = $code;
         return $this;
     }
@@ -73,7 +73,6 @@ class ShipmentShipmentIndicationType extends \ArrayObject
      */
     public function setDescription(string $description): self
     {
-        $this->initialized['description'] = true;
         $this->description = $description;
         return $this;
     }

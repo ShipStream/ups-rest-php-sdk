@@ -2,40 +2,43 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class ShipmentRequest extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class ShipmentRequest implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Request Container
      *
      * @var ShipmentRequestRequest
      */
-    protected $request;
+    public ShipmentRequestRequest $request;
     /**
      * Shipment Container
      *
      * @var ShipmentRequestShipment
      */
-    protected $shipment;
+    public ShipmentRequestShipment $shipment;
     /**
      * Container used to define the properties required by the user to print and/or display the UPS shipping label.  Required for shipment without return service or shipments with PRL return service. Required for Electronic Return Label or Electronic Import Control Label shipments with SubVersion greater than or equal to 1707.
      *
      * @var ShipmentRequestLabelSpecification
      */
-    protected $labelSpecification;
+    public ShipmentRequestLabelSpecification $labelSpecification;
     /**
      * Container used to allow the user to choose to print a thermal receipt.
      *
      * @var ShipmentRequestReceiptSpecification
      */
-    protected $receiptSpecification;
+    public ShipmentRequestReceiptSpecification $receiptSpecification;
+    public function definedProperties(): array
+    {
+        return ['request' => 'Request', 'shipment' => 'Shipment', 'labelSpecification' => 'LabelSpecification', 'receiptSpecification' => 'ReceiptSpecification'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Request Container
      *
@@ -54,7 +57,6 @@ class ShipmentRequest extends \ArrayObject
      */
     public function setRequest(ShipmentRequestRequest $request): self
     {
-        $this->initialized['request'] = true;
         $this->request = $request;
         return $this;
     }
@@ -76,7 +78,6 @@ class ShipmentRequest extends \ArrayObject
      */
     public function setShipment(ShipmentRequestShipment $shipment): self
     {
-        $this->initialized['shipment'] = true;
         $this->shipment = $shipment;
         return $this;
     }
@@ -98,7 +99,6 @@ class ShipmentRequest extends \ArrayObject
      */
     public function setLabelSpecification(ShipmentRequestLabelSpecification $labelSpecification): self
     {
-        $this->initialized['labelSpecification'] = true;
         $this->labelSpecification = $labelSpecification;
         return $this;
     }
@@ -120,7 +120,6 @@ class ShipmentRequest extends \ArrayObject
      */
     public function setReceiptSpecification(ShipmentRequestReceiptSpecification $receiptSpecification): self
     {
-        $this->initialized['receiptSpecification'] = true;
         $this->receiptSpecification = $receiptSpecification;
         return $this;
     }

@@ -2,28 +2,31 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class PickUpPickUpDetails extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class PickUpPickUpDetails implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Pickup time of transportation service for a location in military format (HHMM) e.g. 0930, 1700, 1845 etc. with exception for midnight. For midnight the time will be returned as 0.
      *
      * @var string
      */
-    protected $pickUpTime;
+    public string $pickUpTime;
     /**
      * Presence or Absence Indicator. If present, Indicates that there is no pickup time for the day.
      *
      * @var string
      */
-    protected $noPickUpIndicator;
+    public string $noPickUpIndicator;
+    public function definedProperties(): array
+    {
+        return ['pickUpTime' => 'PickUpTime', 'noPickUpIndicator' => 'NoPickUpIndicator'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Pickup time of transportation service for a location in military format (HHMM) e.g. 0930, 1700, 1845 etc. with exception for midnight. For midnight the time will be returned as 0.
      *
@@ -42,7 +45,6 @@ class PickUpPickUpDetails extends \ArrayObject
      */
     public function setPickUpTime(string $pickUpTime): self
     {
-        $this->initialized['pickUpTime'] = true;
         $this->pickUpTime = $pickUpTime;
         return $this;
     }
@@ -64,7 +66,6 @@ class PickUpPickUpDetails extends \ArrayObject
      */
     public function setNoPickUpIndicator(string $noPickUpIndicator): self
     {
-        $this->initialized['noPickUpIndicator'] = true;
         $this->noPickUpIndicator = $noPickUpIndicator;
         return $this;
     }

@@ -2,16 +2,11 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class AlternateRatesResponseAlternateRateType extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class AlternateRatesResponseAlternateRateType implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Code for the Alternate Rate Type.
      * 1 = LTL only
@@ -20,13 +15,21 @@ class AlternateRatesResponseAlternateRateType extends \ArrayObject
      *
      * @var string
      */
-    protected $code;
+    public string $code;
     /**
      * Alternate Rate Type description.
      *
      * @var string
      */
-    protected $description;
+    public string $description;
+    public function definedProperties(): array
+    {
+        return ['code' => 'Code', 'description' => 'Description'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Code for the Alternate Rate Type.
      * 1 = LTL only
@@ -40,18 +43,17 @@ class AlternateRatesResponseAlternateRateType extends \ArrayObject
         return $this->code;
     }
     /**
-    * Code for the Alternate Rate Type.
-    1 = LTL only 
-    2 = GFP only 
-    3 = GFP and LTL
-    *
-    * @param string $code
-    *
-    * @return self
-    */
+     * Code for the Alternate Rate Type.
+     * 1 = LTL only
+     * 2 = GFP only
+     * 3 = GFP and LTL
+     *
+     * @param string $code
+     *
+     * @return self
+     */
     public function setCode(string $code): self
     {
-        $this->initialized['code'] = true;
         $this->code = $code;
         return $this;
     }
@@ -73,7 +75,6 @@ class AlternateRatesResponseAlternateRateType extends \ArrayObject
      */
     public function setDescription(string $description): self
     {
-        $this->initialized['description'] = true;
         $this->description = $description;
         return $this;
     }

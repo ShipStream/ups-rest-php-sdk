@@ -27,26 +27,26 @@ class DocumentsImageNormalizer implements DenormalizerInterface, NormalizerInter
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\DocumentsImage();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\DocumentsImage();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('Type', $data)) {
-            $object->setType($this->denormalizer->denormalize($data['Type'], \ShipStream\Ups\Api\Model\ImageType::class, 'json', $context));
+            $object->type = $this->denormalizer->denormalize($data['Type'], \ShipStream\Ups\Api\Model\ImageType::class, 'json', $context);
             unset($data['Type']);
         }
         if (\array_key_exists('GraphicImage', $data)) {
-            $object->setGraphicImage($data['GraphicImage']);
+            $object->graphicImage = $data['GraphicImage'];
             unset($data['GraphicImage']);
         }
         if (\array_key_exists('Format', $data)) {
-            $object->setFormat($this->denormalizer->denormalize($data['Format'], \ShipStream\Ups\Api\Model\ImageFormat::class, 'json', $context));
+            $object->format = $this->denormalizer->denormalize($data['Format'], \ShipStream\Ups\Api\Model\ImageFormat::class, 'json', $context);
             unset($data['Format']);
         }
         foreach ($data as $key => $value) {
@@ -59,10 +59,12 @@ class DocumentsImageNormalizer implements DenormalizerInterface, NormalizerInter
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['Type'] = $this->normalizer->normalize($data->getType(), 'json', $context);
-        $dataArray['GraphicImage'] = $data->getGraphicImage();
-        $dataArray['Format'] = $this->normalizer->normalize($data->getFormat(), 'json', $context);
-        foreach ($data as $key => $value) {
+        $normalized = $data->type === null ? null : $this->normalizer->normalize($data->type, 'json', $context);
+        $dataArray['Type'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
+        $dataArray['GraphicImage'] = $data->graphicImage;
+        $normalized_1 = $data->format === null ? null : $this->normalizer->normalize($data->format, 'json', $context);
+        $dataArray['Format'] = \is_iterable($normalized_1) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

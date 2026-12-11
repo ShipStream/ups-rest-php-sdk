@@ -2,40 +2,35 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class ChargeCardCardAddress extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class ChargeCardCardAddress implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Address Lines of the credit card billing address.  Max of three address lines can be provided.
      *
      * @var list<string>
      */
-    protected $addressLine;
+    public array $addressLine;
     /**
      * Charge card billing city
      *
      * @var string
      */
-    protected $city;
+    public string $city;
     /**
      * Charge card billing State province code
      *
      * @var string
      */
-    protected $stateProvince;
+    public string $stateProvince;
     /**
      * Charge card billing address postal code.  This is a required field for postal countries.
      *
      * @var string
      */
-    protected $postalCode;
+    public string $postalCode;
     /**
      * Charge card billing address country or territory code defined by ISO-3166.
      * 
@@ -43,7 +38,15 @@ class ChargeCardCardAddress extends \ArrayObject
      *
      * @var string
      */
-    protected $countryCode;
+    public string $countryCode;
+    public function definedProperties(): array
+    {
+        return ['addressLine' => 'AddressLine', 'city' => 'City', 'stateProvince' => 'StateProvince', 'postalCode' => 'PostalCode', 'countryCode' => 'CountryCode'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Address Lines of the credit card billing address.  Max of three address lines can be provided.
      *
@@ -62,7 +65,6 @@ class ChargeCardCardAddress extends \ArrayObject
      */
     public function setAddressLine(array $addressLine): self
     {
-        $this->initialized['addressLine'] = true;
         $this->addressLine = $addressLine;
         return $this;
     }
@@ -84,7 +86,6 @@ class ChargeCardCardAddress extends \ArrayObject
      */
     public function setCity(string $city): self
     {
-        $this->initialized['city'] = true;
         $this->city = $city;
         return $this;
     }
@@ -106,7 +107,6 @@ class ChargeCardCardAddress extends \ArrayObject
      */
     public function setStateProvince(string $stateProvince): self
     {
-        $this->initialized['stateProvince'] = true;
         $this->stateProvince = $stateProvince;
         return $this;
     }
@@ -128,13 +128,12 @@ class ChargeCardCardAddress extends \ArrayObject
      */
     public function setPostalCode(string $postalCode): self
     {
-        $this->initialized['postalCode'] = true;
         $this->postalCode = $postalCode;
         return $this;
     }
     /**
      * Charge card billing address country or territory code defined by ISO-3166.
-     * 
+     *
      * Upper-case two letter string. For Discover card it should be US.
      *
      * @return string
@@ -144,17 +143,16 @@ class ChargeCardCardAddress extends \ArrayObject
         return $this->countryCode;
     }
     /**
-    * Charge card billing address country or territory code defined by ISO-3166.
-    
-    Upper-case two letter string. For Discover card it should be US.
-    *
-    * @param string $countryCode
-    *
-    * @return self
-    */
+     * Charge card billing address country or territory code defined by ISO-3166.
+     *
+     * Upper-case two letter string. For Discover card it should be US.
+     *
+     * @param string $countryCode
+     *
+     * @return self
+     */
     public function setCountryCode(string $countryCode): self
     {
-        $this->initialized['countryCode'] = true;
         $this->countryCode = $countryCode;
         return $this;
     }

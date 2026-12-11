@@ -27,26 +27,26 @@ class AcceptanceAuditPreCheckResponsePackageResultsNormalizer implements Denorma
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\AcceptanceAuditPreCheckResponsePackageResults();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\AcceptanceAuditPreCheckResponsePackageResults();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('PackageIdentifier', $data)) {
-            $object->setPackageIdentifier($data['PackageIdentifier']);
+            $object->packageIdentifier = $data['PackageIdentifier'];
             unset($data['PackageIdentifier']);
         }
         if (\array_key_exists('AccessibleIndicator', $data)) {
-            $object->setAccessibleIndicator($data['AccessibleIndicator']);
+            $object->accessibleIndicator = $data['AccessibleIndicator'];
             unset($data['AccessibleIndicator']);
         }
         if (\array_key_exists('EuropeBUIndicator', $data)) {
-            $object->setEuropeBUIndicator($data['EuropeBUIndicator']);
+            $object->europeBUIndicator = $data['EuropeBUIndicator'];
             unset($data['EuropeBUIndicator']);
         }
         if (\array_key_exists('ChemicalRecordResults', $data)) {
@@ -54,7 +54,7 @@ class AcceptanceAuditPreCheckResponsePackageResultsNormalizer implements Denorma
             foreach ($data['ChemicalRecordResults'] as $value) {
                 $values[] = $this->denormalizer->denormalize($value, \ShipStream\Ups\Api\Model\PackageResultsChemicalRecordResults::class, 'json', $context);
             }
-            $object->setChemicalRecordResults($values);
+            $object->chemicalRecordResults = $values;
             unset($data['ChemicalRecordResults']);
         }
         foreach ($data as $key => $value_1) {
@@ -67,21 +67,22 @@ class AcceptanceAuditPreCheckResponsePackageResultsNormalizer implements Denorma
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['PackageIdentifier'] = $data->getPackageIdentifier();
-        if ($data->isInitialized('accessibleIndicator') && null !== $data->getAccessibleIndicator()) {
-            $dataArray['AccessibleIndicator'] = $data->getAccessibleIndicator();
+        $dataArray['PackageIdentifier'] = $data->packageIdentifier;
+        if (array_key_exists('accessibleIndicator', get_object_vars($data)) && null !== ($data->accessibleIndicator ?? null)) {
+            $dataArray['AccessibleIndicator'] = $data->accessibleIndicator;
         }
-        if ($data->isInitialized('europeBUIndicator') && null !== $data->getEuropeBUIndicator()) {
-            $dataArray['EuropeBUIndicator'] = $data->getEuropeBUIndicator();
+        if (array_key_exists('europeBUIndicator', get_object_vars($data)) && null !== ($data->europeBUIndicator ?? null)) {
+            $dataArray['EuropeBUIndicator'] = $data->europeBUIndicator;
         }
-        if ($data->isInitialized('chemicalRecordResults') && null !== $data->getChemicalRecordResults()) {
+        if (array_key_exists('chemicalRecordResults', get_object_vars($data)) && null !== ($data->chemicalRecordResults ?? null)) {
             $values = [];
-            foreach ($data->getChemicalRecordResults() as $value) {
-                $values[] = $this->normalizer->normalize($value, 'json', $context);
+            foreach ($data->chemicalRecordResults as $value) {
+                $normalized = $value === null ? null : $this->normalizer->normalize($value, 'json', $context);
+                $values[] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
             }
             $dataArray['ChemicalRecordResults'] = $values;
         }
-        foreach ($data as $key => $value_1) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value_1;
             }

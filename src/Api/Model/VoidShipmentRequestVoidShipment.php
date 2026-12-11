@@ -2,34 +2,37 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class VoidShipmentRequestVoidShipment extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class VoidShipmentRequestVoidShipment implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Unique key to tag shipments in shipping history. It could be MyUPS registration Number or any unique identifier.
      *
      * @var string
      */
-    protected $shippingHistoryUserKey;
+    public string $shippingHistoryUserKey;
     /**
      * The shipment's identification number  Alpha-numeric. Must pass 1Z rules. Must be upper case.
      *
      * @var string
      */
-    protected $shipmentIdentificationNumber;
+    public string $shipmentIdentificationNumber;
     /**
      * The package's identification number  Alpha-numeric. Must pass 1Z rules. Must be upper case
      *
      * @var list<string>
      */
-    protected $trackingNumber;
+    public array $trackingNumber;
+    public function definedProperties(): array
+    {
+        return ['shippingHistoryUserKey' => 'ShippingHistoryUserKey', 'shipmentIdentificationNumber' => 'ShipmentIdentificationNumber', 'trackingNumber' => 'TrackingNumber'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Unique key to tag shipments in shipping history. It could be MyUPS registration Number or any unique identifier.
      *
@@ -48,7 +51,6 @@ class VoidShipmentRequestVoidShipment extends \ArrayObject
      */
     public function setShippingHistoryUserKey(string $shippingHistoryUserKey): self
     {
-        $this->initialized['shippingHistoryUserKey'] = true;
         $this->shippingHistoryUserKey = $shippingHistoryUserKey;
         return $this;
     }
@@ -70,7 +72,6 @@ class VoidShipmentRequestVoidShipment extends \ArrayObject
      */
     public function setShipmentIdentificationNumber(string $shipmentIdentificationNumber): self
     {
-        $this->initialized['shipmentIdentificationNumber'] = true;
         $this->shipmentIdentificationNumber = $shipmentIdentificationNumber;
         return $this;
     }
@@ -92,7 +93,6 @@ class VoidShipmentRequestVoidShipment extends \ArrayObject
      */
     public function setTrackingNumber(array $trackingNumber): self
     {
-        $this->initialized['trackingNumber'] = true;
         $this->trackingNumber = $trackingNumber;
         return $this;
     }

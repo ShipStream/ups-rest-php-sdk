@@ -2,16 +2,11 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class ShipmentServiceOptionsInternationalForms extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class ShipmentServiceOptionsInternationalForms implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Indicates the name of the International Form requested.
      * 
@@ -34,25 +29,25 @@ class ShipmentServiceOptionsInternationalForms extends \ArrayObject
      *
      * @var list<string>
      */
-    protected $formType;
+    public array $formType;
     /**
      * Data container for DocumentID(s).  Required if Form Type is 07.
      *
      * @var InternationalFormsUserCreatedForm
      */
-    protected $userCreatedForm;
+    public InternationalFormsUserCreatedForm $userCreatedForm;
     /**
      * UPS Premium Care Form is required if UPS Premium Care Indicator is present on a package.  Valid only for Canada to Canada movements.
      *
      * @var InternationalFormsUPSPremiumCareForm
      */
-    protected $uPSPremiumCareForm;
+    public InternationalFormsUPSPremiumCareForm $uPSPremiumCareForm;
     /**
      * Container for the CN22 form.  Required if the customer wants to use the UPS generated CN22.
      *
      * @var InternationalFormsCN22Form
      */
-    protected $cN22Form;
+    public InternationalFormsCN22Form $cN22Form;
     /**
      * Presence of the indicator means user will supply additional document, such as EEI, NAFTA_CO or CO.  This indicator should be set when the shipper intends to utilize UPS paperless invoice functionality AND the shipper has SELF-PREPARED other International Forms (EEI, CO, NAFTACO) to accompany the shipment.
      * It is evaluated only when:
@@ -63,47 +58,47 @@ class ShipmentServiceOptionsInternationalForms extends \ArrayObject
      *
      * @var string
      */
-    protected $additionalDocumentIndicator;
+    public string $additionalDocumentIndicator;
     /**
      * Contains description text which identifies the group of International forms. This element does not appear on the forms.
      *
      * @var string
      */
-    protected $formGroupIdName;
+    public string $formGroupIdName;
     /**
      * EEI Filing option.  Applicable for EEI form and is required.
      *
      * @var InternationalFormsEEIFilingOption
      */
-    protected $eEIFilingOption;
+    public InternationalFormsEEIFilingOption $eEIFilingOption;
     /**
      * Holds the contact information of various parties.  Applicable for EEI and NAFTA CO only. Required for NAFTA CO and EEI. Ultimate consignee contact information is required for EEI.  Producer contact information is required for NAFTA CO
      *
      * @var InternationalFormsContacts
      */
-    protected $contacts;
+    public InternationalFormsContacts $contacts;
     /**
      * @var list<InternationalFormsProduct>|null
      */
-    protected $product;
+    public ?array $product;
     /**
      * Commercial Invoice number assigned by the exporter.  Applies to Invoice and Partial Invoice forms only. Required for Invoice forms and optional for Partial Invoice.
      *
      * @var string
      */
-    protected $invoiceNumber;
+    public string $invoiceNumber;
     /**
      * Date when the Invoice is created. Ideally this is the same as the ship date.  Applies to Invoice and Partial Invoice forms only. Required for Invoice forms and optional for Partial Invoice. Required for Invoice form for forward shipments. For shipment with return service, the user input will be ignored, and the field will be blank on the invoice. Format is yyyyMMdd.
      *
      * @var string
      */
-    protected $invoiceDate;
+    public string $invoiceDate;
     /**
      * The customer's order reference number.  Applies to Invoice and Partial Invoice forms only.
      *
      * @var string
      */
-    protected $purchaseOrderNumber;
+    public string $purchaseOrderNumber;
     /**
      * Indicates the rights to the seller from the buyer. Also, it refers to Terms of Sale.  Applies to Invoice and Partial Invoice forms only.
      * 
@@ -124,68 +119,68 @@ class ShipmentServiceOptionsInternationalForms extends \ArrayObject
      *
      * @var string
      */
-    protected $termsOfShipment;
+    public string $termsOfShipment;
     /**
      * A reason to export the current international shipment.
      * Valid values: SALE, GIFT, SAMPLE, RETURN, REPAIR, INTERCOMPANYDATA, Any other reason.  Applies to Invoice and Partial Invoice forms only. Required for Invoice forms and Optional for Partial Invoice. No validation.
      *
      * @var string
      */
-    protected $reasonForExport;
+    public string $reasonForExport;
     /**
      * Any extra information about the current shipment.  Applies to Invoice and Partial Invoice forms only.
      *
      * @var string
      */
-    protected $comments;
+    public string $comments;
     /**
      * This is the legal explanation, used by Customs, for the delivering of this shipment. It must be identical to the set of declarations actually used by Customs. Examples of declarations that might be entered in this field are: I hereby certify that the goods covered by this shipment qualify as originating goods for purposes of preferential tariff treatment under the NAFTA. I hereby certify that the information on this invoice is true and correct and the contents and value of this shipment is as stated above.  EEA statement:  The exporter of the products covered by this document declares that except where otherwise clearly indicated these products are of EEA preferential origin.  Applies to Invoice and Partial Invoice forms only. On the invoice for return shipment, the verbiage is as follows (user input is ignored): The exporter of the products covered by this document declares that except where otherwise clearly indicated these products are of EEA preferential origin
      *
      * @var string
      */
-    protected $declarationStatement;
+    public string $declarationStatement;
     /**
      * Container tag that holds the discount.  Applies to Invoice and Partial Invoice forms only.
      *
      * @var InternationalFormsDiscount
      */
-    protected $discount;
+    public InternationalFormsDiscount $discount;
     /**
      * Container tag that holds the Freight Charges.  Applies to Invoice and Partial Invoice forms only.
      *
      * @var InternationalFormsFreightCharges
      */
-    protected $freightCharges;
+    public InternationalFormsFreightCharges $freightCharges;
     /**
      * Container tag that holds the Insurance Charges.  Applies to Invoice and Partial Invoice forms only.
      *
      * @var InternationalFormsInsuranceCharges
      */
-    protected $insuranceCharges;
+    public InternationalFormsInsuranceCharges $insuranceCharges;
     /**
      * Container tag that holds the information of amount that covers additional charges not already listed on the invoice.  Applies to Invoice and Partial Invoice forms only.
      *
      * @var InternationalFormsOtherCharges
      */
-    protected $otherCharges;
+    public InternationalFormsOtherCharges $otherCharges;
     /**
      * Currency code for all the monetary values of the Invoice form.  Applies to Invoice and Partial Invoice forms only.
      *
      * @var string
      */
-    protected $currencyCode;
+    public string $currencyCode;
     /**
      * This field should be entered if the  NAFTA Certificate covers multiple shipments of identical goods as described in the Description of Goods field that are imported into a NAFTA country or territory for a specified period of up to one year (the blanket period). The importation of a good for which preferential treatment is claimed based on this certificate must occur between these dates.  Applies to NAFTA CO form only. Required for NAFTA CO.  This is not valid for a paperless shipment.
      *
      * @var InternationalFormsBlanketPeriod
      */
-    protected $blanketPeriod;
+    public InternationalFormsBlanketPeriod $blanketPeriod;
     /**
      * The date the goods will be exiting the country or territory.  Applies to CO and EEI forms only. Required for CO and EEI forms. Format is yyyyMMdd.
      *
      * @var string
      */
-    protected $exportDate;
+    public string $exportDate;
     /**
      * The name of the carrier that is exporting the shipment. The vessels flag number should also be entered, if the carrier is a vessel.
      * 
@@ -194,61 +189,61 @@ class ShipmentServiceOptionsInternationalForms extends \ArrayObject
      *
      * @var string
      */
-    protected $exportingCarrier;
+    public string $exportingCarrier;
     /**
      * The four-character Standard Carrier Alpha Code (SCAC) for vessel, rail, and truck shipments. For air shipment, enter the two or three character International Air Transport Association (IATA) code.  Applies to EEI forms only. No Validations.
      *
      * @var string
      */
-    protected $carrierID;
+    public string $carrierID;
     /**
      * The two-character In Bond Code.  Applies to EEI forms only. Required for EEI forms. Valid values for EEI are: 70: Not in bond; 67: IE from a FTZ; 68: T&E from a FTZ.
      *
      * @var string
      */
-    protected $inBondCode;
+    public string $inBondCode;
     /**
      * The Import Entry Number when the export transaction is used as proof of export for import transactions (examples: In Bond, Temporary Import Bond or Drawbacks).  Applies to EEI forms only. Conditionally Required for EEI forms when In bond code value is other than 70 (Not In Bond)
      *
      * @var string
      */
-    protected $entryNumber;
+    public string $entryNumber;
     /**
      * Contains one of the following:  The two-digit U.S. Postal Service abbreviation for the state from which the goods were shipped to the port of export. The state that is the source for the good with the highest value. The state of consolidation. The Foreign Trade Zone number of the zone from where the exports are leaving.  If the goods were shipped from Puerto Rico, enter PR.  Applies to EEI forms only. Required for EEI.
      *
      * @var string
      */
-    protected $pointOfOrigin;
+    public string $pointOfOrigin;
     /**
      * Valid values are : S (for state postal code abbreviation) , F : FTZ Identifier  Applies EEI forms only. Required for EEI form.
      *
      * @var string
      */
-    protected $pointOfOriginType;
+    public string $pointOfOriginType;
     /**
      * Mode of transport by which the goods are exported. Valid values: Air, AirContainerized, Auto, FixedTransportInstallations, Mail, PassengerHandcarried, Pedestrian, Rail, Rail, Containerized, RoadOther, SeaBarge, SeaContainerized, SeaNoncontainerized, Truck, TruckContainerized.  Applies to EEI forms only.  Required for EEI.  Only allowed values can be entered. Only 10 Characters can appear on the form. Anything greater than 10 characters will be truncated on the form.
      *
      * @var string
      */
-    protected $modeOfTransport;
+    public string $modeOfTransport;
     /**
      * Should be one of the following-Overland: The U.S. Customs port where the carrier crosses the U.S. border, Vessel and Air: The U.S. Customs port where the goods are loaded on the carrier to be exported from the U.S., Postal: The U.S. Postal Office from where the goods are mailed.  Applies to EEI forms only. No validation is performed.
      *
      * @var string
      */
-    protected $portOfExport;
+    public string $portOfExport;
     /**
      * The country or territory and the port where the goods will be unloaded from the exporting carrier. For vessel and air shipments only.  Applies to EEI forms only. No validation is performed.
      *
      * @var string
      */
-    protected $portOfUnloading;
+    public string $portOfUnloading;
     /**
      * Pier where goods are loaded. For vessel shipments only.  Applies to EEI forms only. No validation is performed.
      *
      * @var string
      */
-    protected $loadingPier;
+    public string $loadingPier;
     /**
      * Information about parties to transaction. Use Related, if the parties to the transaction are related. A related party is an export from a U.S. businessperson or business to a foreign business or from a U.S. business to a foreign person or business where the person has at least 10 percent of the voting shares of the business during the fiscal year. If unincorporated, then an equivalent interest in the business.  Applies to EEI forms only.
      * 
@@ -263,40 +258,48 @@ class ShipmentServiceOptionsInternationalForms extends \ArrayObject
      *
      * @var string
      */
-    protected $partiesToTransaction;
+    public string $partiesToTransaction;
     /**
      * If Present, indicates that it is a routed export transaction. A routed export transaction is one, where the foreign principal party in interest authorizes a U.S. forwarding (or other) agent to export the merchandise outside the U.S.  Applies to EEI forms only.
      *
      * @var string
      */
-    protected $routedExportTransactionIndicator;
+    public string $routedExportTransactionIndicator;
     /**
      * If present indicates that the goods are containerized. This applies to vessel shipments only.  Applies to EEI forms only.
      *
      * @var string
      */
-    protected $containerizedIndicator;
+    public string $containerizedIndicator;
     /**
      * The application will automatically provide a copy of the invoice or NAFTA/CO with each response regardless of whether the user has enabled Paperless account. The user now has the option to print or ignore the copy provided.
      *
      * @var string
      */
-    protected $overridePaperlessIndicator;
+    public string $overridePaperlessIndicator;
     /**
      * Text for the shipper to add additional information.  Forward shipment only.
      *
      * @var string
      */
-    protected $shipperMemo;
+    public string $shipperMemo;
     /**
      * This is an empty tag. Presence of the indicator for EEI form means shipment contains hazardous material.
      *
      * @var string
      */
-    protected $hazardousMaterialsIndicator;
+    public string $hazardousMaterialsIndicator;
+    public function definedProperties(): array
+    {
+        return ['formType' => 'FormType', 'userCreatedForm' => 'UserCreatedForm', 'uPSPremiumCareForm' => 'UPSPremiumCareForm', 'cN22Form' => 'CN22Form', 'additionalDocumentIndicator' => 'AdditionalDocumentIndicator', 'formGroupIdName' => 'FormGroupIdName', 'eEIFilingOption' => 'EEIFilingOption', 'contacts' => 'Contacts', 'product' => 'Product', 'invoiceNumber' => 'InvoiceNumber', 'invoiceDate' => 'InvoiceDate', 'purchaseOrderNumber' => 'PurchaseOrderNumber', 'termsOfShipment' => 'TermsOfShipment', 'reasonForExport' => 'ReasonForExport', 'comments' => 'Comments', 'declarationStatement' => 'DeclarationStatement', 'discount' => 'Discount', 'freightCharges' => 'FreightCharges', 'insuranceCharges' => 'InsuranceCharges', 'otherCharges' => 'OtherCharges', 'currencyCode' => 'CurrencyCode', 'blanketPeriod' => 'BlanketPeriod', 'exportDate' => 'ExportDate', 'exportingCarrier' => 'ExportingCarrier', 'carrierID' => 'CarrierID', 'inBondCode' => 'InBondCode', 'entryNumber' => 'EntryNumber', 'pointOfOrigin' => 'PointOfOrigin', 'pointOfOriginType' => 'PointOfOriginType', 'modeOfTransport' => 'ModeOfTransport', 'portOfExport' => 'PortOfExport', 'portOfUnloading' => 'PortOfUnloading', 'loadingPier' => 'LoadingPier', 'partiesToTransaction' => 'PartiesToTransaction', 'routedExportTransactionIndicator' => 'RoutedExportTransactionIndicator', 'containerizedIndicator' => 'ContainerizedIndicator', 'overridePaperlessIndicator' => 'OverridePaperlessIndicator', 'shipperMemo' => 'ShipperMemo', 'hazardousMaterialsIndicator' => 'HazardousMaterialsIndicator'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Indicates the name of the International Form requested.
-     * 
+     *
      * Valid values:
      * - 01 - Invoice
      * - 03 - CO
@@ -308,11 +311,10 @@ class ShipmentServiceOptionsInternationalForms extends \ArrayObject
      * - 09 - CN22 Form
      * - 10 – UPS Premium Care Form
      * - 11 - EEI
-     * 
+     *
      * For shipment with return service, 05 or 10 are the only valid values.
-     * 
+     *
      * Note: 01 and 05 are mutually exclusive and 05 are only valid for return shipments only.
-     * 
      *
      * @return list<string>
      */
@@ -321,32 +323,30 @@ class ShipmentServiceOptionsInternationalForms extends \ArrayObject
         return $this->formType;
     }
     /**
-    * Indicates the name of the International Form requested.
-    
-    Valid values:
-    - 01 - Invoice
-    - 03 - CO
-    - 04 - NAFTA CO
-    - 05 - Partial Invoice
-    - 06 - Packinglist
-    - 07 - Customer Generated Forms
-    - 08 – Air Freight Packing List
-    - 09 - CN22 Form
-    - 10 – UPS Premium Care Form
-    - 11 - EEI
-    
-    For shipment with return service, 05 or 10 are the only valid values.
-    
-    Note: 01 and 05 are mutually exclusive and 05 are only valid for return shipments only.
-    
-    *
-    * @param list<string> $formType
-    *
-    * @return self
-    */
+     * Indicates the name of the International Form requested.
+     *
+     * Valid values:
+     * - 01 - Invoice
+     * - 03 - CO
+     * - 04 - NAFTA CO
+     * - 05 - Partial Invoice
+     * - 06 - Packinglist
+     * - 07 - Customer Generated Forms
+     * - 08 – Air Freight Packing List
+     * - 09 - CN22 Form
+     * - 10 – UPS Premium Care Form
+     * - 11 - EEI
+     *
+     * For shipment with return service, 05 or 10 are the only valid values.
+     *
+     * Note: 01 and 05 are mutually exclusive and 05 are only valid for return shipments only.
+     *
+     * @param list<string> $formType
+     *
+     * @return self
+     */
     public function setFormType(array $formType): self
     {
-        $this->initialized['formType'] = true;
         $this->formType = $formType;
         return $this;
     }
@@ -368,7 +368,6 @@ class ShipmentServiceOptionsInternationalForms extends \ArrayObject
      */
     public function setUserCreatedForm(InternationalFormsUserCreatedForm $userCreatedForm): self
     {
-        $this->initialized['userCreatedForm'] = true;
         $this->userCreatedForm = $userCreatedForm;
         return $this;
     }
@@ -390,7 +389,6 @@ class ShipmentServiceOptionsInternationalForms extends \ArrayObject
      */
     public function setUPSPremiumCareForm(InternationalFormsUPSPremiumCareForm $uPSPremiumCareForm): self
     {
-        $this->initialized['uPSPremiumCareForm'] = true;
         $this->uPSPremiumCareForm = $uPSPremiumCareForm;
         return $this;
     }
@@ -412,7 +410,6 @@ class ShipmentServiceOptionsInternationalForms extends \ArrayObject
      */
     public function setCN22Form(InternationalFormsCN22Form $cN22Form): self
     {
-        $this->initialized['cN22Form'] = true;
         $this->cN22Form = $cN22Form;
         return $this;
     }
@@ -431,20 +428,19 @@ class ShipmentServiceOptionsInternationalForms extends \ArrayObject
         return $this->additionalDocumentIndicator;
     }
     /**
-    * Presence of the indicator means user will supply additional document, such as EEI, NAFTA_CO or CO.  This indicator should be set when the shipper intends to utilize UPS paperless invoice functionality AND the shipper has SELF-PREPARED other International Forms (EEI, CO, NAFTACO) to accompany the shipment. 
-    It is evaluated only when: 
-    1. Account is paperless enabled. 
-    2. Movement requires an invoice.
-    3. Destination country or territory accepts paperless invoice. 
-    4. Invoice data is supplied by the client and the data passes validation.
-    *
-    * @param string $additionalDocumentIndicator
-    *
-    * @return self
-    */
+     * Presence of the indicator means user will supply additional document, such as EEI, NAFTA_CO or CO.  This indicator should be set when the shipper intends to utilize UPS paperless invoice functionality AND the shipper has SELF-PREPARED other International Forms (EEI, CO, NAFTACO) to accompany the shipment.
+     * It is evaluated only when:
+     * 1. Account is paperless enabled.
+     * 2. Movement requires an invoice.
+     * 3. Destination country or territory accepts paperless invoice.
+     * 4. Invoice data is supplied by the client and the data passes validation.
+     *
+     * @param string $additionalDocumentIndicator
+     *
+     * @return self
+     */
     public function setAdditionalDocumentIndicator(string $additionalDocumentIndicator): self
     {
-        $this->initialized['additionalDocumentIndicator'] = true;
         $this->additionalDocumentIndicator = $additionalDocumentIndicator;
         return $this;
     }
@@ -466,7 +462,6 @@ class ShipmentServiceOptionsInternationalForms extends \ArrayObject
      */
     public function setFormGroupIdName(string $formGroupIdName): self
     {
-        $this->initialized['formGroupIdName'] = true;
         $this->formGroupIdName = $formGroupIdName;
         return $this;
     }
@@ -488,7 +483,6 @@ class ShipmentServiceOptionsInternationalForms extends \ArrayObject
      */
     public function setEEIFilingOption(InternationalFormsEEIFilingOption $eEIFilingOption): self
     {
-        $this->initialized['eEIFilingOption'] = true;
         $this->eEIFilingOption = $eEIFilingOption;
         return $this;
     }
@@ -510,7 +504,6 @@ class ShipmentServiceOptionsInternationalForms extends \ArrayObject
      */
     public function setContacts(InternationalFormsContacts $contacts): self
     {
-        $this->initialized['contacts'] = true;
         $this->contacts = $contacts;
         return $this;
     }
@@ -519,7 +512,7 @@ class ShipmentServiceOptionsInternationalForms extends \ArrayObject
      */
     public function getProduct(): ?array
     {
-        return $this->product;
+        return $this->product ?? null;
     }
     /**
      * @param list<InternationalFormsProduct>|null $product
@@ -528,7 +521,6 @@ class ShipmentServiceOptionsInternationalForms extends \ArrayObject
      */
     public function setProduct(?array $product): self
     {
-        $this->initialized['product'] = true;
         $this->product = $product;
         return $this;
     }
@@ -550,7 +542,6 @@ class ShipmentServiceOptionsInternationalForms extends \ArrayObject
      */
     public function setInvoiceNumber(string $invoiceNumber): self
     {
-        $this->initialized['invoiceNumber'] = true;
         $this->invoiceNumber = $invoiceNumber;
         return $this;
     }
@@ -572,7 +563,6 @@ class ShipmentServiceOptionsInternationalForms extends \ArrayObject
      */
     public function setInvoiceDate(string $invoiceDate): self
     {
-        $this->initialized['invoiceDate'] = true;
         $this->invoiceDate = $invoiceDate;
         return $this;
     }
@@ -594,13 +584,12 @@ class ShipmentServiceOptionsInternationalForms extends \ArrayObject
      */
     public function setPurchaseOrderNumber(string $purchaseOrderNumber): self
     {
-        $this->initialized['purchaseOrderNumber'] = true;
         $this->purchaseOrderNumber = $purchaseOrderNumber;
         return $this;
     }
     /**
      * Indicates the rights to the seller from the buyer. Also, it refers to Terms of Sale.  Applies to Invoice and Partial Invoice forms only.
-     * 
+     *
      * Valid values:
      * CFR: Cost and Freight
      * CIF: Cost Insurance and Freight
@@ -623,30 +612,29 @@ class ShipmentServiceOptionsInternationalForms extends \ArrayObject
         return $this->termsOfShipment;
     }
     /**
-    * Indicates the rights to the seller from the buyer. Also, it refers to Terms of Sale.  Applies to Invoice and Partial Invoice forms only. 
-    
-    Valid values: 
-    CFR: Cost and Freight 
-    CIF: Cost Insurance and Freight 
-    CIP: Carriage and Insurance Paid 
-    CPT: Carriage Paid To 
-    DAF: Delivered at Frontier 
-    DDP: Delivery Duty Paid 
-    DDU: Delivery Duty Unpaid 
-    DEQ: Delivered Ex Quay 
-    DES: Delivered Ex Ship 
-    EXW: Ex Works 
-    FAS: Free Alongside Ship 
-    FCA: Free Carrier 
-    FOB: Free On Board
-    *
-    * @param string $termsOfShipment
-    *
-    * @return self
-    */
+     * Indicates the rights to the seller from the buyer. Also, it refers to Terms of Sale.  Applies to Invoice and Partial Invoice forms only.
+     *
+     * Valid values:
+     * CFR: Cost and Freight
+     * CIF: Cost Insurance and Freight
+     * CIP: Carriage and Insurance Paid
+     * CPT: Carriage Paid To
+     * DAF: Delivered at Frontier
+     * DDP: Delivery Duty Paid
+     * DDU: Delivery Duty Unpaid
+     * DEQ: Delivered Ex Quay
+     * DES: Delivered Ex Ship
+     * EXW: Ex Works
+     * FAS: Free Alongside Ship
+     * FCA: Free Carrier
+     * FOB: Free On Board
+     *
+     * @param string $termsOfShipment
+     *
+     * @return self
+     */
     public function setTermsOfShipment(string $termsOfShipment): self
     {
-        $this->initialized['termsOfShipment'] = true;
         $this->termsOfShipment = $termsOfShipment;
         return $this;
     }
@@ -661,16 +649,15 @@ class ShipmentServiceOptionsInternationalForms extends \ArrayObject
         return $this->reasonForExport;
     }
     /**
-    * A reason to export the current international shipment.
-    Valid values: SALE, GIFT, SAMPLE, RETURN, REPAIR, INTERCOMPANYDATA, Any other reason.  Applies to Invoice and Partial Invoice forms only. Required for Invoice forms and Optional for Partial Invoice. No validation.
-    *
-    * @param string $reasonForExport
-    *
-    * @return self
-    */
+     * A reason to export the current international shipment.
+     * Valid values: SALE, GIFT, SAMPLE, RETURN, REPAIR, INTERCOMPANYDATA, Any other reason.  Applies to Invoice and Partial Invoice forms only. Required for Invoice forms and Optional for Partial Invoice. No validation.
+     *
+     * @param string $reasonForExport
+     *
+     * @return self
+     */
     public function setReasonForExport(string $reasonForExport): self
     {
-        $this->initialized['reasonForExport'] = true;
         $this->reasonForExport = $reasonForExport;
         return $this;
     }
@@ -692,7 +679,6 @@ class ShipmentServiceOptionsInternationalForms extends \ArrayObject
      */
     public function setComments(string $comments): self
     {
-        $this->initialized['comments'] = true;
         $this->comments = $comments;
         return $this;
     }
@@ -714,7 +700,6 @@ class ShipmentServiceOptionsInternationalForms extends \ArrayObject
      */
     public function setDeclarationStatement(string $declarationStatement): self
     {
-        $this->initialized['declarationStatement'] = true;
         $this->declarationStatement = $declarationStatement;
         return $this;
     }
@@ -736,7 +721,6 @@ class ShipmentServiceOptionsInternationalForms extends \ArrayObject
      */
     public function setDiscount(InternationalFormsDiscount $discount): self
     {
-        $this->initialized['discount'] = true;
         $this->discount = $discount;
         return $this;
     }
@@ -758,7 +742,6 @@ class ShipmentServiceOptionsInternationalForms extends \ArrayObject
      */
     public function setFreightCharges(InternationalFormsFreightCharges $freightCharges): self
     {
-        $this->initialized['freightCharges'] = true;
         $this->freightCharges = $freightCharges;
         return $this;
     }
@@ -780,7 +763,6 @@ class ShipmentServiceOptionsInternationalForms extends \ArrayObject
      */
     public function setInsuranceCharges(InternationalFormsInsuranceCharges $insuranceCharges): self
     {
-        $this->initialized['insuranceCharges'] = true;
         $this->insuranceCharges = $insuranceCharges;
         return $this;
     }
@@ -802,7 +784,6 @@ class ShipmentServiceOptionsInternationalForms extends \ArrayObject
      */
     public function setOtherCharges(InternationalFormsOtherCharges $otherCharges): self
     {
-        $this->initialized['otherCharges'] = true;
         $this->otherCharges = $otherCharges;
         return $this;
     }
@@ -824,7 +805,6 @@ class ShipmentServiceOptionsInternationalForms extends \ArrayObject
      */
     public function setCurrencyCode(string $currencyCode): self
     {
-        $this->initialized['currencyCode'] = true;
         $this->currencyCode = $currencyCode;
         return $this;
     }
@@ -846,7 +826,6 @@ class ShipmentServiceOptionsInternationalForms extends \ArrayObject
      */
     public function setBlanketPeriod(InternationalFormsBlanketPeriod $blanketPeriod): self
     {
-        $this->initialized['blanketPeriod'] = true;
         $this->blanketPeriod = $blanketPeriod;
         return $this;
     }
@@ -868,15 +847,13 @@ class ShipmentServiceOptionsInternationalForms extends \ArrayObject
      */
     public function setExportDate(string $exportDate): self
     {
-        $this->initialized['exportDate'] = true;
         $this->exportDate = $exportDate;
         return $this;
     }
     /**
      * The name of the carrier that is exporting the shipment. The vessels flag number should also be entered, if the carrier is a vessel.
-     * 
+     *
      * If value is empty, it will be set to default value as 'UPS' for EEI forms.  Applies to CO and EEI forms only. Required for CO forms.
-     * 
      *
      * @return string
      */
@@ -885,18 +862,16 @@ class ShipmentServiceOptionsInternationalForms extends \ArrayObject
         return $this->exportingCarrier;
     }
     /**
-    * The name of the carrier that is exporting the shipment. The vessels flag number should also be entered, if the carrier is a vessel.
-    
-    If value is empty, it will be set to default value as 'UPS' for EEI forms.  Applies to CO and EEI forms only. Required for CO forms.
-    
-    *
-    * @param string $exportingCarrier
-    *
-    * @return self
-    */
+     * The name of the carrier that is exporting the shipment. The vessels flag number should also be entered, if the carrier is a vessel.
+     *
+     * If value is empty, it will be set to default value as 'UPS' for EEI forms.  Applies to CO and EEI forms only. Required for CO forms.
+     *
+     * @param string $exportingCarrier
+     *
+     * @return self
+     */
     public function setExportingCarrier(string $exportingCarrier): self
     {
-        $this->initialized['exportingCarrier'] = true;
         $this->exportingCarrier = $exportingCarrier;
         return $this;
     }
@@ -918,7 +893,6 @@ class ShipmentServiceOptionsInternationalForms extends \ArrayObject
      */
     public function setCarrierID(string $carrierID): self
     {
-        $this->initialized['carrierID'] = true;
         $this->carrierID = $carrierID;
         return $this;
     }
@@ -940,7 +914,6 @@ class ShipmentServiceOptionsInternationalForms extends \ArrayObject
      */
     public function setInBondCode(string $inBondCode): self
     {
-        $this->initialized['inBondCode'] = true;
         $this->inBondCode = $inBondCode;
         return $this;
     }
@@ -962,7 +935,6 @@ class ShipmentServiceOptionsInternationalForms extends \ArrayObject
      */
     public function setEntryNumber(string $entryNumber): self
     {
-        $this->initialized['entryNumber'] = true;
         $this->entryNumber = $entryNumber;
         return $this;
     }
@@ -984,7 +956,6 @@ class ShipmentServiceOptionsInternationalForms extends \ArrayObject
      */
     public function setPointOfOrigin(string $pointOfOrigin): self
     {
-        $this->initialized['pointOfOrigin'] = true;
         $this->pointOfOrigin = $pointOfOrigin;
         return $this;
     }
@@ -1006,7 +977,6 @@ class ShipmentServiceOptionsInternationalForms extends \ArrayObject
      */
     public function setPointOfOriginType(string $pointOfOriginType): self
     {
-        $this->initialized['pointOfOriginType'] = true;
         $this->pointOfOriginType = $pointOfOriginType;
         return $this;
     }
@@ -1028,7 +998,6 @@ class ShipmentServiceOptionsInternationalForms extends \ArrayObject
      */
     public function setModeOfTransport(string $modeOfTransport): self
     {
-        $this->initialized['modeOfTransport'] = true;
         $this->modeOfTransport = $modeOfTransport;
         return $this;
     }
@@ -1050,7 +1019,6 @@ class ShipmentServiceOptionsInternationalForms extends \ArrayObject
      */
     public function setPortOfExport(string $portOfExport): self
     {
-        $this->initialized['portOfExport'] = true;
         $this->portOfExport = $portOfExport;
         return $this;
     }
@@ -1072,7 +1040,6 @@ class ShipmentServiceOptionsInternationalForms extends \ArrayObject
      */
     public function setPortOfUnloading(string $portOfUnloading): self
     {
-        $this->initialized['portOfUnloading'] = true;
         $this->portOfUnloading = $portOfUnloading;
         return $this;
     }
@@ -1094,21 +1061,19 @@ class ShipmentServiceOptionsInternationalForms extends \ArrayObject
      */
     public function setLoadingPier(string $loadingPier): self
     {
-        $this->initialized['loadingPier'] = true;
         $this->loadingPier = $loadingPier;
         return $this;
     }
     /**
      * Information about parties to transaction. Use Related, if the parties to the transaction are related. A related party is an export from a U.S. businessperson or business to a foreign business or from a U.S. business to a foreign person or business where the person has at least 10 percent of the voting shares of the business during the fiscal year. If unincorporated, then an equivalent interest in the business.  Applies to EEI forms only.
-     * 
+     *
      * Valid values:
      * - R - Related
      * - N - Non-related.
-     * 
+     *
      * Parties to transaction is required if EEIFilingOption Code is 3 and if valid UPSFiled POA Code present in request.
-     * 
+     *
      * Default will be set to N - Non-related if invalid code present with length of one.
-     * 
      *
      * @return string
      */
@@ -1117,24 +1082,22 @@ class ShipmentServiceOptionsInternationalForms extends \ArrayObject
         return $this->partiesToTransaction;
     }
     /**
-    * Information about parties to transaction. Use Related, if the parties to the transaction are related. A related party is an export from a U.S. businessperson or business to a foreign business or from a U.S. business to a foreign person or business where the person has at least 10 percent of the voting shares of the business during the fiscal year. If unincorporated, then an equivalent interest in the business.  Applies to EEI forms only.
-    
-    Valid values:
-    - R - Related
-    - N - Non-related.
-    
-    Parties to transaction is required if EEIFilingOption Code is 3 and if valid UPSFiled POA Code present in request.
-    
-    Default will be set to N - Non-related if invalid code present with length of one.
-    
-    *
-    * @param string $partiesToTransaction
-    *
-    * @return self
-    */
+     * Information about parties to transaction. Use Related, if the parties to the transaction are related. A related party is an export from a U.S. businessperson or business to a foreign business or from a U.S. business to a foreign person or business where the person has at least 10 percent of the voting shares of the business during the fiscal year. If unincorporated, then an equivalent interest in the business.  Applies to EEI forms only.
+     *
+     * Valid values:
+     * - R - Related
+     * - N - Non-related.
+     *
+     * Parties to transaction is required if EEIFilingOption Code is 3 and if valid UPSFiled POA Code present in request.
+     *
+     * Default will be set to N - Non-related if invalid code present with length of one.
+     *
+     * @param string $partiesToTransaction
+     *
+     * @return self
+     */
     public function setPartiesToTransaction(string $partiesToTransaction): self
     {
-        $this->initialized['partiesToTransaction'] = true;
         $this->partiesToTransaction = $partiesToTransaction;
         return $this;
     }
@@ -1156,7 +1119,6 @@ class ShipmentServiceOptionsInternationalForms extends \ArrayObject
      */
     public function setRoutedExportTransactionIndicator(string $routedExportTransactionIndicator): self
     {
-        $this->initialized['routedExportTransactionIndicator'] = true;
         $this->routedExportTransactionIndicator = $routedExportTransactionIndicator;
         return $this;
     }
@@ -1178,7 +1140,6 @@ class ShipmentServiceOptionsInternationalForms extends \ArrayObject
      */
     public function setContainerizedIndicator(string $containerizedIndicator): self
     {
-        $this->initialized['containerizedIndicator'] = true;
         $this->containerizedIndicator = $containerizedIndicator;
         return $this;
     }
@@ -1200,7 +1161,6 @@ class ShipmentServiceOptionsInternationalForms extends \ArrayObject
      */
     public function setOverridePaperlessIndicator(string $overridePaperlessIndicator): self
     {
-        $this->initialized['overridePaperlessIndicator'] = true;
         $this->overridePaperlessIndicator = $overridePaperlessIndicator;
         return $this;
     }
@@ -1222,7 +1182,6 @@ class ShipmentServiceOptionsInternationalForms extends \ArrayObject
      */
     public function setShipperMemo(string $shipperMemo): self
     {
-        $this->initialized['shipperMemo'] = true;
         $this->shipperMemo = $shipperMemo;
         return $this;
     }
@@ -1244,7 +1203,6 @@ class ShipmentServiceOptionsInternationalForms extends \ArrayObject
      */
     public function setHazardousMaterialsIndicator(string $hazardousMaterialsIndicator): self
     {
-        $this->initialized['hazardousMaterialsIndicator'] = true;
         $this->hazardousMaterialsIndicator = $hazardousMaterialsIndicator;
         return $this;
     }

@@ -2,28 +2,31 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class CommodityNMFC extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class CommodityNMFC implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Specifies the Commodity's NMFC prime code.  Required if NMFC Container is present.
      *
      * @var string
      */
-    protected $primeCode;
+    public string $primeCode;
     /**
      * Specifies the Commodity's NMFC sub code.  Needs to be provided when the SubCode associated with the PrimeCode is other than 00. UPS defaults the sub value to 00 if not provided. If provided the Sub Code should be associated with the PrimeCode of the NMFC.
      *
      * @var string
      */
-    protected $subCode;
+    public string $subCode;
+    public function definedProperties(): array
+    {
+        return ['primeCode' => 'PrimeCode', 'subCode' => 'SubCode'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Specifies the Commodity's NMFC prime code.  Required if NMFC Container is present.
      *
@@ -42,7 +45,6 @@ class CommodityNMFC extends \ArrayObject
      */
     public function setPrimeCode(string $primeCode): self
     {
-        $this->initialized['primeCode'] = true;
         $this->primeCode = $primeCode;
         return $this;
     }
@@ -64,7 +66,6 @@ class CommodityNMFC extends \ArrayObject
      */
     public function setSubCode(string $subCode): self
     {
-        $this->initialized['subCode'] = true;
         $this->subCode = $subCode;
         return $this;
     }

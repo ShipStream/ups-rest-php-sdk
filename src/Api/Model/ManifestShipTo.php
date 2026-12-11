@@ -2,76 +2,79 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class ManifestShipTo extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class ManifestShipTo implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * An identification number specified by shipper.
      *
      * @var string
      */
-    protected $shipperAssignedIdentificationNumber;
+    public string $shipperAssignedIdentificationNumber;
     /**
      * Consignee's company name.
      *
      * @var string
      */
-    protected $companyName;
+    public string $companyName;
     /**
      * Contact name at the consignee's location.
      *
      * @var string
      */
-    protected $attentionName;
+    public string $attentionName;
     /**
      * Consignee's Phone Number. US Phone numbers must be 10 digits. No formatting is allowed. Required if origin and destination countries or territories are different.
      *
      * @var string
      */
-    protected $phoneNumber;
+    public string $phoneNumber;
     /**
      * Consignee's Tax Identification Number.
      *
      * @var string
      */
-    protected $taxIdentificationNumber;
+    public string $taxIdentificationNumber;
     /**
      * Consignee's Fax Number. US Fax numbers must be 10 digits. No formatting is allowed. Required if origin and destination countries or territories are different.
      *
      * @var string
      */
-    protected $faxNumber;
+    public string $faxNumber;
     /**
      * Consignee's email address.
      *
      * @var string
      */
-    protected $eMailAddress;
+    public string $eMailAddress;
     /**
      * Information that specifies a physical location.
      *
      * @var ManifestShipToAddress
      */
-    protected $address;
+    public ManifestShipToAddress $address;
     /**
      * Location name that the package is shipped to.
      *
      * @var string
      */
-    protected $locationID;
+    public string $locationID;
     /**
      * Name of the location where the package is received.
      *
      * @var string
      */
-    protected $receivingAddressName;
+    public string $receivingAddressName;
+    public function definedProperties(): array
+    {
+        return ['shipperAssignedIdentificationNumber' => 'ShipperAssignedIdentificationNumber', 'companyName' => 'CompanyName', 'attentionName' => 'AttentionName', 'phoneNumber' => 'PhoneNumber', 'taxIdentificationNumber' => 'TaxIdentificationNumber', 'faxNumber' => 'FaxNumber', 'eMailAddress' => 'EMailAddress', 'address' => 'Address', 'locationID' => 'LocationID', 'receivingAddressName' => 'ReceivingAddressName'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * An identification number specified by shipper.
      *
@@ -90,7 +93,6 @@ class ManifestShipTo extends \ArrayObject
      */
     public function setShipperAssignedIdentificationNumber(string $shipperAssignedIdentificationNumber): self
     {
-        $this->initialized['shipperAssignedIdentificationNumber'] = true;
         $this->shipperAssignedIdentificationNumber = $shipperAssignedIdentificationNumber;
         return $this;
     }
@@ -112,7 +114,6 @@ class ManifestShipTo extends \ArrayObject
      */
     public function setCompanyName(string $companyName): self
     {
-        $this->initialized['companyName'] = true;
         $this->companyName = $companyName;
         return $this;
     }
@@ -134,7 +135,6 @@ class ManifestShipTo extends \ArrayObject
      */
     public function setAttentionName(string $attentionName): self
     {
-        $this->initialized['attentionName'] = true;
         $this->attentionName = $attentionName;
         return $this;
     }
@@ -156,7 +156,6 @@ class ManifestShipTo extends \ArrayObject
      */
     public function setPhoneNumber(string $phoneNumber): self
     {
-        $this->initialized['phoneNumber'] = true;
         $this->phoneNumber = $phoneNumber;
         return $this;
     }
@@ -178,7 +177,6 @@ class ManifestShipTo extends \ArrayObject
      */
     public function setTaxIdentificationNumber(string $taxIdentificationNumber): self
     {
-        $this->initialized['taxIdentificationNumber'] = true;
         $this->taxIdentificationNumber = $taxIdentificationNumber;
         return $this;
     }
@@ -200,7 +198,6 @@ class ManifestShipTo extends \ArrayObject
      */
     public function setFaxNumber(string $faxNumber): self
     {
-        $this->initialized['faxNumber'] = true;
         $this->faxNumber = $faxNumber;
         return $this;
     }
@@ -222,7 +219,6 @@ class ManifestShipTo extends \ArrayObject
      */
     public function setEMailAddress(string $eMailAddress): self
     {
-        $this->initialized['eMailAddress'] = true;
         $this->eMailAddress = $eMailAddress;
         return $this;
     }
@@ -244,7 +240,6 @@ class ManifestShipTo extends \ArrayObject
      */
     public function setAddress(ManifestShipToAddress $address): self
     {
-        $this->initialized['address'] = true;
         $this->address = $address;
         return $this;
     }
@@ -266,7 +261,6 @@ class ManifestShipTo extends \ArrayObject
      */
     public function setLocationID(string $locationID): self
     {
-        $this->initialized['locationID'] = true;
         $this->locationID = $locationID;
         return $this;
     }
@@ -288,7 +282,6 @@ class ManifestShipTo extends \ArrayObject
      */
     public function setReceivingAddressName(string $receivingAddressName): self
     {
-        $this->initialized['receivingAddressName'] = true;
         $this->receivingAddressName = $receivingAddressName;
         return $this;
     }

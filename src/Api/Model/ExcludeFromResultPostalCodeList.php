@@ -2,20 +2,23 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class ExcludeFromResultPostalCodeList extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class ExcludeFromResultPostalCodeList implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * @var list<PostalCodeListPostalCode>
      */
-    protected $postalCode;
+    public array $postalCode;
+    public function definedProperties(): array
+    {
+        return ['postalCode' => 'PostalCode'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * @return list<PostalCodeListPostalCode>
      */
@@ -30,7 +33,6 @@ class ExcludeFromResultPostalCodeList extends \ArrayObject
      */
     public function setPostalCode(array $postalCode): self
     {
-        $this->initialized['postalCode'] = true;
         $this->postalCode = $postalCode;
         return $this;
     }

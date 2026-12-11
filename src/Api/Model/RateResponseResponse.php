@@ -2,22 +2,17 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class RateResponseResponse extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class RateResponseResponse implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Response Status Container.
      *
      * @var ResponseResponseStatus
      */
-    protected $responseStatus;
+    public ResponseResponseStatus $responseStatus;
     /**
      * Alert Container.  There can be zero to many alert containers with code and description.
      * 
@@ -26,7 +21,7 @@ class RateResponseResponse extends \ArrayObject
      *
      * @var list<ResponseAlert>
      */
-    protected $alert;
+    public array $alert;
     /**
      * Alert Detail Container. Currently applies to and returned only for request containing HazMat and SubVersion greater than or equal to 1701.
      * 
@@ -35,13 +30,21 @@ class RateResponseResponse extends \ArrayObject
      *
      * @var list<ResponseAlertDetail>
      */
-    protected $alertDetail;
+    public array $alertDetail;
     /**
      * Transaction Reference Container.
      *
      * @var ResponseTransactionReference
      */
-    protected $transactionReference;
+    public ResponseTransactionReference $transactionReference;
+    public function definedProperties(): array
+    {
+        return ['responseStatus' => 'ResponseStatus', 'alert' => 'Alert', 'alertDetail' => 'AlertDetail', 'transactionReference' => 'TransactionReference'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Response Status Container.
      *
@@ -60,15 +63,13 @@ class RateResponseResponse extends \ArrayObject
      */
     public function setResponseStatus(ResponseResponseStatus $responseStatus): self
     {
-        $this->initialized['responseStatus'] = true;
         $this->responseStatus = $responseStatus;
         return $this;
     }
     /**
      * Alert Container.  There can be zero to many alert containers with code and description.
-     * 
+     *
      * **NOTE:** For versions >= v2403, this element will always be returned as an array. For requests using versions < v2403, this element will be returned as an array if there is more than one object and a single object if there is only 1.
-     * 
      *
      * @return list<ResponseAlert>
      */
@@ -78,7 +79,8 @@ class RateResponseResponse extends \ArrayObject
     }
     /**
      * Alert Container.  There can be zero to many alert containers with code and description.
-     **NOTE:** For versions >= v2403, this element will always be returned as an array. For requests using versions < v2403, this element will be returned as an array if there is more than one object and a single object if there is only 1.
+     *
+     * **NOTE:** For versions >= v2403, this element will always be returned as an array. For requests using versions < v2403, this element will be returned as an array if there is more than one object and a single object if there is only 1.
      *
      * @param list<ResponseAlert> $alert
      *
@@ -86,15 +88,13 @@ class RateResponseResponse extends \ArrayObject
      */
     public function setAlert(array $alert): self
     {
-        $this->initialized['alert'] = true;
         $this->alert = $alert;
         return $this;
     }
     /**
      * Alert Detail Container. Currently applies to and returned only for request containing HazMat and SubVersion greater than or equal to 1701.
-     * 
+     *
      * **NOTE:** For versions >= v2403, this element will always be returned as an array. For requests using versions < v2403, this element will be returned as an array if there is more than one object and a single object if there is only 1.
-     * 
      *
      * @return list<ResponseAlertDetail>
      */
@@ -104,7 +104,8 @@ class RateResponseResponse extends \ArrayObject
     }
     /**
      * Alert Detail Container. Currently applies to and returned only for request containing HazMat and SubVersion greater than or equal to 1701.
-     **NOTE:** For versions >= v2403, this element will always be returned as an array. For requests using versions < v2403, this element will be returned as an array if there is more than one object and a single object if there is only 1.
+     *
+     * **NOTE:** For versions >= v2403, this element will always be returned as an array. For requests using versions < v2403, this element will be returned as an array if there is more than one object and a single object if there is only 1.
      *
      * @param list<ResponseAlertDetail> $alertDetail
      *
@@ -112,7 +113,6 @@ class RateResponseResponse extends \ArrayObject
      */
     public function setAlertDetail(array $alertDetail): self
     {
-        $this->initialized['alertDetail'] = true;
         $this->alertDetail = $alertDetail;
         return $this;
     }
@@ -134,7 +134,6 @@ class RateResponseResponse extends \ArrayObject
      */
     public function setTransactionReference(ResponseTransactionReference $transactionReference): self
     {
-        $this->initialized['transactionReference'] = true;
         $this->transactionReference = $transactionReference;
         return $this;
     }

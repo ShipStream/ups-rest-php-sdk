@@ -2,34 +2,37 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class ManifestReferenceNumber extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class ManifestReferenceNumber implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Number tag.
      *
      * @var string
      */
-    protected $number;
+    public string $number;
     /**
      * Reflects what will go on the label as the name of the reference. For additional information, refer to the Reference Codes table in the Appendix.
      *
      * @var string
      */
-    protected $code;
+    public string $code;
     /**
      * Customer supplied reference number. Reference numbers are defined by the shipper and can contain any character string.
      *
      * @var string
      */
-    protected $value;
+    public string $value;
+    public function definedProperties(): array
+    {
+        return ['number' => 'Number', 'code' => 'Code', 'value' => 'Value'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Number tag.
      *
@@ -48,7 +51,6 @@ class ManifestReferenceNumber extends \ArrayObject
      */
     public function setNumber(string $number): self
     {
-        $this->initialized['number'] = true;
         $this->number = $number;
         return $this;
     }
@@ -70,7 +72,6 @@ class ManifestReferenceNumber extends \ArrayObject
      */
     public function setCode(string $code): self
     {
-        $this->initialized['code'] = true;
         $this->code = $code;
         return $this;
     }
@@ -92,7 +93,6 @@ class ManifestReferenceNumber extends \ArrayObject
      */
     public function setValue(string $value): self
     {
-        $this->initialized['value'] = true;
         $this->value = $value;
         return $this;
     }

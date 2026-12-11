@@ -27,22 +27,22 @@ class VoidShipmentResponsePackageLevelResultNormalizer implements DenormalizerIn
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\VoidShipmentResponsePackageLevelResult();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\VoidShipmentResponsePackageLevelResult();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('TrackingNumber', $data)) {
-            $object->setTrackingNumber($data['TrackingNumber']);
+            $object->trackingNumber = $data['TrackingNumber'];
             unset($data['TrackingNumber']);
         }
         if (\array_key_exists('Status', $data)) {
-            $object->setStatus($this->denormalizer->denormalize($data['Status'], \ShipStream\Ups\Api\Model\PackageLevelResultStatus::class, 'json', $context));
+            $object->status = $this->denormalizer->denormalize($data['Status'], \ShipStream\Ups\Api\Model\PackageLevelResultStatus::class, 'json', $context);
             unset($data['Status']);
         }
         foreach ($data as $key => $value) {
@@ -55,9 +55,10 @@ class VoidShipmentResponsePackageLevelResultNormalizer implements DenormalizerIn
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['TrackingNumber'] = $data->getTrackingNumber();
-        $dataArray['Status'] = $this->normalizer->normalize($data->getStatus(), 'json', $context);
-        foreach ($data as $key => $value) {
+        $dataArray['TrackingNumber'] = $data->trackingNumber;
+        $normalized = $data->status === null ? null : $this->normalizer->normalize($data->status, 'json', $context);
+        $dataArray['Status'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

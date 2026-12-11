@@ -2,41 +2,44 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class GenericPackageReferenceNumber extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class GenericPackageReferenceNumber implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Not used.
      *
      * @var string
      */
-    protected $barCodeIndicator;
+    public string $barCodeIndicator;
     /**
      * Number tag.
      *
      * @var string
      */
-    protected $number;
+    public string $number;
     /**
      * Reflects what will go on the label as the name of the reference.
      * For addition information, refer to the Service Codes table in the Appendix.
      *
      * @var string
      */
-    protected $code;
+    public string $code;
     /**
      * Customer supplied reference number. Reference numbers are defined by the shipper and can contain any character string.
      *
      * @var string
      */
-    protected $value;
+    public string $value;
+    public function definedProperties(): array
+    {
+        return ['barCodeIndicator' => 'BarCodeIndicator', 'number' => 'Number', 'code' => 'Code', 'value' => 'Value'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Not used.
      *
@@ -55,7 +58,6 @@ class GenericPackageReferenceNumber extends \ArrayObject
      */
     public function setBarCodeIndicator(string $barCodeIndicator): self
     {
-        $this->initialized['barCodeIndicator'] = true;
         $this->barCodeIndicator = $barCodeIndicator;
         return $this;
     }
@@ -77,7 +79,6 @@ class GenericPackageReferenceNumber extends \ArrayObject
      */
     public function setNumber(string $number): self
     {
-        $this->initialized['number'] = true;
         $this->number = $number;
         return $this;
     }
@@ -92,16 +93,15 @@ class GenericPackageReferenceNumber extends \ArrayObject
         return $this->code;
     }
     /**
-    * Reflects what will go on the label as the name of the reference. 
-    For addition information, refer to the Service Codes table in the Appendix.
-    *
-    * @param string $code
-    *
-    * @return self
-    */
+     * Reflects what will go on the label as the name of the reference.
+     * For addition information, refer to the Service Codes table in the Appendix.
+     *
+     * @param string $code
+     *
+     * @return self
+     */
     public function setCode(string $code): self
     {
-        $this->initialized['code'] = true;
         $this->code = $code;
         return $this;
     }
@@ -123,7 +123,6 @@ class GenericPackageReferenceNumber extends \ArrayObject
      */
     public function setValue(string $value): self
     {
-        $this->initialized['value'] = true;
         $this->value = $value;
         return $this;
     }

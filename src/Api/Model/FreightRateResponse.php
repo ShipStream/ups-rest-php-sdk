@@ -2,95 +2,98 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class FreightRateResponse extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class FreightRateResponse implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Response Container.
      *
      * @var FreightRateResponseResponse
      */
-    protected $response;
+    public FreightRateResponseResponse $response;
     /**
      * @var list<FreightRateResponseRate>
      */
-    protected $rate;
+    public array $rate;
     /**
      * FreightDensityRate container for Density based rating.
      *
      * @var FreightRateResponseFreightDensityRate
      */
-    protected $freightDensityRate;
+    public FreightRateResponseFreightDensityRate $freightDensityRate;
     /**
      * @var list<FreightRateResponseCommodity>
      */
-    protected $commodity;
+    public array $commodity;
     /**
      * TotalShipmentCharge Container.
      *
      * @var FreightRateResponseTotalShipmentCharge
      */
-    protected $totalShipmentCharge;
+    public FreightRateResponseTotalShipmentCharge $totalShipmentCharge;
     /**
      * BillableShipmentWeight Container.
      *
      * @var FreightRateResponseBillableShipmentWeight
      */
-    protected $billableShipmentWeight;
+    public FreightRateResponseBillableShipmentWeight $billableShipmentWeight;
     /**
      * DimensionalWeight Container.
      *
      * @var FreightRateResponseDimensionalWeight
      */
-    protected $dimensionalWeight;
+    public FreightRateResponseDimensionalWeight $dimensionalWeight;
     /**
      * Service Container.
      *
      * @var FreightRateResponseService
      */
-    protected $service;
+    public FreightRateResponseService $service;
     /**
      * This is an empty tag. The presence of the indicator indicates the rate returned is guaranteed.
      *
      * @var string
      */
-    protected $guaranteedIndicator;
+    public string $guaranteedIndicator;
     /**
      * This is an empty tag. The presence of the tag indicates the rate returned has a minimum charge applied to it.
      *
      * @var string
      */
-    protected $minimumChargeAppliedIndicator;
+    public string $minimumChargeAppliedIndicator;
     /**
      * @var list<FreightRateResponseAlternateRatesResponse>
      */
-    protected $alternateRatesResponse;
+    public array $alternateRatesResponse;
     /**
      * Time In transit information.
      *
      * @var FreightRateResponseTimeInTransit
      */
-    protected $timeInTransit;
+    public FreightRateResponseTimeInTransit $timeInTransit;
     /**
      * Handling Unit Container for Density based rating.
      * Returned if Shipper is eligible for density based pricing.
      *
      * @var FreightRateResponseHandlingUnits
      */
-    protected $handlingUnits;
+    public FreightRateResponseHandlingUnits $handlingUnits;
     /**
      * The Quote Number returned in the response associated to the specific LTL Freight Rate returned in the response.
      *
      * @var string
      */
-    protected $quoteNumber;
+    public string $quoteNumber;
+    public function definedProperties(): array
+    {
+        return ['response' => 'Response', 'rate' => 'Rate', 'freightDensityRate' => 'FreightDensityRate', 'commodity' => 'Commodity', 'totalShipmentCharge' => 'TotalShipmentCharge', 'billableShipmentWeight' => 'BillableShipmentWeight', 'dimensionalWeight' => 'DimensionalWeight', 'service' => 'Service', 'guaranteedIndicator' => 'GuaranteedIndicator', 'minimumChargeAppliedIndicator' => 'MinimumChargeAppliedIndicator', 'alternateRatesResponse' => 'AlternateRatesResponse', 'timeInTransit' => 'TimeInTransit', 'handlingUnits' => 'HandlingUnits', 'quoteNumber' => 'QuoteNumber'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Response Container.
      *
@@ -109,7 +112,6 @@ class FreightRateResponse extends \ArrayObject
      */
     public function setResponse(FreightRateResponseResponse $response): self
     {
-        $this->initialized['response'] = true;
         $this->response = $response;
         return $this;
     }
@@ -127,7 +129,6 @@ class FreightRateResponse extends \ArrayObject
      */
     public function setRate(array $rate): self
     {
-        $this->initialized['rate'] = true;
         $this->rate = $rate;
         return $this;
     }
@@ -149,7 +150,6 @@ class FreightRateResponse extends \ArrayObject
      */
     public function setFreightDensityRate(FreightRateResponseFreightDensityRate $freightDensityRate): self
     {
-        $this->initialized['freightDensityRate'] = true;
         $this->freightDensityRate = $freightDensityRate;
         return $this;
     }
@@ -167,7 +167,6 @@ class FreightRateResponse extends \ArrayObject
      */
     public function setCommodity(array $commodity): self
     {
-        $this->initialized['commodity'] = true;
         $this->commodity = $commodity;
         return $this;
     }
@@ -189,7 +188,6 @@ class FreightRateResponse extends \ArrayObject
      */
     public function setTotalShipmentCharge(FreightRateResponseTotalShipmentCharge $totalShipmentCharge): self
     {
-        $this->initialized['totalShipmentCharge'] = true;
         $this->totalShipmentCharge = $totalShipmentCharge;
         return $this;
     }
@@ -211,7 +209,6 @@ class FreightRateResponse extends \ArrayObject
      */
     public function setBillableShipmentWeight(FreightRateResponseBillableShipmentWeight $billableShipmentWeight): self
     {
-        $this->initialized['billableShipmentWeight'] = true;
         $this->billableShipmentWeight = $billableShipmentWeight;
         return $this;
     }
@@ -233,7 +230,6 @@ class FreightRateResponse extends \ArrayObject
      */
     public function setDimensionalWeight(FreightRateResponseDimensionalWeight $dimensionalWeight): self
     {
-        $this->initialized['dimensionalWeight'] = true;
         $this->dimensionalWeight = $dimensionalWeight;
         return $this;
     }
@@ -255,7 +251,6 @@ class FreightRateResponse extends \ArrayObject
      */
     public function setService(FreightRateResponseService $service): self
     {
-        $this->initialized['service'] = true;
         $this->service = $service;
         return $this;
     }
@@ -277,7 +272,6 @@ class FreightRateResponse extends \ArrayObject
      */
     public function setGuaranteedIndicator(string $guaranteedIndicator): self
     {
-        $this->initialized['guaranteedIndicator'] = true;
         $this->guaranteedIndicator = $guaranteedIndicator;
         return $this;
     }
@@ -299,7 +293,6 @@ class FreightRateResponse extends \ArrayObject
      */
     public function setMinimumChargeAppliedIndicator(string $minimumChargeAppliedIndicator): self
     {
-        $this->initialized['minimumChargeAppliedIndicator'] = true;
         $this->minimumChargeAppliedIndicator = $minimumChargeAppliedIndicator;
         return $this;
     }
@@ -317,7 +310,6 @@ class FreightRateResponse extends \ArrayObject
      */
     public function setAlternateRatesResponse(array $alternateRatesResponse): self
     {
-        $this->initialized['alternateRatesResponse'] = true;
         $this->alternateRatesResponse = $alternateRatesResponse;
         return $this;
     }
@@ -339,7 +331,6 @@ class FreightRateResponse extends \ArrayObject
      */
     public function setTimeInTransit(FreightRateResponseTimeInTransit $timeInTransit): self
     {
-        $this->initialized['timeInTransit'] = true;
         $this->timeInTransit = $timeInTransit;
         return $this;
     }
@@ -354,16 +345,15 @@ class FreightRateResponse extends \ArrayObject
         return $this->handlingUnits;
     }
     /**
-    * Handling Unit Container for Density based rating.
-    Returned if Shipper is eligible for density based pricing.
-    *
-    * @param FreightRateResponseHandlingUnits $handlingUnits
-    *
-    * @return self
-    */
+     * Handling Unit Container for Density based rating.
+     * Returned if Shipper is eligible for density based pricing.
+     *
+     * @param FreightRateResponseHandlingUnits $handlingUnits
+     *
+     * @return self
+     */
     public function setHandlingUnits(FreightRateResponseHandlingUnits $handlingUnits): self
     {
-        $this->initialized['handlingUnits'] = true;
         $this->handlingUnits = $handlingUnits;
         return $this;
     }
@@ -385,7 +375,6 @@ class FreightRateResponse extends \ArrayObject
      */
     public function setQuoteNumber(string $quoteNumber): self
     {
-        $this->initialized['quoteNumber'] = true;
         $this->quoteNumber = $quoteNumber;
         return $this;
     }

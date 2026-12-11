@@ -2,35 +2,38 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class AcceptanceAuditPreCheckRequest extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class AcceptanceAuditPreCheckRequest implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Contains Dangerous Goods Utility Acceptance Audit Pre-check request criteria elements.
      *
      * @var AcceptanceAuditPreCheckRequestRequest
      */
-    protected $request;
+    public AcceptanceAuditPreCheckRequestRequest $request;
     /**
      * The time that the request was made from the originating system. UTC time down to milliseconds.
      * Example: 2016-07-14T12:01:33.999
      *
      * @var string
      */
-    protected $originRecordTransactionTimestamp;
+    public string $originRecordTransactionTimestamp;
     /**
      * Contains shipment information.
      *
      * @var AcceptanceAuditPreCheckRequestShipment
      */
-    protected $shipment;
+    public AcceptanceAuditPreCheckRequestShipment $shipment;
+    public function definedProperties(): array
+    {
+        return ['request' => 'Request', 'originRecordTransactionTimestamp' => 'OriginRecordTransactionTimestamp', 'shipment' => 'Shipment'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Contains Dangerous Goods Utility Acceptance Audit Pre-check request criteria elements.
      *
@@ -49,7 +52,6 @@ class AcceptanceAuditPreCheckRequest extends \ArrayObject
      */
     public function setRequest(AcceptanceAuditPreCheckRequestRequest $request): self
     {
-        $this->initialized['request'] = true;
         $this->request = $request;
         return $this;
     }
@@ -64,16 +66,15 @@ class AcceptanceAuditPreCheckRequest extends \ArrayObject
         return $this->originRecordTransactionTimestamp;
     }
     /**
-    * The time that the request was made from the originating system. UTC time down to milliseconds. 
-    Example: 2016-07-14T12:01:33.999
-    *
-    * @param string $originRecordTransactionTimestamp
-    *
-    * @return self
-    */
+     * The time that the request was made from the originating system. UTC time down to milliseconds.
+     * Example: 2016-07-14T12:01:33.999
+     *
+     * @param string $originRecordTransactionTimestamp
+     *
+     * @return self
+     */
     public function setOriginRecordTransactionTimestamp(string $originRecordTransactionTimestamp): self
     {
-        $this->initialized['originRecordTransactionTimestamp'] = true;
         $this->originRecordTransactionTimestamp = $originRecordTransactionTimestamp;
         return $this;
     }
@@ -95,7 +96,6 @@ class AcceptanceAuditPreCheckRequest extends \ArrayObject
      */
     public function setShipment(AcceptanceAuditPreCheckRequestShipment $shipment): self
     {
-        $this->initialized['shipment'] = true;
         $this->shipment = $shipment;
         return $this;
     }

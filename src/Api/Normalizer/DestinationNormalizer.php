@@ -27,26 +27,26 @@ class DestinationNormalizer implements DenormalizerInterface, NormalizerInterfac
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\Destination();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\Destination();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('url', $data)) {
-            $object->setUrl($data['url']);
+            $object->url = $data['url'];
             unset($data['url']);
         }
         if (\array_key_exists('credentialType', $data)) {
-            $object->setCredentialType($data['credentialType']);
+            $object->credentialType = $data['credentialType'];
             unset($data['credentialType']);
         }
         if (\array_key_exists('credential', $data)) {
-            $object->setCredential($data['credential']);
+            $object->credential = $data['credential'];
             unset($data['credential']);
         }
         foreach ($data as $key => $value) {
@@ -59,10 +59,10 @@ class DestinationNormalizer implements DenormalizerInterface, NormalizerInterfac
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['url'] = $data->getUrl();
-        $dataArray['credentialType'] = $data->getCredentialType();
-        $dataArray['credential'] = $data->getCredential();
-        foreach ($data as $key => $value) {
+        $dataArray['url'] = $data->url;
+        $dataArray['credentialType'] = $data->credentialType;
+        $dataArray['credential'] = $data->credential;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

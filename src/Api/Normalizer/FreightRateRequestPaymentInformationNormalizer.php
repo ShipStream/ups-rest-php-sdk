@@ -27,22 +27,22 @@ class FreightRateRequestPaymentInformationNormalizer implements DenormalizerInte
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\FreightRateRequestPaymentInformation();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\FreightRateRequestPaymentInformation();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('Payer', $data)) {
-            $object->setPayer($this->denormalizer->denormalize($data['Payer'], \ShipStream\Ups\Api\Model\FreightRatePaymentInformationPayer::class, 'json', $context));
+            $object->payer = $this->denormalizer->denormalize($data['Payer'], \ShipStream\Ups\Api\Model\FreightRatePaymentInformationPayer::class, 'json', $context);
             unset($data['Payer']);
         }
         if (\array_key_exists('ShipmentBillingOption', $data)) {
-            $object->setShipmentBillingOption($this->denormalizer->denormalize($data['ShipmentBillingOption'], \ShipStream\Ups\Api\Model\PaymentInformationShipmentBillingOption::class, 'json', $context));
+            $object->shipmentBillingOption = $this->denormalizer->denormalize($data['ShipmentBillingOption'], \ShipStream\Ups\Api\Model\PaymentInformationShipmentBillingOption::class, 'json', $context);
             unset($data['ShipmentBillingOption']);
         }
         foreach ($data as $key => $value) {
@@ -55,9 +55,11 @@ class FreightRateRequestPaymentInformationNormalizer implements DenormalizerInte
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['Payer'] = $this->normalizer->normalize($data->getPayer(), 'json', $context);
-        $dataArray['ShipmentBillingOption'] = $this->normalizer->normalize($data->getShipmentBillingOption(), 'json', $context);
-        foreach ($data as $key => $value) {
+        $normalized = $data->payer === null ? null : $this->normalizer->normalize($data->payer, 'json', $context);
+        $dataArray['Payer'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
+        $normalized_1 = $data->shipmentBillingOption === null ? null : $this->normalizer->normalize($data->shipmentBillingOption, 'json', $context);
+        $dataArray['ShipmentBillingOption'] = \is_iterable($normalized_1) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

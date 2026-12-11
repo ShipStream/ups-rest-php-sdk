@@ -2,22 +2,17 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class UploadRequestUserCreatedForm extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class UploadRequestUserCreatedForm implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * The name of the file.
      *
      * @var string
      */
-    protected $userCreatedFormFileName;
+    public string $userCreatedFormFileName;
     /**
      * The user created form file.  The maximum allowable size of each file is restricted to 10 MB. Should be a base64 encoded string.
      * 
@@ -26,19 +21,27 @@ class UploadRequestUserCreatedForm extends \ArrayObject
      *
      * @var string
      */
-    protected $userCreatedFormFile;
+    public string $userCreatedFormFile;
     /**
      * The UserCreatedForm file format.  The allowed file formats are bmp, doc, gif, jpg, pdf, png, rtf, tif, txt and xls. The only exceptions for having file format of length 4 character are docx and xlsx. All other file formats needs to be of length 3.
      *
      * @var string
      */
-    protected $userCreatedFormFileFormat;
+    public string $userCreatedFormFileFormat;
     /**
      * The type of documents in UserCreatedForm file.  The allowed document types are 001 - Authorization Form, 002 - Commercial Invoice, 003 - Certificate of Origin, 004 - Export Accompanying Document, 005 - Export License, 006 - Import Permit, 007 - One Time NAFTA, 008 - Other Document, 009 - Power of Attorney, 010 - Packing List, 011 - SED Document, 012 - Shipper's Letter of Instruction, 013 - Declaration. The total number of documents allowed per file or per shipment is 13. Each document type needs to be three digits.
      *
      * @var string
      */
-    protected $userCreatedFormDocumentType;
+    public string $userCreatedFormDocumentType;
+    public function definedProperties(): array
+    {
+        return ['userCreatedFormFileName' => 'UserCreatedFormFileName', 'userCreatedFormFile' => 'UserCreatedFormFile', 'userCreatedFormFileFormat' => 'UserCreatedFormFileFormat', 'userCreatedFormDocumentType' => 'UserCreatedFormDocumentType'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * The name of the file.
      *
@@ -57,15 +60,13 @@ class UploadRequestUserCreatedForm extends \ArrayObject
      */
     public function setUserCreatedFormFileName(string $userCreatedFormFileName): self
     {
-        $this->initialized['userCreatedFormFileName'] = true;
         $this->userCreatedFormFileName = $userCreatedFormFileName;
         return $this;
     }
     /**
      * The user created form file.  The maximum allowable size of each file is restricted to 10 MB. Should be a base64 encoded string.
-     * 
+     *
      * Note: The maximum allowable size of each file is restriced to 1MB in CIE (Customer Integration Environment).
-     * 
      *
      * @return string
      */
@@ -74,18 +75,16 @@ class UploadRequestUserCreatedForm extends \ArrayObject
         return $this->userCreatedFormFile;
     }
     /**
-    * The user created form file.  The maximum allowable size of each file is restricted to 10 MB. Should be a base64 encoded string.
-    
-    Note: The maximum allowable size of each file is restriced to 1MB in CIE (Customer Integration Environment).
-    
-    *
-    * @param string $userCreatedFormFile
-    *
-    * @return self
-    */
+     * The user created form file.  The maximum allowable size of each file is restricted to 10 MB. Should be a base64 encoded string.
+     *
+     * Note: The maximum allowable size of each file is restriced to 1MB in CIE (Customer Integration Environment).
+     *
+     * @param string $userCreatedFormFile
+     *
+     * @return self
+     */
     public function setUserCreatedFormFile(string $userCreatedFormFile): self
     {
-        $this->initialized['userCreatedFormFile'] = true;
         $this->userCreatedFormFile = $userCreatedFormFile;
         return $this;
     }
@@ -107,7 +106,6 @@ class UploadRequestUserCreatedForm extends \ArrayObject
      */
     public function setUserCreatedFormFileFormat(string $userCreatedFormFileFormat): self
     {
-        $this->initialized['userCreatedFormFileFormat'] = true;
         $this->userCreatedFormFileFormat = $userCreatedFormFileFormat;
         return $this;
     }
@@ -129,7 +127,6 @@ class UploadRequestUserCreatedForm extends \ArrayObject
      */
     public function setUserCreatedFormDocumentType(string $userCreatedFormDocumentType): self
     {
-        $this->initialized['userCreatedFormDocumentType'] = true;
         $this->userCreatedFormDocumentType = $userCreatedFormDocumentType;
         return $this;
     }

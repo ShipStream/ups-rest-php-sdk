@@ -27,26 +27,26 @@ class ShipmentServiceOptionsEMailInformationNormalizer implements DenormalizerIn
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\ShipmentServiceOptionsEMailInformation();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
-        }
-        $object = new \ShipStream\Ups\Api\Model\ShipmentServiceOptionsEMailInformation();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
         }
         if (\array_key_exists('EMailType', $data)) {
             $values = [];
             foreach ($data['EMailType'] as $value) {
                 $values[] = $this->denormalizer->denormalize($value, \ShipStream\Ups\Api\Model\EMailInformationEMailType::class, 'json', $context);
             }
-            $object->setEMailType($values);
+            $object->eMailType = $values;
             unset($data['EMailType']);
         }
         if (\array_key_exists('EMail', $data)) {
-            $object->setEMail($this->denormalizer->denormalize($data['EMail'], \ShipStream\Ups\Api\Model\EMailInformationEMail::class, 'json', $context));
+            $object->eMail = $this->denormalizer->denormalize($data['EMail'], \ShipStream\Ups\Api\Model\EMailInformationEMail::class, 'json', $context);
             unset($data['EMail']);
         }
         foreach ($data as $key => $value_1) {
@@ -59,13 +59,18 @@ class ShipmentServiceOptionsEMailInformationNormalizer implements DenormalizerIn
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $values = [];
-        foreach ($data->getEMailType() as $value) {
-            $values[] = $this->normalizer->normalize($value, 'json', $context);
+        $values = null;
+        if (null !== $data->eMailType) {
+            $values = [];
+            foreach ($data->eMailType as $value) {
+                $normalized = $value === null ? null : $this->normalizer->normalize($value, 'json', $context);
+                $values[] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
+            }
         }
         $dataArray['EMailType'] = $values;
-        $dataArray['EMail'] = $this->normalizer->normalize($data->getEMail(), 'json', $context);
-        foreach ($data as $key => $value_1) {
+        $normalized_1 = $data->eMail === null ? null : $this->normalizer->normalize($data->eMail, 'json', $context);
+        $dataArray['EMail'] = \is_iterable($normalized_1) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
+        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value_1;
             }

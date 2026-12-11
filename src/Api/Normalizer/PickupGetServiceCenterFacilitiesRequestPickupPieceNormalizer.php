@@ -27,22 +27,22 @@ class PickupGetServiceCenterFacilitiesRequestPickupPieceNormalizer implements De
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\PickupGetServiceCenterFacilitiesRequestPickupPiece();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\PickupGetServiceCenterFacilitiesRequestPickupPiece();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('ServiceCode', $data)) {
-            $object->setServiceCode($data['ServiceCode']);
+            $object->serviceCode = $data['ServiceCode'];
             unset($data['ServiceCode']);
         }
         if (\array_key_exists('ContainerCode', $data)) {
-            $object->setContainerCode($data['ContainerCode']);
+            $object->containerCode = $data['ContainerCode'];
             unset($data['ContainerCode']);
         }
         foreach ($data as $key => $value) {
@@ -55,9 +55,9 @@ class PickupGetServiceCenterFacilitiesRequestPickupPieceNormalizer implements De
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['ServiceCode'] = $data->getServiceCode();
-        $dataArray['ContainerCode'] = $data->getContainerCode();
-        foreach ($data as $key => $value) {
+        $dataArray['ServiceCode'] = $data->serviceCode;
+        $dataArray['ContainerCode'] = $data->containerCode;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

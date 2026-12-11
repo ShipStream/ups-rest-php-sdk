@@ -2,58 +2,53 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class PickupCreationRequestPickupAddress extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class PickupCreationRequestPickupAddress implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Company name
      *
      * @var string
      */
-    protected $companyName;
+    public string $companyName;
     /**
      * Name of contact person
      *
      * @var string
      */
-    protected $contactName;
+    public string $contactName;
     /**
      * Detailed street address. For Jan. 2010 release, only one AddressLine is allowed
      *
      * @var list<string>
      */
-    protected $addressLine;
+    public array $addressLine;
     /**
      * Room number
      *
      * @var string
      */
-    protected $room;
+    public string $room;
     /**
      * Floor number
      *
      * @var string
      */
-    protected $floor;
+    public string $floor;
     /**
      * City or equivalent
      *
      * @var string
      */
-    protected $city;
+    public string $city;
     /**
      * State or province for postal countries; county for Ireland (IE) and district code for Hong Kong (HK)
      *
      * @var string
      */
-    protected $stateProvince;
+    public string $stateProvince;
     /**
      * - Barrio for Mexico (MX)
      * - Urbanization for Puerto Rico (PR)
@@ -61,20 +56,20 @@ class PickupCreationRequestPickupAddress extends \ArrayObject
      *
      * @var string
      */
-    protected $urbanization;
+    public string $urbanization;
     /**
      * Postal code or equivalent for postal countries
      *
      * @var string
      */
-    protected $postalCode;
+    public string $postalCode;
     /**
      * The pickup country or territory code as defined by ISO-3166.
      * Refer to Country or Territory Codes in the Appendix for valid values.
      *
      * @var string
      */
-    protected $countryCode;
+    public string $countryCode;
     /**
      * Indicates if the pickup address is commercial or residential.
      * Valid values:
@@ -83,19 +78,27 @@ class PickupCreationRequestPickupAddress extends \ArrayObject
      *
      * @var string
      */
-    protected $residentialIndicator;
+    public string $residentialIndicator;
     /**
      * The specific spot to pickup at the address.
      *
      * @var string
      */
-    protected $pickupPoint;
+    public string $pickupPoint;
     /**
      * Contact telephone number.
      *
      * @var PickupAddressPhone
      */
-    protected $phone;
+    public PickupAddressPhone $phone;
+    public function definedProperties(): array
+    {
+        return ['companyName' => 'CompanyName', 'contactName' => 'ContactName', 'addressLine' => 'AddressLine', 'room' => 'Room', 'floor' => 'Floor', 'city' => 'City', 'stateProvince' => 'StateProvince', 'urbanization' => 'Urbanization', 'postalCode' => 'PostalCode', 'countryCode' => 'CountryCode', 'residentialIndicator' => 'ResidentialIndicator', 'pickupPoint' => 'PickupPoint', 'phone' => 'Phone'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Company name
      *
@@ -114,7 +117,6 @@ class PickupCreationRequestPickupAddress extends \ArrayObject
      */
     public function setCompanyName(string $companyName): self
     {
-        $this->initialized['companyName'] = true;
         $this->companyName = $companyName;
         return $this;
     }
@@ -136,7 +138,6 @@ class PickupCreationRequestPickupAddress extends \ArrayObject
      */
     public function setContactName(string $contactName): self
     {
-        $this->initialized['contactName'] = true;
         $this->contactName = $contactName;
         return $this;
     }
@@ -158,7 +159,6 @@ class PickupCreationRequestPickupAddress extends \ArrayObject
      */
     public function setAddressLine(array $addressLine): self
     {
-        $this->initialized['addressLine'] = true;
         $this->addressLine = $addressLine;
         return $this;
     }
@@ -180,7 +180,6 @@ class PickupCreationRequestPickupAddress extends \ArrayObject
      */
     public function setRoom(string $room): self
     {
-        $this->initialized['room'] = true;
         $this->room = $room;
         return $this;
     }
@@ -202,7 +201,6 @@ class PickupCreationRequestPickupAddress extends \ArrayObject
      */
     public function setFloor(string $floor): self
     {
-        $this->initialized['floor'] = true;
         $this->floor = $floor;
         return $this;
     }
@@ -224,7 +222,6 @@ class PickupCreationRequestPickupAddress extends \ArrayObject
      */
     public function setCity(string $city): self
     {
-        $this->initialized['city'] = true;
         $this->city = $city;
         return $this;
     }
@@ -246,7 +243,6 @@ class PickupCreationRequestPickupAddress extends \ArrayObject
      */
     public function setStateProvince(string $stateProvince): self
     {
-        $this->initialized['stateProvince'] = true;
         $this->stateProvince = $stateProvince;
         return $this;
     }
@@ -262,17 +258,16 @@ class PickupCreationRequestPickupAddress extends \ArrayObject
         return $this->urbanization;
     }
     /**
-    * - Barrio for Mexico (MX)
-    - Urbanization for Puerto Rico (PR)
-    - Shire for United Kingdom (UK)
-    *
-    * @param string $urbanization
-    *
-    * @return self
-    */
+     * - Barrio for Mexico (MX)
+     * - Urbanization for Puerto Rico (PR)
+     * - Shire for United Kingdom (UK)
+     *
+     * @param string $urbanization
+     *
+     * @return self
+     */
     public function setUrbanization(string $urbanization): self
     {
-        $this->initialized['urbanization'] = true;
         $this->urbanization = $urbanization;
         return $this;
     }
@@ -294,7 +289,6 @@ class PickupCreationRequestPickupAddress extends \ArrayObject
      */
     public function setPostalCode(string $postalCode): self
     {
-        $this->initialized['postalCode'] = true;
         $this->postalCode = $postalCode;
         return $this;
     }
@@ -309,16 +303,15 @@ class PickupCreationRequestPickupAddress extends \ArrayObject
         return $this->countryCode;
     }
     /**
-    * The pickup country or territory code as defined by ISO-3166. 
-    Refer to Country or Territory Codes in the Appendix for valid values.
-    *
-    * @param string $countryCode
-    *
-    * @return self
-    */
+     * The pickup country or territory code as defined by ISO-3166.
+     * Refer to Country or Territory Codes in the Appendix for valid values.
+     *
+     * @param string $countryCode
+     *
+     * @return self
+     */
     public function setCountryCode(string $countryCode): self
     {
-        $this->initialized['countryCode'] = true;
         $this->countryCode = $countryCode;
         return $this;
     }
@@ -335,18 +328,17 @@ class PickupCreationRequestPickupAddress extends \ArrayObject
         return $this->residentialIndicator;
     }
     /**
-    * Indicates if the pickup address is commercial or residential. 
-    Valid values:
-    Y = Residential address
-    N = Non-residential (Commercial) address (default)
-    *
-    * @param string $residentialIndicator
-    *
-    * @return self
-    */
+     * Indicates if the pickup address is commercial or residential.
+     * Valid values:
+     * Y = Residential address
+     * N = Non-residential (Commercial) address (default)
+     *
+     * @param string $residentialIndicator
+     *
+     * @return self
+     */
     public function setResidentialIndicator(string $residentialIndicator): self
     {
-        $this->initialized['residentialIndicator'] = true;
         $this->residentialIndicator = $residentialIndicator;
         return $this;
     }
@@ -368,7 +360,6 @@ class PickupCreationRequestPickupAddress extends \ArrayObject
      */
     public function setPickupPoint(string $pickupPoint): self
     {
-        $this->initialized['pickupPoint'] = true;
         $this->pickupPoint = $pickupPoint;
         return $this;
     }
@@ -390,7 +381,6 @@ class PickupCreationRequestPickupAddress extends \ArrayObject
      */
     public function setPhone(PickupAddressPhone $phone): self
     {
-        $this->initialized['phone'] = true;
         $this->phone = $phone;
         return $this;
     }

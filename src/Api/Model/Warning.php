@@ -2,24 +2,27 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class Warning extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class Warning implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
-     * @var array
+     * @var string
      */
-    protected $initialized = [];
-    public function isInitialized($property): bool
+    public string $code;
+    /**
+     * @var string
+     */
+    public string $message;
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
+        return ['code' => 'code', 'message' => 'message'];
     }
-    /**
-     * @var string
-     */
-    protected $code;
-    /**
-     * @var string
-     */
-    protected $message;
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * @return string
      */
@@ -34,7 +37,6 @@ class Warning extends \ArrayObject
      */
     public function setCode(string $code): self
     {
-        $this->initialized['code'] = true;
         $this->code = $code;
         return $this;
     }
@@ -52,7 +54,6 @@ class Warning extends \ArrayObject
      */
     public function setMessage(string $message): self
     {
-        $this->initialized['message'] = true;
         $this->message = $message;
         return $this;
     }

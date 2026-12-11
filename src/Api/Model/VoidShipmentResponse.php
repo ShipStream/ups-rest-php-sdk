@@ -2,28 +2,23 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class VoidShipmentResponse extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class VoidShipmentResponse implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Response Container.
      *
      * @var VoidShipmentResponseResponse
      */
-    protected $response;
+    public VoidShipmentResponseResponse $response;
     /**
      * Container for the Summary Result
      *
      * @var VoidShipmentResponseSummaryResult
      */
-    protected $summaryResult;
+    public VoidShipmentResponseSummaryResult $summaryResult;
     /**
      * Contains the Package Level Results.
      * 
@@ -32,7 +27,15 @@ class VoidShipmentResponse extends \ArrayObject
      *
      * @var list<VoidShipmentResponsePackageLevelResult>
      */
-    protected $packageLevelResult;
+    public array $packageLevelResult;
+    public function definedProperties(): array
+    {
+        return ['response' => 'Response', 'summaryResult' => 'SummaryResult', 'packageLevelResult' => 'PackageLevelResult'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Response Container.
      *
@@ -51,7 +54,6 @@ class VoidShipmentResponse extends \ArrayObject
      */
     public function setResponse(VoidShipmentResponseResponse $response): self
     {
-        $this->initialized['response'] = true;
         $this->response = $response;
         return $this;
     }
@@ -73,15 +75,13 @@ class VoidShipmentResponse extends \ArrayObject
      */
     public function setSummaryResult(VoidShipmentResponseSummaryResult $summaryResult): self
     {
-        $this->initialized['summaryResult'] = true;
         $this->summaryResult = $summaryResult;
         return $this;
     }
     /**
      * Contains the Package Level Results.
-     * 
+     *
      * **NOTE:** For versions >= v2403, this element will always be returned as an array. For requests using versions < v2403, this element will be returned as an array if there is more than one object and a single object if there is only 1.
-     * 
      *
      * @return list<VoidShipmentResponsePackageLevelResult>
      */
@@ -91,7 +91,8 @@ class VoidShipmentResponse extends \ArrayObject
     }
     /**
      * Contains the Package Level Results.
-     **NOTE:** For versions >= v2403, this element will always be returned as an array. For requests using versions < v2403, this element will be returned as an array if there is more than one object and a single object if there is only 1.
+     *
+     * **NOTE:** For versions >= v2403, this element will always be returned as an array. For requests using versions < v2403, this element will be returned as an array if there is more than one object and a single object if there is only 1.
      *
      * @param list<VoidShipmentResponsePackageLevelResult> $packageLevelResult
      *
@@ -99,7 +100,6 @@ class VoidShipmentResponse extends \ArrayObject
      */
     public function setPackageLevelResult(array $packageLevelResult): self
     {
-        $this->initialized['packageLevelResult'] = true;
         $this->packageLevelResult = $packageLevelResult;
         return $this;
     }

@@ -2,52 +2,55 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class CODRemitTo extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class CODRemitTo implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * The payee company name for the COD charges.
      *
      * @var string
      */
-    protected $name;
+    public string $name;
     /**
      * Address Container.
      *
      * @var FreightShipRemitToAddress
      */
-    protected $address;
+    public FreightShipRemitToAddress $address;
     /**
      * Payee contact name for the COD charges.
      *
      * @var string
      */
-    protected $attentionName;
+    public string $attentionName;
     /**
      * Phone Container.
      *
      * @var RemitToPhone
      */
-    protected $phone;
+    public RemitToPhone $phone;
     /**
      * Payee fax number for the COD charges.
      *
      * @var string
      */
-    protected $faxNumber;
+    public string $faxNumber;
     /**
      * Payee email address for the COD charges.
      *
      * @var string
      */
-    protected $eMailAddress;
+    public string $eMailAddress;
+    public function definedProperties(): array
+    {
+        return ['name' => 'Name', 'address' => 'Address', 'attentionName' => 'AttentionName', 'phone' => 'Phone', 'faxNumber' => 'FaxNumber', 'eMailAddress' => 'EMailAddress'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * The payee company name for the COD charges.
      *
@@ -66,7 +69,6 @@ class CODRemitTo extends \ArrayObject
      */
     public function setName(string $name): self
     {
-        $this->initialized['name'] = true;
         $this->name = $name;
         return $this;
     }
@@ -88,7 +90,6 @@ class CODRemitTo extends \ArrayObject
      */
     public function setAddress(FreightShipRemitToAddress $address): self
     {
-        $this->initialized['address'] = true;
         $this->address = $address;
         return $this;
     }
@@ -110,7 +111,6 @@ class CODRemitTo extends \ArrayObject
      */
     public function setAttentionName(string $attentionName): self
     {
-        $this->initialized['attentionName'] = true;
         $this->attentionName = $attentionName;
         return $this;
     }
@@ -132,7 +132,6 @@ class CODRemitTo extends \ArrayObject
      */
     public function setPhone(RemitToPhone $phone): self
     {
-        $this->initialized['phone'] = true;
         $this->phone = $phone;
         return $this;
     }
@@ -154,7 +153,6 @@ class CODRemitTo extends \ArrayObject
      */
     public function setFaxNumber(string $faxNumber): self
     {
-        $this->initialized['faxNumber'] = true;
         $this->faxNumber = $faxNumber;
         return $this;
     }
@@ -176,7 +174,6 @@ class CODRemitTo extends \ArrayObject
      */
     public function setEMailAddress(string $eMailAddress): self
     {
-        $this->initialized['eMailAddress'] = true;
         $this->eMailAddress = $eMailAddress;
         return $this;
     }

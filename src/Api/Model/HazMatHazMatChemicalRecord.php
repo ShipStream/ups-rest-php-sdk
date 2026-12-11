@@ -2,106 +2,101 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class HazMatHazMatChemicalRecord extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class HazMatHazMatChemicalRecord implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Identifies the Chemcial Record.  Required if SubVersion is greater than or equal to 1701.
      *
      * @var string
      */
-    protected $chemicalRecordIdentifier;
+    public string $chemicalRecordIdentifier;
     /**
      * This is the hazard class associated to the specified commodity. Required if CommodityRegulatedLevelCode is 'LQ' or 'FR'  Applies only if SubVersion is greater than or equal to 1701.
      *
      * @var string
      */
-    protected $classDivisionNumber;
+    public string $classDivisionNumber;
     /**
      * This is the ID number (UN/NA/ID) for the specified commodity. Required if CommodityRegulatedLevelCode = LR, LQ or FR and if the field applies to the material by regulation. UN/NA/ID Identification Number assigned to the specified regulated good. (Include the UN/NA/ID as part of the entry).  Applies only if SubVersion is greater than or equal to 1701.
      *
      * @var string
      */
-    protected $iDNumber;
+    public string $iDNumber;
     /**
      * The method of transport by which a shipment is approved to move and the regulations associated with that method.  Only required when the CommodityRegulatedLevelCode is FR or LQ.Valid values: 01 - Highway02 - Ground03 - Passenger Aircraft04 - Cargo Aircraft Only  Applies only if SubVersion is greater than or equal to 1701. For multiple ChemicalRecords per package having different TransportationMode, TransportationMode of first ChemicalRecord would be considered for validating and rating the package. All TransportationMode except for '04' are general service offering. If any chemical record contains '04' as TransportationMode, ShipperNumber needs to be authorized to use '04' as TransportationMode.
      *
      * @var string
      */
-    protected $transportationMode;
+    public string $transportationMode;
     /**
      * The Regulatory set associated with every regulated shipment. It must be the same across the shipment. Valid values:   ADR -  For Europe to Europe Ground Movement CFR -  For HazMat regulated by US Dept. of Transportation within the U.S. or ground shipments to Canada, IATA -  For Worldwide Air movement TDG -  For Canada to Canada ground movement or Canada to U.S. standard movement  Applies only if SubVersion is greater than or equal to 1701. For multiple ChemicalRecords per package or multiple packages containing different RegulationSet, RegulationSet of first ChemicalRecord would be considered for validating and rating the entire shipment.
      *
      * @var string
      */
-    protected $regulationSet;
+    public string $regulationSet;
     /**
      * 24 Hour Emergency Phone Number of the shipper. Valid values for this field are (0) through (9) with trailing blanks. For numbers within the U.S., the layout is '1', area code, 7-digit number. For all other countries or territories the layout is country or territory code, area code, number.  Applies only if SubVersion is greater than or equal to 1701.
      *
      * @var string
      */
-    protected $emergencyPhone;
+    public string $emergencyPhone;
     /**
      * The emergency information, contact name and/or contact number, required to be communicated when a call is placed to the EmergencyPhoneNumber. The information is required if there is a value in the EmergencyPhoneNumber field above and the shipment is with a US50 or PR origin and/or destination and the RegulationSet is IATA.  Applies only if SubVersion is greater than or equal to 1701.
      *
      * @var string
      */
-    protected $emergencyContact;
+    public string $emergencyContact;
     /**
      * Required if CommodityRegulatedLevelCode = LQ or FR and if the field applies to the material by regulation. If reportable quantity is met, 'RQ' should be entered.  Applies only if SubVersion is greater than or equal to 1701.
      *
      * @var string
      */
-    protected $reportableQuantity;
+    public string $reportableQuantity;
     /**
      * Required if CommodityRegulatedLevelCode = LQ or FR and if the field applies to the material by regulation. Secondary hazardous characteristics of a package. (There can be more than one – separate each with a comma).  Applies only if SubVersion is greater than or equal to 1701.
      *
      * @var string
      */
-    protected $subRiskClass;
+    public string $subRiskClass;
     /**
      * This is the packing group category associated to the specified commodity. Required if CommodityRegulatedLevelCode = LQ or FR and if the field applies to the material by regulation. Must be shown in Roman Numerals.Valid values are:I, II,III,blank.   Applies only if SubVersion is greater than or equal to 1701.
      *
      * @var string
      */
-    protected $packagingGroupType;
+    public string $packagingGroupType;
     /**
      * Required if CommodityRegulatedLevelCode = LQ or FR. The numerical value of the mass capacity of the regulated good.  Applies only if SubVersion is greater than or equal to 1701.
      *
      * @var string
      */
-    protected $quantity;
+    public string $quantity;
     /**
      * Required if CommodityRegulatedLevelCode = LQ or FR. The unit of measure used for the mass capacity of the regulated good. For Example: ml, L, g, mg, kg, cylinder, pound, pint, quart, gallon, ounce etc.  Applies only if SubVersion is greater than or equal to 1701.
      *
      * @var string
      */
-    protected $uOM;
+    public string $uOM;
     /**
      * The packing instructions related to the chemical record. Required if CommodityRegulatedLevelCode = LQ or FR and if the field applies to the material by regulation.  Applies only if SubVersion is greater than or equal to 1701.
      *
      * @var string
      */
-    protected $packagingInstructionCode;
+    public string $packagingInstructionCode;
     /**
      * The Proper Shipping Name assigned by ADR, CFR or IATA. Required if CommodityRegulatedLevelCode = LR, LQ or FR.  Applies only if SubVersion is greater than or equal to 1701.
      *
      * @var string
      */
-    protected $properShippingName;
+    public string $properShippingName;
     /**
      * The technical name (when required) for the specified commodity. Required if CommodityRegulatedLevelCode = LQ or FR and if the field applies to the material by regulation.  Applies only if SubVersion is greater than or equal to 1701.
      *
      * @var string
      */
-    protected $technicalName;
+    public string $technicalName;
     /**
      * Additional remarks or special provision information. Required if CommodityRegulatedLevelCode = LQ or FR and if the field applies to the material by regulation.
      * 
@@ -110,43 +105,51 @@ class HazMatHazMatChemicalRecord extends \ArrayObject
      *
      * @var string
      */
-    protected $additionalDescription;
+    public string $additionalDescription;
     /**
      * The package type code identifying the type of packaging used for the commodity. (Ex: Fiberboard Box). Required if CommodityRegulatedLevelCode = LQ or FR.   Applies only if SubVersion is greater than or equal to 1701.
      *
      * @var string
      */
-    protected $packagingType;
+    public string $packagingType;
     /**
      * Defines the type of label that is required on the package for the commodity. Not applicable if CommodityRegulatedLevelCode = LR or EQ.  Applies only if SubVersion is greater than or equal to 1701.
      *
      * @var string
      */
-    protected $hazardLabelRequired;
+    public string $hazardLabelRequired;
     /**
      * The number of pieces of the specific commodity. Required if CommodityRegulatedLevelCode = LQ or FR.Valid values are 1 to 999.  Applies only if SubVersion is greater than or equal to 1701.
      *
      * @var string
      */
-    protected $packagingTypeQuantity;
+    public string $packagingTypeQuantity;
     /**
      * Indicates the type of commodity - Fully Regulated (FR), Limited Quantity (LQ), Excepted Quantity (EQ), Lightly Regulated (LR). Default value is FR.Valid values are LR, FR, LQ, EQ.   Applies only if SubVersion is greater than or equal to 1701.
      *
      * @var string
      */
-    protected $commodityRegulatedLevelCode;
+    public string $commodityRegulatedLevelCode;
     /**
      * Transport Category.Valid values are 0 to 4.  Applies only if SubVersion is greater than or equal to 1701.
      *
      * @var string
      */
-    protected $transportCategory;
+    public string $transportCategory;
     /**
      * Defines what is restricted to pass through a tunnel.  Applies only if SubVersion is greater than or equal to 1701.
      *
      * @var string
      */
-    protected $tunnelRestrictionCode;
+    public string $tunnelRestrictionCode;
+    public function definedProperties(): array
+    {
+        return ['chemicalRecordIdentifier' => 'ChemicalRecordIdentifier', 'classDivisionNumber' => 'ClassDivisionNumber', 'iDNumber' => 'IDNumber', 'transportationMode' => 'TransportationMode', 'regulationSet' => 'RegulationSet', 'emergencyPhone' => 'EmergencyPhone', 'emergencyContact' => 'EmergencyContact', 'reportableQuantity' => 'ReportableQuantity', 'subRiskClass' => 'SubRiskClass', 'packagingGroupType' => 'PackagingGroupType', 'quantity' => 'Quantity', 'uOM' => 'UOM', 'packagingInstructionCode' => 'PackagingInstructionCode', 'properShippingName' => 'ProperShippingName', 'technicalName' => 'TechnicalName', 'additionalDescription' => 'AdditionalDescription', 'packagingType' => 'PackagingType', 'hazardLabelRequired' => 'HazardLabelRequired', 'packagingTypeQuantity' => 'PackagingTypeQuantity', 'commodityRegulatedLevelCode' => 'CommodityRegulatedLevelCode', 'transportCategory' => 'TransportCategory', 'tunnelRestrictionCode' => 'TunnelRestrictionCode'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Identifies the Chemcial Record.  Required if SubVersion is greater than or equal to 1701.
      *
@@ -165,7 +168,6 @@ class HazMatHazMatChemicalRecord extends \ArrayObject
      */
     public function setChemicalRecordIdentifier(string $chemicalRecordIdentifier): self
     {
-        $this->initialized['chemicalRecordIdentifier'] = true;
         $this->chemicalRecordIdentifier = $chemicalRecordIdentifier;
         return $this;
     }
@@ -187,7 +189,6 @@ class HazMatHazMatChemicalRecord extends \ArrayObject
      */
     public function setClassDivisionNumber(string $classDivisionNumber): self
     {
-        $this->initialized['classDivisionNumber'] = true;
         $this->classDivisionNumber = $classDivisionNumber;
         return $this;
     }
@@ -209,7 +210,6 @@ class HazMatHazMatChemicalRecord extends \ArrayObject
      */
     public function setIDNumber(string $iDNumber): self
     {
-        $this->initialized['iDNumber'] = true;
         $this->iDNumber = $iDNumber;
         return $this;
     }
@@ -231,7 +231,6 @@ class HazMatHazMatChemicalRecord extends \ArrayObject
      */
     public function setTransportationMode(string $transportationMode): self
     {
-        $this->initialized['transportationMode'] = true;
         $this->transportationMode = $transportationMode;
         return $this;
     }
@@ -253,7 +252,6 @@ class HazMatHazMatChemicalRecord extends \ArrayObject
      */
     public function setRegulationSet(string $regulationSet): self
     {
-        $this->initialized['regulationSet'] = true;
         $this->regulationSet = $regulationSet;
         return $this;
     }
@@ -275,7 +273,6 @@ class HazMatHazMatChemicalRecord extends \ArrayObject
      */
     public function setEmergencyPhone(string $emergencyPhone): self
     {
-        $this->initialized['emergencyPhone'] = true;
         $this->emergencyPhone = $emergencyPhone;
         return $this;
     }
@@ -297,7 +294,6 @@ class HazMatHazMatChemicalRecord extends \ArrayObject
      */
     public function setEmergencyContact(string $emergencyContact): self
     {
-        $this->initialized['emergencyContact'] = true;
         $this->emergencyContact = $emergencyContact;
         return $this;
     }
@@ -319,7 +315,6 @@ class HazMatHazMatChemicalRecord extends \ArrayObject
      */
     public function setReportableQuantity(string $reportableQuantity): self
     {
-        $this->initialized['reportableQuantity'] = true;
         $this->reportableQuantity = $reportableQuantity;
         return $this;
     }
@@ -341,7 +336,6 @@ class HazMatHazMatChemicalRecord extends \ArrayObject
      */
     public function setSubRiskClass(string $subRiskClass): self
     {
-        $this->initialized['subRiskClass'] = true;
         $this->subRiskClass = $subRiskClass;
         return $this;
     }
@@ -363,7 +357,6 @@ class HazMatHazMatChemicalRecord extends \ArrayObject
      */
     public function setPackagingGroupType(string $packagingGroupType): self
     {
-        $this->initialized['packagingGroupType'] = true;
         $this->packagingGroupType = $packagingGroupType;
         return $this;
     }
@@ -385,7 +378,6 @@ class HazMatHazMatChemicalRecord extends \ArrayObject
      */
     public function setQuantity(string $quantity): self
     {
-        $this->initialized['quantity'] = true;
         $this->quantity = $quantity;
         return $this;
     }
@@ -407,7 +399,6 @@ class HazMatHazMatChemicalRecord extends \ArrayObject
      */
     public function setUOM(string $uOM): self
     {
-        $this->initialized['uOM'] = true;
         $this->uOM = $uOM;
         return $this;
     }
@@ -429,7 +420,6 @@ class HazMatHazMatChemicalRecord extends \ArrayObject
      */
     public function setPackagingInstructionCode(string $packagingInstructionCode): self
     {
-        $this->initialized['packagingInstructionCode'] = true;
         $this->packagingInstructionCode = $packagingInstructionCode;
         return $this;
     }
@@ -451,7 +441,6 @@ class HazMatHazMatChemicalRecord extends \ArrayObject
      */
     public function setProperShippingName(string $properShippingName): self
     {
-        $this->initialized['properShippingName'] = true;
         $this->properShippingName = $properShippingName;
         return $this;
     }
@@ -473,15 +462,13 @@ class HazMatHazMatChemicalRecord extends \ArrayObject
      */
     public function setTechnicalName(string $technicalName): self
     {
-        $this->initialized['technicalName'] = true;
         $this->technicalName = $technicalName;
         return $this;
     }
     /**
      * Additional remarks or special provision information. Required if CommodityRegulatedLevelCode = LQ or FR and if the field applies to the material by regulation.
-     * 
+     *
      * Additional information that may be required by regulation about a hazardous material, such as, "Limited Quantity", DOT-SP numbers, EX numbers.  Applies only if SubVersion is greater than or equal to 1701.
-     * 
      *
      * @return string
      */
@@ -490,18 +477,16 @@ class HazMatHazMatChemicalRecord extends \ArrayObject
         return $this->additionalDescription;
     }
     /**
-    * Additional remarks or special provision information. Required if CommodityRegulatedLevelCode = LQ or FR and if the field applies to the material by regulation.
-    
-    Additional information that may be required by regulation about a hazardous material, such as, "Limited Quantity", DOT-SP numbers, EX numbers.  Applies only if SubVersion is greater than or equal to 1701.
-    
-    *
-    * @param string $additionalDescription
-    *
-    * @return self
-    */
+     * Additional remarks or special provision information. Required if CommodityRegulatedLevelCode = LQ or FR and if the field applies to the material by regulation.
+     *
+     * Additional information that may be required by regulation about a hazardous material, such as, "Limited Quantity", DOT-SP numbers, EX numbers.  Applies only if SubVersion is greater than or equal to 1701.
+     *
+     * @param string $additionalDescription
+     *
+     * @return self
+     */
     public function setAdditionalDescription(string $additionalDescription): self
     {
-        $this->initialized['additionalDescription'] = true;
         $this->additionalDescription = $additionalDescription;
         return $this;
     }
@@ -523,7 +508,6 @@ class HazMatHazMatChemicalRecord extends \ArrayObject
      */
     public function setPackagingType(string $packagingType): self
     {
-        $this->initialized['packagingType'] = true;
         $this->packagingType = $packagingType;
         return $this;
     }
@@ -545,7 +529,6 @@ class HazMatHazMatChemicalRecord extends \ArrayObject
      */
     public function setHazardLabelRequired(string $hazardLabelRequired): self
     {
-        $this->initialized['hazardLabelRequired'] = true;
         $this->hazardLabelRequired = $hazardLabelRequired;
         return $this;
     }
@@ -567,7 +550,6 @@ class HazMatHazMatChemicalRecord extends \ArrayObject
      */
     public function setPackagingTypeQuantity(string $packagingTypeQuantity): self
     {
-        $this->initialized['packagingTypeQuantity'] = true;
         $this->packagingTypeQuantity = $packagingTypeQuantity;
         return $this;
     }
@@ -589,7 +571,6 @@ class HazMatHazMatChemicalRecord extends \ArrayObject
      */
     public function setCommodityRegulatedLevelCode(string $commodityRegulatedLevelCode): self
     {
-        $this->initialized['commodityRegulatedLevelCode'] = true;
         $this->commodityRegulatedLevelCode = $commodityRegulatedLevelCode;
         return $this;
     }
@@ -611,7 +592,6 @@ class HazMatHazMatChemicalRecord extends \ArrayObject
      */
     public function setTransportCategory(string $transportCategory): self
     {
-        $this->initialized['transportCategory'] = true;
         $this->transportCategory = $transportCategory;
         return $this;
     }
@@ -633,7 +613,6 @@ class HazMatHazMatChemicalRecord extends \ArrayObject
      */
     public function setTunnelRestrictionCode(string $tunnelRestrictionCode): self
     {
-        $this->initialized['tunnelRestrictionCode'] = true;
         $this->tunnelRestrictionCode = $tunnelRestrictionCode;
         return $this;
     }

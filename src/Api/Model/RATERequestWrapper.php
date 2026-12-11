@@ -2,22 +2,25 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class RATERequestWrapper extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class RATERequestWrapper implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Rate Request container.
      *
      * @var RateRequest
      */
-    protected $rateRequest;
+    public RateRequest $rateRequest;
+    public function definedProperties(): array
+    {
+        return ['rateRequest' => 'RateRequest'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Rate Request container.
      *
@@ -36,7 +39,6 @@ class RATERequestWrapper extends \ArrayObject
      */
     public function setRateRequest(RateRequest $rateRequest): self
     {
-        $this->initialized['rateRequest'] = true;
         $this->rateRequest = $rateRequest;
         return $this;
     }

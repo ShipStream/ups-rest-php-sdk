@@ -2,47 +2,50 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class InternationalFormsContacts extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class InternationalFormsContacts implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * The forwarding agent is the company or person acting as agent in the trans-shipping of freight to the destination country or territory.  Applicable for EEI form only.
      *
      * @var ContactsForwardAgent
      */
-    protected $forwardAgent;
+    public ContactsForwardAgent $forwardAgent;
     /**
      * The ultimate consignee is the person or company who receives the goods for end-use or the person or company listed on the export license. This is the end-user of the goods.  Applicable for EEI form only.
      *
      * @var ContactsUltimateConsignee
      */
-    protected $ultimateConsignee;
+    public ContactsUltimateConsignee $ultimateConsignee;
     /**
      * The intermediate consignee is the person or company in the importing country or territory that makes final delivery to the ultimate consignee.  Applicable for EEI form only.
      *
      * @var ContactsIntermediateConsignee
      */
-    protected $intermediateConsignee;
+    public ContactsIntermediateConsignee $intermediateConsignee;
     /**
      * Information of the producer. The NAFTA Certificate of Origin must be completed, signed, and dated by the exporter.
      * When the Certificate is completed by the producer for use by the exporter, it must be completed, signed, and dated by the producer. The date must be the date the Certificate was completed and signed.  Applies to NAFTA CO.  Required for NAFTA CO forms.
      *
      * @var ContactsProducer
      */
-    protected $producer;
+    public ContactsProducer $producer;
     /**
      * SoldTo Container. The Sold To party's country code must be the same as the Ship To party's country code with the exception of Canada and satellite countries.  Applies to Invoice and NAFTA CO Forms. Required if Invoice or NAFTA CO (International Form) is requested.
      *
      * @var ContactsSoldTo
      */
-    protected $soldTo;
+    public ContactsSoldTo $soldTo;
+    public function definedProperties(): array
+    {
+        return ['forwardAgent' => 'ForwardAgent', 'ultimateConsignee' => 'UltimateConsignee', 'intermediateConsignee' => 'IntermediateConsignee', 'producer' => 'Producer', 'soldTo' => 'SoldTo'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * The forwarding agent is the company or person acting as agent in the trans-shipping of freight to the destination country or territory.  Applicable for EEI form only.
      *
@@ -61,7 +64,6 @@ class InternationalFormsContacts extends \ArrayObject
      */
     public function setForwardAgent(ContactsForwardAgent $forwardAgent): self
     {
-        $this->initialized['forwardAgent'] = true;
         $this->forwardAgent = $forwardAgent;
         return $this;
     }
@@ -83,7 +85,6 @@ class InternationalFormsContacts extends \ArrayObject
      */
     public function setUltimateConsignee(ContactsUltimateConsignee $ultimateConsignee): self
     {
-        $this->initialized['ultimateConsignee'] = true;
         $this->ultimateConsignee = $ultimateConsignee;
         return $this;
     }
@@ -105,7 +106,6 @@ class InternationalFormsContacts extends \ArrayObject
      */
     public function setIntermediateConsignee(ContactsIntermediateConsignee $intermediateConsignee): self
     {
-        $this->initialized['intermediateConsignee'] = true;
         $this->intermediateConsignee = $intermediateConsignee;
         return $this;
     }
@@ -120,16 +120,15 @@ class InternationalFormsContacts extends \ArrayObject
         return $this->producer;
     }
     /**
-    * Information of the producer. The NAFTA Certificate of Origin must be completed, signed, and dated by the exporter. 
-    When the Certificate is completed by the producer for use by the exporter, it must be completed, signed, and dated by the producer. The date must be the date the Certificate was completed and signed.  Applies to NAFTA CO.  Required for NAFTA CO forms.
-    *
-    * @param ContactsProducer $producer
-    *
-    * @return self
-    */
+     * Information of the producer. The NAFTA Certificate of Origin must be completed, signed, and dated by the exporter.
+     * When the Certificate is completed by the producer for use by the exporter, it must be completed, signed, and dated by the producer. The date must be the date the Certificate was completed and signed.  Applies to NAFTA CO.  Required for NAFTA CO forms.
+     *
+     * @param ContactsProducer $producer
+     *
+     * @return self
+     */
     public function setProducer(ContactsProducer $producer): self
     {
-        $this->initialized['producer'] = true;
         $this->producer = $producer;
         return $this;
     }
@@ -151,7 +150,6 @@ class InternationalFormsContacts extends \ArrayObject
      */
     public function setSoldTo(ContactsSoldTo $soldTo): self
     {
-        $this->initialized['soldTo'] = true;
         $this->soldTo = $soldTo;
         return $this;
     }

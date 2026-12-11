@@ -2,22 +2,25 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class PickupFacilitiesFacilityTime extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class PickupFacilitiesFacilityTime implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Facility Hours of Operation Container
      *
      * @var PickupFacilitiesFacilityTimeDayOfWeek
      */
-    protected $dayOfWeek;
+    public PickupFacilitiesFacilityTimeDayOfWeek $dayOfWeek;
+    public function definedProperties(): array
+    {
+        return ['dayOfWeek' => 'DayOfWeek'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Facility Hours of Operation Container
      *
@@ -36,7 +39,6 @@ class PickupFacilitiesFacilityTime extends \ArrayObject
      */
     public function setDayOfWeek(PickupFacilitiesFacilityTimeDayOfWeek $dayOfWeek): self
     {
-        $this->initialized['dayOfWeek'] = true;
         $this->dayOfWeek = $dayOfWeek;
         return $this;
     }

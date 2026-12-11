@@ -2,47 +2,50 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class FreightPickupRequestShipmentDetail extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class FreightPickupRequestShipmentDetail implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * The presence of the tag HazmatIndicator indicates that the commodity is of type dangerous goods.
      * Required if one or more commodities within the shipment is hazardous.
      *
      * @var string
      */
-    protected $hazmatIndicator;
+    public string $hazmatIndicator;
     /**
      * PackagingType Container.
      *
      * @var ShipmentDetailPackagingType
      */
-    protected $packagingType;
+    public ShipmentDetailPackagingType $packagingType;
     /**
      * Number of pieces.
      *
      * @var string
      */
-    protected $numberOfPieces;
+    public string $numberOfPieces;
     /**
      * Description of the line item.
      *
      * @var string
      */
-    protected $descriptionOfCommodity;
+    public string $descriptionOfCommodity;
     /**
      * Weight Container.
      *
      * @var ShipmentDetailWeight
      */
-    protected $weight;
+    public ShipmentDetailWeight $weight;
+    public function definedProperties(): array
+    {
+        return ['hazmatIndicator' => 'HazmatIndicator', 'packagingType' => 'PackagingType', 'numberOfPieces' => 'NumberOfPieces', 'descriptionOfCommodity' => 'DescriptionOfCommodity', 'weight' => 'Weight'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * The presence of the tag HazmatIndicator indicates that the commodity is of type dangerous goods.
      * Required if one or more commodities within the shipment is hazardous.
@@ -54,16 +57,15 @@ class FreightPickupRequestShipmentDetail extends \ArrayObject
         return $this->hazmatIndicator;
     }
     /**
-    * The presence of the tag HazmatIndicator indicates that the commodity is of type dangerous goods.
-    Required if one or more commodities within the shipment is hazardous.
-    *
-    * @param string $hazmatIndicator
-    *
-    * @return self
-    */
+     * The presence of the tag HazmatIndicator indicates that the commodity is of type dangerous goods.
+     * Required if one or more commodities within the shipment is hazardous.
+     *
+     * @param string $hazmatIndicator
+     *
+     * @return self
+     */
     public function setHazmatIndicator(string $hazmatIndicator): self
     {
-        $this->initialized['hazmatIndicator'] = true;
         $this->hazmatIndicator = $hazmatIndicator;
         return $this;
     }
@@ -85,7 +87,6 @@ class FreightPickupRequestShipmentDetail extends \ArrayObject
      */
     public function setPackagingType(ShipmentDetailPackagingType $packagingType): self
     {
-        $this->initialized['packagingType'] = true;
         $this->packagingType = $packagingType;
         return $this;
     }
@@ -107,7 +108,6 @@ class FreightPickupRequestShipmentDetail extends \ArrayObject
      */
     public function setNumberOfPieces(string $numberOfPieces): self
     {
-        $this->initialized['numberOfPieces'] = true;
         $this->numberOfPieces = $numberOfPieces;
         return $this;
     }
@@ -129,7 +129,6 @@ class FreightPickupRequestShipmentDetail extends \ArrayObject
      */
     public function setDescriptionOfCommodity(string $descriptionOfCommodity): self
     {
-        $this->initialized['descriptionOfCommodity'] = true;
         $this->descriptionOfCommodity = $descriptionOfCommodity;
         return $this;
     }
@@ -151,7 +150,6 @@ class FreightPickupRequestShipmentDetail extends \ArrayObject
      */
     public function setWeight(ShipmentDetailWeight $weight): self
     {
-        $this->initialized['weight'] = true;
         $this->weight = $weight;
         return $this;
     }

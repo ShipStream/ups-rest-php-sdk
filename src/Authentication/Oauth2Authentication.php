@@ -3,7 +3,6 @@
 namespace ShipStream\Ups\Authentication;
 
 use Jane\Component\OpenApiRuntime\Client\AuthenticationPlugin;
-use Psr\Http\Message\RequestInterface;
 use ShipStream\Ups\Exception\AuthenticationException;
 
 class Oauth2Authentication implements AuthenticationPlugin
@@ -18,10 +17,10 @@ class Oauth2Authentication implements AuthenticationPlugin
     /**
      * @throws AuthenticationException
      */
-    public function authentication(RequestInterface $request): RequestInterface
+    public function decorate(string $method, string $url, array &$options): void
     {
         $accessToken = $this->authManager->requestAccessToken();
-        return $request->withHeader('Authorization', 'Bearer ' . $accessToken->getAccessToken());
+        $options['headers']['Authorization'] = 'Bearer ' . $accessToken->getAccessToken();
     }
 
     public function getScope(): string

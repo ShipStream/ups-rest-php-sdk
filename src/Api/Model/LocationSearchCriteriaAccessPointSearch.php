@@ -2,22 +2,17 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class LocationSearchCriteriaAccessPointSearch extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class LocationSearchCriteriaAccessPointSearch implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * The Public Access Point ID to use for UPS Access Point Search. Once this parameter is present , address or geocode search is ignored. It cannot be combined with AccountNumber search parameter.
      *
      * @var string
      */
-    protected $publicAccessPointID;
+    public string $publicAccessPointID;
     /**
      * Status of UPS Access Point. Valid values are:
      * 01-Active-available
@@ -25,37 +20,45 @@ class LocationSearchCriteriaAccessPointSearch extends \ArrayObject
      *
      * @var string
      */
-    protected $accessPointStatus;
+    public string $accessPointStatus;
     /**
      * The account number to use for UPS Access Point Search in the country or territory. Used to locate a private network for the account. Once this parameter is present any access point address or geocode search is ignored. It cannot be combined with PublicAccessPointID search parameter.
      *
      * @var string
      */
-    protected $accountNumber;
+    public string $accountNumber;
     /**
      * This contains elements to refine (include) UPS Access point address or geocode Search.
      *
      * @var AccessPointSearchIncludeCriteria
      */
-    protected $includeCriteria;
+    public AccessPointSearchIncludeCriteria $includeCriteria;
     /**
      * This contains elements to exclude from UPS Access Point address or geocode search.
      *
      * @var AccessPointSearchExcludeFromResult
      */
-    protected $excludeFromResult;
+    public AccessPointSearchExcludeFromResult $excludeFromResult;
     /**
      * Presence of this tag represents that "AccessPointSearchByAddress" service is requested. The value of this tag is ignored.
      *
      * @var string
      */
-    protected $exactMatchIndicator;
+    public string $exactMatchIndicator;
     /**
      * Presence of this tag represents that "AccessPointAvailability" service is requested. The value of this tag is ignored.
      *
      * @var string
      */
-    protected $existIndicator;
+    public string $existIndicator;
+    public function definedProperties(): array
+    {
+        return ['publicAccessPointID' => 'PublicAccessPointID', 'accessPointStatus' => 'AccessPointStatus', 'accountNumber' => 'AccountNumber', 'includeCriteria' => 'IncludeCriteria', 'excludeFromResult' => 'ExcludeFromResult', 'exactMatchIndicator' => 'ExactMatchIndicator', 'existIndicator' => 'ExistIndicator'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * The Public Access Point ID to use for UPS Access Point Search. Once this parameter is present , address or geocode search is ignored. It cannot be combined with AccountNumber search parameter.
      *
@@ -74,7 +77,6 @@ class LocationSearchCriteriaAccessPointSearch extends \ArrayObject
      */
     public function setPublicAccessPointID(string $publicAccessPointID): self
     {
-        $this->initialized['publicAccessPointID'] = true;
         $this->publicAccessPointID = $publicAccessPointID;
         return $this;
     }
@@ -90,17 +92,16 @@ class LocationSearchCriteriaAccessPointSearch extends \ArrayObject
         return $this->accessPointStatus;
     }
     /**
-    * Status of UPS Access Point. Valid values are: 
-    01-Active-available
-    07-Active-unavailable.
-    *
-    * @param string $accessPointStatus
-    *
-    * @return self
-    */
+     * Status of UPS Access Point. Valid values are:
+     * 01-Active-available
+     * 07-Active-unavailable.
+     *
+     * @param string $accessPointStatus
+     *
+     * @return self
+     */
     public function setAccessPointStatus(string $accessPointStatus): self
     {
-        $this->initialized['accessPointStatus'] = true;
         $this->accessPointStatus = $accessPointStatus;
         return $this;
     }
@@ -122,7 +123,6 @@ class LocationSearchCriteriaAccessPointSearch extends \ArrayObject
      */
     public function setAccountNumber(string $accountNumber): self
     {
-        $this->initialized['accountNumber'] = true;
         $this->accountNumber = $accountNumber;
         return $this;
     }
@@ -144,7 +144,6 @@ class LocationSearchCriteriaAccessPointSearch extends \ArrayObject
      */
     public function setIncludeCriteria(AccessPointSearchIncludeCriteria $includeCriteria): self
     {
-        $this->initialized['includeCriteria'] = true;
         $this->includeCriteria = $includeCriteria;
         return $this;
     }
@@ -166,7 +165,6 @@ class LocationSearchCriteriaAccessPointSearch extends \ArrayObject
      */
     public function setExcludeFromResult(AccessPointSearchExcludeFromResult $excludeFromResult): self
     {
-        $this->initialized['excludeFromResult'] = true;
         $this->excludeFromResult = $excludeFromResult;
         return $this;
     }
@@ -188,7 +186,6 @@ class LocationSearchCriteriaAccessPointSearch extends \ArrayObject
      */
     public function setExactMatchIndicator(string $exactMatchIndicator): self
     {
-        $this->initialized['exactMatchIndicator'] = true;
         $this->exactMatchIndicator = $exactMatchIndicator;
         return $this;
     }
@@ -210,7 +207,6 @@ class LocationSearchCriteriaAccessPointSearch extends \ArrayObject
      */
     public function setExistIndicator(string $existIndicator): self
     {
-        $this->initialized['existIndicator'] = true;
         $this->existIndicator = $existIndicator;
         return $this;
     }

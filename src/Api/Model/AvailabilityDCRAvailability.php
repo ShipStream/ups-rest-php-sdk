@@ -2,28 +2,31 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class AvailabilityDCRAvailability extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class AvailabilityDCRAvailability implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Presence or absence indicator. Presence means the location is available for DCR/DCO.
      *
      * @var string
      */
-    protected $availableIndicator;
+    public string $availableIndicator;
     /**
      * Container to hold shipping unavailable reason.
      *
      * @var DCRAvailabilityUnavailableReason
      */
-    protected $unavailableReason;
+    public DCRAvailabilityUnavailableReason $unavailableReason;
+    public function definedProperties(): array
+    {
+        return ['availableIndicator' => 'AvailableIndicator', 'unavailableReason' => 'UnavailableReason'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Presence or absence indicator. Presence means the location is available for DCR/DCO.
      *
@@ -42,7 +45,6 @@ class AvailabilityDCRAvailability extends \ArrayObject
      */
     public function setAvailableIndicator(string $availableIndicator): self
     {
-        $this->initialized['availableIndicator'] = true;
         $this->availableIndicator = $availableIndicator;
         return $this;
     }
@@ -64,7 +66,6 @@ class AvailabilityDCRAvailability extends \ArrayObject
      */
     public function setUnavailableReason(DCRAvailabilityUnavailableReason $unavailableReason): self
     {
-        $this->initialized['unavailableReason'] = true;
         $this->unavailableReason = $unavailableReason;
         return $this;
     }

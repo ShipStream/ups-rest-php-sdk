@@ -2,28 +2,31 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class ContactsIntermediateConsignee extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class ContactsIntermediateConsignee implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Company Name or the Individual name of the Intermediate consignee.  Applicable for EEI form only.
      *
      * @var string
      */
-    protected $companyName;
+    public string $companyName;
     /**
      * Address information of the Intermediate Consignee.  Applicable for EEI form only.
      *
      * @var IntermediateConsigneeAddress
      */
-    protected $address;
+    public IntermediateConsigneeAddress $address;
+    public function definedProperties(): array
+    {
+        return ['companyName' => 'CompanyName', 'address' => 'Address'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Company Name or the Individual name of the Intermediate consignee.  Applicable for EEI form only.
      *
@@ -42,7 +45,6 @@ class ContactsIntermediateConsignee extends \ArrayObject
      */
     public function setCompanyName(string $companyName): self
     {
-        $this->initialized['companyName'] = true;
         $this->companyName = $companyName;
         return $this;
     }
@@ -64,7 +66,6 @@ class ContactsIntermediateConsignee extends \ArrayObject
      */
     public function setAddress(IntermediateConsigneeAddress $address): self
     {
-        $this->initialized['address'] = true;
         $this->address = $address;
         return $this;
     }

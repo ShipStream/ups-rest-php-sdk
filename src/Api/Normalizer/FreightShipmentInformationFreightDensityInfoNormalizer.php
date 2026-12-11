@@ -27,22 +27,22 @@ class FreightShipmentInformationFreightDensityInfoNormalizer implements Denormal
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\FreightShipmentInformationFreightDensityInfo();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\FreightShipmentInformationFreightDensityInfo();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('AdjustedHeightIndicator', $data)) {
-            $object->setAdjustedHeightIndicator($data['AdjustedHeightIndicator']);
+            $object->adjustedHeightIndicator = $data['AdjustedHeightIndicator'];
             unset($data['AdjustedHeightIndicator']);
         }
         if (\array_key_exists('AdjustedHeight', $data)) {
-            $object->setAdjustedHeight($this->denormalizer->denormalize($data['AdjustedHeight'], \ShipStream\Ups\Api\Model\FreightDensityInfoAdjustedHeight::class, 'json', $context));
+            $object->adjustedHeight = $this->denormalizer->denormalize($data['AdjustedHeight'], \ShipStream\Ups\Api\Model\FreightDensityInfoAdjustedHeight::class, 'json', $context);
             unset($data['AdjustedHeight']);
         }
         if (\array_key_exists('HandlingUnits', $data)) {
@@ -50,7 +50,7 @@ class FreightShipmentInformationFreightDensityInfoNormalizer implements Denormal
             foreach ($data['HandlingUnits'] as $value) {
                 $values[] = $this->denormalizer->denormalize($value, \ShipStream\Ups\Api\Model\FreightDensityInfoHandlingUnits::class, 'json', $context);
             }
-            $object->setHandlingUnits($values);
+            $object->handlingUnits = $values;
             unset($data['HandlingUnits']);
         }
         foreach ($data as $key => $value_1) {
@@ -63,20 +63,22 @@ class FreightShipmentInformationFreightDensityInfoNormalizer implements Denormal
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('adjustedHeightIndicator') && null !== $data->getAdjustedHeightIndicator()) {
-            $dataArray['AdjustedHeightIndicator'] = $data->getAdjustedHeightIndicator();
+        if (array_key_exists('adjustedHeightIndicator', get_object_vars($data)) && null !== ($data->adjustedHeightIndicator ?? null)) {
+            $dataArray['AdjustedHeightIndicator'] = $data->adjustedHeightIndicator;
         }
-        if ($data->isInitialized('adjustedHeight') && null !== $data->getAdjustedHeight()) {
-            $dataArray['AdjustedHeight'] = $this->normalizer->normalize($data->getAdjustedHeight(), 'json', $context);
+        if (array_key_exists('adjustedHeight', get_object_vars($data)) && null !== ($data->adjustedHeight ?? null)) {
+            $normalized = $this->normalizer->normalize($data->adjustedHeight, 'json', $context);
+            $dataArray['AdjustedHeight'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
         }
-        if ($data->isInitialized('handlingUnits') && null !== $data->getHandlingUnits()) {
+        if (array_key_exists('handlingUnits', get_object_vars($data)) && null !== ($data->handlingUnits ?? null)) {
             $values = [];
-            foreach ($data->getHandlingUnits() as $value) {
-                $values[] = $this->normalizer->normalize($value, 'json', $context);
+            foreach ($data->handlingUnits as $value) {
+                $normalized_1 = $value === null ? null : $this->normalizer->normalize($value, 'json', $context);
+                $values[] = \is_iterable($normalized_1) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
             }
             $dataArray['HandlingUnits'] = $values;
         }
-        foreach ($data as $key => $value_1) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value_1;
             }

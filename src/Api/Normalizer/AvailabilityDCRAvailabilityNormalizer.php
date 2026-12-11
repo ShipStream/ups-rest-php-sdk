@@ -27,22 +27,22 @@ class AvailabilityDCRAvailabilityNormalizer implements DenormalizerInterface, No
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\AvailabilityDCRAvailability();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\AvailabilityDCRAvailability();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('AvailableIndicator', $data)) {
-            $object->setAvailableIndicator($data['AvailableIndicator']);
+            $object->availableIndicator = $data['AvailableIndicator'];
             unset($data['AvailableIndicator']);
         }
         if (\array_key_exists('UnavailableReason', $data)) {
-            $object->setUnavailableReason($this->denormalizer->denormalize($data['UnavailableReason'], \ShipStream\Ups\Api\Model\DCRAvailabilityUnavailableReason::class, 'json', $context));
+            $object->unavailableReason = $this->denormalizer->denormalize($data['UnavailableReason'], \ShipStream\Ups\Api\Model\DCRAvailabilityUnavailableReason::class, 'json', $context);
             unset($data['UnavailableReason']);
         }
         foreach ($data as $key => $value) {
@@ -55,13 +55,14 @@ class AvailabilityDCRAvailabilityNormalizer implements DenormalizerInterface, No
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('availableIndicator') && null !== $data->getAvailableIndicator()) {
-            $dataArray['AvailableIndicator'] = $data->getAvailableIndicator();
+        if (array_key_exists('availableIndicator', get_object_vars($data)) && null !== ($data->availableIndicator ?? null)) {
+            $dataArray['AvailableIndicator'] = $data->availableIndicator;
         }
-        if ($data->isInitialized('unavailableReason') && null !== $data->getUnavailableReason()) {
-            $dataArray['UnavailableReason'] = $this->normalizer->normalize($data->getUnavailableReason(), 'json', $context);
+        if (array_key_exists('unavailableReason', get_object_vars($data)) && null !== ($data->unavailableReason ?? null)) {
+            $normalized = $this->normalizer->normalize($data->unavailableReason, 'json', $context);
+            $dataArray['UnavailableReason'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

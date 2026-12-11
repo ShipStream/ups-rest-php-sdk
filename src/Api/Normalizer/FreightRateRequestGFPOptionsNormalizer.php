@@ -27,22 +27,22 @@ class FreightRateRequestGFPOptionsNormalizer implements DenormalizerInterface, N
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\FreightRateRequestGFPOptions();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\FreightRateRequestGFPOptions();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('GPFAccesorialRateIndicator', $data)) {
-            $object->setGPFAccesorialRateIndicator($data['GPFAccesorialRateIndicator']);
+            $object->gPFAccesorialRateIndicator = $data['GPFAccesorialRateIndicator'];
             unset($data['GPFAccesorialRateIndicator']);
         }
         if (\array_key_exists('OnCallInformation', $data)) {
-            $object->setOnCallInformation($this->denormalizer->denormalize($data['OnCallInformation'], \ShipStream\Ups\Api\Model\GFPOptionsOnCallInformation::class, 'json', $context));
+            $object->onCallInformation = $this->denormalizer->denormalize($data['OnCallInformation'], \ShipStream\Ups\Api\Model\GFPOptionsOnCallInformation::class, 'json', $context);
             unset($data['OnCallInformation']);
         }
         foreach ($data as $key => $value) {
@@ -55,13 +55,14 @@ class FreightRateRequestGFPOptionsNormalizer implements DenormalizerInterface, N
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('gPFAccesorialRateIndicator') && null !== $data->getGPFAccesorialRateIndicator()) {
-            $dataArray['GPFAccesorialRateIndicator'] = $data->getGPFAccesorialRateIndicator();
+        if (array_key_exists('gPFAccesorialRateIndicator', get_object_vars($data)) && null !== ($data->gPFAccesorialRateIndicator ?? null)) {
+            $dataArray['GPFAccesorialRateIndicator'] = $data->gPFAccesorialRateIndicator;
         }
-        if ($data->isInitialized('onCallInformation') && null !== $data->getOnCallInformation()) {
-            $dataArray['OnCallInformation'] = $this->normalizer->normalize($data->getOnCallInformation(), 'json', $context);
+        if (array_key_exists('onCallInformation', get_object_vars($data)) && null !== ($data->onCallInformation ?? null)) {
+            $normalized = $this->normalizer->normalize($data->onCallInformation, 'json', $context);
+            $dataArray['OnCallInformation'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

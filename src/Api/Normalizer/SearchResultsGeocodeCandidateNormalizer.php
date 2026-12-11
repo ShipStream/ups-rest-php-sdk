@@ -27,26 +27,26 @@ class SearchResultsGeocodeCandidateNormalizer implements DenormalizerInterface, 
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\SearchResultsGeocodeCandidate();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\SearchResultsGeocodeCandidate();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('AddressKeyFormat', $data)) {
-            $object->setAddressKeyFormat($this->denormalizer->denormalize($data['AddressKeyFormat'], \ShipStream\Ups\Api\Model\GeocodeCandidateAddressKeyFormat::class, 'json', $context));
+            $object->addressKeyFormat = $this->denormalizer->denormalize($data['AddressKeyFormat'], \ShipStream\Ups\Api\Model\GeocodeCandidateAddressKeyFormat::class, 'json', $context);
             unset($data['AddressKeyFormat']);
         }
         if (\array_key_exists('Geocode', $data)) {
-            $object->setGeocode($this->denormalizer->denormalize($data['Geocode'], \ShipStream\Ups\Api\Model\GeocodeCandidateGeocode::class, 'json', $context));
+            $object->geocode = $this->denormalizer->denormalize($data['Geocode'], \ShipStream\Ups\Api\Model\GeocodeCandidateGeocode::class, 'json', $context);
             unset($data['Geocode']);
         }
         if (\array_key_exists('LandmarkName', $data)) {
-            $object->setLandmarkName($data['LandmarkName']);
+            $object->landmarkName = $data['LandmarkName'];
             unset($data['LandmarkName']);
         }
         foreach ($data as $key => $value) {
@@ -59,12 +59,14 @@ class SearchResultsGeocodeCandidateNormalizer implements DenormalizerInterface, 
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['AddressKeyFormat'] = $this->normalizer->normalize($data->getAddressKeyFormat(), 'json', $context);
-        $dataArray['Geocode'] = $this->normalizer->normalize($data->getGeocode(), 'json', $context);
-        if ($data->isInitialized('landmarkName') && null !== $data->getLandmarkName()) {
-            $dataArray['LandmarkName'] = $data->getLandmarkName();
+        $normalized = $data->addressKeyFormat === null ? null : $this->normalizer->normalize($data->addressKeyFormat, 'json', $context);
+        $dataArray['AddressKeyFormat'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
+        $normalized_1 = $data->geocode === null ? null : $this->normalizer->normalize($data->geocode, 'json', $context);
+        $dataArray['Geocode'] = \is_iterable($normalized_1) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
+        if (array_key_exists('landmarkName', get_object_vars($data)) && null !== ($data->landmarkName ?? null)) {
+            $dataArray['LandmarkName'] = $data->landmarkName;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

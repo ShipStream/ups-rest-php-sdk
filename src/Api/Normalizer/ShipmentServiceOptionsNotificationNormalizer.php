@@ -27,34 +27,34 @@ class ShipmentServiceOptionsNotificationNormalizer implements DenormalizerInterf
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\ShipmentServiceOptionsNotification();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\ShipmentServiceOptionsNotification();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('NotificationCode', $data)) {
-            $object->setNotificationCode($data['NotificationCode']);
+            $object->notificationCode = $data['NotificationCode'];
             unset($data['NotificationCode']);
         }
         if (\array_key_exists('EMail', $data)) {
-            $object->setEMail($this->denormalizer->denormalize($data['EMail'], \ShipStream\Ups\Api\Model\NotificationEMail::class, 'json', $context));
+            $object->eMail = $this->denormalizer->denormalize($data['EMail'], \ShipStream\Ups\Api\Model\NotificationEMail::class, 'json', $context);
             unset($data['EMail']);
         }
         if (\array_key_exists('VoiceMessage', $data)) {
-            $object->setVoiceMessage($this->denormalizer->denormalize($data['VoiceMessage'], \ShipStream\Ups\Api\Model\NotificationVoiceMessage::class, 'json', $context));
+            $object->voiceMessage = $this->denormalizer->denormalize($data['VoiceMessage'], \ShipStream\Ups\Api\Model\NotificationVoiceMessage::class, 'json', $context);
             unset($data['VoiceMessage']);
         }
         if (\array_key_exists('TextMessage', $data)) {
-            $object->setTextMessage($this->denormalizer->denormalize($data['TextMessage'], \ShipStream\Ups\Api\Model\NotificationTextMessage::class, 'json', $context));
+            $object->textMessage = $this->denormalizer->denormalize($data['TextMessage'], \ShipStream\Ups\Api\Model\NotificationTextMessage::class, 'json', $context);
             unset($data['TextMessage']);
         }
         if (\array_key_exists('Locale', $data)) {
-            $object->setLocale($this->denormalizer->denormalize($data['Locale'], \ShipStream\Ups\Api\Model\NotificationLocale::class, 'json', $context));
+            $object->locale = $this->denormalizer->denormalize($data['Locale'], \ShipStream\Ups\Api\Model\NotificationLocale::class, 'json', $context);
             unset($data['Locale']);
         }
         foreach ($data as $key => $value) {
@@ -67,18 +67,22 @@ class ShipmentServiceOptionsNotificationNormalizer implements DenormalizerInterf
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['NotificationCode'] = $data->getNotificationCode();
-        $dataArray['EMail'] = $this->normalizer->normalize($data->getEMail(), 'json', $context);
-        if ($data->isInitialized('voiceMessage') && null !== $data->getVoiceMessage()) {
-            $dataArray['VoiceMessage'] = $this->normalizer->normalize($data->getVoiceMessage(), 'json', $context);
+        $dataArray['NotificationCode'] = $data->notificationCode;
+        $normalized = $data->eMail === null ? null : $this->normalizer->normalize($data->eMail, 'json', $context);
+        $dataArray['EMail'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
+        if (array_key_exists('voiceMessage', get_object_vars($data)) && null !== ($data->voiceMessage ?? null)) {
+            $normalized_1 = $this->normalizer->normalize($data->voiceMessage, 'json', $context);
+            $dataArray['VoiceMessage'] = \is_iterable($normalized_1) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
-        if ($data->isInitialized('textMessage') && null !== $data->getTextMessage()) {
-            $dataArray['TextMessage'] = $this->normalizer->normalize($data->getTextMessage(), 'json', $context);
+        if (array_key_exists('textMessage', get_object_vars($data)) && null !== ($data->textMessage ?? null)) {
+            $normalized_2 = $this->normalizer->normalize($data->textMessage, 'json', $context);
+            $dataArray['TextMessage'] = \is_iterable($normalized_2) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_2) : $normalized_2;
         }
-        if ($data->isInitialized('locale') && null !== $data->getLocale()) {
-            $dataArray['Locale'] = $this->normalizer->normalize($data->getLocale(), 'json', $context);
+        if (array_key_exists('locale', get_object_vars($data)) && null !== ($data->locale ?? null)) {
+            $normalized_3 = $this->normalizer->normalize($data->locale, 'json', $context);
+            $dataArray['Locale'] = \is_iterable($normalized_3) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_3) : $normalized_3;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

@@ -2,28 +2,31 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class PickupGetPoliticalDivision1ListResponse extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class PickupGetPoliticalDivision1ListResponse implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Response Container.
      *
      * @var PickupGetPoliticalDivision1ListResponseResponse
      */
-    protected $response;
+    public PickupGetPoliticalDivision1ListResponseResponse $response;
     /**
      * The Political Division 1/State Field.
      *
      * @var list<string>
      */
-    protected $politicalDivision1;
+    public array $politicalDivision1;
+    public function definedProperties(): array
+    {
+        return ['response' => 'Response', 'politicalDivision1' => 'PoliticalDivision1'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Response Container.
      *
@@ -42,7 +45,6 @@ class PickupGetPoliticalDivision1ListResponse extends \ArrayObject
      */
     public function setResponse(PickupGetPoliticalDivision1ListResponseResponse $response): self
     {
-        $this->initialized['response'] = true;
         $this->response = $response;
         return $this;
     }
@@ -64,7 +66,6 @@ class PickupGetPoliticalDivision1ListResponse extends \ArrayObject
      */
     public function setPoliticalDivision1(array $politicalDivision1): self
     {
-        $this->initialized['politicalDivision1'] = true;
         $this->politicalDivision1 = $politicalDivision1;
         return $this;
     }

@@ -2,28 +2,31 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class VoidShipmentRequestRequest extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class VoidShipmentRequestRequest implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Optional processing. No options  Not used. Left for future uses
      *
      * @var string
      */
-    protected $requestOption;
+    public string $requestOption;
     /**
      * TransactionReference identifies transactions between client and server.
      *
      * @var VoidRequestTransactionReference
      */
-    protected $transactionReference;
+    public VoidRequestTransactionReference $transactionReference;
+    public function definedProperties(): array
+    {
+        return ['requestOption' => 'RequestOption', 'transactionReference' => 'TransactionReference'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Optional processing. No options  Not used. Left for future uses
      *
@@ -42,7 +45,6 @@ class VoidShipmentRequestRequest extends \ArrayObject
      */
     public function setRequestOption(string $requestOption): self
     {
-        $this->initialized['requestOption'] = true;
         $this->requestOption = $requestOption;
         return $this;
     }
@@ -64,7 +66,6 @@ class VoidShipmentRequestRequest extends \ArrayObject
      */
     public function setTransactionReference(VoidRequestTransactionReference $transactionReference): self
     {
-        $this->initialized['transactionReference'] = true;
         $this->transactionReference = $transactionReference;
         return $this;
     }

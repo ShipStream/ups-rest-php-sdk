@@ -27,18 +27,18 @@ class XAVRequestWrapperNormalizer implements DenormalizerInterface, NormalizerIn
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\XAVRequestWrapper();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\XAVRequestWrapper();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('XAVRequest', $data)) {
-            $object->setXAVRequest($this->denormalizer->denormalize($data['XAVRequest'], \ShipStream\Ups\Api\Model\XAVRequest::class, 'json', $context));
+            $object->xAVRequest = $this->denormalizer->denormalize($data['XAVRequest'], \ShipStream\Ups\Api\Model\XAVRequest::class, 'json', $context);
             unset($data['XAVRequest']);
         }
         foreach ($data as $key => $value) {
@@ -51,8 +51,9 @@ class XAVRequestWrapperNormalizer implements DenormalizerInterface, NormalizerIn
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['XAVRequest'] = $this->normalizer->normalize($data->getXAVRequest(), 'json', $context);
-        foreach ($data as $key => $value) {
+        $normalized = $data->xAVRequest === null ? null : $this->normalizer->normalize($data->xAVRequest, 'json', $context);
+        $dataArray['XAVRequest'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

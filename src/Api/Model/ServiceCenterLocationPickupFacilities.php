@@ -2,40 +2,35 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class ServiceCenterLocationPickupFacilities extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class ServiceCenterLocationPickupFacilities implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Name of the facility
      *
      * @var string
      */
-    protected $name;
+    public string $name;
     /**
      * Address of the facility
      *
      * @var PickupFacilitiesAddress
      */
-    protected $address;
+    public PickupFacilitiesAddress $address;
     /**
      * SLIC code for the UPS Pickup facility
      *
      * @var string
      */
-    protected $sLIC;
+    public string $sLIC;
     /**
      * Freight or Package.
      *
      * @var string
      */
-    protected $type;
+    public string $type;
     /**
      * Facility's Timezone. Format:
      * - America/New_York
@@ -44,25 +39,25 @@ class ServiceCenterLocationPickupFacilities extends \ArrayObject
      *
      * @var string
      */
-    protected $timezone;
+    public string $timezone;
     /**
      * Phone Number of the Pickup Facility
      *
      * @var string
      */
-    protected $phone;
+    public string $phone;
     /**
      * Pickup Facilities Fax Number
      *
      * @var string
      */
-    protected $fax;
+    public string $fax;
     /**
      * Facility Time Container
      *
      * @var PickupFacilitiesFacilityTime
      */
-    protected $facilityTime;
+    public PickupFacilitiesFacilityTime $facilityTime;
     /**
      * AirPort Code for destination/pickup facility.
      * Example: ATL (Atlanta)
@@ -70,14 +65,22 @@ class ServiceCenterLocationPickupFacilities extends \ArrayObject
      *
      * @var string
      */
-    protected $airportCode;
+    public string $airportCode;
     /**
      * Sort Code for destination/pickup facility.
      * Example: V1
      *
      * @var string
      */
-    protected $sortCode;
+    public string $sortCode;
+    public function definedProperties(): array
+    {
+        return ['name' => 'Name', 'address' => 'Address', 'sLIC' => 'SLIC', 'type' => 'Type', 'timezone' => 'Timezone', 'phone' => 'Phone', 'fax' => 'Fax', 'facilityTime' => 'FacilityTime', 'airportCode' => 'AirportCode', 'sortCode' => 'SortCode'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Name of the facility
      *
@@ -96,7 +99,6 @@ class ServiceCenterLocationPickupFacilities extends \ArrayObject
      */
     public function setName(string $name): self
     {
-        $this->initialized['name'] = true;
         $this->name = $name;
         return $this;
     }
@@ -118,7 +120,6 @@ class ServiceCenterLocationPickupFacilities extends \ArrayObject
      */
     public function setAddress(PickupFacilitiesAddress $address): self
     {
-        $this->initialized['address'] = true;
         $this->address = $address;
         return $this;
     }
@@ -140,7 +141,6 @@ class ServiceCenterLocationPickupFacilities extends \ArrayObject
      */
     public function setSLIC(string $sLIC): self
     {
-        $this->initialized['sLIC'] = true;
         $this->sLIC = $sLIC;
         return $this;
     }
@@ -162,7 +162,6 @@ class ServiceCenterLocationPickupFacilities extends \ArrayObject
      */
     public function setType(string $type): self
     {
-        $this->initialized['type'] = true;
         $this->type = $type;
         return $this;
     }
@@ -179,18 +178,17 @@ class ServiceCenterLocationPickupFacilities extends \ArrayObject
         return $this->timezone;
     }
     /**
-    * Facility's Timezone. Format:
-    - America/New_York
-    - Asia/Hong_Kong
-    - Europe/London
-    *
-    * @param string $timezone
-    *
-    * @return self
-    */
+     * Facility's Timezone. Format:
+     * - America/New_York
+     * - Asia/Hong_Kong
+     * - Europe/London
+     *
+     * @param string $timezone
+     *
+     * @return self
+     */
     public function setTimezone(string $timezone): self
     {
-        $this->initialized['timezone'] = true;
         $this->timezone = $timezone;
         return $this;
     }
@@ -212,7 +210,6 @@ class ServiceCenterLocationPickupFacilities extends \ArrayObject
      */
     public function setPhone(string $phone): self
     {
-        $this->initialized['phone'] = true;
         $this->phone = $phone;
         return $this;
     }
@@ -234,7 +231,6 @@ class ServiceCenterLocationPickupFacilities extends \ArrayObject
      */
     public function setFax(string $fax): self
     {
-        $this->initialized['fax'] = true;
         $this->fax = $fax;
         return $this;
     }
@@ -256,7 +252,6 @@ class ServiceCenterLocationPickupFacilities extends \ArrayObject
      */
     public function setFacilityTime(PickupFacilitiesFacilityTime $facilityTime): self
     {
-        $this->initialized['facilityTime'] = true;
         $this->facilityTime = $facilityTime;
         return $this;
     }
@@ -272,17 +267,16 @@ class ServiceCenterLocationPickupFacilities extends \ArrayObject
         return $this->airportCode;
     }
     /**
-    * AirPort Code for destination/pickup facility. 
-    Example: ATL (Atlanta)
-    If Airport code is not present "---" will be returned.
-    *
-    * @param string $airportCode
-    *
-    * @return self
-    */
+     * AirPort Code for destination/pickup facility.
+     * Example: ATL (Atlanta)
+     * If Airport code is not present "---" will be returned.
+     *
+     * @param string $airportCode
+     *
+     * @return self
+     */
     public function setAirportCode(string $airportCode): self
     {
-        $this->initialized['airportCode'] = true;
         $this->airportCode = $airportCode;
         return $this;
     }
@@ -297,16 +291,15 @@ class ServiceCenterLocationPickupFacilities extends \ArrayObject
         return $this->sortCode;
     }
     /**
-    * Sort Code for destination/pickup facility. 
-    Example: V1
-    *
-    * @param string $sortCode
-    *
-    * @return self
-    */
+     * Sort Code for destination/pickup facility.
+     * Example: V1
+     *
+     * @param string $sortCode
+     *
+     * @return self
+     */
     public function setSortCode(string $sortCode): self
     {
-        $this->initialized['sortCode'] = true;
         $this->sortCode = $sortCode;
         return $this;
     }

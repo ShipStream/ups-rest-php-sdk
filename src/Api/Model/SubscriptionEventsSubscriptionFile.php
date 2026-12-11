@@ -2,29 +2,24 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class SubscriptionEventsSubscriptionFile extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class SubscriptionEventsSubscriptionFile implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * File name belonging to specific subscription requested by user.
      * Format: YYMMDD_HHmmssnnn
      *
      * @var string
      */
-    protected $fileName;
+    public string $fileName;
     /**
      * Container that displays whether the file is read or unread.
      *
      * @var SubscriptionFileStatusType
      */
-    protected $statusType;
+    public SubscriptionFileStatusType $statusType;
     /**
      * Container represents all data that is relevant for the shipment, such as origin, destination, shipper, payment method etc. It will be returned when available.
      * 
@@ -33,7 +28,7 @@ class SubscriptionEventsSubscriptionFile extends \ArrayObject
      *
      * @var list<SubscriptionFileManifest>
      */
-    protected $manifest;
+    public array $manifest;
     /**
      * Information about shipment's origin.
      * 
@@ -42,7 +37,7 @@ class SubscriptionEventsSubscriptionFile extends \ArrayObject
      *
      * @var list<SubscriptionFileOrigin>
      */
-    protected $origin;
+    public array $origin;
     /**
      * Shipment exception data.
      * 
@@ -51,7 +46,7 @@ class SubscriptionEventsSubscriptionFile extends \ArrayObject
      *
      * @var list<SubscriptionFileException>
      */
-    protected $exception;
+    public array $exception;
     /**
      * Container for delivery information.
      * 
@@ -60,7 +55,7 @@ class SubscriptionEventsSubscriptionFile extends \ArrayObject
      *
      * @var list<SubscriptionFileDelivery>
      */
-    protected $delivery;
+    public array $delivery;
     /**
      * Container for generic record information.
      * 
@@ -69,7 +64,15 @@ class SubscriptionEventsSubscriptionFile extends \ArrayObject
      *
      * @var list<SubscriptionFileGeneric>
      */
-    protected $generic;
+    public array $generic;
+    public function definedProperties(): array
+    {
+        return ['fileName' => 'FileName', 'statusType' => 'StatusType', 'manifest' => 'Manifest', 'origin' => 'Origin', 'exception' => 'Exception', 'delivery' => 'Delivery', 'generic' => 'Generic'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * File name belonging to specific subscription requested by user.
      * Format: YYMMDD_HHmmssnnn
@@ -81,16 +84,15 @@ class SubscriptionEventsSubscriptionFile extends \ArrayObject
         return $this->fileName;
     }
     /**
-    * File name belonging to specific subscription requested by user.
-    Format: YYMMDD_HHmmssnnn
-    *
-    * @param string $fileName
-    *
-    * @return self
-    */
+     * File name belonging to specific subscription requested by user.
+     * Format: YYMMDD_HHmmssnnn
+     *
+     * @param string $fileName
+     *
+     * @return self
+     */
     public function setFileName(string $fileName): self
     {
-        $this->initialized['fileName'] = true;
         $this->fileName = $fileName;
         return $this;
     }
@@ -112,15 +114,13 @@ class SubscriptionEventsSubscriptionFile extends \ArrayObject
      */
     public function setStatusType(SubscriptionFileStatusType $statusType): self
     {
-        $this->initialized['statusType'] = true;
         $this->statusType = $statusType;
         return $this;
     }
     /**
      * Container represents all data that is relevant for the shipment, such as origin, destination, shipper, payment method etc. It will be returned when available.
-     * 
+     *
      * **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
-     * 
      *
      * @return list<SubscriptionFileManifest>
      */
@@ -130,7 +130,8 @@ class SubscriptionEventsSubscriptionFile extends \ArrayObject
     }
     /**
      * Container represents all data that is relevant for the shipment, such as origin, destination, shipper, payment method etc. It will be returned when available.
-     **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
+     *
+     * **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
      *
      * @param list<SubscriptionFileManifest> $manifest
      *
@@ -138,15 +139,13 @@ class SubscriptionEventsSubscriptionFile extends \ArrayObject
      */
     public function setManifest(array $manifest): self
     {
-        $this->initialized['manifest'] = true;
         $this->manifest = $manifest;
         return $this;
     }
     /**
      * Information about shipment's origin.
-     * 
+     *
      * **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
-     * 
      *
      * @return list<SubscriptionFileOrigin>
      */
@@ -156,7 +155,8 @@ class SubscriptionEventsSubscriptionFile extends \ArrayObject
     }
     /**
      * Information about shipment's origin.
-     **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
+     *
+     * **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
      *
      * @param list<SubscriptionFileOrigin> $origin
      *
@@ -164,15 +164,13 @@ class SubscriptionEventsSubscriptionFile extends \ArrayObject
      */
     public function setOrigin(array $origin): self
     {
-        $this->initialized['origin'] = true;
         $this->origin = $origin;
         return $this;
     }
     /**
      * Shipment exception data.
-     * 
+     *
      * **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
-     * 
      *
      * @return list<SubscriptionFileException>
      */
@@ -182,7 +180,8 @@ class SubscriptionEventsSubscriptionFile extends \ArrayObject
     }
     /**
      * Shipment exception data.
-     **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
+     *
+     * **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
      *
      * @param list<SubscriptionFileException> $exception
      *
@@ -190,15 +189,13 @@ class SubscriptionEventsSubscriptionFile extends \ArrayObject
      */
     public function setException(array $exception): self
     {
-        $this->initialized['exception'] = true;
         $this->exception = $exception;
         return $this;
     }
     /**
      * Container for delivery information.
-     * 
+     *
      * **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
-     * 
      *
      * @return list<SubscriptionFileDelivery>
      */
@@ -208,7 +205,8 @@ class SubscriptionEventsSubscriptionFile extends \ArrayObject
     }
     /**
      * Container for delivery information.
-     **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
+     *
+     * **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
      *
      * @param list<SubscriptionFileDelivery> $delivery
      *
@@ -216,15 +214,13 @@ class SubscriptionEventsSubscriptionFile extends \ArrayObject
      */
     public function setDelivery(array $delivery): self
     {
-        $this->initialized['delivery'] = true;
         $this->delivery = $delivery;
         return $this;
     }
     /**
      * Container for generic record information.
-     * 
+     *
      * **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
-     * 
      *
      * @return list<SubscriptionFileGeneric>
      */
@@ -234,7 +230,8 @@ class SubscriptionEventsSubscriptionFile extends \ArrayObject
     }
     /**
      * Container for generic record information.
-     **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
+     *
+     * **NOTE:** For versions >= v2, this element will always be returned as an array. For requests using version = v1, this element will be returned as an array if there is more than one object and a single object if there is only 1.
      *
      * @param list<SubscriptionFileGeneric> $generic
      *
@@ -242,7 +239,6 @@ class SubscriptionEventsSubscriptionFile extends \ArrayObject
      */
     public function setGeneric(array $generic): self
     {
-        $this->initialized['generic'] = true;
         $this->generic = $generic;
         return $this;
     }

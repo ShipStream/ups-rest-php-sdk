@@ -27,30 +27,30 @@ class ShipmentReferenceNormalizer implements DenormalizerInterface, NormalizerIn
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\ShipmentReference();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\ShipmentReference();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('Number', $data)) {
-            $object->setNumber($this->denormalizer->denormalize($data['Number'], \ShipStream\Ups\Api\Model\ReferenceNumber::class, 'json', $context));
+            $object->number = $this->denormalizer->denormalize($data['Number'], \ShipStream\Ups\Api\Model\ReferenceNumber::class, 'json', $context);
             unset($data['Number']);
         }
         if (\array_key_exists('BarCodeIndicator', $data)) {
-            $object->setBarCodeIndicator($data['BarCodeIndicator']);
+            $object->barCodeIndicator = $data['BarCodeIndicator'];
             unset($data['BarCodeIndicator']);
         }
         if (\array_key_exists('NumberOfCartons', $data)) {
-            $object->setNumberOfCartons($data['NumberOfCartons']);
+            $object->numberOfCartons = $data['NumberOfCartons'];
             unset($data['NumberOfCartons']);
         }
         if (\array_key_exists('Weight', $data)) {
-            $object->setWeight($this->denormalizer->denormalize($data['Weight'], \ShipStream\Ups\Api\Model\ReferenceWeight::class, 'json', $context));
+            $object->weight = $this->denormalizer->denormalize($data['Weight'], \ShipStream\Ups\Api\Model\ReferenceWeight::class, 'json', $context);
             unset($data['Weight']);
         }
         foreach ($data as $key => $value) {
@@ -63,17 +63,19 @@ class ShipmentReferenceNormalizer implements DenormalizerInterface, NormalizerIn
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['Number'] = $this->normalizer->normalize($data->getNumber(), 'json', $context);
-        if ($data->isInitialized('barCodeIndicator') && null !== $data->getBarCodeIndicator()) {
-            $dataArray['BarCodeIndicator'] = $data->getBarCodeIndicator();
+        $normalized = $data->number === null ? null : $this->normalizer->normalize($data->number, 'json', $context);
+        $dataArray['Number'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
+        if (array_key_exists('barCodeIndicator', get_object_vars($data)) && null !== ($data->barCodeIndicator ?? null)) {
+            $dataArray['BarCodeIndicator'] = $data->barCodeIndicator;
         }
-        if ($data->isInitialized('numberOfCartons') && null !== $data->getNumberOfCartons()) {
-            $dataArray['NumberOfCartons'] = $data->getNumberOfCartons();
+        if (array_key_exists('numberOfCartons', get_object_vars($data)) && null !== ($data->numberOfCartons ?? null)) {
+            $dataArray['NumberOfCartons'] = $data->numberOfCartons;
         }
-        if ($data->isInitialized('weight') && null !== $data->getWeight()) {
-            $dataArray['Weight'] = $this->normalizer->normalize($data->getWeight(), 'json', $context);
+        if (array_key_exists('weight', get_object_vars($data)) && null !== ($data->weight ?? null)) {
+            $normalized_1 = $this->normalizer->normalize($data->weight, 'json', $context);
+            $dataArray['Weight'] = \is_iterable($normalized_1) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

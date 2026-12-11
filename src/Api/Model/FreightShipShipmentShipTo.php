@@ -2,58 +2,61 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class FreightShipShipmentShipTo extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class FreightShipShipmentShipTo implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * The Consignee�s name or company name.
      *
      * @var string
      */
-    protected $name;
+    public string $name;
     /**
      * Company's Tax Identification Number of the Consignee
      *
      * @var string
      */
-    protected $taxIdentificationNumber;
+    public string $taxIdentificationNumber;
     /**
      * Consignee�s Address Container.
      *
      * @var FreightShipShipToAddress
      */
-    protected $address;
+    public FreightShipShipToAddress $address;
     /**
      * Contact name at the ship to location.
      *
      * @var string
      */
-    protected $attentionName;
+    public string $attentionName;
     /**
      * Phone Container.
      *
      * @var ShipToPhone
      */
-    protected $phone;
+    public ShipToPhone $phone;
     /**
      * Consignee�s fax number.
      *
      * @var string
      */
-    protected $faxNumber;
+    public string $faxNumber;
     /**
      * Consignee�s email address.
      *
      * @var string
      */
-    protected $eMailAddress;
+    public string $eMailAddress;
+    public function definedProperties(): array
+    {
+        return ['name' => 'Name', 'taxIdentificationNumber' => 'TaxIdentificationNumber', 'address' => 'Address', 'attentionName' => 'AttentionName', 'phone' => 'Phone', 'faxNumber' => 'FaxNumber', 'eMailAddress' => 'EMailAddress'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * The Consignee�s name or company name.
      *
@@ -72,7 +75,6 @@ class FreightShipShipmentShipTo extends \ArrayObject
      */
     public function setName(string $name): self
     {
-        $this->initialized['name'] = true;
         $this->name = $name;
         return $this;
     }
@@ -94,7 +96,6 @@ class FreightShipShipmentShipTo extends \ArrayObject
      */
     public function setTaxIdentificationNumber(string $taxIdentificationNumber): self
     {
-        $this->initialized['taxIdentificationNumber'] = true;
         $this->taxIdentificationNumber = $taxIdentificationNumber;
         return $this;
     }
@@ -116,7 +117,6 @@ class FreightShipShipmentShipTo extends \ArrayObject
      */
     public function setAddress(FreightShipShipToAddress $address): self
     {
-        $this->initialized['address'] = true;
         $this->address = $address;
         return $this;
     }
@@ -138,7 +138,6 @@ class FreightShipShipmentShipTo extends \ArrayObject
      */
     public function setAttentionName(string $attentionName): self
     {
-        $this->initialized['attentionName'] = true;
         $this->attentionName = $attentionName;
         return $this;
     }
@@ -160,7 +159,6 @@ class FreightShipShipmentShipTo extends \ArrayObject
      */
     public function setPhone(ShipToPhone $phone): self
     {
-        $this->initialized['phone'] = true;
         $this->phone = $phone;
         return $this;
     }
@@ -182,7 +180,6 @@ class FreightShipShipmentShipTo extends \ArrayObject
      */
     public function setFaxNumber(string $faxNumber): self
     {
-        $this->initialized['faxNumber'] = true;
         $this->faxNumber = $faxNumber;
         return $this;
     }
@@ -204,7 +201,6 @@ class FreightShipShipmentShipTo extends \ArrayObject
      */
     public function setEMailAddress(string $eMailAddress): self
     {
-        $this->initialized['eMailAddress'] = true;
         $this->eMailAddress = $eMailAddress;
         return $this;
     }

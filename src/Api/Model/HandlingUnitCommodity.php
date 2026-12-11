@@ -2,70 +2,73 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class HandlingUnitCommodity extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class HandlingUnitCommodity implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Number of Pieces.
      *
      * @var string
      */
-    protected $numberOfPieces;
+    public string $numberOfPieces;
     /**
      * PackagingType Container.
      *
      * @var CommodityPackagingType
      */
-    protected $packagingType;
+    public CommodityPackagingType $packagingType;
     /**
      * Hazmat Indicator.
      *
      * @var string
      */
-    protected $dangerousGoodsIndicator;
+    public string $dangerousGoodsIndicator;
     /**
      * Description of articles, special marks, freight codes.
      *
      * @var string
      */
-    protected $description;
+    public string $description;
     /**
      * NMFC.
      *
      * @var string
      */
-    protected $nMFCCommodityCode;
+    public string $nMFCCommodityCode;
     /**
      * Class.
      *
      * @var string
      */
-    protected $freightClass;
+    public string $freightClass;
     /**
      * Dimensions Container.
      *
      * @var FreightShipCommodityDimensions
      */
-    protected $dimensions;
+    public FreightShipCommodityDimensions $dimensions;
     /**
      * Weight of the package.
      *
      * @var string
      */
-    protected $weight;
+    public string $weight;
     /**
      * Unit price of the commodity.
      *
      * @var string
      */
-    protected $commodityValue;
+    public string $commodityValue;
+    public function definedProperties(): array
+    {
+        return ['numberOfPieces' => 'NumberOfPieces', 'packagingType' => 'PackagingType', 'dangerousGoodsIndicator' => 'DangerousGoodsIndicator', 'description' => 'Description', 'nMFCCommodityCode' => 'NMFCCommodityCode', 'freightClass' => 'FreightClass', 'dimensions' => 'Dimensions', 'weight' => 'Weight', 'commodityValue' => 'CommodityValue'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Number of Pieces.
      *
@@ -84,7 +87,6 @@ class HandlingUnitCommodity extends \ArrayObject
      */
     public function setNumberOfPieces(string $numberOfPieces): self
     {
-        $this->initialized['numberOfPieces'] = true;
         $this->numberOfPieces = $numberOfPieces;
         return $this;
     }
@@ -106,7 +108,6 @@ class HandlingUnitCommodity extends \ArrayObject
      */
     public function setPackagingType(CommodityPackagingType $packagingType): self
     {
-        $this->initialized['packagingType'] = true;
         $this->packagingType = $packagingType;
         return $this;
     }
@@ -128,7 +129,6 @@ class HandlingUnitCommodity extends \ArrayObject
      */
     public function setDangerousGoodsIndicator(string $dangerousGoodsIndicator): self
     {
-        $this->initialized['dangerousGoodsIndicator'] = true;
         $this->dangerousGoodsIndicator = $dangerousGoodsIndicator;
         return $this;
     }
@@ -150,7 +150,6 @@ class HandlingUnitCommodity extends \ArrayObject
      */
     public function setDescription(string $description): self
     {
-        $this->initialized['description'] = true;
         $this->description = $description;
         return $this;
     }
@@ -172,7 +171,6 @@ class HandlingUnitCommodity extends \ArrayObject
      */
     public function setNMFCCommodityCode(string $nMFCCommodityCode): self
     {
-        $this->initialized['nMFCCommodityCode'] = true;
         $this->nMFCCommodityCode = $nMFCCommodityCode;
         return $this;
     }
@@ -194,7 +192,6 @@ class HandlingUnitCommodity extends \ArrayObject
      */
     public function setFreightClass(string $freightClass): self
     {
-        $this->initialized['freightClass'] = true;
         $this->freightClass = $freightClass;
         return $this;
     }
@@ -216,7 +213,6 @@ class HandlingUnitCommodity extends \ArrayObject
      */
     public function setDimensions(FreightShipCommodityDimensions $dimensions): self
     {
-        $this->initialized['dimensions'] = true;
         $this->dimensions = $dimensions;
         return $this;
     }
@@ -238,7 +234,6 @@ class HandlingUnitCommodity extends \ArrayObject
      */
     public function setWeight(string $weight): self
     {
-        $this->initialized['weight'] = true;
         $this->weight = $weight;
         return $this;
     }
@@ -260,7 +255,6 @@ class HandlingUnitCommodity extends \ArrayObject
      */
     public function setCommodityValue(string $commodityValue): self
     {
-        $this->initialized['commodityValue'] = true;
         $this->commodityValue = $commodityValue;
         return $this;
     }

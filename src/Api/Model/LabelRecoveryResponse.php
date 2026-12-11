@@ -2,54 +2,57 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class LabelRecoveryResponse extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class LabelRecoveryResponse implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Response Container
      *
      * @var LabelRecoveryResponseResponse
      */
-    protected $response;
+    public LabelRecoveryResponseResponse $response;
     /**
      * Tracking number of the leading package in the shipment
      *
      * @var string
      */
-    protected $shipmentIdentificationNumber;
+    public string $shipmentIdentificationNumber;
     /**
      * @var list<LabelRecoveryResponseLabelResults>
      */
-    protected $labelResults;
+    public array $labelResults;
     /**
      * Container for COD Turnin Page.
      *
      * @var LabelRecoveryResponseCODTurnInPage
      */
-    protected $cODTurnInPage;
+    public LabelRecoveryResponseCODTurnInPage $cODTurnInPage;
     /**
      * Container tag for the International Forms. Currently, represents Commercial Invoice for Electronic Returns Label and Electronic Import Control Label.  Applicable for Electronic Return Label and Electronic Import Control Label shipments only. Returned for request with SubVersion greater than or equal to 1707.
      *
      * @var LabelRecoveryResponseForm
      */
-    protected $form;
+    public LabelRecoveryResponseForm $form;
     /**
      * Container tag for the High Value Report for Electronic Returns Label and Electronic Import Control Label.  Applicable for Electronic Return Label and Electronic Import Control Label shipments only. Returned for request with SubVersion greater than or equal to 1707.
      *
      * @var LabelRecoveryResponseHighValueReport
      */
-    protected $highValueReport;
+    public LabelRecoveryResponseHighValueReport $highValueReport;
     /**
      * @var list<LabelRecoveryResponseTrackingCandidate>
      */
-    protected $trackingCandidate;
+    public array $trackingCandidate;
+    public function definedProperties(): array
+    {
+        return ['response' => 'Response', 'shipmentIdentificationNumber' => 'ShipmentIdentificationNumber', 'labelResults' => 'LabelResults', 'cODTurnInPage' => 'CODTurnInPage', 'form' => 'Form', 'highValueReport' => 'HighValueReport', 'trackingCandidate' => 'TrackingCandidate'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Response Container
      *
@@ -68,7 +71,6 @@ class LabelRecoveryResponse extends \ArrayObject
      */
     public function setResponse(LabelRecoveryResponseResponse $response): self
     {
-        $this->initialized['response'] = true;
         $this->response = $response;
         return $this;
     }
@@ -90,7 +92,6 @@ class LabelRecoveryResponse extends \ArrayObject
      */
     public function setShipmentIdentificationNumber(string $shipmentIdentificationNumber): self
     {
-        $this->initialized['shipmentIdentificationNumber'] = true;
         $this->shipmentIdentificationNumber = $shipmentIdentificationNumber;
         return $this;
     }
@@ -108,7 +109,6 @@ class LabelRecoveryResponse extends \ArrayObject
      */
     public function setLabelResults(array $labelResults): self
     {
-        $this->initialized['labelResults'] = true;
         $this->labelResults = $labelResults;
         return $this;
     }
@@ -130,7 +130,6 @@ class LabelRecoveryResponse extends \ArrayObject
      */
     public function setCODTurnInPage(LabelRecoveryResponseCODTurnInPage $cODTurnInPage): self
     {
-        $this->initialized['cODTurnInPage'] = true;
         $this->cODTurnInPage = $cODTurnInPage;
         return $this;
     }
@@ -152,7 +151,6 @@ class LabelRecoveryResponse extends \ArrayObject
      */
     public function setForm(LabelRecoveryResponseForm $form): self
     {
-        $this->initialized['form'] = true;
         $this->form = $form;
         return $this;
     }
@@ -174,7 +172,6 @@ class LabelRecoveryResponse extends \ArrayObject
      */
     public function setHighValueReport(LabelRecoveryResponseHighValueReport $highValueReport): self
     {
-        $this->initialized['highValueReport'] = true;
         $this->highValueReport = $highValueReport;
         return $this;
     }
@@ -192,7 +189,6 @@ class LabelRecoveryResponse extends \ArrayObject
      */
     public function setTrackingCandidate(array $trackingCandidate): self
     {
-        $this->initialized['trackingCandidate'] = true;
         $this->trackingCandidate = $trackingCandidate;
         return $this;
     }

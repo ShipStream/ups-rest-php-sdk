@@ -2,76 +2,79 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class CandidateAddressKeyFormat extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class CandidateAddressKeyFormat implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Name of business, company or person. Not returned if user selects the RegionalRequestIndicator.
      *
      * @var string|null
      */
-    protected $consigneeName;
+    public ?string $consigneeName;
     /**
      * Name of building. Not returned if user selects the RegionalRequestIndicator.
      *
      * @var string|null
      */
-    protected $attentionName;
+    public ?string $attentionName;
     /**
      * Address line (street number, street name and street type, and political division 1, political division 2 and postal code) used for street level information. Additional secondary information (apartment, suite, floor, etc.) Applicable to US and PR only.  Not returned if user selects the RegionalRequestIndicator.
      *
      * @var list<string>|null
      */
-    protected $addressLine;
+    public ?array $addressLine;
     /**
      * Single entry containing in this order  Political Division 2, Political Division 1 and Post Code Primary Low and/or PostcodeExtendedLow.
      *
      * @var string|null
      */
-    protected $region;
+    public ?string $region;
     /**
      * City or Town name.
      *
      * @var string|null
      */
-    protected $politicalDivision2;
+    public ?string $politicalDivision2;
     /**
      * State/Province.  Returned if the location is within a State/Province/Territory. For International: returned if user enters valid Country or Territory Code, and City/postal code and it has a match.  For Domestic addresses, the value must be a valid 2-character value (per US Mail standards).  For International the full State or Province name will be returned.
      *
      * @var string|null
      */
-    protected $politicalDivision1;
+    public ?string $politicalDivision1;
     /**
      * Low-end Postal Code. Returned for countries or territories with Postal Codes. May be alphanumeric.
      *
      * @var string|null
      */
-    protected $postcodePrimaryLow;
+    public ?string $postcodePrimaryLow;
     /**
      * Low-end extended postal code in a range. Example in quotes: Postal Code 30076-'1234'.  Only returned in candidate list. May be alphanumeric
      *
      * @var string|null
      */
-    protected $postcodeExtendedLow;
+    public ?string $postcodeExtendedLow;
     /**
      * Puerto Rico Political Division 3. Only Valid for Puerto Rico.
      *
      * @var string|null
      */
-    protected $urbanization;
+    public ?string $urbanization;
     /**
      * A country or territory code. Required to be returned.
      *
      * @var string
      */
-    protected $countryCode;
+    public string $countryCode;
+    public function definedProperties(): array
+    {
+        return ['consigneeName' => 'ConsigneeName', 'attentionName' => 'AttentionName', 'addressLine' => 'AddressLine', 'region' => 'Region', 'politicalDivision2' => 'PoliticalDivision2', 'politicalDivision1' => 'PoliticalDivision1', 'postcodePrimaryLow' => 'PostcodePrimaryLow', 'postcodeExtendedLow' => 'PostcodeExtendedLow', 'urbanization' => 'Urbanization', 'countryCode' => 'CountryCode'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Name of business, company or person. Not returned if user selects the RegionalRequestIndicator.
      *
@@ -79,7 +82,7 @@ class CandidateAddressKeyFormat extends \ArrayObject
      */
     public function getConsigneeName(): ?string
     {
-        return $this->consigneeName;
+        return $this->consigneeName ?? null;
     }
     /**
      * Name of business, company or person. Not returned if user selects the RegionalRequestIndicator.
@@ -90,7 +93,6 @@ class CandidateAddressKeyFormat extends \ArrayObject
      */
     public function setConsigneeName(?string $consigneeName): self
     {
-        $this->initialized['consigneeName'] = true;
         $this->consigneeName = $consigneeName;
         return $this;
     }
@@ -101,7 +103,7 @@ class CandidateAddressKeyFormat extends \ArrayObject
      */
     public function getAttentionName(): ?string
     {
-        return $this->attentionName;
+        return $this->attentionName ?? null;
     }
     /**
      * Name of building. Not returned if user selects the RegionalRequestIndicator.
@@ -112,7 +114,6 @@ class CandidateAddressKeyFormat extends \ArrayObject
      */
     public function setAttentionName(?string $attentionName): self
     {
-        $this->initialized['attentionName'] = true;
         $this->attentionName = $attentionName;
         return $this;
     }
@@ -123,7 +124,7 @@ class CandidateAddressKeyFormat extends \ArrayObject
      */
     public function getAddressLine(): ?array
     {
-        return $this->addressLine;
+        return $this->addressLine ?? null;
     }
     /**
      * Address line (street number, street name and street type, and political division 1, political division 2 and postal code) used for street level information. Additional secondary information (apartment, suite, floor, etc.) Applicable to US and PR only.  Not returned if user selects the RegionalRequestIndicator.
@@ -134,7 +135,6 @@ class CandidateAddressKeyFormat extends \ArrayObject
      */
     public function setAddressLine(?array $addressLine): self
     {
-        $this->initialized['addressLine'] = true;
         $this->addressLine = $addressLine;
         return $this;
     }
@@ -145,7 +145,7 @@ class CandidateAddressKeyFormat extends \ArrayObject
      */
     public function getRegion(): ?string
     {
-        return $this->region;
+        return $this->region ?? null;
     }
     /**
      * Single entry containing in this order  Political Division 2, Political Division 1 and Post Code Primary Low and/or PostcodeExtendedLow.
@@ -156,7 +156,6 @@ class CandidateAddressKeyFormat extends \ArrayObject
      */
     public function setRegion(?string $region): self
     {
-        $this->initialized['region'] = true;
         $this->region = $region;
         return $this;
     }
@@ -167,7 +166,7 @@ class CandidateAddressKeyFormat extends \ArrayObject
      */
     public function getPoliticalDivision2(): ?string
     {
-        return $this->politicalDivision2;
+        return $this->politicalDivision2 ?? null;
     }
     /**
      * City or Town name.
@@ -178,7 +177,6 @@ class CandidateAddressKeyFormat extends \ArrayObject
      */
     public function setPoliticalDivision2(?string $politicalDivision2): self
     {
-        $this->initialized['politicalDivision2'] = true;
         $this->politicalDivision2 = $politicalDivision2;
         return $this;
     }
@@ -189,7 +187,7 @@ class CandidateAddressKeyFormat extends \ArrayObject
      */
     public function getPoliticalDivision1(): ?string
     {
-        return $this->politicalDivision1;
+        return $this->politicalDivision1 ?? null;
     }
     /**
      * State/Province.  Returned if the location is within a State/Province/Territory. For International: returned if user enters valid Country or Territory Code, and City/postal code and it has a match.  For Domestic addresses, the value must be a valid 2-character value (per US Mail standards).  For International the full State or Province name will be returned.
@@ -200,7 +198,6 @@ class CandidateAddressKeyFormat extends \ArrayObject
      */
     public function setPoliticalDivision1(?string $politicalDivision1): self
     {
-        $this->initialized['politicalDivision1'] = true;
         $this->politicalDivision1 = $politicalDivision1;
         return $this;
     }
@@ -211,7 +208,7 @@ class CandidateAddressKeyFormat extends \ArrayObject
      */
     public function getPostcodePrimaryLow(): ?string
     {
-        return $this->postcodePrimaryLow;
+        return $this->postcodePrimaryLow ?? null;
     }
     /**
      * Low-end Postal Code. Returned for countries or territories with Postal Codes. May be alphanumeric.
@@ -222,7 +219,6 @@ class CandidateAddressKeyFormat extends \ArrayObject
      */
     public function setPostcodePrimaryLow(?string $postcodePrimaryLow): self
     {
-        $this->initialized['postcodePrimaryLow'] = true;
         $this->postcodePrimaryLow = $postcodePrimaryLow;
         return $this;
     }
@@ -233,7 +229,7 @@ class CandidateAddressKeyFormat extends \ArrayObject
      */
     public function getPostcodeExtendedLow(): ?string
     {
-        return $this->postcodeExtendedLow;
+        return $this->postcodeExtendedLow ?? null;
     }
     /**
      * Low-end extended postal code in a range. Example in quotes: Postal Code 30076-'1234'.  Only returned in candidate list. May be alphanumeric
@@ -244,7 +240,6 @@ class CandidateAddressKeyFormat extends \ArrayObject
      */
     public function setPostcodeExtendedLow(?string $postcodeExtendedLow): self
     {
-        $this->initialized['postcodeExtendedLow'] = true;
         $this->postcodeExtendedLow = $postcodeExtendedLow;
         return $this;
     }
@@ -255,7 +250,7 @@ class CandidateAddressKeyFormat extends \ArrayObject
      */
     public function getUrbanization(): ?string
     {
-        return $this->urbanization;
+        return $this->urbanization ?? null;
     }
     /**
      * Puerto Rico Political Division 3. Only Valid for Puerto Rico.
@@ -266,7 +261,6 @@ class CandidateAddressKeyFormat extends \ArrayObject
      */
     public function setUrbanization(?string $urbanization): self
     {
-        $this->initialized['urbanization'] = true;
         $this->urbanization = $urbanization;
         return $this;
     }
@@ -288,7 +282,6 @@ class CandidateAddressKeyFormat extends \ArrayObject
      */
     public function setCountryCode(string $countryCode): self
     {
-        $this->initialized['countryCode'] = true;
         $this->countryCode = $countryCode;
         return $this;
     }

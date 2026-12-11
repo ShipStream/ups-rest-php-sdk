@@ -2,22 +2,25 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class NotificationTextMessage extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class NotificationTextMessage implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Phone number for receiving Text Alternate Delivery Location notification and UAP Shipper notification.
      *
      * @var string
      */
-    protected $phoneNumber;
+    public string $phoneNumber;
+    public function definedProperties(): array
+    {
+        return ['phoneNumber' => 'PhoneNumber'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Phone number for receiving Text Alternate Delivery Location notification and UAP Shipper notification.
      *
@@ -36,7 +39,6 @@ class NotificationTextMessage extends \ArrayObject
      */
     public function setPhoneNumber(string $phoneNumber): self
     {
-        $this->initialized['phoneNumber'] = true;
         $this->phoneNumber = $phoneNumber;
         return $this;
     }

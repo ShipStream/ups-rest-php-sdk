@@ -2,15 +2,35 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class ManifestBillToAccount extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class ManifestBillToAccount implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
-     * @var array
+     * Indicates how shipping charges for the package were billed. Valid values:
+     * - 01 - Shipper
+     * - 02 - Consignee Billing
+     * - 03 - Third Party
+     * - 04 - Freight Collect
+     * 
+     *
+     * @var string
      */
-    protected $initialized = [];
-    public function isInitialized($property): bool
+    public string $option;
+    /**
+     * The UPS Account number to which the shipping charges were billed.
+     *
+     * @var string
+     */
+    public string $number;
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
+        return ['option' => 'Option', 'number' => 'Number'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
     }
     /**
      * Indicates how shipping charges for the package were billed. Valid values:
@@ -18,24 +38,6 @@ class ManifestBillToAccount extends \ArrayObject
      * - 02 - Consignee Billing
      * - 03 - Third Party
      * - 04 - Freight Collect
-     * 
-     *
-     * @var string
-     */
-    protected $option;
-    /**
-     * The UPS Account number to which the shipping charges were billed.
-     *
-     * @var string
-     */
-    protected $number;
-    /**
-     * Indicates how shipping charges for the package were billed. Valid values:
-     * - 01 - Shipper
-     * - 02 - Consignee Billing
-     * - 03 - Third Party
-     * - 04 - Freight Collect
-     * 
      *
      * @return string
      */
@@ -44,20 +46,18 @@ class ManifestBillToAccount extends \ArrayObject
         return $this->option;
     }
     /**
-    * Indicates how shipping charges for the package were billed. Valid values:
-    - 01 - Shipper
-    - 02 - Consignee Billing
-    - 03 - Third Party
-    - 04 - Freight Collect
-    
-    *
-    * @param string $option
-    *
-    * @return self
-    */
+     * Indicates how shipping charges for the package were billed. Valid values:
+     * - 01 - Shipper
+     * - 02 - Consignee Billing
+     * - 03 - Third Party
+     * - 04 - Freight Collect
+     *
+     * @param string $option
+     *
+     * @return self
+     */
     public function setOption(string $option): self
     {
-        $this->initialized['option'] = true;
         $this->option = $option;
         return $this;
     }
@@ -79,7 +79,6 @@ class ManifestBillToAccount extends \ArrayObject
      */
     public function setNumber(string $number): self
     {
-        $this->initialized['number'] = true;
         $this->number = $number;
         return $this;
     }

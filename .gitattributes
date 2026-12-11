@@ -3,3 +3,4 @@
 /generate.sh export-ignore
 /openapi.json export-ignore
 /phpunit.xml.dist export-ignore
+/tools export-ignore

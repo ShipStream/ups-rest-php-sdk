@@ -2,93 +2,96 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class FreightShipResponseShipmentResults extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class FreightShipResponseShipmentResults implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Shipment pickup number.
      *
      * @var string
      */
-    protected $pickupRequestConfirmationNumber;
+    public string $pickupRequestConfirmationNumber;
     /**
      * Estimated date that the shipment will be delivered.
      * Format: YYYYMMDD.
      *
      * @var string
      */
-    protected $deliveryDate;
+    public string $deliveryDate;
     /**
      * The shipment Number assigned to the shipment.
      *
      * @var string
      */
-    protected $shipmentNumber;
+    public string $shipmentNumber;
     /**
      * The retrieval key for the stored BOL.
      *
      * @var string
      */
-    protected $bOLID;
+    public string $bOLID;
     /**
      * This indicator indicates that the rate returned is guaranteed. Can only be returned if the billing option is prepaid.
      *
      * @var string
      */
-    protected $guaranteedIndicator;
+    public string $guaranteedIndicator;
     /**
      * This is an empty tag. The presence of the tag indicates the rate returned has a minimum charge applied to it. Can only be returned if the billing option is prepaid.
      *
      * @var string
      */
-    protected $minimumChargeAppliedIndicator;
+    public string $minimumChargeAppliedIndicator;
     /**
      * @var list<ShipmentResultsRate>
      */
-    protected $rate;
+    public array $rate;
     /**
      * FreightDensityRate container for Density based rating.
      *
      * @var ShipmentResultsFreightDensityRate
      */
-    protected $freightDensityRate;
+    public ShipmentResultsFreightDensityRate $freightDensityRate;
     /**
      * TotalShipmentCharge Container. Can only be returned if the billing option is prepaid.
      *
      * @var ShipmentResultsTotalShipmentCharge
      */
-    protected $totalShipmentCharge;
+    public ShipmentResultsTotalShipmentCharge $totalShipmentCharge;
     /**
      * BillableShipmentWeight Container. Can only be returned if the billing option is prepaid.
      *
      * @var ShipmentResultsBillableShipmentWeight
      */
-    protected $billableShipmentWeight;
+    public ShipmentResultsBillableShipmentWeight $billableShipmentWeight;
     /**
      * Service Container.
      *
      * @var ShipmentResultsService
      */
-    protected $service;
+    public ShipmentResultsService $service;
     /**
      * Documents Container.
      *
      * @var ShipmentResultsDocuments
      */
-    protected $documents;
+    public ShipmentResultsDocuments $documents;
     /**
      * Time In transit information.
      *
      * @var ShipmentResultsTimeInTransit
      */
-    protected $timeInTransit;
+    public ShipmentResultsTimeInTransit $timeInTransit;
+    public function definedProperties(): array
+    {
+        return ['pickupRequestConfirmationNumber' => 'PickupRequestConfirmationNumber', 'deliveryDate' => 'DeliveryDate', 'shipmentNumber' => 'ShipmentNumber', 'bOLID' => 'BOLID', 'guaranteedIndicator' => 'GuaranteedIndicator', 'minimumChargeAppliedIndicator' => 'MinimumChargeAppliedIndicator', 'rate' => 'Rate', 'freightDensityRate' => 'FreightDensityRate', 'totalShipmentCharge' => 'TotalShipmentCharge', 'billableShipmentWeight' => 'BillableShipmentWeight', 'service' => 'Service', 'documents' => 'Documents', 'timeInTransit' => 'TimeInTransit'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Shipment pickup number.
      *
@@ -107,7 +110,6 @@ class FreightShipResponseShipmentResults extends \ArrayObject
      */
     public function setPickupRequestConfirmationNumber(string $pickupRequestConfirmationNumber): self
     {
-        $this->initialized['pickupRequestConfirmationNumber'] = true;
         $this->pickupRequestConfirmationNumber = $pickupRequestConfirmationNumber;
         return $this;
     }
@@ -122,16 +124,15 @@ class FreightShipResponseShipmentResults extends \ArrayObject
         return $this->deliveryDate;
     }
     /**
-    * Estimated date that the shipment will be delivered.  
-    Format: YYYYMMDD.
-    *
-    * @param string $deliveryDate
-    *
-    * @return self
-    */
+     * Estimated date that the shipment will be delivered.
+     * Format: YYYYMMDD.
+     *
+     * @param string $deliveryDate
+     *
+     * @return self
+     */
     public function setDeliveryDate(string $deliveryDate): self
     {
-        $this->initialized['deliveryDate'] = true;
         $this->deliveryDate = $deliveryDate;
         return $this;
     }
@@ -153,7 +154,6 @@ class FreightShipResponseShipmentResults extends \ArrayObject
      */
     public function setShipmentNumber(string $shipmentNumber): self
     {
-        $this->initialized['shipmentNumber'] = true;
         $this->shipmentNumber = $shipmentNumber;
         return $this;
     }
@@ -175,7 +175,6 @@ class FreightShipResponseShipmentResults extends \ArrayObject
      */
     public function setBOLID(string $bOLID): self
     {
-        $this->initialized['bOLID'] = true;
         $this->bOLID = $bOLID;
         return $this;
     }
@@ -197,7 +196,6 @@ class FreightShipResponseShipmentResults extends \ArrayObject
      */
     public function setGuaranteedIndicator(string $guaranteedIndicator): self
     {
-        $this->initialized['guaranteedIndicator'] = true;
         $this->guaranteedIndicator = $guaranteedIndicator;
         return $this;
     }
@@ -219,7 +217,6 @@ class FreightShipResponseShipmentResults extends \ArrayObject
      */
     public function setMinimumChargeAppliedIndicator(string $minimumChargeAppliedIndicator): self
     {
-        $this->initialized['minimumChargeAppliedIndicator'] = true;
         $this->minimumChargeAppliedIndicator = $minimumChargeAppliedIndicator;
         return $this;
     }
@@ -237,7 +234,6 @@ class FreightShipResponseShipmentResults extends \ArrayObject
      */
     public function setRate(array $rate): self
     {
-        $this->initialized['rate'] = true;
         $this->rate = $rate;
         return $this;
     }
@@ -259,7 +255,6 @@ class FreightShipResponseShipmentResults extends \ArrayObject
      */
     public function setFreightDensityRate(ShipmentResultsFreightDensityRate $freightDensityRate): self
     {
-        $this->initialized['freightDensityRate'] = true;
         $this->freightDensityRate = $freightDensityRate;
         return $this;
     }
@@ -281,7 +276,6 @@ class FreightShipResponseShipmentResults extends \ArrayObject
      */
     public function setTotalShipmentCharge(ShipmentResultsTotalShipmentCharge $totalShipmentCharge): self
     {
-        $this->initialized['totalShipmentCharge'] = true;
         $this->totalShipmentCharge = $totalShipmentCharge;
         return $this;
     }
@@ -303,7 +297,6 @@ class FreightShipResponseShipmentResults extends \ArrayObject
      */
     public function setBillableShipmentWeight(ShipmentResultsBillableShipmentWeight $billableShipmentWeight): self
     {
-        $this->initialized['billableShipmentWeight'] = true;
         $this->billableShipmentWeight = $billableShipmentWeight;
         return $this;
     }
@@ -325,7 +318,6 @@ class FreightShipResponseShipmentResults extends \ArrayObject
      */
     public function setService(ShipmentResultsService $service): self
     {
-        $this->initialized['service'] = true;
         $this->service = $service;
         return $this;
     }
@@ -347,7 +339,6 @@ class FreightShipResponseShipmentResults extends \ArrayObject
      */
     public function setDocuments(ShipmentResultsDocuments $documents): self
     {
-        $this->initialized['documents'] = true;
         $this->documents = $documents;
         return $this;
     }
@@ -369,7 +360,6 @@ class FreightShipResponseShipmentResults extends \ArrayObject
      */
     public function setTimeInTransit(ShipmentResultsTimeInTransit $timeInTransit): self
     {
-        $this->initialized['timeInTransit'] = true;
         $this->timeInTransit = $timeInTransit;
         return $this;
     }

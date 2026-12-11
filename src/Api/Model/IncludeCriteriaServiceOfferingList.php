@@ -2,20 +2,23 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class IncludeCriteriaServiceOfferingList extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class IncludeCriteriaServiceOfferingList implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * @var list<ServiceOfferingListServiceOffering>
      */
-    protected $serviceOffering;
+    public array $serviceOffering;
+    public function definedProperties(): array
+    {
+        return ['serviceOffering' => 'ServiceOffering'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * @return list<ServiceOfferingListServiceOffering>
      */
@@ -30,7 +33,6 @@ class IncludeCriteriaServiceOfferingList extends \ArrayObject
      */
     public function setServiceOffering(array $serviceOffering): self
     {
-        $this->initialized['serviceOffering'] = true;
         $this->serviceOffering = $serviceOffering;
         return $this;
     }

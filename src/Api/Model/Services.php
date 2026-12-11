@@ -2,16 +2,11 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class Services extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class Services implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Service level code
      * 
@@ -21,13 +16,13 @@ class Services extends \ArrayObject
      *
      * @var string
      */
-    protected $serviceLevel;
+    public string $serviceLevel;
     /**
      * Service name. Examples are: UPS Next Day Air, UPS Ground, UPS Expedited, UPS Worldwide Express Freight
      *
      * @var string
      */
-    protected $serviceLevelDescription;
+    public string $serviceLevelDescription;
     /**
      * The date the shipment is tendered to UPS for shipping (can be dropped off at UPS or picked up by UPS).  This date may or may not be the UPS business date.
      * 
@@ -35,7 +30,7 @@ class Services extends \ArrayObject
      *
      * @var string
      */
-    protected $shipDate;
+    public string $shipDate;
     /**
      * Scheduled delivery date.
      * 
@@ -43,7 +38,7 @@ class Services extends \ArrayObject
      *
      * @var string
      */
-    protected $deliveryDate;
+    public string $deliveryDate;
     /**
      * Scheduled commit time.
      * 
@@ -53,7 +48,7 @@ class Services extends \ArrayObject
      *
      * @var string
      */
-    protected $commitTime;
+    public string $commitTime;
     /**
      * Scheduled Delivery Time, value may be later then commit time.
      * 
@@ -61,7 +56,7 @@ class Services extends \ArrayObject
      *
      * @var string
      */
-    protected $deliveryTime;
+    public string $deliveryTime;
     /**
      * Three character scheduled delivery day of week.
      * 
@@ -69,7 +64,7 @@ class Services extends \ArrayObject
      *
      * @var string
      */
-    protected $deliveryDayOfWeek;
+    public string $deliveryDayOfWeek;
     /**
      * Returns a "1" if the requested shipped on date was changed. This data is available only for international transactions.
      * 
@@ -77,7 +72,7 @@ class Services extends \ArrayObject
      *
      * @var string
      */
-    protected $nextDayPickupIndicator;
+    public string $nextDayPickupIndicator;
     /**
      * Returns "1" if Saturday Pickup is available for an extra charge otherwise it will return "0".
      * 
@@ -85,7 +80,7 @@ class Services extends \ArrayObject
      *
      * @var string
      */
-    protected $saturdayPickupIndicator;
+    public string $saturdayPickupIndicator;
     /**
      * Delivery date of Saturday Delivery
      * 
@@ -93,7 +88,7 @@ class Services extends \ArrayObject
      *
      * @var string
      */
-    protected $saturdayDeliveryDate;
+    public string $saturdayDeliveryDate;
     /**
      * Delivery time of Saturday deliver
      * 
@@ -101,13 +96,13 @@ class Services extends \ArrayObject
      *
      * @var string
      */
-    protected $saturdayDeliveryTime;
+    public string $saturdayDeliveryTime;
     /**
      * Service remarks text. The contents of this field will represent text that the back end application/function needs to display to clarify the time in transit calculation.
      *
      * @var string
      */
-    protected $serviceRemarksText;
+    public string $serviceRemarksText;
     /**
      * Return "1" Guaranteed, or "0" Not Guaranteed based on below conditions:
      * 
@@ -117,7 +112,7 @@ class Services extends \ArrayObject
      *
      * @var string
      */
-    protected $guaranteeIndicator;
+    public string $guaranteeIndicator;
     /**
      * Available for International requests. Number of calendar days from origin location to destination location.  TotalTransitDays = BusinessTransitDays + RestDaysCount + HolidayCount.
      * 
@@ -125,13 +120,13 @@ class Services extends \ArrayObject
      *
      * @var int
      */
-    protected $totalTransitDays;
+    public int $totalTransitDays;
     /**
      * Returns the number of UPS business days from origin location to destination location.
      *
      * @var int
      */
-    protected $businessTransitDays;
+    public int $businessTransitDays;
     /**
      * Returns the number of rest days encountered at the origin location.  this data is available only for international transactions.
      * 
@@ -139,7 +134,7 @@ class Services extends \ArrayObject
      *
      * @var int
      */
-    protected $restDaysCount;
+    public int $restDaysCount;
     /**
      * Returns the number of holidays encountered at the origin and destination location, if it effects the time and transit.  This data is available only for international transactions.
      * 
@@ -147,7 +142,7 @@ class Services extends \ArrayObject
      *
      * @var int
      */
-    protected $holidayCount;
+    public int $holidayCount;
     /**
      * Returns the number of delay needed for customs encounter at the origin or destination location.  This data is available only for international transactions.
      * 
@@ -155,7 +150,7 @@ class Services extends \ArrayObject
      *
      * @var int
      */
-    protected $delayCount;
+    public int $delayCount;
     /**
      * Planned pickup date.
      * 
@@ -163,36 +158,44 @@ class Services extends \ArrayObject
      *
      * @var string
      */
-    protected $pickupDate;
+    public string $pickupDate;
     /**
      * Latest possible pickup time. This data is available only for international transactions. If the package was not actually picked by UPS before this time, the services will not meet the guarantee commitment.
      *
      * @var string
      */
-    protected $pickupTime;
+    public string $pickupTime;
     /**
      * Latest time a customer can contact UPS CST to be notified for requesting a pickup. This data is available only for international transactions. If customer does not notify UPS for a pickup before this time, the services will not meet the guarantee commitment.
      *
      * @var string
      */
-    protected $cstccutoffTime;
+    public string $cstccutoffTime;
     /**
      * Returns the date proof of delivery information would be available.  This data is available only for international transactions.
      *
      * @var string
      */
-    protected $poddate;
+    public string $poddate;
     /**
      * Returns the number of days proof of delivery information will be available.  This data is available only for international transactions.
      *
      * @var int
      */
-    protected $poddays;
+    public int $poddays;
+    public function definedProperties(): array
+    {
+        return ['serviceLevel' => 'serviceLevel', 'serviceLevelDescription' => 'serviceLevelDescription', 'shipDate' => 'shipDate', 'deliveryDate' => 'deliveryDate', 'commitTime' => 'commitTime', 'deliveryTime' => 'deliveryTime', 'deliveryDayOfWeek' => 'deliveryDayOfWeek', 'nextDayPickupIndicator' => 'nextDayPickupIndicator', 'saturdayPickupIndicator' => 'saturdayPickupIndicator', 'saturdayDeliveryDate' => 'saturdayDeliveryDate', 'saturdayDeliveryTime' => 'saturdayDeliveryTime', 'serviceRemarksText' => 'serviceRemarksText', 'guaranteeIndicator' => 'guaranteeIndicator', 'totalTransitDays' => 'totalTransitDays', 'businessTransitDays' => 'businessTransitDays', 'restDaysCount' => 'restDaysCount', 'holidayCount' => 'holidayCount', 'delayCount' => 'delayCount', 'pickupDate' => 'pickupDate', 'pickupTime' => 'pickupTime', 'cstccutoffTime' => 'cstccutoffTime', 'poddate' => 'poddate', 'poddays' => 'poddays'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Service level code
-     * 
+     *
      *  Valid domestic service codes: "1DMS","1DAS","1DM","1DA","1DP","2DM","2DA","3DS","GND".
-     * 
+     *
      *   Valid International service codes (not a complete list) ,"01","02","03","05","08","09","10","11","18","19","20","21","22","23","24","25","26","28","29","33","68".
      *
      * @return string
@@ -202,19 +205,18 @@ class Services extends \ArrayObject
         return $this->serviceLevel;
     }
     /**
-    * Service level code 
-    
-    Valid domestic service codes: "1DMS","1DAS","1DM","1DA","1DP","2DM","2DA","3DS","GND". 
-    
-     Valid International service codes (not a complete list) ,"01","02","03","05","08","09","10","11","18","19","20","21","22","23","24","25","26","28","29","33","68". 
-    *
-    * @param string $serviceLevel
-    *
-    * @return self
-    */
+     * Service level code
+     *
+     *  Valid domestic service codes: "1DMS","1DAS","1DM","1DA","1DP","2DM","2DA","3DS","GND".
+     *
+     *   Valid International service codes (not a complete list) ,"01","02","03","05","08","09","10","11","18","19","20","21","22","23","24","25","26","28","29","33","68".
+     *
+     * @param string $serviceLevel
+     *
+     * @return self
+     */
     public function setServiceLevel(string $serviceLevel): self
     {
-        $this->initialized['serviceLevel'] = true;
         $this->serviceLevel = $serviceLevel;
         return $this;
     }
@@ -236,13 +238,12 @@ class Services extends \ArrayObject
      */
     public function setServiceLevelDescription(string $serviceLevelDescription): self
     {
-        $this->initialized['serviceLevelDescription'] = true;
         $this->serviceLevelDescription = $serviceLevelDescription;
         return $this;
     }
     /**
      * The date the shipment is tendered to UPS for shipping (can be dropped off at UPS or picked up by UPS).  This date may or may not be the UPS business date.
-     * 
+     *
      *  Valid Format: YYYY-MM-DD
      *
      * @return string
@@ -252,23 +253,22 @@ class Services extends \ArrayObject
         return $this->shipDate;
     }
     /**
-    * The date the shipment is tendered to UPS for shipping (can be dropped off at UPS or picked up by UPS).  This date may or may not be the UPS business date. 
-    
-    Valid Format: YYYY-MM-DD
-    *
-    * @param string $shipDate
-    *
-    * @return self
-    */
+     * The date the shipment is tendered to UPS for shipping (can be dropped off at UPS or picked up by UPS).  This date may or may not be the UPS business date.
+     *
+     *  Valid Format: YYYY-MM-DD
+     *
+     * @param string $shipDate
+     *
+     * @return self
+     */
     public function setShipDate(string $shipDate): self
     {
-        $this->initialized['shipDate'] = true;
         $this->shipDate = $shipDate;
         return $this;
     }
     /**
      * Scheduled delivery date.
-     * 
+     *
      *  Valid format: YYYY-MM-DD
      *
      * @return string
@@ -278,25 +278,24 @@ class Services extends \ArrayObject
         return $this->deliveryDate;
     }
     /**
-    * Scheduled delivery date. 
-    
-    Valid format: YYYY-MM-DD
-    *
-    * @param string $deliveryDate
-    *
-    * @return self
-    */
+     * Scheduled delivery date.
+     *
+     *  Valid format: YYYY-MM-DD
+     *
+     * @param string $deliveryDate
+     *
+     * @return self
+     */
     public function setDeliveryDate(string $deliveryDate): self
     {
-        $this->initialized['deliveryDate'] = true;
         $this->deliveryDate = $deliveryDate;
         return $this;
     }
     /**
      * Scheduled commit time.
-     * 
+     *
      *  For international shipments the value always come back from SE (OPSYS data) but for domestic, value may be used from NRF commit time.
-     * 
+     *
      *  Valid format: HH:MM:SS
      *
      * @return string
@@ -306,25 +305,24 @@ class Services extends \ArrayObject
         return $this->commitTime;
     }
     /**
-    * Scheduled commit time. 
-    
-    For international shipments the value always come back from SE (OPSYS data) but for domestic, value may be used from NRF commit time.  
-    
-    Valid format: HH:MM:SS
-    *
-    * @param string $commitTime
-    *
-    * @return self
-    */
+     * Scheduled commit time.
+     *
+     *  For international shipments the value always come back from SE (OPSYS data) but for domestic, value may be used from NRF commit time.
+     *
+     *  Valid format: HH:MM:SS
+     *
+     * @param string $commitTime
+     *
+     * @return self
+     */
     public function setCommitTime(string $commitTime): self
     {
-        $this->initialized['commitTime'] = true;
         $this->commitTime = $commitTime;
         return $this;
     }
     /**
      * Scheduled Delivery Time, value may be later then commit time.
-     * 
+     *
      *  Valid format: HH:MM:SS
      *
      * @return string
@@ -334,23 +332,22 @@ class Services extends \ArrayObject
         return $this->deliveryTime;
     }
     /**
-    * Scheduled Delivery Time, value may be later then commit time. 
-    
-    Valid format: HH:MM:SS
-    *
-    * @param string $deliveryTime
-    *
-    * @return self
-    */
+     * Scheduled Delivery Time, value may be later then commit time.
+     *
+     *  Valid format: HH:MM:SS
+     *
+     * @param string $deliveryTime
+     *
+     * @return self
+     */
     public function setDeliveryTime(string $deliveryTime): self
     {
-        $this->initialized['deliveryTime'] = true;
         $this->deliveryTime = $deliveryTime;
         return $this;
     }
     /**
      * Three character scheduled delivery day of week.
-     * 
+     *
      *  Valid values: "MON","TUE","WED","THU","FRI", "SAT"
      *
      * @return string
@@ -360,23 +357,22 @@ class Services extends \ArrayObject
         return $this->deliveryDayOfWeek;
     }
     /**
-    * Three character scheduled delivery day of week. 
-    
-    Valid values: "MON","TUE","WED","THU","FRI", "SAT"
-    *
-    * @param string $deliveryDayOfWeek
-    *
-    * @return self
-    */
+     * Three character scheduled delivery day of week.
+     *
+     *  Valid values: "MON","TUE","WED","THU","FRI", "SAT"
+     *
+     * @param string $deliveryDayOfWeek
+     *
+     * @return self
+     */
     public function setDeliveryDayOfWeek(string $deliveryDayOfWeek): self
     {
-        $this->initialized['deliveryDayOfWeek'] = true;
         $this->deliveryDayOfWeek = $deliveryDayOfWeek;
         return $this;
     }
     /**
      * Returns a "1" if the requested shipped on date was changed. This data is available only for international transactions.
-     * 
+     *
      *  When this flag is set, WWDTDisclaimer.getNextDayDisclaimer method could be called to return the next day disclaimer message.
      *
      * @return string
@@ -386,23 +382,22 @@ class Services extends \ArrayObject
         return $this->nextDayPickupIndicator;
     }
     /**
-    * Returns a "1" if the requested shipped on date was changed. This data is available only for international transactions. 
-    
-    When this flag is set, WWDTDisclaimer.getNextDayDisclaimer method could be called to return the next day disclaimer message.
-    *
-    * @param string $nextDayPickupIndicator
-    *
-    * @return self
-    */
+     * Returns a "1" if the requested shipped on date was changed. This data is available only for international transactions.
+     *
+     *  When this flag is set, WWDTDisclaimer.getNextDayDisclaimer method could be called to return the next day disclaimer message.
+     *
+     * @param string $nextDayPickupIndicator
+     *
+     * @return self
+     */
     public function setNextDayPickupIndicator(string $nextDayPickupIndicator): self
     {
-        $this->initialized['nextDayPickupIndicator'] = true;
         $this->nextDayPickupIndicator = $nextDayPickupIndicator;
         return $this;
     }
     /**
      * Returns "1" if Saturday Pickup is available for an extra charge otherwise it will return "0".
-     * 
+     *
      *  When this flag is set, WWDTDisclaimer.getSaturdayPickupDisclaimer method could be called to return the Saturday pickup extra charge message
      *
      * @return string
@@ -412,23 +407,22 @@ class Services extends \ArrayObject
         return $this->saturdayPickupIndicator;
     }
     /**
-    * Returns "1" if Saturday Pickup is available for an extra charge otherwise it will return "0". 
-    
-    When this flag is set, WWDTDisclaimer.getSaturdayPickupDisclaimer method could be called to return the Saturday pickup extra charge message
-    *
-    * @param string $saturdayPickupIndicator
-    *
-    * @return self
-    */
+     * Returns "1" if Saturday Pickup is available for an extra charge otherwise it will return "0".
+     *
+     *  When this flag is set, WWDTDisclaimer.getSaturdayPickupDisclaimer method could be called to return the Saturday pickup extra charge message
+     *
+     * @param string $saturdayPickupIndicator
+     *
+     * @return self
+     */
     public function setSaturdayPickupIndicator(string $saturdayPickupIndicator): self
     {
-        $this->initialized['saturdayPickupIndicator'] = true;
         $this->saturdayPickupIndicator = $saturdayPickupIndicator;
         return $this;
     }
     /**
      * Delivery date of Saturday Delivery
-     * 
+     *
      *  Valid Format: YYYY-MM-DD
      *
      * @return string
@@ -438,23 +432,22 @@ class Services extends \ArrayObject
         return $this->saturdayDeliveryDate;
     }
     /**
-    * Delivery date of Saturday Delivery 
-    
-    Valid Format: YYYY-MM-DD
-    *
-    * @param string $saturdayDeliveryDate
-    *
-    * @return self
-    */
+     * Delivery date of Saturday Delivery
+     *
+     *  Valid Format: YYYY-MM-DD
+     *
+     * @param string $saturdayDeliveryDate
+     *
+     * @return self
+     */
     public function setSaturdayDeliveryDate(string $saturdayDeliveryDate): self
     {
-        $this->initialized['saturdayDeliveryDate'] = true;
         $this->saturdayDeliveryDate = $saturdayDeliveryDate;
         return $this;
     }
     /**
      * Delivery time of Saturday deliver
-     * 
+     *
      *  Valid format: HH:MM:SS
      *
      * @return string
@@ -464,17 +457,16 @@ class Services extends \ArrayObject
         return $this->saturdayDeliveryTime;
     }
     /**
-    * Delivery time of Saturday deliver 
-    
-    Valid format: HH:MM:SS
-    *
-    * @param string $saturdayDeliveryTime
-    *
-    * @return self
-    */
+     * Delivery time of Saturday deliver
+     *
+     *  Valid format: HH:MM:SS
+     *
+     * @param string $saturdayDeliveryTime
+     *
+     * @return self
+     */
     public function setSaturdayDeliveryTime(string $saturdayDeliveryTime): self
     {
-        $this->initialized['saturdayDeliveryTime'] = true;
         $this->saturdayDeliveryTime = $saturdayDeliveryTime;
         return $this;
     }
@@ -496,15 +488,14 @@ class Services extends \ArrayObject
      */
     public function setServiceRemarksText(string $serviceRemarksText): self
     {
-        $this->initialized['serviceRemarksText'] = true;
         $this->serviceRemarksText = $serviceRemarksText;
         return $this;
     }
     /**
      * Return "1" Guaranteed, or "0" Not Guaranteed based on below conditions:
-     * 
+     *
      *  If the ship date, delivery date, and system date are not within a defined peak date range, and a value for service guarantee is available in SE (OPSYS data) that will be returned.
-     * 
+     *
      *  If the ship date or delivery date or system date are within a defined peak date range and the service is within the list of services to remove guarantees for, "0" wil be returned.
      *
      * @return string
@@ -514,25 +505,24 @@ class Services extends \ArrayObject
         return $this->guaranteeIndicator;
     }
     /**
-    * Return "1" Guaranteed, or "0" Not Guaranteed based on below conditions: 
-    
-    If the ship date, delivery date, and system date are not within a defined peak date range, and a value for service guarantee is available in SE (OPSYS data) that will be returned. 
-    
-    If the ship date or delivery date or system date are within a defined peak date range and the service is within the list of services to remove guarantees for, "0" wil be returned.
-    *
-    * @param string $guaranteeIndicator
-    *
-    * @return self
-    */
+     * Return "1" Guaranteed, or "0" Not Guaranteed based on below conditions:
+     *
+     *  If the ship date, delivery date, and system date are not within a defined peak date range, and a value for service guarantee is available in SE (OPSYS data) that will be returned.
+     *
+     *  If the ship date or delivery date or system date are within a defined peak date range and the service is within the list of services to remove guarantees for, "0" wil be returned.
+     *
+     * @param string $guaranteeIndicator
+     *
+     * @return self
+     */
     public function setGuaranteeIndicator(string $guaranteeIndicator): self
     {
-        $this->initialized['guaranteeIndicator'] = true;
         $this->guaranteeIndicator = $guaranteeIndicator;
         return $this;
     }
     /**
      * Available for International requests. Number of calendar days from origin location to destination location.  TotalTransitDays = BusinessTransitDays + RestDaysCount + HolidayCount.
-     * 
+     *
      *  Defaults to 0.
      *
      * @return int
@@ -542,17 +532,16 @@ class Services extends \ArrayObject
         return $this->totalTransitDays;
     }
     /**
-    * Available for International requests. Number of calendar days from origin location to destination location.  TotalTransitDays = BusinessTransitDays + RestDaysCount + HolidayCount. 
-    
-    Defaults to 0.
-    *
-    * @param int $totalTransitDays
-    *
-    * @return self
-    */
+     * Available for International requests. Number of calendar days from origin location to destination location.  TotalTransitDays = BusinessTransitDays + RestDaysCount + HolidayCount.
+     *
+     *  Defaults to 0.
+     *
+     * @param int $totalTransitDays
+     *
+     * @return self
+     */
     public function setTotalTransitDays(int $totalTransitDays): self
     {
-        $this->initialized['totalTransitDays'] = true;
         $this->totalTransitDays = $totalTransitDays;
         return $this;
     }
@@ -574,13 +563,12 @@ class Services extends \ArrayObject
      */
     public function setBusinessTransitDays(int $businessTransitDays): self
     {
-        $this->initialized['businessTransitDays'] = true;
         $this->businessTransitDays = $businessTransitDays;
         return $this;
     }
     /**
      * Returns the number of rest days encountered at the origin location.  this data is available only for international transactions.
-     * 
+     *
      *  Defaults to 0.
      *
      * @return int
@@ -590,23 +578,22 @@ class Services extends \ArrayObject
         return $this->restDaysCount;
     }
     /**
-    * Returns the number of rest days encountered at the origin location.  this data is available only for international transactions. 
-    
-    Defaults to 0.
-    *
-    * @param int $restDaysCount
-    *
-    * @return self
-    */
+     * Returns the number of rest days encountered at the origin location.  this data is available only for international transactions.
+     *
+     *  Defaults to 0.
+     *
+     * @param int $restDaysCount
+     *
+     * @return self
+     */
     public function setRestDaysCount(int $restDaysCount): self
     {
-        $this->initialized['restDaysCount'] = true;
         $this->restDaysCount = $restDaysCount;
         return $this;
     }
     /**
      * Returns the number of holidays encountered at the origin and destination location, if it effects the time and transit.  This data is available only for international transactions.
-     * 
+     *
      *  Defaults to 0.
      *
      * @return int
@@ -616,23 +603,22 @@ class Services extends \ArrayObject
         return $this->holidayCount;
     }
     /**
-    * Returns the number of holidays encountered at the origin and destination location, if it effects the time and transit.  This data is available only for international transactions. 
-    
-    Defaults to 0.
-    *
-    * @param int $holidayCount
-    *
-    * @return self
-    */
+     * Returns the number of holidays encountered at the origin and destination location, if it effects the time and transit.  This data is available only for international transactions.
+     *
+     *  Defaults to 0.
+     *
+     * @param int $holidayCount
+     *
+     * @return self
+     */
     public function setHolidayCount(int $holidayCount): self
     {
-        $this->initialized['holidayCount'] = true;
         $this->holidayCount = $holidayCount;
         return $this;
     }
     /**
      * Returns the number of delay needed for customs encounter at the origin or destination location.  This data is available only for international transactions.
-     * 
+     *
      *  Defaults to 0.
      *
      * @return int
@@ -642,23 +628,22 @@ class Services extends \ArrayObject
         return $this->delayCount;
     }
     /**
-    * Returns the number of delay needed for customs encounter at the origin or destination location.  This data is available only for international transactions.  
-    
-    Defaults to 0.
-    *
-    * @param int $delayCount
-    *
-    * @return self
-    */
+     * Returns the number of delay needed for customs encounter at the origin or destination location.  This data is available only for international transactions.
+     *
+     *  Defaults to 0.
+     *
+     * @param int $delayCount
+     *
+     * @return self
+     */
     public function setDelayCount(int $delayCount): self
     {
-        $this->initialized['delayCount'] = true;
         $this->delayCount = $delayCount;
         return $this;
     }
     /**
      * Planned pickup date.
-     * 
+     *
      *  Note: This value may not equal the shipped on value requested.  This could happen when the requested shipped on date is a holiday or for locations needing 24 hour notice before a pickup could be made.
      *
      * @return string
@@ -668,17 +653,16 @@ class Services extends \ArrayObject
         return $this->pickupDate;
     }
     /**
-    * Planned pickup date. 
-    
-    Note: This value may not equal the shipped on value requested.  This could happen when the requested shipped on date is a holiday or for locations needing 24 hour notice before a pickup could be made.
-    *
-    * @param string $pickupDate
-    *
-    * @return self
-    */
+     * Planned pickup date.
+     *
+     *  Note: This value may not equal the shipped on value requested.  This could happen when the requested shipped on date is a holiday or for locations needing 24 hour notice before a pickup could be made.
+     *
+     * @param string $pickupDate
+     *
+     * @return self
+     */
     public function setPickupDate(string $pickupDate): self
     {
-        $this->initialized['pickupDate'] = true;
         $this->pickupDate = $pickupDate;
         return $this;
     }
@@ -700,7 +684,6 @@ class Services extends \ArrayObject
      */
     public function setPickupTime(string $pickupTime): self
     {
-        $this->initialized['pickupTime'] = true;
         $this->pickupTime = $pickupTime;
         return $this;
     }
@@ -722,7 +705,6 @@ class Services extends \ArrayObject
      */
     public function setCstccutoffTime(string $cstccutoffTime): self
     {
-        $this->initialized['cstccutoffTime'] = true;
         $this->cstccutoffTime = $cstccutoffTime;
         return $this;
     }
@@ -744,7 +726,6 @@ class Services extends \ArrayObject
      */
     public function setPoddate(string $poddate): self
     {
-        $this->initialized['poddate'] = true;
         $this->poddate = $poddate;
         return $this;
     }
@@ -766,7 +747,6 @@ class Services extends \ArrayObject
      */
     public function setPoddays(int $poddays): self
     {
-        $this->initialized['poddays'] = true;
         $this->poddays = $poddays;
         return $this;
     }

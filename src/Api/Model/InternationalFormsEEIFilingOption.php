@@ -2,16 +2,11 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class InternationalFormsEEIFilingOption extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class InternationalFormsEEIFilingOption implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Required for EEI Form.  Applicable for EEI form.
      * Valid values:
@@ -21,31 +16,39 @@ class InternationalFormsEEIFilingOption extends \ArrayObject
      *
      * @var string
      */
-    protected $code;
+    public string $code;
     /**
      * Email Address where the notification is sent. Valid for UPS filed (option 3), Shipper filed (option 1- A , 1-C)  Applicable for EEI form.
      *
      * @var string
      */
-    protected $eMailAddress;
+    public string $eMailAddress;
     /**
      * Optional Description of Filing Code.  Applicable for EEI form.
      *
      * @var string
      */
-    protected $description;
+    public string $description;
     /**
      * Indicates the EEI UPS Filed option. (option 3)  Applicable for EEI form.
      *
      * @var EEIFilingOptionUPSFiled
      */
-    protected $uPSFiled;
+    public EEIFilingOptionUPSFiled $uPSFiled;
     /**
      * Indicates the EEI Shipper Filed option or AES Direct. (Option 1 or 2).  Applicable for EEI form.
      *
      * @var EEIFilingOptionShipperFiled
      */
-    protected $shipperFiled;
+    public EEIFilingOptionShipperFiled $shipperFiled;
+    public function definedProperties(): array
+    {
+        return ['code' => 'Code', 'eMailAddress' => 'EMailAddress', 'description' => 'Description', 'uPSFiled' => 'UPSFiled', 'shipperFiled' => 'ShipperFiled'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Required for EEI Form.  Applicable for EEI form.
      * Valid values:
@@ -60,19 +63,18 @@ class InternationalFormsEEIFilingOption extends \ArrayObject
         return $this->code;
     }
     /**
-    * Required for EEI Form.  Applicable for EEI form.
-    Valid values: 
-    1 - Shipper filed,
-    2 - AES Direct, 
-    3 - UPS filed.
-    *
-    * @param string $code
-    *
-    * @return self
-    */
+     * Required for EEI Form.  Applicable for EEI form.
+     * Valid values:
+     * 1 - Shipper filed,
+     * 2 - AES Direct,
+     * 3 - UPS filed.
+     *
+     * @param string $code
+     *
+     * @return self
+     */
     public function setCode(string $code): self
     {
-        $this->initialized['code'] = true;
         $this->code = $code;
         return $this;
     }
@@ -94,7 +96,6 @@ class InternationalFormsEEIFilingOption extends \ArrayObject
      */
     public function setEMailAddress(string $eMailAddress): self
     {
-        $this->initialized['eMailAddress'] = true;
         $this->eMailAddress = $eMailAddress;
         return $this;
     }
@@ -116,7 +117,6 @@ class InternationalFormsEEIFilingOption extends \ArrayObject
      */
     public function setDescription(string $description): self
     {
-        $this->initialized['description'] = true;
         $this->description = $description;
         return $this;
     }
@@ -138,7 +138,6 @@ class InternationalFormsEEIFilingOption extends \ArrayObject
      */
     public function setUPSFiled(EEIFilingOptionUPSFiled $uPSFiled): self
     {
-        $this->initialized['uPSFiled'] = true;
         $this->uPSFiled = $uPSFiled;
         return $this;
     }
@@ -160,7 +159,6 @@ class InternationalFormsEEIFilingOption extends \ArrayObject
      */
     public function setShipperFiled(EEIFilingOptionShipperFiled $shipperFiled): self
     {
-        $this->initialized['shipperFiled'] = true;
         $this->shipperFiled = $shipperFiled;
         return $this;
     }

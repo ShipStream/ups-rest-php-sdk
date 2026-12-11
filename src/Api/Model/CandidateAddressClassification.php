@@ -2,16 +2,11 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class CandidateAddressClassification extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class CandidateAddressClassification implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Contains the classification code of the address:
      * 0 - UnClassified
@@ -20,13 +15,21 @@ class CandidateAddressClassification extends \ArrayObject
      *
      * @var string
      */
-    protected $code;
+    public string $code;
     /**
      * Contains the text description of the address classification code (see Code above).
      *
      * @var string
      */
-    protected $description;
+    public string $description;
+    public function definedProperties(): array
+    {
+        return ['code' => 'Code', 'description' => 'Description'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Contains the classification code of the address:
      * 0 - UnClassified
@@ -40,18 +43,17 @@ class CandidateAddressClassification extends \ArrayObject
         return $this->code;
     }
     /**
-    * Contains the classification code of the address:
-    0 - UnClassified
-    1 - Commercial
-    2 - Residential
-    *
-    * @param string $code
-    *
-    * @return self
-    */
+     * Contains the classification code of the address:
+     * 0 - UnClassified
+     * 1 - Commercial
+     * 2 - Residential
+     *
+     * @param string $code
+     *
+     * @return self
+     */
     public function setCode(string $code): self
     {
-        $this->initialized['code'] = true;
         $this->code = $code;
         return $this;
     }
@@ -73,7 +75,6 @@ class CandidateAddressClassification extends \ArrayObject
      */
     public function setDescription(string $description): self
     {
-        $this->initialized['description'] = true;
         $this->description = $description;
         return $this;
     }

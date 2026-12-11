@@ -2,70 +2,73 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class RateShipmentServiceOptionsRestrictedArticles extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class RateShipmentServiceOptionsRestrictedArticles implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * This field is a flag to indicate if the package has Alcohol. True if present; false otherwise.  Valid for UPS World Wide Express Freight shipments.
      *
      * @var string
      */
-    protected $alcoholicBeveragesIndicator;
+    public string $alcoholicBeveragesIndicator;
     /**
      * This field is a flag to indicate if the package has Biological substances. True if present; false otherwise.  Valid for UPS World Wide Express Freight shipments. Lane check will happen based on postal code/ city.
      *
      * @var string
      */
-    protected $diagnosticSpecimensIndicator;
+    public string $diagnosticSpecimensIndicator;
     /**
      * This field is a flag to indicate if the package has Perishables. True if present; false otherwise.  Valid for UPS World Wide Express Freight shipments.
      *
      * @var string
      */
-    protected $perishablesIndicator;
+    public string $perishablesIndicator;
     /**
      * This field is a flag to indicate if the package has Plants. True if present; false otherwise.  Valid for UPS World Wide Express Freight shipments.
      *
      * @var string
      */
-    protected $plantsIndicator;
+    public string $plantsIndicator;
     /**
      * This field is a flag to indicate if the package has Seeds. True if present; false otherwise.  Valid for UPS World Wide Express Freight shipments.
      *
      * @var string
      */
-    protected $seedsIndicator;
+    public string $seedsIndicator;
     /**
      * This field is a flag to indicate if the package has Special Exceptions Restricted Materials. True if present; false otherwise.  Valid for UPS World Wide Express Freight shipments.
      *
      * @var string
      */
-    protected $specialExceptionsIndicator;
+    public string $specialExceptionsIndicator;
     /**
      * This field is a flag to indicate if the package has Tobacco. True if present; false otherwise.  Valid for UPS World Wide Express Freight shipments.
      *
      * @var string
      */
-    protected $tobaccoIndicator;
+    public string $tobaccoIndicator;
     /**
      * This field is a flag to indicate if the package has E-Cigarettes. True if present; false otherwise.  Valid for UPS World Wide Express Freight shipments.
      *
      * @var string
      */
-    protected $eCigarettesIndicator;
+    public string $eCigarettesIndicator;
     /**
      * This field is a flag to indicate if the package has Hemp/CBD. True if present; false otherwise.  Valid for UPS World Wide Express Freight shipments.
      *
      * @var string
      */
-    protected $hempCBDIndicator;
+    public string $hempCBDIndicator;
+    public function definedProperties(): array
+    {
+        return ['alcoholicBeveragesIndicator' => 'AlcoholicBeveragesIndicator', 'diagnosticSpecimensIndicator' => 'DiagnosticSpecimensIndicator', 'perishablesIndicator' => 'PerishablesIndicator', 'plantsIndicator' => 'PlantsIndicator', 'seedsIndicator' => 'SeedsIndicator', 'specialExceptionsIndicator' => 'SpecialExceptionsIndicator', 'tobaccoIndicator' => 'TobaccoIndicator', 'eCigarettesIndicator' => 'ECigarettesIndicator', 'hempCBDIndicator' => 'HempCBDIndicator'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * This field is a flag to indicate if the package has Alcohol. True if present; false otherwise.  Valid for UPS World Wide Express Freight shipments.
      *
@@ -84,7 +87,6 @@ class RateShipmentServiceOptionsRestrictedArticles extends \ArrayObject
      */
     public function setAlcoholicBeveragesIndicator(string $alcoholicBeveragesIndicator): self
     {
-        $this->initialized['alcoholicBeveragesIndicator'] = true;
         $this->alcoholicBeveragesIndicator = $alcoholicBeveragesIndicator;
         return $this;
     }
@@ -106,7 +108,6 @@ class RateShipmentServiceOptionsRestrictedArticles extends \ArrayObject
      */
     public function setDiagnosticSpecimensIndicator(string $diagnosticSpecimensIndicator): self
     {
-        $this->initialized['diagnosticSpecimensIndicator'] = true;
         $this->diagnosticSpecimensIndicator = $diagnosticSpecimensIndicator;
         return $this;
     }
@@ -128,7 +129,6 @@ class RateShipmentServiceOptionsRestrictedArticles extends \ArrayObject
      */
     public function setPerishablesIndicator(string $perishablesIndicator): self
     {
-        $this->initialized['perishablesIndicator'] = true;
         $this->perishablesIndicator = $perishablesIndicator;
         return $this;
     }
@@ -150,7 +150,6 @@ class RateShipmentServiceOptionsRestrictedArticles extends \ArrayObject
      */
     public function setPlantsIndicator(string $plantsIndicator): self
     {
-        $this->initialized['plantsIndicator'] = true;
         $this->plantsIndicator = $plantsIndicator;
         return $this;
     }
@@ -172,7 +171,6 @@ class RateShipmentServiceOptionsRestrictedArticles extends \ArrayObject
      */
     public function setSeedsIndicator(string $seedsIndicator): self
     {
-        $this->initialized['seedsIndicator'] = true;
         $this->seedsIndicator = $seedsIndicator;
         return $this;
     }
@@ -194,7 +192,6 @@ class RateShipmentServiceOptionsRestrictedArticles extends \ArrayObject
      */
     public function setSpecialExceptionsIndicator(string $specialExceptionsIndicator): self
     {
-        $this->initialized['specialExceptionsIndicator'] = true;
         $this->specialExceptionsIndicator = $specialExceptionsIndicator;
         return $this;
     }
@@ -216,7 +213,6 @@ class RateShipmentServiceOptionsRestrictedArticles extends \ArrayObject
      */
     public function setTobaccoIndicator(string $tobaccoIndicator): self
     {
-        $this->initialized['tobaccoIndicator'] = true;
         $this->tobaccoIndicator = $tobaccoIndicator;
         return $this;
     }
@@ -238,7 +234,6 @@ class RateShipmentServiceOptionsRestrictedArticles extends \ArrayObject
      */
     public function setECigarettesIndicator(string $eCigarettesIndicator): self
     {
-        $this->initialized['eCigarettesIndicator'] = true;
         $this->eCigarettesIndicator = $eCigarettesIndicator;
         return $this;
     }
@@ -260,7 +255,6 @@ class RateShipmentServiceOptionsRestrictedArticles extends \ArrayObject
      */
     public function setHempCBDIndicator(string $hempCBDIndicator): self
     {
-        $this->initialized['hempCBDIndicator'] = true;
         $this->hempCBDIndicator = $hempCBDIndicator;
         return $this;
     }

@@ -2,34 +2,37 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class ResponseAlertDetail extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class ResponseAlertDetail implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Warning code returned by the system.
      *
      * @var string
      */
-    protected $code;
+    public string $code;
     /**
      * Warning messages returned by the system.
      *
      * @var string
      */
-    protected $description;
+    public string $description;
     /**
      * Provides more information about the element that represents the alert.
      *
      * @var AlertDetailElementLevelInformation
      */
-    protected $elementLevelInformation;
+    public AlertDetailElementLevelInformation $elementLevelInformation;
+    public function definedProperties(): array
+    {
+        return ['code' => 'Code', 'description' => 'Description', 'elementLevelInformation' => 'ElementLevelInformation'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Warning code returned by the system.
      *
@@ -48,7 +51,6 @@ class ResponseAlertDetail extends \ArrayObject
      */
     public function setCode(string $code): self
     {
-        $this->initialized['code'] = true;
         $this->code = $code;
         return $this;
     }
@@ -70,7 +72,6 @@ class ResponseAlertDetail extends \ArrayObject
      */
     public function setDescription(string $description): self
     {
-        $this->initialized['description'] = true;
         $this->description = $description;
         return $this;
     }
@@ -92,7 +93,6 @@ class ResponseAlertDetail extends \ArrayObject
      */
     public function setElementLevelInformation(AlertDetailElementLevelInformation $elementLevelInformation): self
     {
-        $this->initialized['elementLevelInformation'] = true;
         $this->elementLevelInformation = $elementLevelInformation;
         return $this;
     }

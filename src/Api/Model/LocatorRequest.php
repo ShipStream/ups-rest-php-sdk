@@ -2,65 +2,60 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class LocatorRequest extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class LocatorRequest implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * N/A
      *
      * @var LocatorRequestRequest
      */
-    protected $request;
+    public LocatorRequestRequest $request;
     /**
      * Container for origin address information.
      *
      * @var LocatorRequestOriginAddress
      */
-    protected $originAddress;
+    public LocatorRequestOriginAddress $originAddress;
     /**
      * Contains the locale information for the request.
      *
      * @var LocatorRequestTranslate
      */
-    protected $translate;
+    public LocatorRequestTranslate $translate;
     /**
      * Distance unit of measurement. This is required for location requests (request option 1).
      *
      * @var LocatorRequestUnitOfMeasurement
      */
-    protected $unitOfMeasurement;
+    public LocatorRequestUnitOfMeasurement $unitOfMeasurement;
     /**
      * Location ID is the identification number of the UPS affiliated location.
      *
      * @var list<string>
      */
-    protected $locationID;
+    public array $locationID;
     /**
      * The Location search criteria container allows the user to further define the basis to which they wish to receive the UPS locations.
      * Only relevant when the user requests a Location search (request option 1).
      *
      * @var LocatorRequestLocationSearchCriteria
      */
-    protected $locationSearchCriteria;
+    public LocatorRequestLocationSearchCriteria $locationSearchCriteria;
     /**
      * Container for Sort Criteria
      *
      * @var LocatorRequestSortCriteria
      */
-    protected $sortCriteria;
+    public LocatorRequestSortCriteria $sortCriteria;
     /**
      * Indicator to allow confidence level in search.
      *
      * @var string
      */
-    protected $allowAllConfidenceLevels;
+    public string $allowAllConfidenceLevels;
     /**
      * Valid values:
      * 01-Proximity Search Details
@@ -72,19 +67,27 @@ class LocatorRequest extends \ArrayObject
      *
      * @var string
      */
-    protected $searchOptionCode;
+    public string $searchOptionCode;
     /**
      * ServiceGeoUnit Container. Required to search for the freight facility information
      *
      * @var LocatorRequestServiceGeoUnit
      */
-    protected $serviceGeoUnit;
+    public LocatorRequestServiceGeoUnit $serviceGeoUnit;
     /**
      * FreightIndicator. Required for Freight Location Search.
      *
      * @var string
      */
-    protected $freightIndicator;
+    public string $freightIndicator;
+    public function definedProperties(): array
+    {
+        return ['request' => 'Request', 'originAddress' => 'OriginAddress', 'translate' => 'Translate', 'unitOfMeasurement' => 'UnitOfMeasurement', 'locationID' => 'LocationID', 'locationSearchCriteria' => 'LocationSearchCriteria', 'sortCriteria' => 'SortCriteria', 'allowAllConfidenceLevels' => 'AllowAllConfidenceLevels', 'searchOptionCode' => 'SearchOptionCode', 'serviceGeoUnit' => 'ServiceGeoUnit', 'freightIndicator' => 'FreightIndicator'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * N/A
      *
@@ -103,7 +106,6 @@ class LocatorRequest extends \ArrayObject
      */
     public function setRequest(LocatorRequestRequest $request): self
     {
-        $this->initialized['request'] = true;
         $this->request = $request;
         return $this;
     }
@@ -125,7 +127,6 @@ class LocatorRequest extends \ArrayObject
      */
     public function setOriginAddress(LocatorRequestOriginAddress $originAddress): self
     {
-        $this->initialized['originAddress'] = true;
         $this->originAddress = $originAddress;
         return $this;
     }
@@ -147,7 +148,6 @@ class LocatorRequest extends \ArrayObject
      */
     public function setTranslate(LocatorRequestTranslate $translate): self
     {
-        $this->initialized['translate'] = true;
         $this->translate = $translate;
         return $this;
     }
@@ -169,7 +169,6 @@ class LocatorRequest extends \ArrayObject
      */
     public function setUnitOfMeasurement(LocatorRequestUnitOfMeasurement $unitOfMeasurement): self
     {
-        $this->initialized['unitOfMeasurement'] = true;
         $this->unitOfMeasurement = $unitOfMeasurement;
         return $this;
     }
@@ -191,7 +190,6 @@ class LocatorRequest extends \ArrayObject
      */
     public function setLocationID(array $locationID): self
     {
-        $this->initialized['locationID'] = true;
         $this->locationID = $locationID;
         return $this;
     }
@@ -206,16 +204,15 @@ class LocatorRequest extends \ArrayObject
         return $this->locationSearchCriteria;
     }
     /**
-    * The Location search criteria container allows the user to further define the basis to which they wish to receive the UPS locations. 
-    Only relevant when the user requests a Location search (request option 1).
-    *
-    * @param LocatorRequestLocationSearchCriteria $locationSearchCriteria
-    *
-    * @return self
-    */
+     * The Location search criteria container allows the user to further define the basis to which they wish to receive the UPS locations.
+     * Only relevant when the user requests a Location search (request option 1).
+     *
+     * @param LocatorRequestLocationSearchCriteria $locationSearchCriteria
+     *
+     * @return self
+     */
     public function setLocationSearchCriteria(LocatorRequestLocationSearchCriteria $locationSearchCriteria): self
     {
-        $this->initialized['locationSearchCriteria'] = true;
         $this->locationSearchCriteria = $locationSearchCriteria;
         return $this;
     }
@@ -237,7 +234,6 @@ class LocatorRequest extends \ArrayObject
      */
     public function setSortCriteria(LocatorRequestSortCriteria $sortCriteria): self
     {
-        $this->initialized['sortCriteria'] = true;
         $this->sortCriteria = $sortCriteria;
         return $this;
     }
@@ -259,7 +255,6 @@ class LocatorRequest extends \ArrayObject
      */
     public function setAllowAllConfidenceLevels(string $allowAllConfidenceLevels): self
     {
-        $this->initialized['allowAllConfidenceLevels'] = true;
         $this->allowAllConfidenceLevels = $allowAllConfidenceLevels;
         return $this;
     }
@@ -279,21 +274,20 @@ class LocatorRequest extends \ArrayObject
         return $this->searchOptionCode;
     }
     /**
-    * Valid values: 
-    01-Proximity Search Details
-    02-Address Search Details
-    03-Proximity Search Summary
-    04-Address Search Summary
-    05-Freight Will Call Search. 
-    Either OptionType 03 or 04 is required.
-    *
-    * @param string $searchOptionCode
-    *
-    * @return self
-    */
+     * Valid values:
+     * 01-Proximity Search Details
+     * 02-Address Search Details
+     * 03-Proximity Search Summary
+     * 04-Address Search Summary
+     * 05-Freight Will Call Search.
+     * Either OptionType 03 or 04 is required.
+     *
+     * @param string $searchOptionCode
+     *
+     * @return self
+     */
     public function setSearchOptionCode(string $searchOptionCode): self
     {
-        $this->initialized['searchOptionCode'] = true;
         $this->searchOptionCode = $searchOptionCode;
         return $this;
     }
@@ -315,7 +309,6 @@ class LocatorRequest extends \ArrayObject
      */
     public function setServiceGeoUnit(LocatorRequestServiceGeoUnit $serviceGeoUnit): self
     {
-        $this->initialized['serviceGeoUnit'] = true;
         $this->serviceGeoUnit = $serviceGeoUnit;
         return $this;
     }
@@ -337,7 +330,6 @@ class LocatorRequest extends \ArrayObject
      */
     public function setFreightIndicator(string $freightIndicator): self
     {
-        $this->initialized['freightIndicator'] = true;
         $this->freightIndicator = $freightIndicator;
         return $this;
     }

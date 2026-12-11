@@ -2,16 +2,11 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class CODCODBillingOption extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class CODCODBillingOption implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * The code associated with the COD billing option for the shipment service options.
      * Valid values:
@@ -20,13 +15,21 @@ class CODCODBillingOption extends \ArrayObject
      *
      * @var string
      */
-    protected $code;
+    public string $code;
     /**
      * A text description of the code for the COD billing option associated with the shipment service options.
      *
      * @var string
      */
-    protected $description;
+    public string $description;
+    public function definedProperties(): array
+    {
+        return ['code' => 'Code', 'description' => 'Description'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * The code associated with the COD billing option for the shipment service options.
      * Valid values:
@@ -40,18 +43,17 @@ class CODCODBillingOption extends \ArrayObject
         return $this->code;
     }
     /**
-    * The code associated with the COD billing option for the shipment service options.
-    Valid values:
-    01 - Prepaid
-    02 - Freight Collect
-    *
-    * @param string $code
-    *
-    * @return self
-    */
+     * The code associated with the COD billing option for the shipment service options.
+     * Valid values:
+     * 01 - Prepaid
+     * 02 - Freight Collect
+     *
+     * @param string $code
+     *
+     * @return self
+     */
     public function setCode(string $code): self
     {
-        $this->initialized['code'] = true;
         $this->code = $code;
         return $this;
     }
@@ -73,7 +75,6 @@ class CODCODBillingOption extends \ArrayObject
      */
     public function setDescription(string $description): self
     {
-        $this->initialized['description'] = true;
         $this->description = $description;
         return $this;
     }

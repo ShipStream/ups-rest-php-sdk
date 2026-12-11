@@ -2,40 +2,35 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class AcceptanceAuditPreCheckRequestShipment extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class AcceptanceAuditPreCheckRequestShipment implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Shipper's six digit account number.  Your UPS Account Number must have correct Dangerous goods contract to successfully use this Webservice.
      *
      * @var string
      */
-    protected $shipperNumber;
+    public string $shipperNumber;
     /**
      * Ship From address container.
      *
      * @var AcceptanceAuditPreCheckShipmentShipFromAddress
      */
-    protected $shipFromAddress;
+    public AcceptanceAuditPreCheckShipmentShipFromAddress $shipFromAddress;
     /**
      * Ship To address container.
      *
      * @var AcceptanceAuditPreCheckShipmentShipToAddress
      */
-    protected $shipToAddress;
+    public AcceptanceAuditPreCheckShipmentShipToAddress $shipToAddress;
     /**
      * Service Container.
      *
      * @var ShipmentService
      */
-    protected $service;
+    public ShipmentService $service;
     /**
      * The Regulatory set associated with every regulated shipment. It must be same across the shipment. Not required when the CommodityRegulatedLevelCode is EQ.  Valid values: ADR, 49CFR, IATA.
      * 
@@ -45,11 +40,19 @@ class AcceptanceAuditPreCheckRequestShipment extends \ArrayObject
      *
      * @var string
      */
-    protected $regulationSet;
+    public string $regulationSet;
     /**
      * @var list<AcceptanceAuditPreCheckShipmentPackage>
      */
-    protected $package;
+    public array $package;
+    public function definedProperties(): array
+    {
+        return ['shipperNumber' => 'ShipperNumber', 'shipFromAddress' => 'ShipFromAddress', 'shipToAddress' => 'ShipToAddress', 'service' => 'Service', 'regulationSet' => 'RegulationSet', 'package' => 'Package'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Shipper's six digit account number.  Your UPS Account Number must have correct Dangerous goods contract to successfully use this Webservice.
      *
@@ -68,7 +71,6 @@ class AcceptanceAuditPreCheckRequestShipment extends \ArrayObject
      */
     public function setShipperNumber(string $shipperNumber): self
     {
-        $this->initialized['shipperNumber'] = true;
         $this->shipperNumber = $shipperNumber;
         return $this;
     }
@@ -90,7 +92,6 @@ class AcceptanceAuditPreCheckRequestShipment extends \ArrayObject
      */
     public function setShipFromAddress(AcceptanceAuditPreCheckShipmentShipFromAddress $shipFromAddress): self
     {
-        $this->initialized['shipFromAddress'] = true;
         $this->shipFromAddress = $shipFromAddress;
         return $this;
     }
@@ -112,7 +113,6 @@ class AcceptanceAuditPreCheckRequestShipment extends \ArrayObject
      */
     public function setShipToAddress(AcceptanceAuditPreCheckShipmentShipToAddress $shipToAddress): self
     {
-        $this->initialized['shipToAddress'] = true;
         $this->shipToAddress = $shipToAddress;
         return $this;
     }
@@ -134,13 +134,12 @@ class AcceptanceAuditPreCheckRequestShipment extends \ArrayObject
      */
     public function setService(ShipmentService $service): self
     {
-        $this->initialized['service'] = true;
         $this->service = $service;
         return $this;
     }
     /**
      * The Regulatory set associated with every regulated shipment. It must be same across the shipment. Not required when the CommodityRegulatedLevelCode is EQ.  Valid values: ADR, 49CFR, IATA.
-     * 
+     *
      * ADR = Europe to Europe Ground Movement
      * 49CFR = HazMat regulated by US Dept. of Transportation within the U.S. or ground shipments to Canada
      * IATA= Worldwide Air movement.
@@ -152,19 +151,18 @@ class AcceptanceAuditPreCheckRequestShipment extends \ArrayObject
         return $this->regulationSet;
     }
     /**
-    * The Regulatory set associated with every regulated shipment. It must be same across the shipment. Not required when the CommodityRegulatedLevelCode is EQ.  Valid values: ADR, 49CFR, IATA.
-    
-    ADR = Europe to Europe Ground Movement
-    49CFR = HazMat regulated by US Dept. of Transportation within the U.S. or ground shipments to Canada   
-    IATA= Worldwide Air movement.
-    *
-    * @param string $regulationSet
-    *
-    * @return self
-    */
+     * The Regulatory set associated with every regulated shipment. It must be same across the shipment. Not required when the CommodityRegulatedLevelCode is EQ.  Valid values: ADR, 49CFR, IATA.
+     *
+     * ADR = Europe to Europe Ground Movement
+     * 49CFR = HazMat regulated by US Dept. of Transportation within the U.S. or ground shipments to Canada
+     * IATA= Worldwide Air movement.
+     *
+     * @param string $regulationSet
+     *
+     * @return self
+     */
     public function setRegulationSet(string $regulationSet): self
     {
-        $this->initialized['regulationSet'] = true;
         $this->regulationSet = $regulationSet;
         return $this;
     }
@@ -182,7 +180,6 @@ class AcceptanceAuditPreCheckRequestShipment extends \ArrayObject
      */
     public function setPackage(array $package): self
     {
-        $this->initialized['package'] = true;
         $this->package = $package;
         return $this;
     }

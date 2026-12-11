@@ -27,26 +27,26 @@ class LandedCostResponseShipmentPerfStatsNormalizer implements DenormalizerInter
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\LandedCostResponseShipmentPerfStats();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\LandedCostResponseShipmentPerfStats();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('absLayerTime', $data)) {
-            $object->setAbsLayerTime($data['absLayerTime']);
+            $object->absLayerTime = $data['absLayerTime'];
             unset($data['absLayerTime']);
         }
         if (\array_key_exists('fulfillTime', $data)) {
-            $object->setFulfillTime($data['fulfillTime']);
+            $object->fulfillTime = $data['fulfillTime'];
             unset($data['fulfillTime']);
         }
         if (\array_key_exists('receiptTime', $data)) {
-            $object->setReceiptTime($data['receiptTime']);
+            $object->receiptTime = $data['receiptTime'];
             unset($data['receiptTime']);
         }
         foreach ($data as $key => $value) {
@@ -59,10 +59,10 @@ class LandedCostResponseShipmentPerfStatsNormalizer implements DenormalizerInter
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['absLayerTime'] = $data->getAbsLayerTime();
-        $dataArray['fulfillTime'] = $data->getFulfillTime();
-        $dataArray['receiptTime'] = $data->getReceiptTime();
-        foreach ($data as $key => $value) {
+        $dataArray['absLayerTime'] = $data->absLayerTime;
+        $dataArray['fulfillTime'] = $data->fulfillTime;
+        $dataArray['receiptTime'] = $data->receiptTime;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

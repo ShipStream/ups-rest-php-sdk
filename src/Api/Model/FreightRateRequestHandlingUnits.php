@@ -2,34 +2,37 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class FreightRateRequestHandlingUnits extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class FreightRateRequestHandlingUnits implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * Handling Unit Quantity for Density based rating.
      *
      * @var string
      */
-    protected $quantity;
+    public string $quantity;
     /**
      * Handling Unit Type for Density based Rating.
      *
      * @var HandlingUnitsType
      */
-    protected $type;
+    public HandlingUnitsType $type;
     /**
      * Dimension of the handling unit for density based pricing.
      *
      * @var HandlingUnitsDimensions
      */
-    protected $dimensions;
+    public HandlingUnitsDimensions $dimensions;
+    public function definedProperties(): array
+    {
+        return ['quantity' => 'Quantity', 'type' => 'Type', 'dimensions' => 'Dimensions'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * Handling Unit Quantity for Density based rating.
      *
@@ -48,7 +51,6 @@ class FreightRateRequestHandlingUnits extends \ArrayObject
      */
     public function setQuantity(string $quantity): self
     {
-        $this->initialized['quantity'] = true;
         $this->quantity = $quantity;
         return $this;
     }
@@ -70,7 +72,6 @@ class FreightRateRequestHandlingUnits extends \ArrayObject
      */
     public function setType(HandlingUnitsType $type): self
     {
-        $this->initialized['type'] = true;
         $this->type = $type;
         return $this;
     }
@@ -92,7 +93,6 @@ class FreightRateRequestHandlingUnits extends \ArrayObject
      */
     public function setDimensions(HandlingUnitsDimensions $dimensions): self
     {
-        $this->initialized['dimensions'] = true;
         $this->dimensions = $dimensions;
         return $this;
     }

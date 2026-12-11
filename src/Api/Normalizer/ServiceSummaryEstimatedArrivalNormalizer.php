@@ -27,50 +27,50 @@ class ServiceSummaryEstimatedArrivalNormalizer implements DenormalizerInterface,
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\ServiceSummaryEstimatedArrival();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\ServiceSummaryEstimatedArrival();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('Arrival', $data)) {
-            $object->setArrival($this->denormalizer->denormalize($data['Arrival'], \ShipStream\Ups\Api\Model\EstimatedArrivalArrival::class, 'json', $context));
+            $object->arrival = $this->denormalizer->denormalize($data['Arrival'], \ShipStream\Ups\Api\Model\EstimatedArrivalArrival::class, 'json', $context);
             unset($data['Arrival']);
         }
         if (\array_key_exists('BusinessDaysInTransit', $data)) {
-            $object->setBusinessDaysInTransit($data['BusinessDaysInTransit']);
+            $object->businessDaysInTransit = $data['BusinessDaysInTransit'];
             unset($data['BusinessDaysInTransit']);
         }
         if (\array_key_exists('Pickup', $data)) {
-            $object->setPickup($this->denormalizer->denormalize($data['Pickup'], \ShipStream\Ups\Api\Model\EstimatedArrivalPickup::class, 'json', $context));
+            $object->pickup = $this->denormalizer->denormalize($data['Pickup'], \ShipStream\Ups\Api\Model\EstimatedArrivalPickup::class, 'json', $context);
             unset($data['Pickup']);
         }
         if (\array_key_exists('DayOfWeek', $data)) {
-            $object->setDayOfWeek($data['DayOfWeek']);
+            $object->dayOfWeek = $data['DayOfWeek'];
             unset($data['DayOfWeek']);
         }
         if (\array_key_exists('CustomerCenterCutoff', $data)) {
-            $object->setCustomerCenterCutoff($data['CustomerCenterCutoff']);
+            $object->customerCenterCutoff = $data['CustomerCenterCutoff'];
             unset($data['CustomerCenterCutoff']);
         }
         if (\array_key_exists('DelayCount', $data)) {
-            $object->setDelayCount($data['DelayCount']);
+            $object->delayCount = $data['DelayCount'];
             unset($data['DelayCount']);
         }
         if (\array_key_exists('HolidayCount', $data)) {
-            $object->setHolidayCount($data['HolidayCount']);
+            $object->holidayCount = $data['HolidayCount'];
             unset($data['HolidayCount']);
         }
         if (\array_key_exists('RestDays', $data)) {
-            $object->setRestDays($data['RestDays']);
+            $object->restDays = $data['RestDays'];
             unset($data['RestDays']);
         }
         if (\array_key_exists('TotalTransitDays', $data)) {
-            $object->setTotalTransitDays($data['TotalTransitDays']);
+            $object->totalTransitDays = $data['TotalTransitDays'];
             unset($data['TotalTransitDays']);
         }
         foreach ($data as $key => $value) {
@@ -83,26 +83,28 @@ class ServiceSummaryEstimatedArrivalNormalizer implements DenormalizerInterface,
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['Arrival'] = $this->normalizer->normalize($data->getArrival(), 'json', $context);
-        $dataArray['BusinessDaysInTransit'] = $data->getBusinessDaysInTransit();
-        $dataArray['Pickup'] = $this->normalizer->normalize($data->getPickup(), 'json', $context);
-        $dataArray['DayOfWeek'] = $data->getDayOfWeek();
-        if ($data->isInitialized('customerCenterCutoff') && null !== $data->getCustomerCenterCutoff()) {
-            $dataArray['CustomerCenterCutoff'] = $data->getCustomerCenterCutoff();
+        $normalized = $data->arrival === null ? null : $this->normalizer->normalize($data->arrival, 'json', $context);
+        $dataArray['Arrival'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
+        $dataArray['BusinessDaysInTransit'] = $data->businessDaysInTransit;
+        $normalized_1 = $data->pickup === null ? null : $this->normalizer->normalize($data->pickup, 'json', $context);
+        $dataArray['Pickup'] = \is_iterable($normalized_1) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
+        $dataArray['DayOfWeek'] = $data->dayOfWeek;
+        if (array_key_exists('customerCenterCutoff', get_object_vars($data)) && null !== ($data->customerCenterCutoff ?? null)) {
+            $dataArray['CustomerCenterCutoff'] = $data->customerCenterCutoff;
         }
-        if ($data->isInitialized('delayCount') && null !== $data->getDelayCount()) {
-            $dataArray['DelayCount'] = $data->getDelayCount();
+        if (array_key_exists('delayCount', get_object_vars($data)) && null !== ($data->delayCount ?? null)) {
+            $dataArray['DelayCount'] = $data->delayCount;
         }
-        if ($data->isInitialized('holidayCount') && null !== $data->getHolidayCount()) {
-            $dataArray['HolidayCount'] = $data->getHolidayCount();
+        if (array_key_exists('holidayCount', get_object_vars($data)) && null !== ($data->holidayCount ?? null)) {
+            $dataArray['HolidayCount'] = $data->holidayCount;
         }
-        if ($data->isInitialized('restDays') && null !== $data->getRestDays()) {
-            $dataArray['RestDays'] = $data->getRestDays();
+        if (array_key_exists('restDays', get_object_vars($data)) && null !== ($data->restDays ?? null)) {
+            $dataArray['RestDays'] = $data->restDays;
         }
-        if ($data->isInitialized('totalTransitDays') && null !== $data->getTotalTransitDays()) {
-            $dataArray['TotalTransitDays'] = $data->getTotalTransitDays();
+        if (array_key_exists('totalTransitDays', get_object_vars($data)) && null !== ($data->totalTransitDays ?? null)) {
+            $dataArray['TotalTransitDays'] = $data->totalTransitDays;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }

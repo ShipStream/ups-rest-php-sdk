@@ -27,18 +27,18 @@ class LocationSearchCriteriaFreightWillCallSearchNormalizer implements Denormali
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\LocationSearchCriteriaFreightWillCallSearch();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\LocationSearchCriteriaFreightWillCallSearch();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('FreightWillCallRequestType', $data)) {
-            $object->setFreightWillCallRequestType($data['FreightWillCallRequestType']);
+            $object->freightWillCallRequestType = $data['FreightWillCallRequestType'];
             unset($data['FreightWillCallRequestType']);
         }
         if (\array_key_exists('FacilityAddress', $data)) {
@@ -46,19 +46,19 @@ class LocationSearchCriteriaFreightWillCallSearchNormalizer implements Denormali
             foreach ($data['FacilityAddress'] as $value) {
                 $values[] = $this->denormalizer->denormalize($value, \ShipStream\Ups\Api\Model\FreightWillCallSearchFacilityAddress::class, 'json', $context);
             }
-            $object->setFacilityAddress($values);
+            $object->facilityAddress = $values;
             unset($data['FacilityAddress']);
         }
         if (\array_key_exists('OriginOrDestination', $data)) {
-            $object->setOriginOrDestination($data['OriginOrDestination']);
+            $object->originOrDestination = $data['OriginOrDestination'];
             unset($data['OriginOrDestination']);
         }
         if (\array_key_exists('FormatPostalCode', $data)) {
-            $object->setFormatPostalCode($data['FormatPostalCode']);
+            $object->formatPostalCode = $data['FormatPostalCode'];
             unset($data['FormatPostalCode']);
         }
         if (\array_key_exists('DayOfWeekCode', $data)) {
-            $object->setDayOfWeekCode($data['DayOfWeekCode']);
+            $object->dayOfWeekCode = $data['DayOfWeekCode'];
             unset($data['DayOfWeekCode']);
         }
         foreach ($data as $key => $value_1) {
@@ -71,18 +71,22 @@ class LocationSearchCriteriaFreightWillCallSearchNormalizer implements Denormali
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['FreightWillCallRequestType'] = $data->getFreightWillCallRequestType();
-        $values = [];
-        foreach ($data->getFacilityAddress() as $value) {
-            $values[] = $this->normalizer->normalize($value, 'json', $context);
+        $dataArray['FreightWillCallRequestType'] = $data->freightWillCallRequestType;
+        $values = null;
+        if (null !== $data->facilityAddress) {
+            $values = [];
+            foreach ($data->facilityAddress as $value) {
+                $normalized = $value === null ? null : $this->normalizer->normalize($value, 'json', $context);
+                $values[] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
+            }
         }
         $dataArray['FacilityAddress'] = $values;
-        $dataArray['OriginOrDestination'] = $data->getOriginOrDestination();
-        $dataArray['FormatPostalCode'] = $data->getFormatPostalCode();
-        if ($data->isInitialized('dayOfWeekCode') && null !== $data->getDayOfWeekCode()) {
-            $dataArray['DayOfWeekCode'] = $data->getDayOfWeekCode();
+        $dataArray['OriginOrDestination'] = $data->originOrDestination;
+        $dataArray['FormatPostalCode'] = $data->formatPostalCode;
+        if (array_key_exists('dayOfWeekCode', get_object_vars($data)) && null !== ($data->dayOfWeekCode ?? null)) {
+            $dataArray['DayOfWeekCode'] = $data->dayOfWeekCode;
         }
-        foreach ($data as $key => $value_1) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value_1;
             }

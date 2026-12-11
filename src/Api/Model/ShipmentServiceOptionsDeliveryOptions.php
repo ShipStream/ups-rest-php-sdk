@@ -2,28 +2,31 @@
 
 namespace ShipStream\Ups\Api\Model;
 
-class ShipmentServiceOptionsDeliveryOptions extends \ArrayObject
+use ShipStream\Ups\Api\Runtime\AdditionalAndPatternProperties;
+use ShipStream\Ups\Api\Runtime\AdditionalPropertiesInterface;
+class ShipmentServiceOptionsDeliveryOptions implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    use AdditionalAndPatternProperties;
     /**
      * The presence of the tag LiftGateAtDeliveryIndicator indicates that the shipment requires a lift gate for delivery.
      *
      * @var string
      */
-    protected $liftGateAtDeliveryIndicator;
+    public string $liftGateAtDeliveryIndicator;
     /**
      * The presence of the tag DropOffAtUPSFacilityIndicator indicates the package will be dropped at a UPS facility for shipment.
      *
      * @var string
      */
-    protected $dropOffAtUPSFacilityIndicator;
+    public string $dropOffAtUPSFacilityIndicator;
+    public function definedProperties(): array
+    {
+        return ['liftGateAtDeliveryIndicator' => 'LiftGateAtDeliveryIndicator', 'dropOffAtUPSFacilityIndicator' => 'DropOffAtUPSFacilityIndicator'];
+    }
+    public function isInitialized(string $property): bool
+    {
+        return array_key_exists($property, get_object_vars($this));
+    }
     /**
      * The presence of the tag LiftGateAtDeliveryIndicator indicates that the shipment requires a lift gate for delivery.
      *
@@ -42,7 +45,6 @@ class ShipmentServiceOptionsDeliveryOptions extends \ArrayObject
      */
     public function setLiftGateAtDeliveryIndicator(string $liftGateAtDeliveryIndicator): self
     {
-        $this->initialized['liftGateAtDeliveryIndicator'] = true;
         $this->liftGateAtDeliveryIndicator = $liftGateAtDeliveryIndicator;
         return $this;
     }
@@ -64,7 +66,6 @@ class ShipmentServiceOptionsDeliveryOptions extends \ArrayObject
      */
     public function setDropOffAtUPSFacilityIndicator(string $dropOffAtUPSFacilityIndicator): self
     {
-        $this->initialized['dropOffAtUPSFacilityIndicator'] = true;
         $this->dropOffAtUPSFacilityIndicator = $dropOffAtUPSFacilityIndicator;
         return $this;
     }

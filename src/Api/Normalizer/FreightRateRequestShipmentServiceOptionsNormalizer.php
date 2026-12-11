@@ -27,62 +27,62 @@ class FreightRateRequestShipmentServiceOptionsNormalizer implements Denormalizer
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        if (isset($data['$ref'])) {
+        $object = new \ShipStream\Ups\Api\Model\FreightRateRequestShipmentServiceOptions();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        $object = new \ShipStream\Ups\Api\Model\FreightRateRequestShipmentServiceOptions();
-        if (null === $data || false === \is_array($data)) {
-            return $object;
-        }
         if (\array_key_exists('PickupOptions', $data)) {
-            $object->setPickupOptions($this->denormalizer->denormalize($data['PickupOptions'], \ShipStream\Ups\Api\Model\FreightShipmentServiceOptionsPickupOptions::class, 'json', $context));
+            $object->pickupOptions = $this->denormalizer->denormalize($data['PickupOptions'], \ShipStream\Ups\Api\Model\FreightShipmentServiceOptionsPickupOptions::class, 'json', $context);
             unset($data['PickupOptions']);
         }
         if (\array_key_exists('DeliveryOptions', $data)) {
-            $object->setDeliveryOptions($this->denormalizer->denormalize($data['DeliveryOptions'], \ShipStream\Ups\Api\Model\FreightShipmentServiceOptionsDeliveryOptions::class, 'json', $context));
+            $object->deliveryOptions = $this->denormalizer->denormalize($data['DeliveryOptions'], \ShipStream\Ups\Api\Model\FreightShipmentServiceOptionsDeliveryOptions::class, 'json', $context);
             unset($data['DeliveryOptions']);
         }
         if (\array_key_exists('OverSeasLeg', $data)) {
-            $object->setOverSeasLeg($this->denormalizer->denormalize($data['OverSeasLeg'], \ShipStream\Ups\Api\Model\ShipmentServiceOptionsOverSeasLeg::class, 'json', $context));
+            $object->overSeasLeg = $this->denormalizer->denormalize($data['OverSeasLeg'], \ShipStream\Ups\Api\Model\ShipmentServiceOptionsOverSeasLeg::class, 'json', $context);
             unset($data['OverSeasLeg']);
         }
         if (\array_key_exists('COD', $data)) {
-            $object->setCOD($this->denormalizer->denormalize($data['COD'], \ShipStream\Ups\Api\Model\FreightShipmentServiceOptionsCOD::class, 'json', $context));
+            $object->cOD = $this->denormalizer->denormalize($data['COD'], \ShipStream\Ups\Api\Model\FreightShipmentServiceOptionsCOD::class, 'json', $context);
             unset($data['COD']);
         }
         if (\array_key_exists('DangerousGoods', $data)) {
-            $object->setDangerousGoods($this->denormalizer->denormalize($data['DangerousGoods'], \ShipStream\Ups\Api\Model\ShipmentServiceOptionsDangerousGoods::class, 'json', $context));
+            $object->dangerousGoods = $this->denormalizer->denormalize($data['DangerousGoods'], \ShipStream\Ups\Api\Model\ShipmentServiceOptionsDangerousGoods::class, 'json', $context);
             unset($data['DangerousGoods']);
         }
         if (\array_key_exists('SortingAndSegregating', $data)) {
-            $object->setSortingAndSegregating($this->denormalizer->denormalize($data['SortingAndSegregating'], \ShipStream\Ups\Api\Model\ShipmentServiceOptionsSortingAndSegregating::class, 'json', $context));
+            $object->sortingAndSegregating = $this->denormalizer->denormalize($data['SortingAndSegregating'], \ShipStream\Ups\Api\Model\ShipmentServiceOptionsSortingAndSegregating::class, 'json', $context);
             unset($data['SortingAndSegregating']);
         }
         if (\array_key_exists('ExcessDeclaredValue', $data)) {
-            $object->setExcessDeclaredValue($this->denormalizer->denormalize($data['ExcessDeclaredValue'], \ShipStream\Ups\Api\Model\ShipmentServiceOptionsExcessDeclaredValue::class, 'json', $context));
+            $object->excessDeclaredValue = $this->denormalizer->denormalize($data['ExcessDeclaredValue'], \ShipStream\Ups\Api\Model\ShipmentServiceOptionsExcessDeclaredValue::class, 'json', $context);
             unset($data['ExcessDeclaredValue']);
         }
         if (\array_key_exists('HandlingCharge', $data)) {
-            $object->setHandlingCharge($this->denormalizer->denormalize($data['HandlingCharge'], \ShipStream\Ups\Api\Model\ShipmentServiceOptionsHandlingCharge::class, 'json', $context));
+            $object->handlingCharge = $this->denormalizer->denormalize($data['HandlingCharge'], \ShipStream\Ups\Api\Model\ShipmentServiceOptionsHandlingCharge::class, 'json', $context);
             unset($data['HandlingCharge']);
         }
         if (\array_key_exists('FreezableProtectionIndicator', $data)) {
-            $object->setFreezableProtectionIndicator($data['FreezableProtectionIndicator']);
+            $object->freezableProtectionIndicator = $data['FreezableProtectionIndicator'];
             unset($data['FreezableProtectionIndicator']);
         }
         if (\array_key_exists('ExtremeLengthIndicator', $data)) {
-            $object->setExtremeLengthIndicator($data['ExtremeLengthIndicator']);
+            $object->extremeLengthIndicator = $data['ExtremeLengthIndicator'];
             unset($data['ExtremeLengthIndicator']);
         }
         if (\array_key_exists('LinearFeet', $data)) {
-            $object->setLinearFeet($data['LinearFeet']);
+            $object->linearFeet = $data['LinearFeet'];
             unset($data['LinearFeet']);
         }
         if (\array_key_exists('AdjustedHeight', $data)) {
-            $object->setAdjustedHeight($this->denormalizer->denormalize($data['AdjustedHeight'], \ShipStream\Ups\Api\Model\ShipmentServiceOptionsAdjustedHeight::class, 'json', $context));
+            $object->adjustedHeight = $this->denormalizer->denormalize($data['AdjustedHeight'], \ShipStream\Ups\Api\Model\ShipmentServiceOptionsAdjustedHeight::class, 'json', $context);
             unset($data['AdjustedHeight']);
         }
         foreach ($data as $key => $value) {
@@ -95,43 +95,52 @@ class FreightRateRequestShipmentServiceOptionsNormalizer implements Denormalizer
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('pickupOptions') && null !== $data->getPickupOptions()) {
-            $dataArray['PickupOptions'] = $this->normalizer->normalize($data->getPickupOptions(), 'json', $context);
+        if (array_key_exists('pickupOptions', get_object_vars($data)) && null !== ($data->pickupOptions ?? null)) {
+            $normalized = $this->normalizer->normalize($data->pickupOptions, 'json', $context);
+            $dataArray['PickupOptions'] = \is_iterable($normalized) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized) : $normalized;
         }
-        if ($data->isInitialized('deliveryOptions') && null !== $data->getDeliveryOptions()) {
-            $dataArray['DeliveryOptions'] = $this->normalizer->normalize($data->getDeliveryOptions(), 'json', $context);
+        if (array_key_exists('deliveryOptions', get_object_vars($data)) && null !== ($data->deliveryOptions ?? null)) {
+            $normalized_1 = $this->normalizer->normalize($data->deliveryOptions, 'json', $context);
+            $dataArray['DeliveryOptions'] = \is_iterable($normalized_1) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
-        if ($data->isInitialized('overSeasLeg') && null !== $data->getOverSeasLeg()) {
-            $dataArray['OverSeasLeg'] = $this->normalizer->normalize($data->getOverSeasLeg(), 'json', $context);
+        if (array_key_exists('overSeasLeg', get_object_vars($data)) && null !== ($data->overSeasLeg ?? null)) {
+            $normalized_2 = $this->normalizer->normalize($data->overSeasLeg, 'json', $context);
+            $dataArray['OverSeasLeg'] = \is_iterable($normalized_2) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_2) : $normalized_2;
         }
-        if ($data->isInitialized('cOD') && null !== $data->getCOD()) {
-            $dataArray['COD'] = $this->normalizer->normalize($data->getCOD(), 'json', $context);
+        if (array_key_exists('cOD', get_object_vars($data)) && null !== ($data->cOD ?? null)) {
+            $normalized_3 = $this->normalizer->normalize($data->cOD, 'json', $context);
+            $dataArray['COD'] = \is_iterable($normalized_3) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_3) : $normalized_3;
         }
-        if ($data->isInitialized('dangerousGoods') && null !== $data->getDangerousGoods()) {
-            $dataArray['DangerousGoods'] = $this->normalizer->normalize($data->getDangerousGoods(), 'json', $context);
+        if (array_key_exists('dangerousGoods', get_object_vars($data)) && null !== ($data->dangerousGoods ?? null)) {
+            $normalized_4 = $this->normalizer->normalize($data->dangerousGoods, 'json', $context);
+            $dataArray['DangerousGoods'] = \is_iterable($normalized_4) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_4) : $normalized_4;
         }
-        if ($data->isInitialized('sortingAndSegregating') && null !== $data->getSortingAndSegregating()) {
-            $dataArray['SortingAndSegregating'] = $this->normalizer->normalize($data->getSortingAndSegregating(), 'json', $context);
+        if (array_key_exists('sortingAndSegregating', get_object_vars($data)) && null !== ($data->sortingAndSegregating ?? null)) {
+            $normalized_5 = $this->normalizer->normalize($data->sortingAndSegregating, 'json', $context);
+            $dataArray['SortingAndSegregating'] = \is_iterable($normalized_5) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_5) : $normalized_5;
         }
-        if ($data->isInitialized('excessDeclaredValue') && null !== $data->getExcessDeclaredValue()) {
-            $dataArray['ExcessDeclaredValue'] = $this->normalizer->normalize($data->getExcessDeclaredValue(), 'json', $context);
+        if (array_key_exists('excessDeclaredValue', get_object_vars($data)) && null !== ($data->excessDeclaredValue ?? null)) {
+            $normalized_6 = $this->normalizer->normalize($data->excessDeclaredValue, 'json', $context);
+            $dataArray['ExcessDeclaredValue'] = \is_iterable($normalized_6) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_6) : $normalized_6;
         }
-        if ($data->isInitialized('handlingCharge') && null !== $data->getHandlingCharge()) {
-            $dataArray['HandlingCharge'] = $this->normalizer->normalize($data->getHandlingCharge(), 'json', $context);
+        if (array_key_exists('handlingCharge', get_object_vars($data)) && null !== ($data->handlingCharge ?? null)) {
+            $normalized_7 = $this->normalizer->normalize($data->handlingCharge, 'json', $context);
+            $dataArray['HandlingCharge'] = \is_iterable($normalized_7) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_7) : $normalized_7;
         }
-        if ($data->isInitialized('freezableProtectionIndicator') && null !== $data->getFreezableProtectionIndicator()) {
-            $dataArray['FreezableProtectionIndicator'] = $data->getFreezableProtectionIndicator();
+        if (array_key_exists('freezableProtectionIndicator', get_object_vars($data)) && null !== ($data->freezableProtectionIndicator ?? null)) {
+            $dataArray['FreezableProtectionIndicator'] = $data->freezableProtectionIndicator;
         }
-        if ($data->isInitialized('extremeLengthIndicator') && null !== $data->getExtremeLengthIndicator()) {
-            $dataArray['ExtremeLengthIndicator'] = $data->getExtremeLengthIndicator();
+        if (array_key_exists('extremeLengthIndicator', get_object_vars($data)) && null !== ($data->extremeLengthIndicator ?? null)) {
+            $dataArray['ExtremeLengthIndicator'] = $data->extremeLengthIndicator;
         }
-        if ($data->isInitialized('linearFeet') && null !== $data->getLinearFeet()) {
-            $dataArray['LinearFeet'] = $data->getLinearFeet();
+        if (array_key_exists('linearFeet', get_object_vars($data)) && null !== ($data->linearFeet ?? null)) {
+            $dataArray['LinearFeet'] = $data->linearFeet;
         }
-        if ($data->isInitialized('adjustedHeight') && null !== $data->getAdjustedHeight()) {
-            $dataArray['AdjustedHeight'] = $this->normalizer->normalize($data->getAdjustedHeight(), 'json', $context);
+        if (array_key_exists('adjustedHeight', get_object_vars($data)) && null !== ($data->adjustedHeight ?? null)) {
+            $normalized_8 = $this->normalizer->normalize($data->adjustedHeight, 'json', $context);
+            $dataArray['AdjustedHeight'] = \is_iterable($normalized_8) ? new \ShipStream\Ups\Api\Runtime\JsonObject($normalized_8) : $normalized_8;
         }
-        foreach ($data as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }
